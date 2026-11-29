@@ -5227,3 +5227,19 @@ setInterval(function(){if(Date.now()-last>300)snap()},600);
 html:has(#fr),html:has(#fr) body{background-color:#FBEDEF}
 :root[data-theme="dark"]:has(#fr),:root[data-theme="dark"]:has(#fr) body{background-color:#1B1317}
 </style>
+<script id="fx-keep-bottom">
+/* Keep the newest message in view when the keyboard opens/closes: if the list was at (or near) the bottom, stay at the bottom. */
+(function(){
+var atBottom=true;
+function box(){return document.getElementById('fms')}
+function near(m){return m.scrollHeight-m.scrollTop-m.clientHeight<90}
+document.addEventListener('scroll',function(e){var m=box();if(m&&e.target===m)atBottom=near(m)},true);
+function stick(){var m=box();if(m&&atBottom)m.scrollTop=m.scrollHeight}
+function burst(){[0,80,200,400,700].forEach(function(ms){setTimeout(stick,ms)})}
+document.addEventListener('focusin',function(e){if(e.target&&e.target.id==='fi'){var m=box();if(m)atBottom=near(m)||atBottom;burst()}},true);
+document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='fi')burst()},true);
+if(window.visualViewport){['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,burst)})}
+var app=document.getElementById('app');
+if(app&&window.MutationObserver)new MutationObserver(function(){var m=box();if(m&&atBottom)m.scrollTop=m.scrollHeight}).observe(app,{childList:true});
+})();
+</script>
