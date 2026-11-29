@@ -4807,8 +4807,7 @@ function audDur(src,cb){try{var C=window.AudioContext||window.webkitAudioContext
 function maybeSend(){var c=CL[sh.c];if(S.view!=='shadow'||S.tab!=='practice'||!c||S.recording||!sh.res||typeof S.audio!=='string'||S.audio===sh.sa)return;
 var key=cid(c)+':'+sh.i,fr=(st.shr||{})[key];if(!fr||!fr.length||!window.FXS)return;
 var r=sh.res,pct=r.na?null:Math.round(+r.pct),best=(st.shb||{})[key];sh.sa=S.audio;
-if(best!=null&&(pct==null||pct<=best))return;
-st.shb=st.shb||{};st.shb[key]=pct==null?-1:pct;sv('st',st);
+st.shb=st.shb||{};if(best==null||(pct!=null&&pct>best))st.shb[key]=pct==null?-1:pct;sv('st',st);
 var au=S.audio,idx=sh.i,X=window.FXS;
 audDur(au,function(d){d=Math.round(d||0);var obj={id:cid(c),i:idx,p:pct,d:d,t:String(c.t).slice(0,120),q:String(c.s[idx]).slice(0,300),ql:(c.sl&&c.sl[idx])?String(c.sl[idx]).slice(0,300):'',a:au.length<=900000?au:''},body='[[clipres]]'+JSON.stringify(obj);
 fr.forEach(function(f){X.send(f,body,function(){})});try{X.toast(o('Result sent. Your friend has been notified.','ສົ່ງຜົນແລ້ວ. ໝູ່ຂອງເຈົ້າໄດ້ຮັບແຈ້ງເຕືອນແລ້ວ.'))}catch(e){}(X.res[key]=X.res[key]||{})[X.me()]={p:pct,d:d,a:obj.a,ts:new Date().toISOString()};render()})}
