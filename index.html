@@ -5004,4 +5004,28 @@ html.gmh .rdmap .gmban{margin-top:12px}
 .zql .zqrow .zqtm{display:none!important}
 .zql .zqrow button[data-a=dline]{padding:10px 12px!important;gap:8px}
 .zql .zqc{padding:8px!important}
+/* practice tiles: same pink-glass language as the rest of the page */
+.zqmd{gap:12px}
+.zqmd .zqtile{min-height:116px;padding:14px 16px 15px;border-radius:24px;border:1.5px solid #FFC2D8;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,236,243,.9));color:#4A1B2C;box-shadow:0 10px 24px rgba(214,110,140,.26),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,box-shadow .15s ease}
+.zqmd .zqtile.main{background:linear-gradient(180deg,#D01B4E,#9E0F3A);border-color:#9E0F3A;color:#fff;box-shadow:0 10px 22px rgba(158,15,58,.38),inset 0 1px 0 rgba(255,255,255,.28)}
+.zqmd .zqtile:active{transform:scale(.97);box-shadow:0 4px 10px rgba(214,110,140,.22),inset 0 1px 0 #fff}
+.zqmd .zqtile.main:active{box-shadow:0 4px 10px rgba(158,15,58,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+.zqmd .zqti{width:36px;height:36px;border-radius:13px;background:rgba(200,12,58,.1);color:#B3123F}
+.zqmd .zqtile.main .zqti{background:rgba(255,255,255,.2);color:#fff}
+.zqmd .zqtile small{font-size:13px;opacity:1;color:var(--gx-mut,#7B5866)}
+.zqmd .zqtile.main small{color:rgba(255,255,255,.9)}
+.zqmd .zqtile:focus-visible{outline:3px solid #4A1B2C;outline-offset:3px}
+.zqoff{width:auto;min-height:46px;margin:12px auto 0;padding:0 20px;border:1.5px solid #FFC2D8;border-radius:999px;background:rgba(255,255,255,.7);color:#B3123F;text-decoration:none;box-shadow:0 4px 12px rgba(214,110,140,.16)}
+:root[data-theme="dark"] .zqmd .zqtile:not(.main){background:rgba(255,255,255,.08);border-color:rgba(255,160,190,.35);color:#FFE3EE;box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+:root[data-theme="dark"] .zqmd .zqtile:not(.main) small{color:#FFC2D8}
+:root[data-theme="dark"] .zqmd .zqtile:not(.main) .zqti{background:rgba(255,179,200,.14);color:#FFB3C8}
+:root[data-theme="dark"] .zqmd .zqtile:focus-visible{outline-color:#FFC2D8}
+:root[data-theme="dark"] .zqoff{background:rgba(255,255,255,.06);border-color:rgba(255,160,190,.35);color:#FF9DBA;box-shadow:none}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .zqmd .zqtile:not(.main){background:rgba(255,255,255,.08);border-color:rgba(255,160,190,.35);color:#FFE3EE;box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+:root:not([data-theme="light"]) .zqmd .zqtile:not(.main) small{color:#FFC2D8}
+:root:not([data-theme="light"]) .zqmd .zqtile:not(.main) .zqti{background:rgba(255,179,200,.14);color:#FFB3C8}
+:root:not([data-theme="light"]) .zqmd .zqtile:focus-visible{outline-color:#FFC2D8}
+:root:not([data-theme="light"]) .zqoff{background:rgba(255,255,255,.06);border-color:rgba(255,160,190,.35);color:#FF9DBA;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.zqmd .zqtile{transition:none}.zqmd .zqtile:active{transform:none}}
 </style>
