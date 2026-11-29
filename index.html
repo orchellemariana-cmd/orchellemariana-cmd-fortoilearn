@@ -287,6 +287,17 @@ html.gmh .sthero .btn.pri,.sthero .btn.pri{background:#fff!important;color:#C812
 .gx-mic .s{font-size:13px}
 #app:has(> .ph) > .ok{background:rgba(46,125,79,.12);color:#1F6B45;padding:10px 14px;border-radius:12px;font-size:16px;font-weight:700}
 #app:has(> .ph) > .no,#app:has(> .ph) > .bad{background:color-mix(in srgb,var(--no,#C8123F) 10%,transparent);padding:10px 14px;border-radius:12px;font-weight:700}
+
+.gxres{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:8px}
+.gxpc{display:flex;align-items:baseline;gap:10px}
+.gxpc b{font-family:'Newsreader','Noto Serif Lao',Georgia,serif;font-size:36px;line-height:1}
+.gxpc b small{font-size:18px;margin-left:1px}
+.gxpc span{font-weight:700;font-size:16px}
+.gxbar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden}
+.gxbar i{display:block;height:100%;border-radius:3px}
+.gxw{font-size:16px;line-height:1.7}
+.gxo{color:#1F6B45;font-weight:600}
+.gxb{color:#C8123F;text-decoration:underline wavy #C8123F;text-underline-offset:4px}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
@@ -4153,12 +4164,38 @@ var ln=function(s){return s.split('\n').map(function(r){return r.split('|')})},S
 sn.forEach(function(r){SLO[r[0]]=r[1]});pn.forEach(function(r){PLO[r[0]]=r[3]});window.SLO=SLO;window.PLO=PLO;
 try{TOP.push({id:'more1',en:'More practice 1',lo:'ຝຶກເພີ່ມ 1',w:ln(WL).map(function(r){return{w:r[0],lo:r[1],ex:r[2],k:r[0]==='look forward to'?'phrase':'word'}}),s:sn.map(function(r){return r[0]}),p:pn.map(function(r){return{t:r[0],lo:r[1],s:r[2].split('/')}}),d:[]});ALLW=TOP.reduce(function(n,x){return n+x.w.length},0);setTopic(S.topic||'all');startWords()}catch(e){}
 var lk='';
-A.gxrec=function(){S.audio=null;S.msg='';recToggle()};
+var gxs={},SRC_=window.SpeechRecognition||window.webkitSpeechRecognition,gx0=null;
+function gxNz(a){return String(a||'').toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function gxLev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function gxSim(a,b){var L=Math.max(a.length,b.length);return L?1-gxLev(a,b)/L:0}
+function gxKey(){return S.view+':'+(S.view==='sent'?ex.i:px.i)}
+function gxTarget(){return S.view==='sent'?SEN[ex.i]:PAR[px.i].s.join(' ')}
+function gxScore(text,heard,conf){var tg=text.split(/\s+/).filter(Boolean),sp=gxNz(heard).split(' ').filter(Boolean);if(!sp.length)return{none:1};
+var used=[],per=tg.map(function(w){var n=gxNz(w);if(!n)return 1;var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var q=gxSim(n,x);if(q>bs){bs=q;bi=k}});if(bi>=0)used.push(bi);return bs}),
+ts=per.reduce(function(a,b){return a+b},0)/per.length,pct=Math.round(100*(.75*ts+.25*Math.min(1,conf||ts)));return{pct:pct,per:per,tg:tg,heard:heard.trim()}}
+function gxRes(){var r=gxs.res;if(!r||gxs.key!==gxKey())return '';
+if(r.na)return '<div class="gxres s">'+t('noscore')+'</div>';
+if(r.none)return '<div class="gxres" role="status" style="color:#C8123F;font-weight:600">'+t('pr7')+'</div>';
+var col=r.pct>=80?'#1F6B45':r.pct>=60?'#B7791F':'#C8123F',vd=r.pct>=85?'pr3':r.pct>=60?'pr4':'pr5';
+return '<div class="gxres" role="status"><div class="gxpc"><b style="color:'+col+'">'+r.pct+'<small>%</small></b><span style="color:'+col+'">'+t(vd)+'</span></div><div class="gxbar"><i style="width:'+r.pct+'%;background:'+col+'"></i></div><div class="gxw">'+r.tg.map(function(w,i){return '<span class="'+(r.per[i]>=.8?'gxo':'gxb')+'">'+esc(w)+'</span>'}).join(' ')+'</div><div class="s">'+t('pr6')+': <b>'+esc(r.heard)+'</b></div></div>'}
+gx0=function(){S.audio=null;S.msg='';recToggle()};
+A.gxrec=function(){var stopping=S.recording;gx0();
+if(stopping){if(gxs.sr){try{gxs.sr.stop()}catch(e){}}else if(!SRC_&&!gxs.res){gxs.res={na:1};try{render()}catch(e){}}return}
+var g=gxs={key:gxKey(),text:gxTarget(),res:null,txt:'',conf:[],sr:null};if(!SRC_)return;
+try{var r=new SRC_();r.lang='en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+r.onresult=function(e){var tx='',c=[];for(var i=0;i<e.results.length;i++){tx+=' '+e.results[i][0].transcript;if(e.results[i].isFinal)c.push(e.results[i][0].confidence||0)}g.txt=tx;g.conf=c};
+r.onerror=function(e){g.err=e&&e.error};
+r.onend=function(){g.sr=null;if(g!==gxs)return;if(S.recording)gx0();
+if(!g.txt.trim()&&(g.err==='not-allowed'||g.err==='service-not-allowed'||g.err==='audio-capture'))g.res={na:1};
+else{var cf=g.conf.length?g.conf.reduce(function(a,b){return a+b},0)/g.conf.length:0;g.res=gxScore(g.text,g.txt,cf)}
+try{render()}catch(e){}};
+r.start();g.sr=r}catch(e){g.sr=null}};
+
 A.gxsay=function(){var t=S.view==='sent'?SEN[ex.i]:PAR[px.i].s.join(' ');say(t,1)};
 function panel(){if(S.tab!=='study'||(S.view!=='sent'&&S.view!=='para'))return;var app=document.getElementById('app'),nv=app&&app.querySelector('nav');if(!nv)return;
-var sent=S.view==='sent',txt=sent?SEN[ex.i]:PAR[px.i].t,key=S.view+':'+(sent?ex.i:px.i);if(key!==lk&&!S.recording){S.audio=null;lk=key}
+var sent=S.view==='sent',txt=sent?SEN[ex.i]:PAR[px.i].t,key=S.view+':'+(sent?ex.i:px.i);if(key!==lk&&!S.recording){S.audio=null;lk=key;gxs={}}
 var lo=S.lang==='lo',tr=sent?SLO[SEN[ex.i]]:(px.res==='ok'?PLO[PAR[px.i].t]:''),
-h='<div class="g gx-mic">'+(tr?'<div class="gx-lo"><small>'+(lo?'ແປເປັນລາວ':'Lao translation')+'</small>'+tr+'</div>':'')+'<div class="gx-mr"><div><b>'+(lo?'ເວົ້າອອກສຽງ':'Say it aloud')+'</b><div class="s">'+(lo?'ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນ':'Record yourself, then listen back')+'</div></div><button class="round" data-a="gxsay" aria-label="'+(lo?'ຟັງຕົ້ນສະບັບ':'Listen to model')+'">'+ic('play',18)+'</button>'+recBtn('gxrec',58)+playBtn()+'</div></div>';
+h='<div class="g gx-mic">'+(tr?'<div class="gx-lo"><small>'+(lo?'ແປເປັນລາວ':'Lao translation')+'</small>'+tr+'</div>':'')+'<div class="gx-mr"><div><b>'+(lo?'ເວົ້າອອກສຽງ':'Say it aloud')+'</b><div class="s">'+(lo?'ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນ':'Record yourself, then listen back')+'</div></div><button class="round" data-a="gxsay" aria-label="'+(lo?'ຟັງຕົ້ນສະບັບ':'Listen to model')+'">'+ic('play',18)+'</button>'+recBtn('gxrec',58)+playBtn()+'</div>'+gxRes()+'</div>';
 nv.insertAdjacentHTML('beforebegin',h)}
 var r2=render;render=function(){r2.apply(this,arguments);try{panel()}catch(e){}};
 })();
