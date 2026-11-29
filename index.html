@@ -5210,3 +5210,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',function(){se
 setInterval(function(){if(Date.now()-last>300)snap()},600);
 })();
 </script>
+<style id="fx-kbd-gap">
+/* keyboard open: the home-indicator safe area is covered by the keyboard, so drop that extra bottom space */
+#fr:has(#fi:focus) .fx-ccomp{margin-bottom:8px!important}
+</style>
