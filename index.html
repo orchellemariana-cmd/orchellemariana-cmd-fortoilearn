@@ -212,7 +212,7 @@ function render(){document.documentElement.lang=S.lang==='lo'?'lo':'en';var v=S.
 $('#app').innerHTML=v+(S.view==='new'?'':'<nav class="g" aria-label="Main">'+[['study','book'],['notes','note']].map(function(x){return '<button data-a="tab" data-t="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'"'+(S.tab===x[0]?' aria-current="page"':'')+'>'+ic(x[1])+t(x[0])+'</button>'}).join('')+'</nav>')}
 function recToggle(){if(S.recording&&mr){mr.stop();return}
 if(!navigator.mediaDevices||!window.MediaRecorder){S.msg=t('nomic');render();return}
-navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);var me=mr;me.stop=function(){if(me.state!=='inactive')MediaRecorder.prototype.stop.call(me)};mr.ondataavailable=function(e){chunks.push(e.data)};mr.onstop=function(){st.getTracks().forEach(function(x){x.stop()});S.paused=false;if(me.__discard){S.recording=false;try{render()}catch(e){}return}var r=new FileReader();r.onload=function(){S.audio=r.result;S.recording=false;if(S.view==='spq'||S.view==='speak'||S.view==='ftest'){try{bump('spe')}catch(e){}}keep();render()};r.readAsDataURL(new Blob(chunks,{type:mr.mimeType||(chunks[0]&&chunks[0].type)||'audio/mp4'}))};mr.start();S.recording=true;S.msg='';keep();render()}).catch(function(){S.msg=t('nomic');render()})}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=(function(){try{if(S.view==='shadow')return new MediaRecorder(st,{audioBitsPerSecond:32000})}catch(e){}return new MediaRecorder(st)})();var me=mr;me.stop=function(){if(me.state!=='inactive')MediaRecorder.prototype.stop.call(me)};mr.ondataavailable=function(e){chunks.push(e.data)};mr.onstop=function(){st.getTracks().forEach(function(x){x.stop()});S.paused=false;if(me.__discard){S.recording=false;try{render()}catch(e){}return}var r=new FileReader();r.onload=function(){S.audio=r.result;S.recording=false;if(S.view==='spq'||S.view==='speak'||S.view==='ftest'){try{bump('spe')}catch(e){}}keep();render()};r.readAsDataURL(new Blob(chunks,{type:mr.mimeType||(chunks[0]&&chunks[0].type)||'audio/mp4'}))};mr.start();S.recording=true;S.msg='';keep();render()}).catch(function(){S.msg=t('nomic');render()})}
 function keep(){var a=$('#ft'),b=$('#fm');if(a&&S.form)S.form.text=a.value;if(b&&S.form)S.form.meaning=b.value}
 var px={},tk={};
 function startPar(i){px={i:i%PAR.length,ans:[],res:''};var n=PAR[px.i].s.map(function(_,k){return k});px.pool=shuffle(n);if(px.pool.join()===n.join())px.pool.reverse()}
@@ -3148,7 +3148,7 @@ if(rm&&rm.a&&rp&&rp.a)b.push('<button class="fx-cllk" data-a="fboth" data-k="'+e
 if(nxOk(p))b.push('<button class="fx-clgo" data-a="fnext" data-i="'+esc(m.id)+'">'+o('Next sentence','ປະໂຫຍກຕໍ່ໄປ')+' ›</button>');
 return b.length?'<div class="fx-clb">'+b.join('')+'</div>':''}
 var resCard0=resCard,clipCard0=clipCard;
-resCard=function(m,v){var h=resCard0(m,v);try{var x=fxExtra(m,resParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
+resCard=function(m,v){var h=resCard0(m,v);try{var rp_=resParse(v),x=fxExtra(m,rp_);if(rp_&&!rp_.a)x='<div class="fx-cln">'+o('No voice attached to this try','ການລອງນີ້ບໍ່ມີສຽງແນບມາ')+'</div>'+x;if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 clipCard=function(m,v){var h=clipCard0(m,v);try{var x=fxExtra(m,clipParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 A.fboth=function(d){var k=d.k,R=CLR[k]||{},srcs=[R[F.peer],R[me()]].filter(function(r){return r&&r.a&&audOk(r.a)}).map(function(r){return r.a});
 vpStop();if(RA){try{RA.pause()}catch(e){}RA=null}if(RK==='b'+k){RK='';return}if(!srcs.length)return;RK='b'+k;var n=0;
@@ -4810,7 +4810,10 @@ var r=sh.res,pct=r.na?null:Math.round(+r.pct),best=(st.shb||{})[key];sh.sa=S.aud
 st.shb=st.shb||{};if(best==null||(pct!=null&&pct>best))st.shb[key]=pct==null?-1:pct;sv('st',st);
 var au=S.audio,idx=sh.i,X=window.FXS;
 audDur(au,function(d){d=Math.round(d||0);var obj={id:cid(c),i:idx,p:pct,d:d,t:String(c.t).slice(0,120),q:String(c.s[idx]).slice(0,300),ql:(c.sl&&c.sl[idx])?String(c.sl[idx]).slice(0,300):'',a:au.length<=900000?au:''},body='[[clipres]]'+JSON.stringify(obj);
-fr.forEach(function(f){X.send(f,body,function(){})});try{X.toast(o('Result sent. Your friend has been notified.','ສົ່ງຜົນແລ້ວ. ໝູ່ຂອງເຈົ້າໄດ້ຮັບແຈ້ງເຕືອນແລ້ວ.'))}catch(e){}(X.res[key]=X.res[key]||{})[X.me()]={p:pct,d:d,a:obj.a,ts:new Date().toISOString()};render()})}
+var bodyNA='[[clipres]]'+JSON.stringify({id:obj.id,i:obj.i,p:obj.p,d:obj.d,t:obj.t,q:obj.q,ql:obj.ql,a:''}),tooBig=!obj.a;
+fr.forEach(function(f){X.send(f,body,function(ok){
+ if(ok){X.toast(tooBig?o('Sent without sound: recording too long','ສົ່ງແລ້ວ ແຕ່ບໍ່ມີສຽງ: ສຽງຍາວເກີນ'):o('Result sent. Your friend can hear it.','ສົ່ງຜົນແລ້ວ. ໝູ່ຟັງສຽງໄດ້.'));return}
+ X.send(f,bodyNA,function(ok2){X.toast(ok2?o('Sent without sound: the recording was too big','ສົ່ງແລ້ວ ແຕ່ບໍ່ມີສຽງ: ໄຟລ໌ໃຫຍ່ເກີນ'):o('Could not send the result. Check your connection.','ສົ່ງຜົນບໍ່ໄດ້. ກວດອິນເຕີເນັດ.'))})})});(X.res[key]=X.res[key]||{})[X.me()]={p:pct,d:d,a:obj.a,ts:new Date().toISOString()};render()})}
 var ss0=shScore;shScore=function(){ss0.apply(this,arguments);try{award()}catch(e){}};
 /* ---- the shadowing page, same look as the video page ---- */
 function pico(on){return on?'<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1" fill="currentColor"/></svg>':'<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg>'}
