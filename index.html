@@ -3065,7 +3065,7 @@ if(ok_){ls.sort(function(a,b){return a.s-b.s});
 r.yt=o_.yt;r.v=o_.v?1:0;r.lo=typeof o_.lo==='string'?o_.lo.slice(0,120):'';r.tp=typeof o_.tp==='string'?o_.tp.slice(0,30):'';r.b=/^([\d.]{1,3}|s)$/.test(String(o_.b))?nlv(String(o_.b)):'4';r.d=Math.max(0,Math.min(21600,Math.round(+o_.d||0)));r.l=ls;if(r.i!=null){r.i=Math.min(r.i,ls.length-1);if(!r.q)r.q=ls[r.i].e}}}
 return r}
 var CLR={},RA=null,RK='',RL=0;
-function audOk(a){return typeof a==='string'&&a.length<1200000&&/^data:audio\/[\w.+-]+(;codecs=[\w.,-]+)?;base64,[A-Za-z0-9+\/=]+$/.test(a)}
+function audOk(a){return typeof a==='string'&&a.length<1200000&&/^data:audio\/[\w.+-]+(;[\w.=,"'+-]+)*;base64,[A-Za-z0-9+\/=]+$/.test(a)}
 function resParse(v){var o_;try{o_=JSON.parse(v)}catch(e){return null}
 if(!o_||typeof o_!=='object'||typeof o_.id!=='string'||!isFinite(+o_.i))return null;
 return {t:String(o_.t||'').slice(0,120),id:o_.id.replace(/[^\w-]/g,'').slice(0,40),i:Math.max(0,Math.min(199,Math.round(+o_.i))),q:String(o_.q||'').slice(0,300),ql:String(o_.ql||'').slice(0,300),p:(o_.p!=null&&isFinite(+o_.p))?Math.max(0,Math.min(100,Math.round(+o_.p))):null,d:Math.max(0,Math.min(600,Math.round(+o_.d||0))),a:audOk(o_.a)?o_.a:''}}
@@ -3137,6 +3137,26 @@ var k=clipIdx(p);if(k<0){fxToast(o('This clip isn’t in your app yet','ຄລ�
 vpStop();F.menu=0;F.sheet='';F.ma='';S.tab='practice';A.clip({c:k});
 if(p.i!=null&&CL[k]){regShare(p.id,Math.min(p.i,CL[k].s.length-1),m.a===me()?m.b:m.a);var si=Math.min(p.i,CL[k].s.length-1);sh.i=si;sh.seg=si;sh.step=1;sh.res=null;sh.tx='';sh.ap=0;S.view='shadow'}
 try{window.scrollTo(0,0)}catch(e){}};
+/* ---- challenge cards: hear both tries, play both together, go to the next sentence ---- */
+function nxOk(p){for(var i=0;i<CL.length;i++){if(String(CL[i].id).replace(/^sh-/,'')===p.id)return p.i+1<CL[i].s.length}return false}
+function fxExtra(m,p){if(!p||p.i==null)return '';try{loadRes(function(){render()})}catch(e){}
+var k=p.id+':'+p.i,R=CLR[k]||{},pe=F.peer,mi=me(),rp=R[pe],rm=R[mi],b=[],nm=esc(peerNm());
+var pl=function(w,lab){return '<button class="fx-cllk" data-a="tplay" data-k="'+esc(k)+'" data-w="'+esc(w)+'">'+(RK==='t'+k+w?STP1:PLY1)+lab+'</button>'};
+if(rm&&rm.a&&!(m.a===mi&&p.a))b.push(pl(mi,o('Hear you','ຟັງສຽງເຈົ້າ')));
+if(rp&&rp.a&&!(m.a===pe&&p.a))b.push(pl(pe,o('Hear '+nm,'ຟັງສຽງ '+nm)));
+if(rm&&rm.a&&rp&&rp.a)b.push('<button class="fx-cllk" data-a="fboth" data-k="'+esc(k)+'">'+(RK==='b'+k?STP1:PLY1)+o('Play both','ຫຼິ້ນທັງສອງ')+'</button>');
+if(nxOk(p))b.push('<button class="fx-clgo" data-a="fnext" data-i="'+esc(m.id)+'">'+o('Next sentence','ປະໂຫຍກຕໍ່ໄປ')+' ›</button>');
+return b.length?'<div class="fx-clb">'+b.join('')+'</div>':''}
+var resCard0=resCard,clipCard0=clipCard;
+resCard=function(m,v){var h=resCard0(m,v);try{var x=fxExtra(m,resParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
+clipCard=function(m,v){var h=clipCard0(m,v);try{var x=fxExtra(m,clipParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
+A.fboth=function(d){var k=d.k,R=CLR[k]||{},srcs=[R[F.peer],R[me()]].filter(function(r){return r&&r.a&&audOk(r.a)}).map(function(r){return r.a});
+vpStop();if(RA){try{RA.pause()}catch(e){}RA=null}if(RK==='b'+k){RK='';return}if(!srcs.length)return;RK='b'+k;var n=0;
+(function nx(){if(n>=srcs.length||RK!=='b'+k){if(RK==='b'+k)RK='';RA=null;render();return}var done=false,go=function(){if(done)return;done=true;nx()};
+RA=new Audio(srcs[n++]);RA.onended=go;RA.onerror=go;var pr=RA.play();if(pr&&pr.catch)pr.catch(go)})()};
+A.fnext=function(d){var m=mById(d.i);if(!m||isDel(m))return;var x=fxParse(m.body),p=!x?null:x.t==='clipres'?resParse(x.v):x.t==='clip'?clipParse(x.v):null;if(!p||p.i==null)return;
+vpStop();F.menu=0;F.sheet='';F.ma='';var r=window.FXN?window.FXN(m.a===me()?m.b:m.a,p.id,p.i+1):'noclip';
+if(r==='noclip')fxToast(o('This clip isn’t in your app yet','ຄລິບນີ້ຍັງບໍ່ມີໃນແອັບຂອງເຈົ້າ'));else if(r==='end')fxToast(o('That was the last sentence','ນີ້ແມ່ນປະໂຫຍກສຸດທ້າຍ'))};
 window.FXS={toast:fxToast,reg:regShare,res:CLR,loadRes:loadRes,me:function(){return me()},name:function(id){return (F.names&&F.names[id])||o('Friend','ໝູ່')},playing:function(k){return RK===k},ok:function(){return !!(sb()&&me())},
 friends:function(){var seen={};return (F.list||[]).filter(function(u){if(!u.user_id||u.user_id===me()||seen[u.user_id])return false;seen[u.user_id]=1;return true}).map(function(u){return {id:u.user_id,name:F.names[u.user_id]||u.name||o('Friend','ໝູ່'),ts:(F.cv[u.user_id]||{}).ts||''}}).sort(function(a,b){return a.ts<b.ts?1:a.ts>b.ts?-1:String(a.name).localeCompare(String(b.name))})},
 av:function(id,z){return avImg(id,z)},
@@ -4853,6 +4873,10 @@ draw();X.load(function(){SH.loaded=1;draw();setTimeout(draw,1500)})};
 function doSend(id){var X=window.FXS,inp=document.getElementById('clnote'),note=inp?inp.value.trim().slice(0,120):SH.note;SH.note=note;
 if(!X||SH.busy||SH.sent[id])return;SH.busy=id;SH.err='';draw();var pl=payload(SH.c,SH.i,note);if(SH.voice){pl.a=SH.voice.a;pl.d=SH.voice.d}
 X.send(id,'[[clip]]'+JSON.stringify(pl),function(ok){SH.busy='';if(ok){SH.sent[id]=1;X.reg(cid(SH.c),SH.i,id)}else SH.err=o('Could not send. Try again.','ສົ່ງບໍ່ໄດ້. ລອງໃໝ່.');draw()})}
+window.FXN=function(peer,id0,ni){var X=window.FXS,k=-1,i,c;for(i=0;i<CL.length;i++)if(cid(CL[i])===id0){k=i;break}
+if(k<0)return 'noclip';c=CL[k];if(ni<0||ni>=c.s.length)return 'end';
+if(X&&X.ok()&&peer){X.reg(id0,ni,peer);X.send(peer,'[[clip]]'+JSON.stringify(payload(c,ni,'')),function(ok){if(ok)X.toast(o('Next sentence sent to your friend','ສົ່ງປະໂຫຍກຕໍ່ໄປໃຫ້ໝູ່ແລ້ວ'))})}
+S.tab='practice';A.clip({c:k});sh.i=ni;sh.seg=ni;sh.step=1;sh.res=null;sh.tx='';sh.ap=0;S.view='shadow';try{window.scrollTo(0,0)}catch(e){}return 'ok'};
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-cs]');if(!el||!SH.open)return;var a=el.getAttribute('data-cs');
 if(a==='x')close();else if(a==='send')doSend(el.getAttribute('data-id'))});
 document.addEventListener('keydown',function(e){if(SH.open&&e.key==='Escape')close()});
