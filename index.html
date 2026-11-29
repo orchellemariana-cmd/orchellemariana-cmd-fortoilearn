@@ -149,6 +149,34 @@ nav button.on::after{content:"";position:absolute;top:5px;width:5px;height:5px;b
 .gx-home .gw-tx .r1{font-size:18px!important}
 .gx-home .gw-tx .r2,.gx-home .gw-tx .r3{font-size:14.5px!important}
 .gx-home .gw-tx:after{top:16px!important}
+
+/* ---- homepage redesign ---- */
+/* hero: compact, owl beside greeting */
+.gx-home .gw-w{height:124px!important}
+.gx-home .gw-f{zoom:.74}
+.gx-home .gw-ti{padding-bottom:20px!important}
+.gx-home .gw-ti h1:not(:has(>span)){font-size:28px!important}
+/* mute: quiet icon in the corner */
+.gx-home .gw-snd{top:0!important;bottom:auto!important;right:0!important;width:30px!important;height:30px!important;border:0!important;background:none!important;opacity:.55}
+.gx-home .gw-snd svg{width:16px;height:16px}
+/* section label: sentence case, no wrap */
+#app .gx-cw .sec{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;color:var(--gx-ink)}
+/* continue card: whole card is the button, chevron instead of second CTA */
+.gx-cont{background:var(--gx-s)!important;padding:10px 12px!important}
+.gx-cgo{display:none!important}
+.gx-cont::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 0 2px;border-top:2.5px solid var(--ac,#E5194F);border-right:2.5px solid var(--ac,#E5194F);transform:rotate(45deg)}
+.gx-th{position:relative}
+.gx-sb{color:color-mix(in srgb,var(--gx-mut) 55%,var(--gx-ink))!important}
+.gx-kd{letter-spacing:.02em}
+/* score ring: single flat stroke */
+#rgg stop{stop-color:var(--ac,#E5194F)!important}
+.rh .s{color:color-mix(in srgb,var(--mut) 60%,var(--fg))}
+.rh .w{font-size:19px!important}
+/* tab bar: lighter, no gold dots */
+nav button.on::after{display:none!important}
+nav.g::after,nav .lens::after{display:none!important}
+html.gmh nav.g{box-shadow:0 2px 10px rgba(80,20,40,.08)!important;height:58px!important}
+nav button{font-size:11.5px}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
@@ -3678,10 +3706,10 @@ function ring(est2,tg){var R=44,C=2*Math.PI*R,p=est2?Math.min(1,est2/tg):0;
  +(est2?'<circle class="rp" cx="56" cy="56" r="44" fill="none" stroke="url(#rgg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 56 56)"/>':'')
  +'<text x="56" y="'+(est2?60:68)+'" text-anchor="middle" font-family="Noto Serif Lao,serif" font-weight="700" font-size="'+(est2?30:36)+'" fill="var(--fg)">'+(est2?est2.toFixed(1):'?')+'</text>'
  +(est2?'<text x="56" y="78" text-anchor="middle" font-size="12" fill="var(--mut)">/ '+tg.toFixed(1)+'</text>':'')+'</svg>'}
-function stats(){var x=LBX.xp(),L=LBX.lv(x);return '<div class="stt"><div><b>'+streak()+'</b><span>'+o('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div><div><b>'+x+'</b><span>XP</span></div><div><b>'+L+'</b><span>'+o('Level','ເລເວວ')+'</span></div></div>'}
+function stats(){var x=LBX.xp(),L=LBX.lv(x);if(!streak()&&!x)return '';return '<div class="stt"><div><b>'+streak()+'</b><span>'+o('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div><div><b>'+x+'</b><span>XP</span></div><div><b>'+L+'</b><span>'+o('Level','ເລເວວ')+'</span></div></div>'}
 function hero(cta,withStats){var e=window.est||0,tg=window.tgt||6.5,gap=e?(tg-e):0;
  return '<div class="g hero rh"><div class="sinh" aria-hidden="true"></div><div class="row" style="gap:18px;align-items:center">'+ring(e,tg)
- +'<div style="flex:1;min-width:0"><div class="s">'+o('Target band','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</div><div class="w" style="font-size:21px;font-weight:700;line-height:1.35;margin:2px 0">'+(e?o('Estimated band','ລະດັບປັດຈຸບັນ'):o('Find your level','ຊອກຫາລະດັບຂອງເຈົ້າ'))+'</div><div class="s">'+(e?(gap>0?gap.toFixed(1)+' '+o('to go','ເຫຼືອ'):o('Target reached!','ຮອດເປົ້າໝາຍແລ້ວ!')):o('10 questions \u00b7 about 2 minutes','10 ຄຳຖາມ \u00b7 ປະມານ 2 ນາທີ'))+'</div></div></div>'
+ +'<div style="flex:1;min-width:0"><div class="s">'+(e?o('Estimated band','ລະດັບປັດຈຸບັນ'):o('Target band','ເປົ້າໝາຍ')+' '+tg.toFixed(1))+'</div><div class="w" style="font-size:21px;font-weight:700;line-height:1.35;margin:2px 0">'+(e?(gap>0?gap.toFixed(1)+' '+o('to go','ເຫຼືອ'):o('Target reached','ຮອດເປົ້າໝາຍແລ້ວ')+' \u2713'):o('Find your level','ຊອກຫາລະດັບຂອງເຈົ້າ'))+'</div><div class="s">'+(e?o('Target band','ເປົ້າໝາຍ')+' '+tg.toFixed(1):o('10 questions \u00b7 about 2 minutes','10 ຄຳຖາມ \u00b7 ປະມານ 2 ນາທີ'))+'</div></div></div>'
  +(e?cta:'<button class="btn pri" data-a="retake">'+o('Take the level test','ເຮັດແບບທົດສອບລະດັບ')+'</button>')+(withStats?'<button class="btn" data-a="tab" data-t="progress" style="display:flex;align-items:center;justify-content:center;gap:8px">'+ic('chart',18)+o('Progress','ຄວາມຄືບໜ້າ')+'</button>':'')+(withStats?stats():'')+'</div>'}
 var hm0=homeV;homeV=function(){var h=hm0();return swap(h,function(old){var m=old.match(/<button class="btn pri"[\s\S]*?<\/button>/);return hero(m?m[0]:'',true)})};
 var ph0=pHub;pHub=function(){var h=ph0();if(S.view!=='hub')return h;return swap(h,function(old){var m=old.match(/<button class="btn pri"[\s\S]*?<\/button>/);return hero(m?m[0]:'',false)})};
