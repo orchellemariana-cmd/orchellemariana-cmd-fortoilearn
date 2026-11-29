@@ -4784,29 +4784,29 @@ function col(u,nm,w){var r=R[u],sc=r&&r.p!=null?r.p:null,en=esc(nm);return '<div
 +(r&&r.a?'<button class="zqhr" data-a="tplay" data-k="'+esc(key)+'" data-w="'+esc(u)+'">'+pico(X.playing('t'+key+u))+(u===me_?o('Hear yours','ຟັງສຽງເຈົ້າ'):o('Hear '+en,'ຟັງສຽງ '+en))+'</button>':'')+'</div>'}
 return '<div class="zqc"><div class="zqsn"><span>'+o('Shadowing challenge','ຄວາມທ້າທາຍຮຽນແບບສຽງ')+'</span></div><div class="zqtgr">'+col(me_,o('You','ເຈົ້າ'),0)+fr.map(function(u){return col(u,X.name(u),1)}).join('')+'</div></div>'}
 function shZ(c){var s=c.s[sh.i],tg=s.split(/\s+/),r=sh.res,weak=r&&r.weak?r.weak:[],sp=sh.sp||.75,l=c.sl&&c.sl[sh.i]?c.sl[sh.i]:'',a=c.ts[sh.i],b=c.ts[sh.i+1]||a+6,step=sh.step||1,got=r&&sh.xpi===sh.i,m=YP.pref.sub,
-chip=function(n,lab,on){return '<span class="chip'+(on?' on':'')+'">'+n+' '+lab+'</span>'},
+chip=function(n,lab,on){return '<span class="zqstp'+(on?' on':(n<step?' done':''))+'"'+(on?' aria-current="step"':'')+'><i>'+(n<step?'✓':n)+'</i><em>'+lab+'</em></span>'},
 v=ytCard(c,a,b,sh.ap),k=v.indexOf('</div>',v.indexOf('id="ytslot"')),slot=k>0?v.slice(0,k+6):v,
 rows=c.s.map(function(x,i){var ln=c.sl&&c.sl[i]?esc(c.sl[i]):'',en=esc(x),tx=m==='lo'&&ln?ln:en+((m==='both'&&ln)?'<small>'+ln+'</small>':'');
 return '<div class="zqrow '+(i===sh.i?'on':(i<sh.i?'past':''))+'"><button data-a="dline" data-i="'+i+'"><span class="zqtm">'+mmss(c.ts[i])+'</span><span class="zqtx">'+tx+'</span><span class="zqwave" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button></div>'}).join('');
 return '<div class="zql zqsh"><div class="zqh"><button class="round zqback" data-a="back" aria-label="'+t('back')+'">'+ic('back',20)+'</button><div class="zqhm"><h1>'+esc(c.t)+'</h1><span class="zqpill">'+((c.tp&&c.tp.en)?esc(c.tp.en):'')+'</span></div><div class="zqmasc" aria-hidden="true"></div></div>'
 +slot+ypBar(c,true,'detail')
-+'<div class="zqc"><div class="row sp zqsn"><span>'+t('rep')+' · '+(sh.i+1)+'/'+c.s.length+'</span>'+shareBtn('clsh clsh-in')+'</div><div class="zqss">'+tg.map(function(w,i){return weak.indexOf(i)>=0?'<b class="zqwk">'+esc(w)+'</b>':esc(w)}).join(' ')+'</div>'+(l?'<div class="zqsl">'+esc(l)+'</div>':'')+'</div>'
-+'<div class="zqmodes" style="display:flex;gap:8px">'+chip(1,t('listen'),step===1)+chip(2,t('st2'),step===2)+chip(3,t('st3'),step===3)+'</div>'
++'<div class="zqc"><div class="row sp zqsn"><span>'+t('rep')+'<em class="zqct">'+(sh.i+1)+'/'+c.s.length+'</em></span>'+shareBtn('clsh clsh-in')+'</div><div class="zqss">'+tg.map(function(w,i){return weak.indexOf(i)>=0?'<b class="zqwk">'+esc(w)+'</b>':esc(w)}).join(' ')+'</div>'+(l?'<div class="zqsl">'+esc(l)+'</div>':'')+'</div>'
++'<div class="zqstepper">'+chip(1,t('listen'),step===1)+chip(2,t('st2'),step===2)+chip(3,t('st3'),step===3)+'</div>'
 +'<div class="row" style="justify-content:space-evenly"><button class="round" style="width:52px;height:52px" data-a="shsay" data-r="'+sp+'" aria-label="'+t('play')+'">'+ic('play',20)+'</button><button class="mic" style="width:72px;height:72px" data-a="shrec" aria-label="'+t(S.recording?'tapstop':'taprec')+'">'+ic('mic',30)+'</button><button class="round" style="width:52px;height:52px;font-size:12px;font-weight:700" data-a="shspd" aria-label="Speed">'+sp+'×</button></div>'
 +(S.msg?'<div class="no" role="status">'+S.msg+'</div>':'')
-+(r?'<div class="zqc"><div class="row sp"><b style="font-size:20px">'+(r.na?t('noscore'):t('match')+' '+r.pct+'%')+'</b>'+(got?'<span class="zqgot">+10 XP</span>':'')+'</div>'+(r.na?'<div class="s" style="margin-top:8px">'+t('cmp')+'</div>':'<div class="s" style="margin-top:4px">'+t('weakul')+'</div>')+'</div>':'')
++(r?'<div class="zqc"><div class="row sp"><b style="font-size:20px">'+(r.na?t('noscore'):t('match')+' '+r.pct+'%')+'</b>'+(got?'<span class="zqgot">+10 XP</span>':'')+'</div>'+(r.na?'':'<div class="zqbar"><i style="width:'+Math.max(4,Math.min(100,+r.pct||0))+'%"></i></div>')+(r.na?'<div class="s" style="margin-top:8px">'+t('cmp')+'</div>':'<div class="s" style="margin-top:4px">'+t('weakul')+'</div>')+'</div>':'')
 
-+togetherCard(c)+'<div class="zqact">'+(S.audio||r?'<button class="btn" style="flex:1" data-a="cgo">'+t('st3')+'</button>':'')+'<button class="go" data-a="shnext">'+t('next')+'</button></div>'
++togetherCard(c)+'<div class="zqact">'+'<button class="btn" style="flex:1"'+(S.audio||r?'':' disabled')+' data-a="cgo">'+t('st3')+'</button>'+'<button class="go" data-a="shnext">'+t('next')+'</button></div>'
 +(YP.pref.atr?'<div class="zqc"><div class="zqrows"><div class="zqin">'+rows+'</div></div></div>':'')+'</div>'}
 var dl9=A.dline;A.dline=function(d){var c=CL[sh.c];if(S.view==='shadow'&&isZ(c)){sh.i=+d.i;sh.seg=+d.i;sh.step=1;sh.res=null;sh.sc=null;sh.tx='';S.audio=null;sh.ap=1;return}return dl9.apply(this,arguments)};
 /* ---- dictation page, same look as the video page ---- */
 function dcZ(c){var n=c.s.length,i=ls.i%n,r=ls.res,a=c.ts[i],b=c.ts[i+1]||a+8,v=ytCard(c,a,b,ls.ap?1:0),k=v.indexOf('</div>',v.indexOf('id="ytslot"')),slot=k>0?v.slice(0,k+6):v;
 return '<div class="zql zqdc"><div class="zqh"><button class="round zqback" data-a="back" aria-label="'+t('back')+'">'+ic('back',20)+'</button><div class="zqhm"><h1>'+esc(c.t)+'</h1><span class="zqpill">'+((c.tp&&c.tp.en)?esc(c.tp.en):'')+'</span></div><div class="zqmasc" aria-hidden="true"></div></div>'
 +slot+ypBar(c,true,'detail')
-+'<div class="zqc"><div class="row sp zqsn"><span>'+t('yans')+' · '+other('yans')+' · '+(i+1)+'/'+n+'</span><button class="round" style="width:40px;height:40px;flex:none" data-a="lsay" data-r="1" aria-label="'+t('play')+'">'+ic('play',16)+'</button></div>'
++'<div class="zqc"><div class="row sp zqsn"><span>'+t('yans')+'<em class="zqct">'+(i+1)+'/'+n+'</em></span><button class="round" style="width:44px;height:44px;flex:none" data-a="lsay" data-r="1" aria-label="'+t('play')+'">'+ic('play',16)+'</button></div>'
 +(r?'<div class="zqss" style="font-size:19px">'+ls.marks.map(function(m){return m.ok?esc(m.u):'<span '+AM+'>'+esc(m.u)+'</span>'}).join(' ')+'</div>':'<textarea id="lv" rows="3" aria-label="'+t('yans')+'">'+esc(ls.v||'')+'</textarea>'+(ls.hint?'<div class="s" style="margin-top:6px">'+t('hint')+': '+esc(ls.hint)+'</div>':''))+'</div>'
-+(r?'<div class="zqc"><div style="font-size:20px;font-weight:700" class="'+(r.n===r.m?'ok':'')+'">'+(S.lang==='lo'?r.n+'/'+r.m+' '+t('wc'):r.n+' of '+r.m+' words correct')+'</div>'+(r.wr.length?'<div class="s" style="margin-top:4px">'+t('cspell')+' <b style="color:var(--fg)">'+esc(r.wr.join(', '))+'</b></div>':'')+'</div>':'')
-+'<div class="zqact"><button class="btn" style="flex:1" data-a="lhint">'+t('hint')+'</button><button class="go" data-a="'+(r?'lnext':'lcheck')+'">'+t(r?'nexts':'check')+'</button></div></div>'}
++(r?'<div class="zqc"><div style="font-size:20px;font-weight:700" class="'+(r.n===r.m?'ok':'')+'">'+(S.lang==='lo'?r.n+'/'+r.m+' '+t('wc'):r.n+' of '+r.m+' words correct')+'</div><div class="zqbar'+(r.n===r.m?' full':'')+'"><i style="width:'+(r.m?Math.round(r.n/r.m*100):0)+'%"></i></div>'+(r.wr.length?'<div class="s" style="margin-top:4px">'+t('cspell')+' <b style="color:var(--fg)">'+esc(r.wr.join(', '))+'</b></div>':'')+'</div>':'')
++'<div class="zqact">'+(r?'':'<button class="btn" style="flex:1" data-a="lhint">'+t('hint')+'</button>')+'<button class="go" data-a="'+(r?'lnext':'lcheck')+'">'+t(r?'nexts':'check')+'</button></div></div>'}
 var lv9=lisV;lisV=function(){var c=ls&&ls.yc;if(c&&isZ(c)&&c.s.length)return dcZ(c);return lv9.apply(this,arguments)};
 var sv9=shV;shV=function(){var c=CL[sh.c];if(isZ(c))return shZ(c);var h=sv9.apply(this,arguments),m='<div style="display:flex;gap:8px">',i=h.indexOf(m);
 return i<0?h:h.slice(0,i)+'<div class="row" style="justify-content:flex-end">'+shareBtn('clsh')+'</div>'+h.slice(i)};
@@ -5028,4 +5028,38 @@ html.gmh .rdmap .gmban{margin-top:12px}
 :root:not([data-theme="light"]) .zqmd .zqtile:focus-visible{outline-color:#FFC2D8}
 :root:not([data-theme="light"]) .zqoff{background:rgba(255,255,255,.06);border-color:rgba(255,160,190,.35);color:#FF9DBA;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.zqmd .zqtile{transition:none}.zqmd .zqtile:active{transform:none}}
+/* shadowing + dictation page polish */
+.zqstepper{display:flex;align-items:center;margin-top:14px;padding:0 2px}
+.zqstp{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--gx-mut,#7B5866);white-space:nowrap}
+.zqstp:not(:last-child)::after{content:"";width:22px;height:2px;margin:0 8px;border-radius:2px;background:#FFC2D8}
+.zqstp i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:13px;border:1.5px solid #FFC2D8;background:#fff;color:#B3123F}
+.zqstp em{font-style:normal;display:none}
+.zqstp.on em{display:inline;color:#4A1B2C}
+.zqstp.on i{background:linear-gradient(#D01B4E,#9E0F3A);border-color:#9E0F3A;color:#fff;box-shadow:0 4px 10px rgba(158,15,58,.3)}
+.zqstp.done i{background:#FFE4EA}
+.zqstp.done:not(:last-child)::after{background:#E5174F}
+.zqct{font-style:normal;margin-left:8px;padding:2px 10px;border-radius:999px;background:rgba(200,12,58,.1);color:#B3123F;letter-spacing:0}
+.zqbar{height:8px;margin:10px 0 6px;border-radius:999px;background:rgba(200,12,58,.12);overflow:hidden}
+.zqbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#FF7A9E,#D01B4E);transition:width .5s ease}
+.zqbar.full i{background:linear-gradient(90deg,#4CC08A,#1F7A4D)}
+.zql .zqgot{background:#FFE9A8;border:0;color:#5C3D00;font-weight:800;padding:4px 12px;border-radius:999px}
+.zqact .btn:disabled{opacity:.45}
+.zqact{margin-bottom:12px}
+.zql.zqsh,.zql.zqdc{padding-bottom:28px}
+:root[data-theme="dark"] .zqstp{color:#FFC2D8}
+:root[data-theme="dark"] .zqstp i{background:rgba(255,255,255,.08);border-color:rgba(255,160,190,.35);color:#FFC2D8}
+:root[data-theme="dark"] .zqstp.on em{color:#FFE3EE}
+:root[data-theme="dark"] .zqstp.on i{background:linear-gradient(#D01B4E,#9E0F3A);color:#fff;border-color:#FF7A9E}
+:root[data-theme="dark"] .zqstp:not(:last-child)::after{background:rgba(255,160,190,.35)}
+:root[data-theme="dark"] .zqct{background:rgba(255,160,190,.16);color:#FFC2D8}
+:root[data-theme="dark"] .zqbar{background:rgba(255,255,255,.12)}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .zqstp{color:#FFC2D8}
+:root:not([data-theme="light"]) .zqstp i{background:rgba(255,255,255,.08);border-color:rgba(255,160,190,.35);color:#FFC2D8}
+:root:not([data-theme="light"]) .zqstp.on em{color:#FFE3EE}
+:root:not([data-theme="light"]) .zqstp.on i{background:linear-gradient(#D01B4E,#9E0F3A);color:#fff;border-color:#FF7A9E}
+:root:not([data-theme="light"]) .zqstp:not(:last-child)::after{background:rgba(255,160,190,.35)}
+:root:not([data-theme="light"]) .zqct{background:rgba(255,160,190,.16);color:#FFC2D8}
+:root:not([data-theme="light"]) .zqbar{background:rgba(255,255,255,.12)}}
+@media(prefers-reduced-motion:reduce){.zqbar i{transition:none}}
 </style>
