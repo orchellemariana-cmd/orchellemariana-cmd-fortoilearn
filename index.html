@@ -5141,3 +5141,26 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')zqClose()});
 :root[data-theme="dark"] #zqpk .zqpk-c,:root:not([data-theme="light"]) #zqpk .zqpk-c{color:#E6BCCB}
 :root[data-theme="dark"] #zqpk .zqpk-w,:root:not([data-theme="light"]) #zqpk .zqpk-w{color:#FF9DBA;background:transparent}
 </style>
+<script id="zq-detail-v2">
+(function(){
+if(typeof detYT!=='function'||typeof zqTiles!=='function')return;
+var prev=detYT;
+detYT=function(){
+ var h=prev(),tiles='';
+ try{tiles=zqTiles()}catch(e){}
+ if(tiles)h=h.split(tiles).join('');
+ var dock='<div class="zqdock"><button class="zqprac" data-a="zqpick">'+ic('mic',20)+'<span>'+o('Practise','ຝຶກ')+'</span></button><button class="zqdl" data-a="dsave" aria-label="'+t('offl')+'">'+ic('dl',20)+'</button></div>';
+ var i=h.lastIndexOf('</div>');
+ return i<0?h+dock:h.slice(0,i)+dock+h.slice(i);
+};
+})();
+</script>
+<style id="zq-detail-v2-css">
+body.zqlp .zql{padding-bottom:84px}
+body.zqlp .zql>.zqdock{margin:0!important}
+.zqdock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(452px,calc(100% - 28px));display:flex;gap:8px;z-index:3}
+.zqdock .zqprac{flex:1;width:auto;min-height:48px;border-radius:24px;border:0;background:#A31238;box-shadow:0 6px 18px rgba(163,18,56,.34);font-size:16px}
+.zqdock .zqdl{flex:none;width:48px;height:48px;border-radius:24px;display:grid;place-items:center;border:1.5px solid #EAD3DB;background:rgba(255,255,255,.92);color:#A31238;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(32,10,20,.14)}
+.zqdock .zqdl:active{transform:scale(.96)}
+:root[data-theme="dark"] .zqdock .zqdl,:root:not([data-theme="light"]) .zqdock .zqdl{background:rgba(54,35,44,.92);border-color:#5A3A47;color:#FF9DBA}
+</style>
