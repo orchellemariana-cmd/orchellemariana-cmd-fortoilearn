@@ -5243,3 +5243,30 @@ var app=document.getElementById('app');
 if(app&&window.MutationObserver)new MutationObserver(function(){var m=box();if(m&&atBottom)m.scrollTop=m.scrollHeight}).observe(app,{childList:true});
 })();
 </script>
+<script id="fx-kbd-hold">
+/* While the keyboard is open, iOS can report a smaller visible height after you scroll the messages (Safari bars move),
+   which shrank the chat room and left an empty band under the message box. Remember the settled keyboard-open height
+   and hold the room at it until the keyboard closes. */
+(function(){
+var v=window.visualViewport;if(!v)return;
+var stable=0,tm=0;
+function typing(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))}
+function kbUp(){return window.innerHeight-v.height>120}
+function hold(){
+ var e=document.getElementById('fr');if(!e)return;
+ if(!(typing()&&kbUp())){return}
+ if(stable&&v.height<stable-12&&Math.abs(v.offsetTop)<2)e.style.height=stable+'px';
+}
+function settle(){clearTimeout(tm);tm=setTimeout(function(){if(!stable&&typing()&&kbUp())stable=v.height;hold()},450)}
+function reset(){stable=0}
+v.addEventListener('resize',function(){settle();hold()});
+v.addEventListener('scroll',function(){hold()});
+document.addEventListener('scroll',function(){hold();requestAnimationFrame(hold)},true);
+document.addEventListener('touchmove',function(){hold()},{passive:true,capture:true});
+document.addEventListener('touchend',function(){setTimeout(hold,60);setTimeout(hold,300)},true);
+document.addEventListener('focusin',function(e){if(e.target&&e.target.id==='fi')settle()},true);
+document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='fi'){setTimeout(function(){if(!typing())reset()},150)}},true);
+window.addEventListener('orientationchange',reset);
+setInterval(hold,500);
+})();
+</script>
