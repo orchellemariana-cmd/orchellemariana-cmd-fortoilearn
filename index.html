@@ -1047,7 +1047,7 @@ function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.len
 function simi(a,b){a=nz(a);b=nz(b);var L=Math.max(a.length,b.length);return L?1-lev(a,b)/L:0}
 function wdScore(){var c=W[S.q[0]];if(!c||wd.id!==S.q[0])return;var tg=c.w.split(' ').filter(Boolean);
  if(!wd.alts||!wd.alts.length){wd.res={none:1};return}
- var best=null;wd.alts.forEach(function(al){var sp=al.t.split(' ').filter(Boolean),used=[],per=tg.map(function(w){var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var s=simi(w,x);if(s>bs){bs=s;bi=k}});if(bi>=0)used.push(bi);return bs}),ts=per.reduce(function(a,b){return a+b},0)/per.length,pct=Math.round(100*(.75*ts+.25*Math.min(1,al.c||ts)));if(!best||pct>best.pct)best={pct:pct,per:per,heard:al.t}});
+ var best=null;wd.alts.forEach(function(al){var sp=al.t.split(' ').filter(Boolean),used=[],per=tg.map(function(w){var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var s=simi(w,x);if(s>bs){bs=s;bi=k}});if(bi>=0)used.push(bi);return bs}),ts=per.reduce(function(a,b){return a+b},0)/per.length,pct=Math.round(100*ts);if(!best||pct>best.pct)best={pct:pct,per:per,heard:al.t}});
  wd.res=best;if(window.sfx)sfx(best.pct>=80);st.sa=st.sa||[0,0];st.sa[0]+=best.pct;st.sa[1]++;st.wk=st.wk||{};tg.forEach(function(w,i){if(best.per[i]<.8){var k=nz(w);if(k)st.wk[k]=(st.wk[k]||0)+1}});sv('st',st);bump('pron')}
 A.wrec=function(){
 if(S.recording&&wd.sr){try{wd.sr.stop()}catch(e){}return}
@@ -4195,13 +4195,13 @@ function gxScore(text,heard,conf){var tg=text.split(/\s+/).filter(Boolean),sp=gx
 var toks=[];tg.forEach(function(w,wi){var n=gxNz(w);if(!n){toks.push({w:wi,t:''});return}n.split(' ').forEach(function(x){toks.push({w:wi,t:x})})});
 var used=[],sc=toks.map(function(o){if(!o.t)return 1;var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var q=gxSim(o.t,x);if(q>bs){bs=q;bi=k}});if(bi>=0)used.push(bi);return bs}),
 sum=tg.map(function(){return 0}),cnt=tg.map(function(){return 0});toks.forEach(function(o,k){sum[o.w]+=sc[k];cnt[o.w]++});
-var per=sum.map(function(v,k){return cnt[k]?v/cnt[k]:1}),ts=sc.reduce(function(a,b){return a+b},0)/sc.length,pct=Math.round(100*(.75*ts+.25*Math.min(1,conf||ts)));
-return{pct:pct,per:per,tg:tg,heard:heard.trim()}}
+var per=sum.map(function(v,k){return cnt[k]?v/cnt[k]:1}),ts=sc.reduce(function(a,b){return a+b},0)/sc.length,extra=Math.max(0,sp.length-used.length),pct=Math.round(100*ts*sc.length/(sc.length+extra*.5));
+return{pct:pct,per:per,tg:tg,heard:heard.trim(),right:per.filter(function(v){return v>=.8}).length}}
 function gxRes(){var r=gxs.res;if(!r||gxs.key!==gxKey())return '';
 if(r.na)return '<div class="gxres s">'+t('noscore')+'</div>';
 if(r.none)return '<div class="gxres" role="status" style="color:#C8123F;font-weight:600">'+t('pr7')+'</div>';
 var col=r.pct>=80?'#1F6B45':r.pct>=60?'#B7791F':'#C8123F',vd=r.pct>=85?'pr3':r.pct>=60?'pr4':'pr5';
-return '<div class="gxres" role="status"><div class="gxpc"><b style="color:'+col+'">'+r.pct+'<small>%</small></b><span style="color:'+col+'">'+t(vd)+'</span></div><div class="gxbar"><i style="width:'+r.pct+'%;background:'+col+'"></i></div><div class="gxw">'+r.tg.map(function(w,i){return '<span class="'+(r.per[i]>=.8?'gxo':'gxb')+'">'+esc(w)+'</span>'}).join(' ')+'</div><div class="s">'+t('pr6')+': <b>'+esc(r.heard)+'</b></div></div>'}
+return '<div class="gxres" role="status"><div class="gxpc"><b style="color:'+col+'">'+r.pct+'<small>%</small></b><span style="color:'+col+'">'+t(vd)+'</span></div><div class="gxbar"><i style="width:'+r.pct+'%;background:'+col+'"></i></div><div class="s">'+r.right+' / '+r.tg.length+' '+(S.lang==='lo'?'\u0e84\u0eb3\u0e96\u0eb7\u0e81\u0e95\u0ec9\u0ead\u0e87':'words correct')+'</div><div class="gxw">'+r.tg.map(function(w,i){return '<span class="'+(r.per[i]>=.8?'gxo':'gxb')+'">'+esc(w)+'</span>'}).join(' ')+'</div><div class="s">'+t('pr6')+': <b>'+esc(r.heard)+'</b></div></div>'}
 gx0=function(){S.audio=null;S.msg='';recToggle()};
 A.gxrec=function(){var stopping=S.recording;gx0();
 if(stopping){if(gxs.sr){try{gxs.sr.stop()}catch(e){}}else if(!SRC_&&!gxs.res){gxs.res={na:1};try{render()}catch(e){}}return}
