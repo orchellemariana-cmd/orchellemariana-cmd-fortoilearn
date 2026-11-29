@@ -5064,28 +5064,31 @@ html.gmh .rdmap .gmban{margin-top:12px}
 </style>
 
 <script>
-/* Tap the video -> pick Shadowing, Dictation or just watch */
+/* Tap a clip in the list -> pick Shadowing, Dictation or just watch */
 (function(){
-var lo=function(){return S.lang==='lo'},o=function(a,b){return lo()?b:a};
+var lo=function(){return S.lang==='lo'},o=function(x,y){return lo()?y:x},ZK={k:-1,list:0};
 var svg=function(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
 var MIC=svg('<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
 PEN=svg('<path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/>'),
 PLAY=svg('<path d="M7 4.5v15l12-7.5z"/>');
-window.zqTiles=function(){return '<div class="zqhint">'+o('Tap the video to choose how to practise','ແຕະວິດີໂອເພື່ອເລືອກວິທີຝຶກ')+'</div><button class="zqoff" data-a="dsave">'+ic('dl',18)+'<span>'+t('offl')+'</span></button>'};
+window.zqTiles=function(){return '<button class="zqprac" data-a="zqpick">'+MIC+'<span>'+o('Practise this clip','ຝຶກກັບຄລິບນີ້')+'</span></button><button class="zqoff" data-a="dsave">'+ic('dl',18)+'<span>'+t('offl')+'</span></button>'};
+function can(c){return !!(c&&c.s&&c.s.length&&(!c.yt||(c.ts&&c.ts.length)))}
 function zqClose(){var e=document.getElementById('zqpk');if(e)e.remove()}
-function zqOpen(){zqClose();var e=document.createElement('div');e.id='zqpk';
-e.innerHTML='<div class="zqpk-ov" data-a="zqx"></div><div class="zqpk" role="dialog" aria-modal="true" aria-label="'+o('Choose how to practise','ເລືອກວິທີຝຶກ')+'"><i class="zqpk-h" aria-hidden="true"></i><b class="zqpk-t">'+o('How do you want to practise?','ເຈົ້າຢາກຝຶກແບບໃດ?')+'</b>'
-+'<div class="zqmd"><button class="zqtile main" data-a="zqgo1"><span class="zqti">'+MIC+'</span><b>'+t('sshad')+'</b><small>'+t('rep')+'</small></button><button class="zqtile" data-a="zqgo2"><span class="zqti">'+PEN+'</span><b>'+t('dict')+'</b><small>'+o('Type what you hear','ພິມສິ່ງທີ່ໄດ້ຍິນ')+'</small></button></div>'
-+'<button class="zqpk-w" data-a="zqwatch">'+PLAY+'<span>'+o('Just watch the video','ພຽງແຕ່ເບິ່ງວິດີໂອ')+'</span></button></div>';
-document.body.appendChild(e);var f=e.querySelector('.zqtile.main');if(f)try{f.focus()}catch(x){}}
+function zqOpen(k,list){zqClose();var c=CL[k];if(!c)return;ZK={k:k,list:list?1:0};var ok=can(c);
+var e=document.createElement('div');e.id='zqpk';
+e.innerHTML='<div class="zqpk-ov" data-a="zqx"></div><div class="zqpk" role="dialog" aria-modal="true" aria-label="'+o('Choose how to practise','ເລືອກວິທີຝຶກ')+'"><i class="zqpk-h" aria-hidden="true"></i><b class="zqpk-t">'+o('How do you want to practise?','ເຈົ້າຢາກຝຶກແບບໃດ?')+'</b><span class="zqpk-c">'+esc(c.t)+'</span>'
++'<div class="zqmd"><button class="zqtile main" data-a="zqgo1"'+(ok?'':' disabled')+'><span class="zqti">'+MIC+'</span><b>'+t('sshad')+'</b><small>'+t('rep')+'</small></button><button class="zqtile" data-a="zqgo2"'+(ok?'':' disabled')+'><span class="zqti">'+PEN+'</span><b>'+t('dict')+'</b><small>'+o('Type what you hear','ພິມສິ່ງທີ່ໄດ້ຍິນ')+'</small></button></div>'
++(ok?'':'<div class="zqpk-n">'+o('Transcript coming soon','ຂໍ້ຄວາມຖອດຈະມາໄວໆນີ້')+'</div>')
++(list?'<button class="zqpk-w" data-a="zqwatch">'+PLAY+'<span>'+(c.yt?o('Watch the video','ເບິ່ງວິດີໂອ'):o('Open the text','ເປີດຂໍ້ຄວາມ'))+'</span></button>':'')+'</div>';
+document.body.appendChild(e);var f=e.querySelector('.zqtile.main:not([disabled])');if(f)try{f.focus()}catch(x){}}
 A.zqx=function(){zqClose()};
-A.zqgo1=function(){zqClose();A.dstart()};
-A.zqgo2=function(){zqClose();A.ddict()};
-A.zqwatch=function(){zqClose();sh.zqw=1;setTimeout(function(){var b=document.getElementById('ytcov');if(b)b.click()},60)};
-var zc0=A.clip;A.clip=function(d){sh.zqw=0;return zc0.apply(this,arguments)};
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#ytcov');if(!b)return;var c=CL[sh.c];
-if(S.view!=='detail'||!c||!c.yt||!c.ts||!c.ts.length||sh.zqw||(window.YP&&YP.playing))return;
-e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();zqOpen()},true);
+A.zqpick=function(){zqOpen(sh.c,0)};
+A.zqgo1=function(){zqClose();if(ZK.list)A.clip({c:String(ZK.k)});A.dstart()};
+A.zqgo2=function(){zqClose();if(ZK.list)A.clip({c:String(ZK.k)});A.ddict()};
+A.zqwatch=function(){zqClose();A.clip({c:String(ZK.k)})};
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-a="clip"]');if(!b||S.view!=='clips')return;
+var k=+b.getAttribute('data-c');if(!(k>=0)||!CL[k])return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();zqOpen(k,1)},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')zqClose()});
 })();
 </script>
@@ -5110,4 +5113,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')zqClose()});
 @keyframes zqpku{from{transform:translateY(100%)}to{transform:none}}
 @keyframes zqpkf{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.zqpk,.zqpk-ov{animation:none}}
+.zqpk-c{align-self:center;max-width:92%;font-size:14px;font-weight:700;color:var(--gx-mut,#7B5866);text-align:center;margin-top:-6px}
+.zqpk-n{text-align:center;font-size:13px;font-weight:700;color:#9A5200}
+.zqpk .zqtile:disabled{opacity:.45}
+.zqprac{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1.5px solid #9E0F3A;border-radius:999px;background:linear-gradient(180deg,#D01B4E,#9E0F3A);color:#fff;font:inherit;font-size:16px;font-weight:700;box-shadow:0 8px 18px rgba(158,15,58,.32),inset 0 1px 0 rgba(255,255,255,.28)}
+.zqprac:active{transform:scale(.98)}
+:root[data-theme="dark"] .zqpk-c{color:#FFC2D8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .zqpk-c{color:#FFC2D8}}
 </style>
