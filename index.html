@@ -2552,7 +2552,7 @@ return '<div id="fr" class="fx-chatroom">'
 +'<div class="fx-cin"><input id="fi" class="fi" placeholder="'+o('Message…','ຂໍ້ຄວາມ…')+'" aria-label="Message" autocomplete="off" enterkeyhint="send"><button class="fx-cemo" data-a="femo" aria-label="Emoji"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 10v1M15.5 10v1M8 14.5c1 1.6 2.4 2.3 4 2.3s3-.7 4-2.3"/></svg></button></div>'
 +'<button class="round fx-cmic" data-a="frec" aria-label="'+o('Voice message','ຂໍ້ຄວາມສຽງ')+'">'+ic('mic',20)+'</button><button class="fx-csend" data-a="fsend" aria-label="'+o('Send','ສົ່ງ')+'">'+SENDSVG+'</button>')+'</div></div>'}
 function lvBars(){var a=F.lv.slice(-34),out='',i;for(i=0;i<34;i++){var v=a[a.length-34+i];out+='<i style="height:'+Math.round((v==null?.08:Math.max(.08,Math.min(1,v)))*100)+'%"></i>'}return out}
-function fit(){var e=$('#fr');if(!e)return;var v=window.visualViewport;e.style.height=(v?v.height:innerHeight)+'px';e.style.top=(v?v.offsetTop:0)+'px'}
+function fit(){if(window.fxFit){window.fxFit();return}var e=$('#fr');if(!e)return;var v=window.visualViewport;e.style.height=(v?v.height:innerHeight)+'px';e.style.top=(v?v.offsetTop:0)+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
 var st=document.createElement('style');st.textContent='.fi:focus{outline:0!important;box-shadow:none!important;border-color:var(--ac)!important}'
 +'.fav{display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;object-fit:cover;background:var(--tint);color:var(--ac);font-weight:700;border:2px solid var(--gl);box-shadow:0 2px 8px rgba(70,45,20,.18);box-sizing:border-box}'
@@ -5192,29 +5192,51 @@ html .fx-crow .fx-cb:has(.fx-clip),html.gmh .fx-crow.me .fx-cb:has(.fx-clip):not
 :root[data-theme="dark"] .fx-clq{border-left-color:#FF9DBA}
 :root[data-theme="dark"] .fx-cllk{background:transparent;border-color:#5A3A47;color:#FF9DBA}
 </style>
-<script id="fx-kbd-fix">
-/* Chat room keyboard handling (iOS): snap back to full screen once the keyboard is really gone; mark the room while it is up. */
+<style id="fx-kbd-lock">
+/* while a chat room is open the page itself must never scroll or pan: that is what made iOS shift the room and leave a band */
+html:has(#fr),html:has(#fr) body{overflow:hidden!important;overscroll-behavior:none}
+html:has(#fr) body{position:fixed;inset:0;width:100%;height:100%}
+#fr .fx-cms{overscroll-behavior:contain}
+</style>
+<script id="fx-kbd">
+/* One owner for the chat room size. #fr = the visible area above the keyboard.
+   - bottom edge = visualViewport.offsetTop + height, remembered while the keyboard is open (iOS briefly reports a smaller height when the
+     toolbar / URL pill moves after you scroll the messages; that dip is ignored until the keyboard really closes or the screen rotates)
+   - top edge = visualViewport.offsetTop, so a panned viewport still lines up */
 (function(){
-var last=0;
+var vv=window.visualViewport,held=0,raf=0,w0=window.innerWidth;
+function room(){return document.getElementById('fr')}
 function typing(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))}
-function kbUp(){var v=window.visualViewport;return !!(v&&window.innerHeight-v.height>120)}
-function mark(){var e=document.getElementById('fr');if(e)e.classList.toggle('fxkb',kbUp()||typing())}
-function snap(){
- var e=document.getElementById('fr');if(!e)return;mark();
- if(typing()||kbUp())return;
- var h=window.innerHeight+'px';
- if(e.style.top!=='0px'||e.style.height!==h){e.style.top='0px';e.style.height=h}
+function run(){
+ raf=0;var e=room();if(!e){held=0;return}
+ var ih=window.innerHeight,h=vv?vv.height:ih,top=vv?vv.offsetTop:0,bottom=top+h,kb=!!vv&&(ih-bottom>100);
+ if(!kb&&!typing()){
+  held=0;e.classList.remove('fxkb');
+  if(e.style.top!=='0px')e.style.top='0px';
+  var f=ih+'px';if(e.style.height!==f)e.style.height=f;
+  if(window.scrollY||window.pageYOffset){try{window.scrollTo(0,0)}catch(x){}}
+  return}
+ if(kb){if(!held||bottom>held)held=bottom;else if(bottom<held-12&&top<2){/* transient dip: keep */}else held=bottom}
+ var b=held||bottom;
+ e.classList.add('fxkb');
+ e.style.top=top+'px';e.style.height=Math.max(200,b-top)+'px';
  if(window.scrollY||window.pageYOffset){try{window.scrollTo(0,0)}catch(x){}}
 }
-function later(){last=Date.now();[120,350,700,1200].forEach(function(ms){setTimeout(snap,ms)})}
-document.addEventListener('focusin',mark,true);
-document.addEventListener('focusout',later,true);
-window.addEventListener('orientationchange',later);
+function go(){if(!raf)raf=requestAnimationFrame(run)}
+function later(){go();[60,200,450,800,1400].forEach(function(ms){setTimeout(go,ms)})}
+window.fxFit=run;
+if(vv){vv.addEventListener('resize',go);vv.addEventListener('scroll',go)}
+window.addEventListener('scroll',go,{passive:true});
+window.addEventListener('resize',function(){if(window.innerWidth!==w0){w0=window.innerWidth;held=0}later()});
+window.addEventListener('orientationchange',function(){held=0;later()});
 window.addEventListener('pageshow',later);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)later()});
-if(window.visualViewport){['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,function(){mark();setTimeout(snap,400)})})}
-var app=document.getElementById('app');if(app&&window.MutationObserver)new MutationObserver(mark).observe(app,{childList:true});
-setInterval(function(){if(Date.now()-last>300)snap()},600);
+document.addEventListener('focusin',later,true);
+document.addEventListener('focusout',function(){setTimeout(function(){if(!typing())held=0;later()},120)},true);
+document.addEventListener('touchend',function(){setTimeout(go,60);setTimeout(go,300)},true);
+var app=document.getElementById('app');if(app&&window.MutationObserver)new MutationObserver(go).observe(app,{childList:true});
+setInterval(go,700);
+later();
 })();
 </script>
 <style id="fx-kbd-gap">
@@ -5241,32 +5263,5 @@ document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='fi'
 if(window.visualViewport){['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,burst)})}
 var app=document.getElementById('app');
 if(app&&window.MutationObserver)new MutationObserver(function(){var m=box();if(m&&atBottom)m.scrollTop=m.scrollHeight}).observe(app,{childList:true});
-})();
-</script>
-<script id="fx-kbd-hold">
-/* While the keyboard is open, iOS can report a smaller visible height after you scroll the messages (Safari bars move),
-   which shrank the chat room and left an empty band under the message box. Remember the settled keyboard-open height
-   and hold the room at it until the keyboard closes. */
-(function(){
-var v=window.visualViewport;if(!v)return;
-var stable=0,tm=0;
-function typing(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))}
-function kbUp(){return window.innerHeight-v.height>120}
-function hold(){
- var e=document.getElementById('fr');if(!e)return;
- if(!(typing()&&kbUp())){return}
- if(stable&&v.height<stable-12&&Math.abs(v.offsetTop)<2)e.style.height=stable+'px';
-}
-function settle(){clearTimeout(tm);tm=setTimeout(function(){if(!stable&&typing()&&kbUp())stable=v.height;hold()},450)}
-function reset(){stable=0}
-v.addEventListener('resize',function(){settle();hold()});
-v.addEventListener('scroll',function(){hold()});
-document.addEventListener('scroll',function(){hold();requestAnimationFrame(hold)},true);
-document.addEventListener('touchmove',function(){hold()},{passive:true,capture:true});
-document.addEventListener('touchend',function(){setTimeout(hold,60);setTimeout(hold,300)},true);
-document.addEventListener('focusin',function(e){if(e.target&&e.target.id==='fi')settle()},true);
-document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='fi'){setTimeout(function(){if(!typing())reset()},150)}},true);
-window.addEventListener('orientationchange',reset);
-setInterval(hold,500);
 })();
 </script>
