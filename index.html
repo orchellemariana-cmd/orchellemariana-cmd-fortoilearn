@@ -3291,9 +3291,8 @@ detYT=function(){var c=CL[sh.c];if(!c||!c.ts||!c.ts.length)return det0();
   return'<div class="zqrow '+(on?'on':(i<act?'past':''))+'"><button data-a="dline" data-i="'+i+'"><span class="zqtm">'+mmss(ts[i])+'</span><span class="zqtx">'+tx+'</span><span class="zqwave" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button></div>'}).join('');
  return'<div class="zql"><div class="zqh"><button class="round zqback" data-a="back" aria-label="'+t('back')+'">'+ic('back',20)+'</button><div class="zqhm"><h1>'+title+'</h1><span class="zqpill">'+pill+'</span></div><div class="zqmasc" aria-hidden="true"></div></div>'
  +ytCard(c,a,b,sh.ap,1)
- +'<div class="zqc">'+(show?'<div class="zqrows"><div class="zqin">'+rows+'</div></div>':'')+'</div>'
- 
  +zqTiles()
+ +'<div class="zqc">'+(show?'<div class="zqrows"><div class="zqin">'+rows+'</div></div>':'')+'</div>'
  +(c.my?'<button data-a="ytdel" style="background:none;border:0;min-height:44px" class="s">'+t('ytdel')+'</button>':'')+'</div>'};
 
 document.addEventListener('click',function(e){var el=e.target.closest('[data-yp]');if(!el)return;var a=el.getAttribute('data-yp'),v=el.getAttribute('data-v'),p=YP.p;
@@ -5006,7 +5005,7 @@ html.gmh .rdmap .gmban{margin-top:12px}
 .zql .zqc{padding:8px!important}
 /* practice tiles: same pink-glass language as the rest of the page */
 .zqmd{gap:12px}
-.zqmd .zqtile{min-height:116px;padding:14px 16px 15px;border-radius:24px;border:1.5px solid #FFC2D8;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,236,243,.9));color:#4A1B2C;box-shadow:0 10px 24px rgba(214,110,140,.26),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,box-shadow .15s ease}
+.zqmd .zqtile{min-height:100px;padding:12px 14px 13px;border-radius:24px;border:1.5px solid #FFC2D8;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,236,243,.9));color:#4A1B2C;box-shadow:0 10px 24px rgba(214,110,140,.26),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .15s ease,box-shadow .15s ease}
 .zqmd .zqtile.main{background:linear-gradient(180deg,#D01B4E,#9E0F3A);border-color:#9E0F3A;color:#fff;box-shadow:0 10px 22px rgba(158,15,58,.38),inset 0 1px 0 rgba(255,255,255,.28)}
 .zqmd .zqtile:active{transform:scale(.97);box-shadow:0 4px 10px rgba(214,110,140,.22),inset 0 1px 0 #fff}
 .zqmd .zqtile.main:active{box-shadow:0 4px 10px rgba(158,15,58,.3),inset 0 1px 0 rgba(255,255,255,.2)}
