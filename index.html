@@ -3051,17 +3051,18 @@ mic().then(function(pc){return pc.setRemoteDescription(C.offer).then(function(){
 A.fdec=function(){end(1,'self')};A.fend=function(){end(1,'self')};
 A.fmute=function(){C.mute=!C.mute;if(C.ls)C.ls.getAudioTracks().forEach(function(t){t.enabled=!C.mute});ui()};
 /* ---- shared clips: a Practice clip sent to a friend with "Shadow this together" ---- */
-function clipParse(v){var o_;try{o_=JSON.parse(v)}catch(e){return null}
+function clipSalv(v){var s=String(v),g=function(k){var m=new RegExp('"'+k+'":"((?:[^"\\\\]|\\\\.)*)"').exec(s);if(!m)return;try{return JSON.parse('"'+m[1]+'"')}catch(e){return m[1]}},t=g('t'),id=g('id'),im=/"i":(\d+)/.exec(s);if(typeof t!=='string'||typeof id!=='string')return null;var r={t:t,id:id},q=g('q'),ql=g('ql'),n=g('n');if(im)r.i=+im[1];if(q)r.q=q;if(ql)r.ql=ql;if(n)r.n=n;return r}
+function clipParse(v){var o_;try{o_=JSON.parse(v)}catch(e){o_=clipSalv(v);if(!o_)return null}
 if(!o_||typeof o_!=='object'||typeof o_.t!=='string'||typeof o_.id!=='string')return null;
 var r={t:o_.t.slice(0,120),id:o_.id.replace(/[^\w-]/g,'').slice(0,40),n:typeof o_.n==='string'?o_.n.slice(0,120):''};
 if(!r.id)return null;
 if(audOk(o_.a)){r.a=o_.a;r.d=Math.max(0,Math.min(600,Math.round(+o_.d||0)))}
 if(typeof o_.s==='number'&&isFinite(o_.s))r.s=Math.max(0,Math.min(100,Math.round(o_.s)));
 if(typeof o_.i==='number'&&isFinite(o_.i)){r.i=Math.max(0,Math.min(199,Math.round(o_.i)));r.q=typeof o_.q==='string'?o_.q.slice(0,300):'';r.ql=typeof o_.ql==='string'?o_.ql.slice(0,300):''}
-if(o_.yt!=null){if(typeof o_.yt!=='string'||!/^[\w-]{11}$/.test(o_.yt)||!Array.isArray(o_.l)||!o_.l.length||o_.l.length>80)return null;
-var ls=[],i,p;for(i=0;i<o_.l.length;i++){p=o_.l[i];if(!Array.isArray(p)||typeof p[1]!=='string'||!isFinite(+p[0]))return null;ls.push({s:Math.max(0,Math.min(86400,Math.round(+p[0]))),e:p[1].slice(0,300)})}
-ls.sort(function(a,b){return a.s-b.s});
-r.yt=o_.yt;r.v=o_.v?1:0;r.lo=typeof o_.lo==='string'?o_.lo.slice(0,120):'';r.tp=typeof o_.tp==='string'?o_.tp.slice(0,30):'';r.b=/^([\d.]{1,3}|s)$/.test(String(o_.b))?nlv(String(o_.b)):'4';r.d=Math.max(0,Math.min(21600,Math.round(+o_.d||0)));r.l=ls;if(r.i!=null){r.i=Math.min(r.i,ls.length-1);if(!r.q)r.q=ls[r.i].e}}
+if(o_.yt!=null){var ok_=typeof o_.yt==='string'&&/^[\w-]{11}$/.test(o_.yt)&&Array.isArray(o_.l)&&o_.l.length>0&&o_.l.length<=400,ls=[],i,p;
+if(ok_){for(i=0;i<o_.l.length;i++){p=o_.l[i];if(!Array.isArray(p)||!isFinite(+p[0])){ok_=false;break}ls.push({s:Math.max(0,Math.min(86400,Math.round(+p[0]))),e:String(p[1]==null?'':p[1]).slice(0,300)})}}
+if(ok_){ls.sort(function(a,b){return a.s-b.s});
+r.yt=o_.yt;r.v=o_.v?1:0;r.lo=typeof o_.lo==='string'?o_.lo.slice(0,120):'';r.tp=typeof o_.tp==='string'?o_.tp.slice(0,30):'';r.b=/^([\d.]{1,3}|s)$/.test(String(o_.b))?nlv(String(o_.b)):'4';r.d=Math.max(0,Math.min(21600,Math.round(+o_.d||0)));r.l=ls;if(r.i!=null){r.i=Math.min(r.i,ls.length-1);if(!r.q)r.q=ls[r.i].e}}}
 return r}
 var CLR={},RA=null,RK='',RL=0;
 function audOk(a){return typeof a==='string'&&a.length<1200000&&/^data:audio\/[\w.+-]+(;codecs=[\w.,-]+)?;base64,[A-Za-z0-9+\/=]+$/.test(a)}
@@ -4815,7 +4816,7 @@ return i<0?h:h.slice(0,i)+'<div class="row" style="justify-content:flex-end">'+s
 var rd9=render;render=function(){rd9.apply(this,arguments);if(S.tab==='practice'&&((S.view==='shadow'&&isZ(CL[sh.c]))||(S.view==='listen'&&ls&&ls.yc&&isZ(ls.yc))))document.body.classList.add('zqlp');try{maybeSend()}catch(e){}};
 /* ---- share the sentence you are on ---- */
 function payload(c,i,note){var p={t:String(c.t).slice(0,120),id:cid(c),i:i,q:String(c.s[i]||'').slice(0,300)};var ql=c.sl&&c.sl[i];if(ql)p.ql=String(ql).slice(0,300);
-if(c.yt&&c.ts){p.yt=c.yt;if(c.v)p.v=1;if(c.lo)p.lo=c.lo;p.tp=c.tid;p.b=c.b;p.d=c.d;p.l=c.ts.map(function(s,k){return [s,c.s[k]]})}
+if(c.yt&&c.ts){p.yt=c.yt;if(c.v)p.v=1;if(c.lo)p.lo=c.lo;p.tp=c.tid;p.b=c.b;p.d=c.d;p.l=c.ts.slice(0,400).map(function(s,k){return [s,String(c.s[k]==null?'':c.s[k])]})}
 var b=(st.shb||{})[cid(c)+':'+i];if(b!=null&&b>=0)p.s=b;
 if(note)p.n=note;return p}
 function root(){return document.getElementById('clsheet')}
