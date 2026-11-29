@@ -196,7 +196,9 @@ nav button{font-size:11.5px}
 /* badges: quiet chips */
 .tag{box-shadow:none!important}
 /* podium: flat tinted blocks, no crowns, wreaths or metal */
-.pa>svg,.pa>img{display:none!important}
+.pa>svg{display:none!important}
+div:has(>.pa):not(:nth-child(2)) .pa>img{display:none!important}
+div:has(>.pa):nth-child(2) .pa>img{width:46px!important;top:-33px!important;filter:none!important}
 [style*="radial-gradient(ellipse closest-side"]{background:none!important}
 [style*="height:6px;margin:0 6px"]{display:none!important}
 .pb{background:var(--gx-s,var(--gl))!important;box-shadow:none!important;border:1.5px solid var(--bd);border-bottom:0;border-radius:12px 12px 0 0!important;color:var(--fg)!important}
