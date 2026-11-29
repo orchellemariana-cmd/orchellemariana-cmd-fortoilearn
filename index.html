@@ -266,6 +266,27 @@ html.gmh .sthero .btn.pri,.sthero .btn.pri{background:#fff!important;color:#C812
 #app:has(.fc) .rec{width:48px!important;height:48px!important;box-shadow:none!important}
 #app:has(.fc) .rec::before,#app:has(.fc) .rec::after{display:none!important}
 #app:has(.fc) > .g:not(.fc){padding:12px 16px!important;box-shadow:none!important;border:1.5px solid var(--bd)!important}
+
+/* ---- study sub-pages (sentences, paragraphs, conversations) ---- */
+#app:has(> .ph){padding-bottom:120px;gap:12px}
+#app:has(> .ph) > .ph{text-align:center;padding:2px 0 0}
+#app:has(> .ph) > .ph h1{font-size:26px!important;margin:0}
+#app:has(> .ph) > .ph .tg{margin-top:2px;font-size:13px;color:var(--mut)}
+#app:has(> .ph) > .ph .tg i{display:none!important}
+#app:has(> .ph) > .round[data-a="back"]{box-shadow:none!important;width:40px;height:40px}
+.slot{min-height:76px!important;background:none!important;border:1.5px dashed var(--bd)!important;box-shadow:none!important;border-radius:14px!important;padding:10px!important}
+.slot .tok{background:var(--tint)!important;color:var(--ac)!important;border:1.5px solid var(--ac)!important;box-shadow:none!important;font-weight:700}
+.tok{box-shadow:none!important;border:1.5px solid var(--bd)!important;border-radius:12px!important;min-height:44px;padding:0 14px;font-size:16px}
+#app:has(> .ph) > .row:has(.btn) .btn{min-height:50px;border-radius:14px;box-shadow:none!important;font-size:15px;white-space:nowrap;padding:0 10px}
+#app:has(> .ph) > .row:has(.btn) .btn:not(.pri){background:none!important;border:1.5px solid var(--bd)!important}
+#app:has(> .ph) > .row:has([data-a="snext"],[data-a="next"]) .btn.pri{flex:1.5!important}
+.gx-mic{padding:12px 16px!important;box-shadow:none!important;border:1.5px solid var(--bd)!important}
+.gx-mic .rec{width:48px!important;height:48px!important;box-shadow:none!important}
+.gx-mic .rec::before,.gx-mic .rec::after{display:none!important}
+.gx-mic .round{width:44px;height:44px;box-shadow:none!important;border:1.5px solid var(--bd)!important;background:none!important}
+.gx-mic .s{font-size:13px}
+#app:has(> .ph) > .ok{background:rgba(46,125,79,.12);color:#1F6B45;padding:10px 14px;border-radius:12px;font-size:16px;font-weight:700}
+#app:has(> .ph) > .no,#app:has(> .ph) > .bad{background:color-mix(in srgb,var(--no,#C8123F) 10%,transparent);padding:10px 14px;border-radius:12px;font-weight:700}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
