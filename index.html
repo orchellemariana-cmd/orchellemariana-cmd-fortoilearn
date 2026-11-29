@@ -241,6 +241,31 @@ html.gmh .sthero .btn.pri,.sthero .btn.pri{background:#fff!important;color:#C812
 .sthero ~ .kxcard .lr::after{display:none!important}
 .kxcard{opacity:.95}
 #app:has(.sthero){padding-bottom:110px}
+
+/* ---- words flashcard redesign ---- */
+#app:has(.fc){padding-bottom:120px;gap:12px}
+#app:has(.fc) .ph{text-align:center;padding:2px 0 0}
+#app:has(.fc) .ph h1{font-size:26px!important;margin:0}
+#app:has(.fc) .ph .tg{margin-top:2px;font-size:13px;color:var(--mut)}
+#app:has(.fc) .ph .tg i{display:none!important}
+#app:has(.fc) > .round[data-a="back"]{box-shadow:none!important;width:40px;height:40px}
+.wprog{display:flex;align-items:center;gap:12px}
+.wprog .s{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wbar{flex:1;height:5px;border-radius:3px;background:var(--bd);overflow:hidden}
+.wbar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.fc{box-shadow:none!important;border:1.5px solid var(--bd)!important;min-height:280px;padding:22px 20px!important}
+.fc>.w{font-size:40px!important;line-height:1.1}
+.fc>.s{font-size:15px;color:color-mix(in srgb,var(--mut) 60%,var(--fg))}
+.fc>.row .round,.fc>.row .btn{height:44px;min-height:44px!important;box-shadow:none!important;background:none!important;border:1.5px solid var(--bd)!important;border-radius:22px;padding:0 18px;font-size:14px}
+.fc>.row .round{width:44px;padding:0}
+.fc>div[style*="font-size:28px"]{width:100%;margin-top:14px!important;padding-top:16px;border-top:1px solid var(--bd)}
+.fc>.btn[data-a="wnote"]{background:none!important;border:0!important;box-shadow:none!important;color:var(--ac);font-size:14px;min-height:36px!important}
+.fc>.s:last-child{color:var(--mut);font-size:13px}
+#app:has(.fc) > .row:has([data-a="rate"]) .btn{min-height:52px;border-radius:14px;box-shadow:none!important;font-size:16px}
+#app:has(.fc) > .row:has([data-a="rate"]) .btn:not(.pri){background:none!important;border:1.5px solid var(--bd)!important}
+#app:has(.fc) .rec{width:48px!important;height:48px!important;box-shadow:none!important}
+#app:has(.fc) .rec::before,#app:has(.fc) .rec::after{display:none!important}
+#app:has(.fc) > .g:not(.fc){padding:12px 16px!important;box-shadow:none!important;border:1.5px solid var(--bd)!important}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
@@ -309,7 +334,7 @@ function head(title,back){return '<div class="row sp"><div class="row">'+(back?'
 function hub(){var c=[['words','book','var(--ac)',1],['sent','pen','var(--ac)',1],['para','note','var(--ac)',1],['talk','chat','var(--ac)',1]];
 return head(t('study'))+notesRow()+topicChips()+'<div class="grid">'+c.map(function(x){return '<button class="g card" '+(x[3]?'data-a="go" data-v="'+x[0]+'"':'disabled')+'><span class="ic" style="background:'+x[2]+';color:var(--on)">'+ic(x[1])+'</span><span><b style="font-size:17px">'+t(x[0])+'</b><br><span class="s">'+(x[3]?other(x[0]):t('soon'))+'</span></span></button>'}).join('')+'</div>'}
 function words(){var h=head(t('words'),1);if(!S.q.length)return h+'<div class="g fc" style="cursor:default"><span class="ok">'+ic('ck',40)+'</span><div class="w" style="font-size:24px">'+t('done')+'</div><button class="btn pri" data-a="restart">'+t('restart')+'</button></div>';
-var c=W[S.q[0]];return h+'<div class="s">'+S.q.length+t('left')+'</div><div class="g fc" data-a="flip" role="button" tabindex="0"><div class="w">'+c.w+'</div>'+(c.i?'<div class="s">'+c.i+'</div>':'')+'<div class="row"><button class="round" data-a="say" data-r="1" aria-label="'+t('play')+'">'+ic('play',18)+'</button><button class="btn" data-a="say" data-r=".6" style="min-height:40px">'+t('slow')+'</button></div>'+(S.flip?'<div style="font-size:28px;font-weight:600;margin-top:8px">'+c.lo+'</div><div>'+c.ex+'</div><button class="btn" data-a="wnote" style="min-height:40px;margin-top:8px">'+(notes.some(function(n){return n.text===c.w})?''+ic('ck',14)+' ':'+ ')+t('notes')+'</button>':'<div class="s" style="margin-top:12px">'+t('tap')+'</div>')+'</div>'+(S.flip?'<div class="row"><button class="btn" style="flex:1" data-a="rate" data-r="again">'+t('again')+'</button><button class="btn" style="flex:1" data-a="rate" data-r="hard">'+t('hard')+'</button><button class="btn pri" style="flex:1" data-a="rate" data-r="easy">'+t('easy')+'</button></div>':'')}
+var c=W[S.q[0]];return h+'<div class="wprog"><span class="s">'+S.q.length+t('left')+'</span><div class="wbar"><i style="width:'+(W.length?Math.round((W.length-S.q.length)/W.length*100):0)+'%"></i></div></div><div class="g fc" data-a="flip" role="button" tabindex="0"><div class="w">'+c.w+'</div>'+(c.i?'<div class="s">'+c.i+'</div>':'')+'<div class="row"><button class="round" data-a="say" data-r="1" aria-label="'+t('play')+'">'+ic('play',18)+'</button><button class="btn" data-a="say" data-r=".6" style="min-height:40px">'+t('slow')+'</button></div>'+(S.flip?'<div style="font-size:28px;font-weight:600;margin-top:8px">'+c.lo+'</div><div>'+c.ex+'</div><button class="btn" data-a="wnote" style="min-height:40px;margin-top:8px">'+(notes.some(function(n){return n.text===c.w})?''+ic('ck',14)+' ':'+ ')+t('notes')+'</button>':'<div class="s" style="margin-top:12px">'+t('tap')+'</div>')+'</div>'+(S.flip?'<div class="row"><button class="btn" style="flex:1" data-a="rate" data-r="again">'+t('again')+'</button><button class="btn" style="flex:1" data-a="rate" data-r="hard">'+t('hard')+'</button><button class="btn pri" style="flex:1" data-a="rate" data-r="easy">'+t('easy')+'</button></div>':'')}
 function sents(){var w=SEN[ex.i].split(' ');return head(t('sent'),1)+'<div class="s">'+t('order')+' · '+(ex.i+1)+'/'+SEN.length+'</div><div class="g slot" aria-label="Answer">'+ex.ans.map(function(k,p){return '<button class="tok" data-a="unplace" data-p="'+p+'" style="background:var(--ac);color:var(--on);font-weight:600">'+esc(w[k])+'</button>'}).join('')+'</div><div class="row" style="flex-wrap:wrap">'+ex.pool.filter(function(k){return ex.ans.indexOf(k)<0}).map(function(k){return '<button class="tok" data-a="place" data-k="'+k+'">'+esc(w[k])+'</button>'}).join('')+'</div>'+(ex.res?'<div class="'+(ex.res==='ok'?'ok':'no')+'" role="status">'+t(ex.res==='ok'?'ok':'retry')+'</div>':'')+'<div class="row"><button class="btn" style="flex:1" data-a="sreset">'+t('reset')+'</button>'+(ex.res==='ok'?'<button class="btn" style="flex:1" data-a="snote">'+(notes.some(function(n){return n.text===SEN[ex.i]})?''+ic('ck',14)+' ':'+ ')+t('notes')+'</button><button class="btn pri" style="flex:1" data-a="snext">'+t('next')+'</button>':'<button class="btn pri" style="flex:1" data-a="scheck">'+t('check')+'</button>')+'</div>'}
 function list(){var f=['all','word','phrase','sentence'],a=notes.filter(function(n){return S.f==='all'||n.type===S.f});
 return head(t('notes'),1)+'<div class="row" style="flex-wrap:wrap">'+f.map(function(x){return '<button class="chip '+(S.f===x?'on':'')+'" data-a="filter" data-f="'+x+'">'+t(x==='all'?'all':x)+'</button>'}).join('')+'</div>'+(a.length?'<div class="grid" style="gap:16px 14px">'+a.map(function(n,i){return '<div class="g st t'+(i%4)+'"><div class="row sp">'+face(i)+'<span class="tag">'+t(n.type)+'</span></div><div><div style="font-weight:700;font-size:'+(n.text.length>80?12:n.text.length>24?15:20)+'px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden">'+esc(n.text)+'</div><div class="s">'+esc(n.meaning)+'</div></div><div class="row sp">'+(n.audio?'<button class="round" data-a="nplay" data-id="'+n.id+'" aria-label="'+t('play')+'">'+ic('play',16)+'</button>':'<span></span>')+'<button class="round" data-a="ndel" data-id="'+n.id+'" aria-label="'+t('del')+'">'+ic('x',16)+'</button></div></div>'}).join('')+'</div>':'<div class="g" style="padding:22px;text-align:center">'+t('empty')+'</div>')+'<button class="rec fab" data-a="new" aria-label="'+t('add')+'">+</button>'}
@@ -994,7 +1019,7 @@ var w0=words;words=function(){var h=w0();if(!S.q.length)return h;var c=W[S.q[0]]
    p+='<div role="status"><div class="row sp" style="align-items:baseline"><div class="big" style="color:'+col+'">'+r.pct+'<small>%</small></div><b style="color:'+col+'">'+t(vd)+'</b></div><div style="height:8px;border-radius:4px;background:var(--bd);margin-top:10px;overflow:hidden"><div style="width:'+r.pct+'%;height:8px;border-radius:4px;background:'+col+'"></div></div></div>'
    +'<div class="row" style="flex-wrap:wrap;gap:6px">'+tg.map(function(w,i){var ok=r.per[i]>=.8;return '<span style="padding:5px 12px;border-radius:10px;background:var(--gl);border:1px solid var(--bd);font-size:15px;'+(ok?'color:var(--ok);font-weight:600':'color:var(--no);text-decoration:underline wavy var(--no)')+'">'+esc(w)+(ok?' '+ic('ck',14)+'':'')+'</span>'}).join('')+'</div>'
    +(r.per.some(function(x){return x<.8})?'<div class="s">'+t('pr10')+'</div>':'')+'<div class="s">'+t('pr6')+': <b style="color:var(--fg)">'+esc(r.heard)+'</b></div>'}}
- p+='</div>';var m='<div class="row"><button class="btn" style="flex:1" data-a="rate" data-r="again">',i=h.lastIndexOf(m);return i<0?h+p:h.slice(0,i)+p+h.slice(i)};
+ p+='</div>';var m='<div class="row"><button class="btn" style="flex:1" data-a="rate" data-r="again">',i=h.lastIndexOf(m);return h+p};
 window.WDT=function(a){wd={id:S.q[0],res:null,alts:a};wdScore();render();return wd.res.pct};
 
 Object.assign(T.en,{nsv:'Saved to My notes'});Object.assign(T.lo,{nsv:'ບັນທຶກໃສ່ບັນທຶກຂອງຂ້ອຍແລ້ວ'});
