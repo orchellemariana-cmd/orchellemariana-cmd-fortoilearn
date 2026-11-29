@@ -3148,7 +3148,7 @@ if(rm&&rm.a&&rp&&rp.a)b.push('<button class="fx-cllk" data-a="fboth" data-k="'+e
 if(nxOk(p))b.push('<button class="fx-clgo" data-a="fnext" data-i="'+esc(m.id)+'">'+o('Next sentence','ປະໂຫຍກຕໍ່ໄປ')+' ›</button>');
 return b.length?'<div class="fx-clb">'+b.join('')+'</div>':''}
 var resCard0=resCard,clipCard0=clipCard;
-resCard=function(m,v){var h=resCard0(m,v);try{var rp_=resParse(v),x=fxExtra(m,rp_);if(rp_&&!rp_.a)x='<div class="fx-cln">'+(rp_.ar?o('A voice was sent but this phone could not read it ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB)','ມີສຽງສົ່ງມາ ແຕ່ອ່ານບໍ່ໄດ້ ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB)'):o('No voice came with this try. The sender’s phone sent none.','ບໍ່ມີສຽງມາກັບການລອງນີ້. ໂທລະສັບຜູ້ສົ່ງບໍ່ໄດ້ສົ່ງສຽງ.'))+'</div>'+x;if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
+resCard=function(m,v){var h=resCard0(m,v);try{var rp_=resParse(v),x=fxExtra(m,rp_);if(rp_&&!rp_.a)x='<div class="fx-cln">'+(rp_.ar?o('A voice was sent but this phone could not read it ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB · v8)','ມີສຽງສົ່ງມາ ແຕ່ອ່ານບໍ່ໄດ້ ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB · v8)'):o('No voice came with this try. The sender’s phone sent none.','ບໍ່ມີສຽງມາກັບການລອງນີ້. ໂທລະສັບຜູ້ສົ່ງບໍ່ໄດ້ສົ່ງສຽງ.'))+'</div>'+x;if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 clipCard=function(m,v){var h=clipCard0(m,v);try{var x=fxExtra(m,clipParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 A.fboth=function(d){var k=d.k,R=CLR[k]||{},srcs=[R[F.peer],R[me()]].filter(function(r){return r&&r.a&&audOk(r.a)}).map(function(r){return r.a});
 vpStop();if(RA){try{RA.pause()}catch(e){}RA=null}if(RK==='b'+k){RK='';return}if(!srcs.length)return;RK='b'+k;var n=0;
