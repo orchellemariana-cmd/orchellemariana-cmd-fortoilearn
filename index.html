@@ -3065,10 +3065,10 @@ if(ok_){ls.sort(function(a,b){return a.s-b.s});
 r.yt=o_.yt;r.v=o_.v?1:0;r.lo=typeof o_.lo==='string'?o_.lo.slice(0,120):'';r.tp=typeof o_.tp==='string'?o_.tp.slice(0,30):'';r.b=/^([\d.]{1,3}|s)$/.test(String(o_.b))?nlv(String(o_.b)):'4';r.d=Math.max(0,Math.min(21600,Math.round(+o_.d||0)));r.l=ls;if(r.i!=null){r.i=Math.min(r.i,ls.length-1);if(!r.q)r.q=ls[r.i].e}}}
 return r}
 var CLR={},RA=null,RK='',RL=0;
-function audOk(a){return typeof a==='string'&&a.length<1200000&&/^data:(?:(?:audio|video)\/[\w.+-]+|application\/octet-stream)(;[\w.=,"'+-]+)*;base64,[A-Za-z0-9+\/=]+$/.test(a)}
+function audOk(a){return typeof a==='string'&&a.length<1200000&&/^data:[\w.+\/-]*(;[\w.=,"'+-]+)*;base64,[A-Za-z0-9+\/=]+$/.test(a)}
 function resParse(v){var o_;try{o_=JSON.parse(v)}catch(e){return null}
 if(!o_||typeof o_!=='object'||typeof o_.id!=='string'||!isFinite(+o_.i))return null;
-return {t:String(o_.t||'').slice(0,120),id:o_.id.replace(/[^\w-]/g,'').slice(0,40),i:Math.max(0,Math.min(199,Math.round(+o_.i))),q:String(o_.q||'').slice(0,300),ql:String(o_.ql||'').slice(0,300),p:(o_.p!=null&&isFinite(+o_.p))?Math.max(0,Math.min(100,Math.round(+o_.p))):null,d:Math.max(0,Math.min(600,Math.round(+o_.d||0))),a:audOk(o_.a)?o_.a:''}}
+return {t:String(o_.t||'').slice(0,120),id:o_.id.replace(/[^\w-]/g,'').slice(0,40),i:Math.max(0,Math.min(199,Math.round(+o_.i))),q:String(o_.q||'').slice(0,300),ql:String(o_.ql||'').slice(0,300),p:(o_.p!=null&&isFinite(+o_.p))?Math.max(0,Math.min(100,Math.round(+o_.p))):null,d:Math.max(0,Math.min(600,Math.round(+o_.d||0))),a:audOk(o_.a)?o_.a:'',ar:typeof o_.a==='string'?o_.a.length:0,ah:typeof o_.a==='string'?o_.a.slice(0,48).split(',')[0]:''}}
 function resLbl(v){var m=/"p":(\d+)/.exec(String(v));return o('Shadow result','ຜົນຮຽນແບບສຽງ')+(m?' · '+m[1]+'%':'')}
 var PLY1='<svg class="fx-ply" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.5 6z" fill="currentColor"/></svg>',STP1='<svg class="fx-ply" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1" fill="currentColor"/></svg>';
 /* latest score of each person for one sentence, read from this conversation */
@@ -3148,7 +3148,7 @@ if(rm&&rm.a&&rp&&rp.a)b.push('<button class="fx-cllk" data-a="fboth" data-k="'+e
 if(nxOk(p))b.push('<button class="fx-clgo" data-a="fnext" data-i="'+esc(m.id)+'">'+o('Next sentence','ປະໂຫຍກຕໍ່ໄປ')+' ›</button>');
 return b.length?'<div class="fx-clb">'+b.join('')+'</div>':''}
 var resCard0=resCard,clipCard0=clipCard;
-resCard=function(m,v){var h=resCard0(m,v);try{var rp_=resParse(v),x=fxExtra(m,rp_);if(rp_&&!rp_.a)x='<div class="fx-cln">'+o('No voice attached to this try','ການລອງນີ້ບໍ່ມີສຽງແນບມາ')+'</div>'+x;if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
+resCard=function(m,v){var h=resCard0(m,v);try{var rp_=resParse(v),x=fxExtra(m,rp_);if(rp_&&!rp_.a)x='<div class="fx-cln">'+(rp_.ar?o('A voice was sent but this phone could not read it ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB)','ມີສຽງສົ່ງມາ ແຕ່ອ່ານບໍ່ໄດ້ ('+esc(rp_.ah)+', '+Math.round(rp_.ar/1024)+' KB)'):o('No voice came with this try. The sender’s phone sent none.','ບໍ່ມີສຽງມາກັບການລອງນີ້. ໂທລະສັບຜູ້ສົ່ງບໍ່ໄດ້ສົ່ງສຽງ.'))+'</div>'+x;if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 clipCard=function(m,v){var h=clipCard0(m,v);try{var x=fxExtra(m,clipParse(v));if(x)h=h.replace(/<\/div>$/,x+'</div>')}catch(e){}return h};
 A.fboth=function(d){var k=d.k,R=CLR[k]||{},srcs=[R[F.peer],R[me()]].filter(function(r){return r&&r.a&&audOk(r.a)}).map(function(r){return r.a});
 vpStop();if(RA){try{RA.pause()}catch(e){}RA=null}if(RK==='b'+k){RK='';return}if(!srcs.length)return;RK='b'+k;var n=0;
