@@ -298,6 +298,25 @@ html.gmh .sthero .btn.pri,.sthero .btn.pri{background:#fff!important;color:#C812
 .gxw{font-size:16px;line-height:1.7}
 .gxo{color:#1F6B45;font-weight:600}
 .gxb{color:#C8123F;text-decoration:underline wavy #C8123F;text-underline-offset:4px}
+
+/* ---- conversations redesign ---- */
+.row:has(> .chip[data-a="tsel"]),.row:has(> .chip[data-a="tsel"]) + .s{display:none!important}
+.tsw{display:flex;align-items:center;gap:10px}
+.tsw .tsb{flex:none;width:44px;height:44px;box-shadow:none!important;border:1.5px solid var(--bd)!important;background:none!important}
+.tsw .tsb:disabled{opacity:.35}
+.tsw .chv{width:9px;height:9px;border-top:2.5px solid var(--fg);border-right:2.5px solid var(--fg);transform:rotate(45deg);margin-left:-3px}
+.tsw .chv.l{transform:rotate(-135deg);margin-left:3px}
+.tsc{flex:1;min-width:0;position:relative;text-align:center;background:var(--gl);border:1.5px solid var(--bd);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:1px}
+.tsc b{font-family:'Newsreader','Noto Serif Lao',Georgia,serif;font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsc span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+#app:has([data-a="tpick"]){counter-reset:opt}
+.tok[data-a="tpick"]{display:flex;align-items:center;gap:12px;counter-increment:opt;min-height:56px;padding:10px 14px!important;font-size:17px;line-height:1.3}
+.tok[data-a="tpick"]::before{content:counter(opt,upper-alpha);flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut)}
+#app:has(> .ph) > .no{background:rgba(200,18,63,.08)!important;color:#B4103A!important}
+#app:has(.tsw) .rec{width:48px!important;height:48px!important;box-shadow:none!important}
+#app:has(.tsw) .rec::before,#app:has(.tsw) .rec::after{display:none!important}
+#app:has(.tsw) > .g:has([data-a="rec"]){padding:12px 16px!important;box-shadow:none!important;border:1.5px solid var(--bd)!important}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
@@ -4165,14 +4184,19 @@ sn.forEach(function(r){SLO[r[0]]=r[1]});pn.forEach(function(r){PLO[r[0]]=r[3]});
 try{TOP.push({id:'more1',en:'More practice 1',lo:'ຝຶກເພີ່ມ 1',w:ln(WL).map(function(r){return{w:r[0],lo:r[1],ex:r[2],k:r[0]==='look forward to'?'phrase':'word'}}),s:sn.map(function(r){return r[0]}),p:pn.map(function(r){return{t:r[0],lo:r[1],s:r[2].split('/')}}),d:[]});ALLW=TOP.reduce(function(n,x){return n+x.w.length},0);setTopic(S.topic||'all');startWords()}catch(e){}
 var lk='';
 var gxs={},SRC_=window.SpeechRecognition||window.webkitSpeechRecognition,gx0=null;
-function gxNz(a){return String(a||'').toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function gxNz(a){var x=String(a||'').toLowerCase().replace(/[\u2019\u2018]/g,"'");
+x=x.replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\blet's\b/g,'let us').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'d\b/g,' would').replace(/'s\b/g,' is');
+return x.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function gxLev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
 function gxSim(a,b){var L=Math.max(a.length,b.length);return L?1-gxLev(a,b)/L:0}
-function gxKey(){return S.view+':'+(S.view==='sent'?ex.i:px.i)}
-function gxTarget(){return S.view==='sent'?SEN[ex.i]:PAR[px.i].s.join(' ')}
+function gxKey(){return S.view==='talk'?'talk:'+tk.d+':'+tk.n:S.view+':'+(S.view==='sent'?ex.i:px.i)}
+function gxTarget(){if(S.view==='talk'){var u=DLG[tk.d].turns[tk.n];return u.o[u.c]}return S.view==='sent'?SEN[ex.i]:PAR[px.i].s.join(' ')}
 function gxScore(text,heard,conf){var tg=text.split(/\s+/).filter(Boolean),sp=gxNz(heard).split(' ').filter(Boolean);if(!sp.length)return{none:1};
-var used=[],per=tg.map(function(w){var n=gxNz(w);if(!n)return 1;var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var q=gxSim(n,x);if(q>bs){bs=q;bi=k}});if(bi>=0)used.push(bi);return bs}),
-ts=per.reduce(function(a,b){return a+b},0)/per.length,pct=Math.round(100*(.75*ts+.25*Math.min(1,conf||ts)));return{pct:pct,per:per,tg:tg,heard:heard.trim()}}
+var toks=[];tg.forEach(function(w,wi){var n=gxNz(w);if(!n){toks.push({w:wi,t:''});return}n.split(' ').forEach(function(x){toks.push({w:wi,t:x})})});
+var used=[],sc=toks.map(function(o){if(!o.t)return 1;var bi=-1,bs=0;sp.forEach(function(x,k){if(used.indexOf(k)>=0)return;var q=gxSim(o.t,x);if(q>bs){bs=q;bi=k}});if(bi>=0)used.push(bi);return bs}),
+sum=tg.map(function(){return 0}),cnt=tg.map(function(){return 0});toks.forEach(function(o,k){sum[o.w]+=sc[k];cnt[o.w]++});
+var per=sum.map(function(v,k){return cnt[k]?v/cnt[k]:1}),ts=sc.reduce(function(a,b){return a+b},0)/sc.length,pct=Math.round(100*(.75*ts+.25*Math.min(1,conf||ts)));
+return{pct:pct,per:per,tg:tg,heard:heard.trim()}}
 function gxRes(){var r=gxs.res;if(!r||gxs.key!==gxKey())return '';
 if(r.na)return '<div class="gxres s">'+t('noscore')+'</div>';
 if(r.none)return '<div class="gxres" role="status" style="color:#C8123F;font-weight:600">'+t('pr7')+'</div>';
@@ -4197,7 +4221,18 @@ var sent=S.view==='sent',txt=sent?SEN[ex.i]:PAR[px.i].t,key=S.view+':'+(sent?ex.
 var lo=S.lang==='lo',tr=sent?SLO[SEN[ex.i]]:(px.res==='ok'?PLO[PAR[px.i].t]:''),
 h='<div class="g gx-mic">'+(tr?'<div class="gx-lo"><small>'+(lo?'ແປເປັນລາວ':'Lao translation')+'</small>'+tr+'</div>':'')+'<div class="gx-mr"><div><b>'+(lo?'ເວົ້າອອກສຽງ':'Say it aloud')+'</b><div class="s">'+(lo?'ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນ':'Record yourself, then listen back')+'</div></div><button class="round" data-a="gxsay" aria-label="'+(lo?'ຟັງຕົ້ນສະບັບ':'Listen to model')+'">'+ic('play',18)+'</button>'+recBtn('gxrec',58)+playBtn()+'</div>'+gxRes()+'</div>';
 nv.insertAdjacentHTML('beforebegin',h)}
-var r2=render;render=function(){r2.apply(this,arguments);try{panel()}catch(e){}};
+var rec0=A.rec;A.rec=function(){if(S.view==='talk'){A.gxrec();return}return rec0.apply(this,arguments)};
+function talkPanel(){if(S.tab!=='study'||S.view!=='talk')return;var app=document.getElementById('app');if(!app)return;
+if(gxs.key&&gxs.key!==gxKey()&&!S.recording)gxs={};
+var chips=app.querySelectorAll('.chip[data-a="tsel"]');
+if(chips.length&&!app.querySelector('.tsw')){var strip=chips[0].parentNode,cur=0,n=chips.length,i;for(i=0;i<n;i++)if(/\bon\b/.test(chips[i].className))cur=i;
+var lo=strip.nextElementSibling&&strip.nextElementSibling.classList.contains('s')?strip.nextElementSibling.textContent:'',
+opts='';for(i=0;i<n;i++)opts+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+(i+1)+'. '+esc(chips[i].textContent)+'</option>';
+strip.insertAdjacentHTML('beforebegin','<div class="tsw"><button class="round tsb" data-a="tsel" data-d="'+(cur-1)+'" aria-label="Previous scenario"'+(cur<=0?' disabled':'')+'><i class="chv l"></i></button><div class="tsc"><b>'+esc(chips[cur].textContent)+'</b><span>'+esc(lo)+(lo?' \u00b7 ':'')+(cur+1)+' / '+n+'</span><select aria-label="Scenario">'+opts+'</select></div><button class="round tsb" data-a="tsel" data-d="'+(cur+1)+'" aria-label="Next scenario"'+(cur>=n-1?' disabled':'')+'><i class="chv"></i></button></div>');
+var sel=app.querySelector('.tsw select');if(sel)sel.onchange=function(){chips[+sel.value].click()}}
+var rb=app.querySelector('button[data-a="rec"]'),card=rb&&rb.closest('.g');
+if(card&&!card.querySelector('.gxres')){var bt=card.querySelector('b');if(bt&&!card.querySelector('.rsub'))bt.outerHTML='<div><b>'+bt.innerHTML+'</b><div class="s rsub">'+t('pr2')+'</div></div>';card.insertAdjacentHTML('beforeend',gxRes())}}
+var r2=render;render=function(){r2.apply(this,arguments);try{panel()}catch(e){}try{talkPanel()}catch(e){}};
 })();
 </script>
 <style id="wm-css">
