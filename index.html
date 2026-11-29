@@ -5149,7 +5149,7 @@ detYT=function(){
  var h=prev(),tiles='';
  try{tiles=zqTiles()}catch(e){}
  if(tiles)h=h.split(tiles).join('');
- var dock='<div class="zqdock"><button class="zqprac" data-a="zqpick">'+ic('mic',20)+'<span>'+o('Practise','ຝຶກ')+'</span></button><button class="zqdl" data-a="dsave" aria-label="'+t('offl')+'">'+ic('dl',20)+'</button></div>';
+ var dock='<div class="zqdock"><button class="zqprac" data-a="zqpick">'+ic('mic',20)+'<span>'+(S.lang==='lo'?'ຝຶກ':'Practise')+'</span></button><button class="zqdl" data-a="dsave" aria-label="'+t('offl')+'">'+ic('dl',20)+'</button></div>';
  var i=h.lastIndexOf('</div>');
  return i<0?h+dock:h.slice(0,i)+dock+h.slice(i);
 };
