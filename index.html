@@ -177,6 +177,41 @@ nav button.on::after{display:none!important}
 nav.g::after,nav .lens::after{display:none!important}
 html.gmh nav.g{box-shadow:0 2px 10px rgba(80,20,40,.08)!important;height:58px!important}
 nav button{font-size:11.5px}
+
+/* ---- progress + leaderboard redesign ---- */
+/* header: compact, no illustration */
+.gx-pg .gx-girl,.gx-pg .gx-badge{display:none!important}
+.gx-pg .gx-top{min-height:0!important}
+.gx-pg .gx-ttl{padding-top:4px!important;padding-left:50px}
+.gx-pg h1{font-size:26px!important}
+.gx-pg .gx-sub{max-width:none!important;padding-left:50px;color:color-mix(in srgb,var(--gx-mut) 55%,var(--gx-ink))}
+.gx-pg .gx-back{top:0!important;box-shadow:none!important;border:0!important;background:none!important}
+/* toggle: flat segmented control */
+.lbs{padding:3px!important;border-radius:12px!important;box-shadow:none!important}
+.lbs button{border-radius:9px!important;font-size:14px!important;min-height:38px}
+.lbs button.on{background:var(--ac)!important;box-shadow:none!important}
+/* level card: flat, no ornament */
+.hero .sinh{display:none!important}
+.hero .big{font-family:'Newsreader','Noto Serif Lao',Georgia,serif}
+/* badges: quiet chips */
+.tag{box-shadow:none!important}
+/* podium: flat tinted blocks, no crowns, wreaths or metal */
+.pa>svg,.pa>img{display:none!important}
+[style*="radial-gradient(ellipse closest-side"]{background:none!important}
+[style*="height:6px;margin:0 6px"]{display:none!important}
+.pb{background:var(--gx-s,var(--gl))!important;box-shadow:none!important;border:1.5px solid var(--bd);border-bottom:0;border-radius:12px 12px 0 0!important;color:var(--fg)!important}
+.pb .w{color:var(--fg)}
+.pa span.w{background:var(--ac)!important;color:#fff!important;border:2px solid var(--bg,#fff)!important;box-shadow:none!important;width:26px!important;height:26px!important;font-size:14px!important}
+.pa>div{box-shadow:none!important;background:none!important;padding:3px!important}
+/* list rows */
+.lrl{gap:0!important;margin-top:14px}
+.lr{box-shadow:none!important;background:none!important;border:0!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;padding:10px 4px!important}
+.lr.me{background:color-mix(in srgb,var(--ac) 8%,transparent)!important;border-radius:12px!important;border-bottom-color:transparent!important}
+.lrk{width:24px;text-align:center;color:var(--mut);font-size:15px}
+.lr.me .lrk{color:var(--ac)}
+.fbtn{box-shadow:none!important;background:none!important;border:1.5px solid var(--bd)!important;padding:6px 12px!important;font-size:13px!important}
+.fbtn.on{border-color:var(--ac)!important;color:var(--ac)!important}
+.fcard{box-shadow:none!important;border-radius:14px!important;margin:12px 0}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
