@@ -195,6 +195,28 @@ nav button{font-size:11.5px}
 .hero .big{font-family:'Newsreader','Noto Serif Lao',Georgia,serif}
 /* badges: quiet chips */
 .tag{box-shadow:none!important}
+
+/* ---- profile sheet redesign ---- */
+.pvtop{height:96px!important}
+.pvcov::after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 60%)!important}
+.pvclose{top:14px!important;width:32px!important;height:32px!important;background:rgba(255,255,255,.85)!important}
+.pvav{width:88px!important;height:88px!important;margin-left:-44px!important;bottom:-44px!important;padding:3px!important;background:var(--bg)!important;box-shadow:0 4px 14px rgba(70,45,20,.22)!important}
+.pvav img{border:0!important}
+.pvbody{padding-top:54px!important;gap:14px!important}
+.pvnm{font-size:24px!important}
+.pvid{gap:6px!important}
+.pvlv,.pvxp{background:var(--tint)!important;color:var(--fg)!important;font-weight:600!important}
+.pvrk2{color:var(--ac)!important}
+.pvbh{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:-6px}
+.pvbd{justify-content:flex-start!important}
+.pvst{gap:0!important;border-top:1.5px solid var(--bd);border-bottom:1.5px solid var(--bd)}
+.pvt{background:none!important;border-radius:0!important}
+.pvt+.pvt{border-left:1.5px solid var(--bd)}
+.pvrow{display:flex;gap:10px;align-items:stretch}
+.pvrow .pvf{flex:1;min-width:0}
+.pvact .pvic{flex:none;width:52px;min-width:52px;padding:0;background:none!important;border:1.5px solid var(--bd)!important;box-shadow:none!important;color:var(--fg)}
+/* tiny gold diamond on every icon read as a notification badge */
+svg path[d="M21.5 .9l1.6 1.6-1.6 1.6-1.6-1.6z"]{display:none}
 </style></head><body><div id="app"></div>
 <script id="wordaudio">/* recorded voice clips: lowercase word or phrase -> mp3 (the app falls back to the robot voice when a word is missing) */
 window.WAUD={
@@ -1996,20 +2018,21 @@ function pvSheet(){var id=S.pvw,me=id===LB.id,row=null,rk=0,i;for(i=0;i<(LB.rows
  return '<div id="pvov" class="pvov" data-a="pvx" data-id="'+esc(id)+'">'
  +'<div id="pvsh" class="pvsh" data-a="pvkeep" role="dialog" aria-modal="true" aria-label="'+nm+'">'
  +'<div class="pvtop" data-pvdrag="1"><div class="pvcov" style="background:'+cov+'"></div><i class="pvgrab"></i>'
- +(rk?'<span class="pvrk">'+ic('tr',15)+'<span>#'+rk+'</span></span>':'')
+ 
  +'<button class="round pvclose" data-a="pvx" aria-label="Close">'+ic('x',18)+'</button>'
  +'<div class="pvav"><img src="'+avu(row)+'" alt=""></div></div>'
  +'<div id="pvsc" class="pvbody">'
  +'<div class="pvid"><div class="w pvnm">'+nm+(me?' \u00b7 '+t('you'):'')+'</div>'
- +'<div class="pvsub"><span class="pvlv">'+t('lvl2')+' '+(row.lvl||1)+'</span><span class="pvxp">'+ic('star',14)+(row.xp||0).toLocaleString()+' XP</span></div>'
- +(bio?'<div class="pvbio">'+esc(bio)+'</div>':'<div class="pvbio pvno">'+t('pvnobio')+'</div>')+'</div>'
+ +'<div class="pvsub"><span class="pvlv">'+t('lvl2')+' '+(row.lvl||1)+'</span><span class="pvxp">'+(row.xp||0).toLocaleString()+' XP</span>'+(rk?'<span class="pvlv pvrk2">#'+rk+'</span>':'')+'</div>'
+ +(bio?'<div class="pvbio">'+esc(bio)+'</div>':(me?'<div class="pvbio pvno">'+t('pvnobio')+'</div>':''))+'</div>'
  +'<div class="pvst">'+tile(fl(c.f),t('pvfers'))+tile(fl(c.g),t('pvfing'))+tile(row.streak||0,t('stk'))+'</div>'
- +(bd?'<div class="pvbd">'+bd+'</div>':'')
+ +(bd?'<div class="pvbh">'+t('badges')+'</div><div class="pvbd">'+bd+'</div>':'')
  +'<div class="pvact">'
  +(me?'<button class="btn pri" data-a="pvedit" style="width:100%">'+t('pvedit')+'</button>'
- :'<button class="btn'+(on?'':' pri')+'" data-a="fol" data-i="'+esc(id)+'"'+fst+'>'+(on?ic('ck',16)+' ':'')+t(on?'fold':'fol')+'</button>'
- +'<div class="row" style="gap:10px"><button class="btn pvb2" data-a="pvchat" data-i="'+esc(id)+'" data-n="'+esc(row.name||'')+'">'+ic('chat',18)+(L?'ສົ່ງຂໍ້ຄວາມ':'Message')+'</button><button class="btn pvb2" data-a="pvchat" data-c="1" data-i="'+esc(id)+'" data-n="'+esc(row.name||'')+'">'+ic('phone',18)+(L?'ໂທ':'Call')+'</button></div>')
- +'</div></div></div></div>'}
+ :'<div class="pvrow"><button class="btn pvf'+(on?'':' pri')+'" data-a="fol" data-i="'+esc(id)+'"'+fst+'>'+(on?ic('ck',16)+' ':'')+t(on?'fold':'fol')+'</button>'
++'<button class="btn pvb2 pvic" aria-label="'+(L?'ສົ່ງຂໍ້ຄວາມ':'Message')+'" data-a="pvchat" data-i="'+esc(id)+'" data-n="'+esc(row.name||'')+'">'+ic('chat',20)+'</button>'
++(on?'<button class="btn pvb2 pvic" aria-label="'+(L?'ໂທ':'Call')+'" data-a="pvchat" data-c="1" data-i="'+esc(id)+'" data-n="'+esc(row.name||'')+'">'+ic('phone',20)+'</button>':'')+'</div>')
++'</div></div></div></div>'}
 (function(){var st=document.createElement('style');st.id='pvcss';st.textContent=`
 .pvov{position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center;background:rgba(24,10,16,calc(.52*var(--pvo,1)));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);touch-action:none;animation:pvfi .25s ease both}
 .pvsh{position:relative;width:100%;max-width:520px;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);border-radius:28px 28px 0 0;box-shadow:0 -14px 44px rgba(20,6,12,.38);overflow:hidden;animation:pvup .36s cubic-bezier(.22,1,.36,1) both;will-change:transform}
