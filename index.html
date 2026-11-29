@@ -5190,27 +5190,31 @@ html .fx-crow .fx-cb:has(.fx-clip),html.gmh .fx-crow.me .fx-cb:has(.fx-clip):not
 :root[data-theme="dark"] .fx-cllk{background:transparent;border-color:#5A3A47;color:#FF9DBA}
 </style>
 <script id="fx-kbd-fix">
-/* Chat room keyboard fix: after the keyboard closes (or a message is sent) iOS can leave the room
-   at the keyboard-open size/offset. When no field is being typed in, snap the room back to the full screen. */
+/* Chat room keyboard handling (iOS): snap back to full screen once the keyboard is really gone; mark the room while it is up. */
 (function(){
 var last=0;
 function typing(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))}
+function kbUp(){var v=window.visualViewport;return !!(v&&window.innerHeight-v.height>120)}
+function mark(){var e=document.getElementById('fr');if(e)e.classList.toggle('fxkb',kbUp()||typing())}
 function snap(){
- var e=document.getElementById('fr');if(!e||typing())return;
+ var e=document.getElementById('fr');if(!e)return;mark();
+ if(typing()||kbUp())return;
  var h=window.innerHeight+'px';
  if(e.style.top!=='0px'||e.style.height!==h){e.style.top='0px';e.style.height=h}
  if(window.scrollY||window.pageYOffset){try{window.scrollTo(0,0)}catch(x){}}
 }
 function later(){last=Date.now();[120,350,700,1200].forEach(function(ms){setTimeout(snap,ms)})}
+document.addEventListener('focusin',mark,true);
 document.addEventListener('focusout',later,true);
 window.addEventListener('orientationchange',later);
 window.addEventListener('pageshow',later);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)later()});
-if(window.visualViewport){visualViewport.addEventListener('resize',function(){setTimeout(snap,400)});visualViewport.addEventListener('scroll',function(){setTimeout(snap,400)})}
+if(window.visualViewport){['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,function(){mark();setTimeout(snap,400)})})}
+var app=document.getElementById('app');if(app&&window.MutationObserver)new MutationObserver(mark).observe(app,{childList:true});
 setInterval(function(){if(Date.now()-last>300)snap()},600);
 })();
 </script>
 <style id="fx-kbd-gap">
-/* keyboard open: the home-indicator safe area is covered by the keyboard, so drop that extra bottom space */
-#fr:has(#fi:focus) .fx-ccomp{margin-bottom:8px!important}
+/* keyboard open (class set from the viewport size, in the same pass as the resize): no home-indicator gap, no backdrop blur (iOS paints blurred fixed layers at a stale position while the keyboard moves) */
+#fr.fxkb .fx-ccomp{margin-bottom:8px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--gx-s,#fff) 94%,transparent)!important;transform:translateZ(0)}
 </style>
