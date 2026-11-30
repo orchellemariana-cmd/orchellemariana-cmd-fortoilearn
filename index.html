@@ -5761,6 +5761,8 @@ function open(){if($('#paysh'))return;var rq=ld('payreq',null);st.err='';st.cp='
  d.addEventListener('click',onClick);document.addEventListener('keydown',onKey);draw();d.firstChild.focus()}
 function close(){var d=$('#paysh');if(d)d.remove();document.removeEventListener('keydown',onKey);render()}
 document.addEventListener('input',function(e){var i=e.target.id;if(i==='pz-tx'){st.tx=e.target.value;var g=$('#pz-go');if(g)g.disabled=st.tx.trim().length<4}else if(i==='pz-who')st.who=e.target.value});
+/* profile header says "Free plan" / "Pro plan" depending on the plan */
+[['en','Pro plan','Free plan'],['lo','ແຜນ Pro','ແຜນຟຣີ']].forEach(function(x){Object.defineProperty(T[x[0]],'plan',{get:function(){return window.isPro()?x[1]:x[2]},configurable:true,enumerable:true})});
 A.upg=open;window.payOpen=open;
 /* ---- profile plan card ---- */
 function card(){var p=ld('pro',null),rq=ld('payreq',null),on=isPro();
