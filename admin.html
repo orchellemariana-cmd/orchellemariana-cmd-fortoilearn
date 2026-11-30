@@ -1,0 +1,22 @@
+<!doctype html><html lang="lo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pro code</title>
+<style>:root{color-scheme:light dark;--bg:#F5F0E6;--fg:#1D1B16;--mut:#6B655A;--gl:#FFFCF5;--bd:#DCD3C0;--ac:#C8102E}
+@media(prefers-color-scheme:dark){:root{--bg:#141311;--fg:#F3EFE6;--mut:#A39D90;--gl:#1D1C19;--bd:#34322D;--ac:#F0647A}}
+body{margin:0;padding:24px 18px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:480px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}p{color:var(--mut);margin:0 0 18px}
+input,button{font:inherit;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--bd);padding:0 14px;box-sizing:border-box}
+input{background:var(--gl);color:var(--fg);text-transform:uppercase;font-size:18px}
+button{margin-top:12px;background:var(--ac);color:#fff;border:0;font-weight:700}button.s{background:var(--gl);color:var(--fg);border:1px solid var(--bd)}
+#o{display:none;margin-top:20px;padding:16px;border:1px solid var(--bd);border-radius:14px;background:var(--gl)}#c{font-size:34px;font-weight:700;letter-spacing:2px;word-break:break-all}</style></head><body>
+<h1>ສ້າງລະຫັດເປີດໃຊ້ Pro</h1><p>ກວດເງິນເຂົ້າແລ້ວ ຈຶ່ງໃສ່ລະຫັດອ້າງອີງຂອງນັກຮຽນ</p>
+<input id="r" placeholder="FTL-XXXXX" autocomplete="off" autocapitalize="characters"><button id="g">ສ້າງລະຫັດ</button>
+<div id="o"><div style="color:var(--mut)">ລະຫັດເປີດໃຊ້</div><div id="c"></div><button class="s" id="cp">ຄັດລອກຂໍ້ຄວາມ</button><button class="s" id="wa">ສົ່ງທາງ WhatsApp</button></div>
+<script>
+var SALT='d4a160fe3669';
+function hh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function code(ref){return (hh(ref+SALT).toString(36)+hh(SALT+ref).toString(36)).toUpperCase().slice(0,8)}
+var r=document.getElementById('r'),o=document.getElementById('o'),c=document.getElementById('c'),msg='';
+document.getElementById('g').onclick=function(){var v=r.value.trim().toUpperCase();if(!/^FTL-[A-Z0-9]{5}$/.test(v)){r.focus();o.style.display='none';return}
+ c.textContent=code(v);msg='ESL Fortoilearn Pro\nRef: '+v+'\nActivation code: '+code(v)+'\n(Profile > Upgrade > Activation code)';o.style.display='block'};
+document.getElementById('cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(msg);this.textContent='\u2713'};
+document.getElementById('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+</script></body></html>

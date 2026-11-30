@@ -5675,7 +5675,7 @@ if(app&&window.MutationObserver)new MutationObserver(function(){var m=box();if(m
 /* ---- EDIT THIS: prices, your bank details, WhatsApp number ---- */
 var PAY={
  wa:'8562029831966',                         /* your WhatsApp number, country code first, digits only, e.g. 8562055123456 */
- salt:'change-this-secret',     /* used to make activation codes; see payCode() in the console */
+ salt:'d4a160fe3669',     /* used to make activation codes; see payCode() in the console */
  cur:'₭',
  plans:[{id:'m',days:30,price:49000},{id:'y',days:365,price:399000}],
  banks:[
@@ -5730,7 +5730,7 @@ var V={
 };
 /* ---- behaviour ---- */
 function draw(top){var el=$('#paysh .pz');if(!el)return;el.innerHTML=V[st.step]();if(top)el.scrollTop=0}
-function wa(rq){if(!PAY.wa)return;var m=['ESL Fortoilearn Pro payment','Ref: '+rq.ref,'Plan: '+pn(rq.plan)+' ('+fm(rq.amt)+')','Bank: '+(bank(rq.bank)||{}).n,'Transaction ID: '+rq.tx,'Name: '+(rq.who||'-')].join('\n');window.open('https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
+function wa(rq){if(!PAY.wa)return;var m=['ESL Fortoilearn Pro payment','Ref: '+rq.ref,'Plan: Pro '+(rq.plan==='m'?'1 month':'1 year')+' ('+fm(rq.amt)+')','Bank: '+(bank(rq.bank)||{}).n,'Transaction ID: '+rq.tx,'Name: '+(rq.who||'-')].join('\n');window.open('https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
 function saveQR(){var b=bank(),p=plan(),u=qrOf(b,p);if(!u)return;
  var a=u.split(','),bin=atob(a[1]),n=bin.length,arr=new Uint8Array(n);while(n--)arr[n]=bin.charCodeAt(n);
  var type=a[0].match(/:(.*?);/)[1],name='QR-'+b.id+'-'+p.price+'.'+(type.indexOf('png')>-1?'png':'jpg'),blob=new Blob([arr],{type:type});
