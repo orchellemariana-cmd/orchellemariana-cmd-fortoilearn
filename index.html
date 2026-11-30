@@ -5627,3 +5627,119 @@ var app=document.getElementById('app');
 if(app&&window.MutationObserver)new MutationObserver(function(){var m=box();if(m&&atBottom)m.scrollTop=m.scrollHeight}).observe(app,{childList:true});
 })();
 </script>
+<style id="pay-css">
+#paysh{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,15,10,.5);overscroll-behavior:contain}
+#paysh .pz{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-bottom:0;border-radius:20px 20px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:pzup .22s ease-out;outline:0}
+@keyframes pzup{from{transform:translateY(28px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#paysh .pz{animation:none}}
+#paysh button:focus-visible,#paysh input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#paysh .pzh{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+#paysh .pzh h2{flex:1;margin:0;font-size:20px}
+#paysh .pzb{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--fg)}
+#paysh .pzl{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+#paysh .pzo{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--gl);color:var(--fg);text-align:left}
+#paysh .pzo.on{border-color:var(--ac);background:var(--tint);box-shadow:inset 0 0 0 1px var(--ac)}
+#paysh .pzs{margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--ac);color:var(--on);font-size:12px;font-weight:600}
+#paysh .pzd{display:block}
+#paysh .pzf{margin:0 0 10px;padding-left:20px;line-height:1.7}
+#paysh .pzw{width:100%;margin-top:12px}
+#paysh .pzw[disabled]{opacity:.45}
+#paysh .pza{margin-bottom:12px}
+#paysh .pzbig{font-size:32px;font-weight:700}
+#paysh .pzq{display:block;width:210px;height:210px;object-fit:contain;margin:4px auto 12px;background:#fff;border-radius:12px;padding:8px}
+#paysh .pzg{padding:2px 14px;margin:8px 0}
+#paysh .pzr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px}
+#paysh .pzr+.pzr{border-top:1px solid var(--bd)}
+#paysh .pzv{display:flex;align-items:center;gap:10px;text-align:right;word-break:break-all}
+#paysh .pzc{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--bd);background:var(--gl);color:var(--fg);font-size:13px}
+#paysh .pzk{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
+#paysh .pzi{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--gl);color:var(--fg);font:inherit;font-size:16px}
+#paysh .pzwarn{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--tint);color:var(--no);font-size:14px}
+#paysh .pzlink{display:block;margin:10px auto 0;min-height:44px;border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px}
+</style>
+<script id="pay">
+(function(){
+/* ---- EDIT THIS: prices, your bank details, WhatsApp number ---- */
+var PAY={
+ wa:'',                         /* your WhatsApp number, country code first, digits only, e.g. 8562055123456 */
+ salt:'change-this-secret',     /* used to make activation codes; see payCode() in the console */
+ cur:'₭',
+ plans:[{id:'m',days:30,price:49000},{id:'y',days:365,price:399000}],
+ banks:[
+  {id:'bcel',n:'BCEL OnePay',en:'Banque Pour Le Commerce Extérieur Lao',lo:'ທະນາຄານ ການຄ້າຕ່າງປະເທດລາວ',holder:'',acct:'',qr:''},
+  {id:'ldb',n:'LDB',en:'Lao Development Bank',lo:'ທະນາຄານ ພັດທະນາລາວ',holder:'',acct:'',qr:''},
+  {id:'jdb',n:'JDB',en:'Joint Development Bank',lo:'ທະນາຄານ ຮ່ວມພັດທະນາ',holder:'',acct:'',qr:''},
+  {id:'apb',n:'APB',en:'Agricultural Promotion Bank',lo:'ທະນາຄານ ສົ່ງເສີມກະສິກຳ',holder:'',acct:'',qr:''},
+  {id:'lqr',n:'Lao QR',en:'Works with any Lao bank app',lo:'ໃຊ້ໄດ້ກັບທຸກແອັບທະນາຄານລາວ',holder:'',acct:'',qr:''}
+ ]};
+/* ---- text ---- */
+Object.assign(T.en,{payT:'Upgrade to Pro',paym:'Pro · 1 month',payy:'Pro · 1 year',paysave:'Save',payf1:'Unlimited clips and mock tests',payf2:'All word lists and offline clips',payf3:'Helps us keep building the app',payfree:'Free plan: a few clips a day and one mock test a week.',payfs:'Upgrade to Pro for unlimited clips and mock tests',paycont:'Choose how to pay',paybank:'Pay with',payamt:'Amount',payhow:'Scan the QR in your bank app, or transfer to this account.',payhold:'Account name',payacct:'Account number',payref:'Reference',payrefn:'Write this reference in the transfer note.',paytx:'Transaction ID from your bank app',paywho:'Name on the paying account',paydone:'I have paid',paynone:'Details for this bank are not set up yet. Choose another bank.',paypend:'Payment pending',paywait:'We check payments within 24 hours and send you an activation code.',paywa:'Send proof on WhatsApp',paycode:'Activation code',payact:'Activate Pro',payerr:'That code does not match. Check it and try again.',paycancel:'Cancel this payment',paytill:'Pro until',paymng:'Manage',payenter:'Enter code',payrenew:'Extend Pro',paycopy:'Copy',paycopied:'Copied',payback:'Back',payclose:'Close',paybk:'Bank',payplan:'Plan'});
+Object.assign(T.lo,{payT:'ອັບເກຣດເປັນ Pro',paym:'Pro · 1 ເດືອນ',payy:'Pro · 1 ປີ',paysave:'ປະຢັດ',payf1:'ຄລິບ ແລະ ທົດລອງສອບບໍ່ຈຳກັດ',payf2:'ລາຍການຄຳສັບທັງໝົດ ແລະ ຄລິບອອບໄລນ໌',payf3:'ຊ່ວຍໃຫ້ພວກເຮົາພັດທະນາແອັບຕໍ່ໄປ',payfree:'ແຜນຟຣີ: ຄລິບບໍ່ເທົ່າໃດຕໍ່ມື້ ແລະ ທົດລອງສອບ 1 ຄັ້ງຕໍ່ອາທິດ',payfs:'ອັບເກຣດເປັນ Pro ເພື່ອໃຊ້ຄລິບ ແລະ ທົດລອງສອບບໍ່ຈຳກັດ',paycont:'ເລືອກວິທີຊຳລະ',paybank:'ຊຳລະຜ່ານ',payamt:'ຈຳນວນເງິນ',payhow:'ສະແກນ QR ໃນແອັບທະນາຄານ ຫຼື ໂອນເຂົ້າບັນຊີນີ້',payhold:'ຊື່ບັນຊີ',payacct:'ເລກບັນຊີ',payref:'ລະຫັດອ້າງອີງ',payrefn:'ຂຽນລະຫັດອ້າງອີງນີ້ໃນບັນທຶກການໂອນ',paytx:'ເລກທຸລະກຳຈາກແອັບທະນາຄານ',paywho:'ຊື່ບັນຊີຜູ້ໂອນ',paydone:'ຂ້ອຍຊຳລະແລ້ວ',paynone:'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າຂໍ້ມູນຂອງທະນາຄານນີ້. ກະລຸນາເລືອກທະນາຄານອື່ນ',paypend:'ລໍຖ້າກວດສອບການຊຳລະ',paywait:'ພວກເຮົາກວດສອບພາຍໃນ 24 ຊົ່ວໂມງ ແລ້ວສົ່ງລະຫັດເປີດໃຊ້ໃຫ້',paywa:'ສົ່ງຫຼັກຖານທາງ WhatsApp',paycode:'ລະຫັດເປີດໃຊ້',payact:'ເປີດໃຊ້ Pro',payerr:'ລະຫັດບໍ່ຖືກຕ້ອງ. ກວດເບິ່ງແລ້ວລອງໃໝ່',paycancel:'ຍົກເລີກການຊຳລະນີ້',paytill:'Pro ເຖິງ',paymng:'ຈັດການ',payenter:'ໃສ່ລະຫັດ',payrenew:'ຕໍ່ອາຍຸ Pro',paycopy:'ຄັດລອກ',paycopied:'ຄັດລອກແລ້ວ',payback:'ກັບຄືນ',payclose:'ປິດ',paybk:'ທະນາຄານ',payplan:'ແຜນ'});
+/* ---- helpers ---- */
+var $=function(s){return document.querySelector(s)};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var st={step:1,plan:'y',bank:'',ref:'',tx:'',who:'',err:'',cp:''};
+function plan(id){return PAY.plans.filter(function(p){return p.id===(id||st.plan)})[0]}
+function bank(id){return PAY.banks.filter(function(b){return b.id===(id||st.bank)})[0]}
+function fm(n){return n.toLocaleString('en-US')+' '+PAY.cur}
+function fd(ms){return new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function pn(id){return t(id==='m'?'paym':'payy')}
+function hh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function code(ref){return (hh(ref+PAY.salt).toString(36)+hh(PAY.salt+ref).toString(36)).toUpperCase().slice(0,8)}
+function newRef(){var s='',c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return 'FTL-'+s}
+window.isPro=function(){var p=ld('pro',null);return !!(p&&p.until>Date.now())};
+window.payCode=code; /* owner: after checking a payment, run payCode('FTL-XXXXX') in the console and send the result to the student */
+/* ---- views ---- */
+function head(title,back){return '<div class="pzh">'+(back?'<button class="pzb" data-pz="back" aria-label="'+t('payback')+'">‹</button>':'')+'<h2 id="pzt">'+title+'</h2><button class="pzb" data-pz="close" aria-label="'+t('payclose')+'">✕</button></div>'}
+function row(l,v,k){return '<div class="pzr"><span class="s">'+l+'</span><span class="pzv"><b>'+E(v)+'</b>'+(k?'<button class="pzc" data-pz="copy" data-v="'+E(k)+'">'+(st.cp===k?t('paycopied'):t('paycopy'))+'</button>':'')+'</span></div>'}
+var V={
+1:function(){var s=100-Math.round(PAY.plans[1].price/(PAY.plans[0].price*12)*100);
+ return head(t('payT'))+'<div class="pzl">'+PAY.plans.map(function(p){return '<button class="pzo'+(st.plan===p.id?' on':'')+'" data-pz="plan" data-v="'+p.id+'" aria-pressed="'+(st.plan===p.id)+'"><span><b>'+pn(p.id)+'</b>'+(p.id==='y'?'<span class="pzs">'+t('paysave')+' '+s+'%</span>':'')+'</span><b>'+fm(p.price)+'</b></button>'}).join('')+'</div><ul class="pzf"><li>'+t('payf1')+'</li><li>'+t('payf2')+'</li><li>'+t('payf3')+'</li></ul><p class="s">'+t('payfree')+'</p><button class="btn pri pzw" data-pz="next">'+t('paycont')+'</button>'},
+2:function(){return head(t('paybank'),1)+'<div class="pzl">'+PAY.banks.map(function(b){return '<button class="pzo" data-pz="bank" data-v="'+b.id+'"><span><b>'+b.n+'</b><span class="s pzd">'+(S.lang==='lo'?b.lo:b.en)+'</span></span><span aria-hidden="true">›</span></button>'}).join('')+'</div>'},
+3:function(){var b=bank(),p=plan(),ok=!!(b.acct||b.qr);
+ return head(b.n,1)+'<div class="pza"><div class="s">'+t('payamt')+' · '+pn(p.id)+'</div><div class="pzbig">'+fm(p.price)+'</div></div>'+(ok?
+ (b.qr?'<img class="pzq" src="'+E(b.qr)+'" alt="QR '+E(b.n)+'">':'')+'<p class="s">'+t('payhow')+'</p><div class="g pzg">'+(b.holder?row(t('payhold'),b.holder):'')+(b.acct?row(t('payacct'),b.acct,b.acct):'')+row(t('payref'),st.ref,st.ref)+'</div><p class="s">'+t('payrefn')+'</p>'
+ +'<label class="pzk">'+t('paytx')+'<input class="pzi" id="pz-tx" value="'+E(st.tx)+'" autocomplete="off"></label><label class="pzk">'+t('paywho')+'<input class="pzi" id="pz-who" value="'+E(st.who)+'" autocomplete="name"></label>'
+ +'<button class="btn pri pzw" id="pz-go" data-pz="submit"'+(st.tx.trim().length<4?' disabled':'')+'>'+t('paydone')+'</button>'
+ :'<p class="pzwarn" role="status">'+t('paynone')+'</p>')},
+4:function(){var rq=ld('payreq',null);if(!rq){st.step=1;return V[1]()}
+ return head(t('paypend'))+'<div class="g pzg">'+row(t('payref'),rq.ref)+row(t('payplan'),pn(rq.plan)+' · '+fm(rq.amt))+row(t('paybk'),(bank(rq.bank)||{}).n)+'</div><p class="s">'+t('paywait')+'</p>'
+ +(PAY.wa?'<button class="btn pzw" data-pz="wa">'+t('paywa')+'</button>':'')
+ +'<label class="pzk">'+t('paycode')+'<input class="pzi" id="pz-code" autocomplete="off" autocapitalize="characters"></label>'+(st.err?'<p class="pzwarn" role="alert">'+st.err+'</p>':'')
+ +'<button class="btn pri pzw" data-pz="act">'+t('payact')+'</button><button class="pzlink" data-pz="cancel">'+t('paycancel')+'</button>'},
+5:function(){var p=ld('pro',null);return head('Pro')+'<p style="font-size:18px;margin:0 0 6px">'+t('paytill')+' <b>'+fd(p.until)+'</b></p><button class="btn pzw" data-pz="renew">'+t('payrenew')+'</button>'}
+};
+/* ---- behaviour ---- */
+function draw(top){var el=$('#paysh .pz');if(!el)return;el.innerHTML=V[st.step]();if(top)el.scrollTop=0}
+function wa(rq){if(!PAY.wa)return;var m=['ESL Fortoilearn Pro payment','Ref: '+rq.ref,'Plan: '+pn(rq.plan)+' ('+fm(rq.amt)+')','Bank: '+(bank(rq.bank)||{}).n,'Transaction ID: '+rq.tx,'Name: '+(rq.who||'-')].join('\n');window.open('https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
+function copy(v){var done=function(){st.cp=v;draw();setTimeout(function(){if(st.cp===v){st.cp='';draw()}},1500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,done);else{var x=document.createElement('textarea');x.value=v;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}}
+function activate(){var rq=ld('payreq',null),v=(($('#pz-code')||{}).value||'').trim().toUpperCase();
+ if(rq&&v&&v===code(rq.ref)){var pr=ld('pro',null),base=Math.max(Date.now(),pr&&pr.until||0);sv('pro',{plan:rq.plan,until:base+plan(rq.plan).days*864e5,ref:rq.ref});sv('payreq',null);st.err='';st.step=5;st.ref='';st.tx='';st.who='';render()}
+ else st.err=t('payerr');draw()}
+function onClick(e){if(e.target.id==='paysh'){close();return}
+ var el=e.target.closest('[data-pz]');if(!el)return;var a=el.getAttribute('data-pz'),v=el.getAttribute('data-v');
+ if(a==='close')close();
+ else if(a==='plan'){st.plan=v;draw()}
+ else if(a==='next'){st.step=2;draw(1)}
+ else if(a==='back'){st.step=st.step===3?2:1;draw(1)}
+ else if(a==='bank'){st.bank=v;st.step=3;draw(1)}
+ else if(a==='copy')copy(v);
+ else if(a==='submit'){var rq={ref:st.ref,plan:st.plan,amt:plan().price,bank:st.bank,tx:st.tx.trim(),who:st.who.trim(),at:Date.now()};sv('payreq',rq);wa(rq);st.step=4;st.err='';draw(1);render()}
+ else if(a==='wa')wa(ld('payreq',null));
+ else if(a==='act')activate();
+ else if(a==='cancel'){sv('payreq',null);st.ref=newRef();st.step=1;draw(1);render()}
+ else if(a==='renew'){st.step=1;draw(1)}}
+function onKey(e){if(e.key==='Escape')close()}
+function open(){if($('#paysh'))return;var rq=ld('payreq',null);st.err='';st.cp='';st.ref=rq?rq.ref:(st.ref||newRef());st.step=isPro()?5:rq?4:1;
+ var d=document.createElement('div');d.id='paysh';d.innerHTML='<div class="pz" role="dialog" aria-modal="true" aria-labelledby="pzt" tabindex="-1"></div>';document.body.appendChild(d);
+ d.addEventListener('click',onClick);document.addEventListener('keydown',onKey);draw();d.firstChild.focus()}
+function close(){var d=$('#paysh');if(d)d.remove();document.removeEventListener('keydown',onKey);render()}
+document.addEventListener('input',function(e){var i=e.target.id;if(i==='pz-tx'){st.tx=e.target.value;var g=$('#pz-go');if(g)g.disabled=st.tx.trim().length<4}else if(i==='pz-who')st.who=e.target.value});
+A.upg=open;window.payOpen=open;
+/* ---- profile plan card ---- */
+function card(){var p=ld('pro',null),rq=ld('payreq',null),on=isPro();
+ return '<div class="g" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1"><b style="font-size:17px">'+(on?'Pro':t('plan'))+'</b><div class="s">'+(on?t('paytill')+' '+fd(p.until):rq?t('paypend'):t('payfs'))+'</div></div><button class="btn pri" data-a="upg">'+(on?t('paymng'):rq?t('payenter'):t('upg'))+'</button></div>'}
+var pv9=profV;profV=function(){return pv9().replace(/<div class="g"[^>]*><div style="flex:1"><b[^>]*>[^<]*<\/b><div class="s">[^<]*<\/div><\/div><button[^>]*data-a="upg"[^>]*>[^<]*<\/button><\/div>/,card)};
+})();
+</script>
