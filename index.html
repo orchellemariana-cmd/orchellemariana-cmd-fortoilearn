@@ -7047,3 +7047,88 @@ FXR.rushres=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '�
  return '<div class="fx-clip bzc"><div class="fx-clh">🏁 '+O('Word Rush result','ຜົນແຂ່ງຄຳສັບ')+'</div><div class="bzc-sc"><span class="'+(c>0?'win':'')+'">'+O('You','ເຈົ້າ')+'<b>'+meS.s+'</b></span><span class="'+(c<0?'win':'')+'">'+e2(peer)+'<b>'+opS.s+'</b></span></div><div class="bzc-st">'+(c>0?'🏆 '+O('You won! +20 XP','ເຈົ້າຊະນະ! +20 XP'):c<0?O(e2(peer)+' won · +10 XP for playing',e2(peer)+' ຊະນະ · +10 XP ສຳລັບການຫຼິ້ນ'):O('Draw · +10 XP each','ສະເໝີ · +10 XP ທັງສອງ'))+'</div><div class="fx-clb"><button class="fx-clgo" data-a="rzduel">⚡ '+O('Rematch','ແຂ່ງອີກຮອບ')+'</button></div></div>'};
 })();
 </script>
+
+<!-- ===== Games hub v3 (app colours) ===== -->
+<style id="gh3">
+#app .gh3{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;--shd:0 10px 24px -16px rgba(150,40,80,.45);display:flex;flex-direction:column;gap:14px;margin-top:6px;padding-bottom:14px;color:var(--ink)}
+#app .gh3 button{font:inherit;color:inherit;cursor:pointer;border:0;text-align:left;-webkit-tap-highlight-color:transparent}
+#app .gh3 .g3-h{display:flex;align-items:baseline;justify-content:space-between;margin:14px 2px 0}
+#app .gh3 .g3-h b{font:700 19px/1.3 'Noto Sans Lao',sans-serif}
+#app .gh3 .g3-h span{font-size:12.5px;color:var(--mu)}
+/* stats strip */
+.g3-st{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;color:#FFF3F5;background:radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21);box-shadow:0 16px 30px -18px rgba(90,20,48,.6)}
+.g3-st>div{flex:1;min-width:0}
+.g3-st>div+div{border-left:1px solid rgba(255,255,255,.12);padding-left:14px}
+.g3-st b{display:block;font:700 22px/1.1 'Newsreader',Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+.g3-st small{font-size:11.5px;color:rgba(255,236,240,.65)}
+#app .gh3 .g3-pend{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;background:#FFF1C9;box-shadow:0 10px 22px -14px rgba(217,142,28,.8)}
+.g3-pend .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--mr);color:var(--gd);font-weight:800}
+.g3-pend .t{flex:1;min-width:0}.g3-pend .t b{display:block;font-size:15px;color:#3E0D21}.g3-pend .t small{font-size:12.5px;color:#6B4A12}
+.g3-pend .go{font-size:20px;color:#6B4A12}
+/* duel cards */
+.g3-duel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .gh3 .g3-d{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:186px;padding:16px;border-radius:24px;color:#FFF3F5;background:radial-gradient(110% 80% at 100% 0%,#A3103C 0%,transparent 60%),linear-gradient(165deg,#6A1735,#3E0D21);box-shadow:0 16px 30px -18px rgba(90,20,48,.7)}
+.g3-d .em{font-size:30px;line-height:1}
+.g3-d .g3vs{position:absolute;right:12px;top:12px;font:800 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:var(--gd);color:#3E0D21}
+.g3-d b{margin-top:auto;font:700 19px/1.25 'Noto Sans Lao',sans-serif;color:#fff}
+.g3-d small{font-size:12px;line-height:1.4;color:rgba(255,236,240,.72)}
+.g3-d .xp{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--gd)}
+.g3-d .bg{position:absolute;right:-14px;bottom:-18px;font-size:86px;opacity:.1;transform:rotate(-12deg);pointer-events:none}
+/* practice games */
+.g3-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .gh3 .g3-c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;padding:14px;border-radius:22px;background:var(--sf);box-shadow:var(--shd)}
+.g3-c .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--rd) 10%,transparent);color:var(--rd);margin-bottom:6px}
+.g3-c .ic svg{width:22px;height:22px}
+.g3-c .tg{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.g3-c b{font:700 16px/1.3 'Noto Sans Lao',sans-serif}
+.g3-c small{font-size:12px;line-height:1.35;color:var(--mu)}
+.g3-c .pr{width:100%;display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.g3-c .pr i{flex:1;height:5px;border-radius:5px;background:color-mix(in srgb,var(--mr) 10%,transparent);overflow:hidden}
+.g3-c .pr i u{display:block;height:100%;min-width:5px;border-radius:5px;background:var(--rd)}
+/* kids */
+.g3-kids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .gh3 .g3-k{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:14px;border-radius:22px;color:#4A1B2C}
+#app .gh3 .g3-k.a{background:linear-gradient(160deg,#FFE9A8,#FFC94D)}
+#app .gh3 .g3-k.b{background:linear-gradient(160deg,#FFD3E0,#FF9DBA)}
+.g3-k .em{position:absolute;right:10px;top:8px;font-size:42px}
+.g3-k b{margin-top:auto;font:700 16px/1.3 'Noto Sans Lao',sans-serif}
+.g3-k small{font-size:12px;opacity:.75}
+@media (prefers-reduced-motion:no-preference){.gh3>*{animation:g3in .45s cubic-bezier(.2,.7,.2,1) both}.gh3>*:nth-child(2){animation-delay:.04s}.gh3>*:nth-child(3){animation-delay:.08s}.gh3>*:nth-child(4){animation-delay:.12s}.gh3>*:nth-child(5){animation-delay:.16s}@keyframes g3in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+<script id="gh3js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+var TAG={match:O('Vocabulary','ຄຳສັບ'),listen:O('Listening','ການຟັງ'),say:O('Speaking','ການເວົ້າ'),pairs:O('Phrases','ວະລີ'),psay:O('Speaking','ການເວົ້າ')};
+function stats(){var pend=0,won=0;[['bzin','bzdone','bzout'],['rzin','rzdone','rzout']].forEach(function(k,ix){var inb=get(k[0],{}),dn=get(k[1],{}),out=get(k[2],{});
+ Object.keys(inb).forEach(function(id){if(!dn[id])pend++;else{var c=inb[id],d=dn[id];if(ix===0?(d.s>c.s||(d.s===c.s&&d.t<c.t)):d.s>c.s)won++}});
+ Object.keys(out).forEach(function(id){var o=out[id];if(o.r&&(ix===0?(o.s>o.r.s||(o.s===o.r.s&&o.t<o.r.t)):o.s>o.r.s))won++})});
+ var x=0;try{x=LBX.xp()}catch(e){}return {pend:pend,won:won,xp:x}}
+function build(){if(!window.S||S.tab!=='game'||S.view!=='hub')return;var app=document.getElementById('app');if(!app||app.querySelector('.gh3'))return;
+ var cards=[].slice.call(app.querySelectorAll('[data-a="gopen"]'));if(!cards.length)return;var D={};
+ cards.forEach(function(c){var m=c.dataset.m,pb=c.querySelector('.gx-pb i'),ic=c.querySelector('.gx-ic');D[m]={t:(c.querySelector('b')||{}).textContent||'',d:(c.querySelector('.gx-d')||{}).textContent||'',n:(c.querySelector('.gx-n')||{}).textContent||'',p:pb?pb.style.width:'0%',ic:ic?ic.innerHTML:''}});
+ var s=stats(),G=function(m){return D[m]||{t:'',d:'',n:'',p:'0%',ic:''}};
+ var prac=function(m){var x=G(m);return '<button class="g3-c" data-a="gopen" data-m="'+m+'"><span class="ic">'+x.ic+'</span><span class="tg">'+e2(TAG[m]||'')+'</span><b>'+e2(x.t)+'</b><small>'+e2(x.d)+'</small><span class="pr"><i><u style="width:'+e2(x.p)+'"></u></i>'+e2(x.n)+'</span></button>'};
+ var h='<div class="gh3">'
+ +'<div class="g3-st"><div><b>'+s.xp+'</b><small>XP</small></div><div><b>'+s.won+'</b><small>'+O('Challenges won','ຊະນະການທ້າ')+'</small></div><div><b>'+s.pend+'</b><small>'+O('Waiting for you','ຄຳທ້າລໍຖ້າ')+'</small></div></div>'
+ +(s.pend?'<button class="g3-pend" data-a="g3pend"><span class="n">'+s.pend+'</span><span class="t"><b>'+O('Friends challenged you!','ໝູ່ທ້າເຈົ້າແລ້ວ!')+'</b><small>'+O('Accept and beat their score','ຮັບຄຳທ້າ ແລ້ວເອົາຊະນະຄະແນນເຂົາ')+'</small></span><span class="go">›</span></button>':'')
+ +'<div class="g3-h"><b>⚔️ '+O('Play with friends','ແຂ່ງກັບໝູ່')+'</b><span>+10 · +20 XP</span></div>'
+ +'<div class="g3-duel">'
+ +'<button class="g3-d" data-a="gopen" data-m="bee"><span class="g3vs">VS</span><span class="em">🐝</span><span class="bg" aria-hidden="true">🐝</span><b>'+e2(G('bee').t||O('Spelling Bee','ສະກົດຄຳ'))+'</b><small>'+O('Same 10 words. Who spells faster?','10 ຄຳດຽວກັນ ໃຜສະກົດໄວກວ່າ?')+'</small><span class="xp">'+O('Solo or challenge','ຄົນດຽວ ຫຼື ທ້າໝູ່')+' ›</span></button>'
+ +'<button class="g3-d" data-a="gopen" data-m="rush"><span class="g3vs">VS</span><span class="em">⚡</span><span class="bg" aria-hidden="true">⚡</span><b>'+e2(G('rush').t||O('Word Rush','ແຂ່ງຄຳສັບ'))+'</b><small>'+O('60 seconds, combos ×2 ×3. Beat my score!','60 ວິນາທີ ຄອມໂບ ×2 ×3 ເອົາຊະນະຄະແນນຂ້ອຍ!')+'</small><span class="xp">'+O('Solo or challenge','ຄົນດຽວ ຫຼື ທ້າໝູ່')+' ›</span></button>'
+ +'</div>'
+ +'<div class="g3-h"><b>🎯 '+O('Skill games','ເກມຝຶກທັກສະ')+'</b><span>'+O('Level by level','ຫຼິ້ນເທື່ອລະບົດ')+'</span></div>'
+ +'<div class="g3-grid">'+['match','listen','say','pairs'].map(prac).join('')+'</div>'
+ +'<div class="g3-h"><b>🧸 '+O('Picture games','ເກມຮູບພາບ')+'</b><span>'+O('Great for kids','ເໝາະກັບເດັກນ້ອຍ')+'</span></div>'
+ +'<div class="g3-kids"><button class="g3-k a" data-a="gopen" data-m="pic"><span class="em" aria-hidden="true">🐒</span><b>'+e2(G('pic').t)+'</b><small>'+e2(G('pic').d)+'</small></button><button class="g3-k b" data-a="gopen" data-m="psay"><span class="em" aria-hidden="true">🔍</span><b>'+e2(G('psay').t)+'</b><small>'+e2(G('psay').n||G('psay').d)+'</small></button></div>'
+ +'</div>';
+ var sub=app.querySelector('.gx-sub');if(sub&&sub.firstChild)sub.firstChild.textContent=O('Play, learn and challenge your friends.','ຫຼິ້ນ · ຮຽນ · ແຂ່ງກັບໝູ່');
+ [].slice.call(app.querySelectorAll('.gx-grid,.gx-wide')).forEach(function(n){n.remove()});
+ var gx=app.querySelector('.gx');(gx||app).insertAdjacentHTML('beforeend',h)}
+A.g3pend=function(){var b=0,r=0;try{var i1=ld('bzin',{}),d1=ld('bzdone',{});for(var k in i1)if(!d1[k])b++;var i2=ld('rzin',{}),d2=ld('rzdone',{});for(k in i2)if(!d2[k])r++}catch(e){}
+ S.gm=b>=r&&b?'bee':'rush';S.gl=null;S.gt=null;S.view=S.gm==='bee'?'bzhome':'rzhome'};
+var r0=render;render=function(){r0.apply(this,arguments);try{build()}catch(e){if(window.console)console.error(e)}};
+try{build()}catch(_){}
+})();
+</script>
