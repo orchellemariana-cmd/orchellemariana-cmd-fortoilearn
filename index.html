@@ -6556,3 +6556,80 @@ new MutationObserver(function(){try{build()}catch(e){}}).observe(document.getEle
 try{build()}catch(_){}
 })();
 </script>
+
+<!-- ===== Shadowing & dictation v2 (designer pass) ===== -->
+<style id="sd2">
+body[data-pg="practice/shadow"] #app,body[data-pg="practice/listen"] #app{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;--line:color-mix(in srgb,var(--mu) 16%,transparent);--shd:0 10px 24px -16px rgba(150,40,80,.45)}
+/* header */
+#app .zql .zqh{align-items:center!important}
+#app .zql .zqhm h1{font:700 18px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important;color:var(--ink)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app .zql .zqpill{background:color-mix(in srgb,var(--mr) 8%,transparent)!important;color:var(--mr)!important;font-size:11.5px!important}
+#app .zql .zqmasc{width:64px!important;height:64px!important;flex:none}
+#app .zql #ytslot{border-radius:22px!important;box-shadow:0 16px 30px -18px rgba(40,10,20,.6)!important}
+/* sentence card */
+#app .zql>.zqc:first-of-type,#app .zqsh>.zqc:not(:last-child),#app .zqdc>.zqc{background:var(--sf)!important;border:0!important;border-radius:22px!important;box-shadow:var(--shd)!important}
+#app .zql .zqsn>span{font-size:13px!important;font-weight:700;color:var(--mu)!important;display:flex;align-items:center;gap:8px}
+#app .zql .zqct{background:var(--mr)!important;color:#fff!important;border-radius:999px;padding:3px 8px;font-size:11.5px!important;font-style:normal;font-variant-numeric:tabular-nums}
+#app .zql .zqss{font:700 20px/1.45 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;color:var(--ink)!important}
+#app .zql .zqsl{font-size:15px!important;line-height:1.6!important;color:var(--rd)!important;padding-top:10px;margin-top:10px;border-top:1px dashed var(--line)}
+#app .clsh{border:0!important;background:color-mix(in srgb,var(--gd) 22%,var(--sf))!important;color:#7A4E00!important;box-shadow:none!important;border-radius:999px!important;font-weight:700}
+/* stepper: show every label */
+#app .zqstepper{display:flex;justify-content:center;align-items:center;gap:0;padding:6px 0}
+#app .zqstp em{display:inline!important;color:var(--mu)}
+#app .zqstp.on em{color:var(--ink)!important}
+#app .zqstp i{border-color:color-mix(in srgb,var(--mr) 22%,transparent)!important;color:var(--mr)!important}
+#app .zqstp.on i{background:var(--mr)!important;border-color:var(--mr)!important;color:#fff!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--mr) 12%,transparent)!important}
+#app .zqstp.done i{background:#1F7A4D!important;border-color:#1F7A4D!important;color:#fff!important}
+#app .zqstp:not(:last-child)::after{width:16px!important;margin:0 8px!important;background:color-mix(in srgb,var(--mr) 18%,transparent)!important}
+#app .zqstp.done:not(:last-child)::after{background:#1F7A4D!important}
+/* control dock */
+.sd-dock{display:flex;justify-content:space-around;align-items:flex-start;padding:16px 10px 12px;border-radius:24px;background:var(--sf);box-shadow:var(--shd)}
+.sd-dock>div{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:76px}
+.sd-dock>div:not(.mid){padding-top:10px}
+.sd-dock .cap{font-size:12px;color:var(--mu);font-weight:600}
+#app .sd-dock .round{border:0!important;background:color-mix(in srgb,var(--mr) 8%,transparent)!important;color:var(--mr)!important;box-shadow:none!important}
+#app .sd-dock .mic{box-shadow:0 0 0 8px color-mix(in srgb,var(--rd) 12%,transparent),0 12px 24px -10px rgba(229,23,79,.8)!important}
+/* actions */
+#app .zqact .go,body[data-pg="practice/shadow"] #app .btn.pri,body[data-pg="practice/listen"] #app .btn.pri{background:var(--mr)!important;box-shadow:0 10px 20px -10px rgba(91,21,48,.7)!important;color:#fff!important;border:0!important}
+#app .zqact .btn{border:0!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;color:var(--ink)!important;box-shadow:none!important;min-height:52px;border-radius:999px!important;font-weight:700}
+#app .zqact .btn[disabled]{opacity:.45}
+/* transcript */
+.sd-tt{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px -4px}
+.sd-tt b{font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+.sd-tt span{font-size:13px;color:var(--mu)}
+#app .zqsh>.zqc:last-child{background:var(--sf)!important;border:0!important;box-shadow:var(--shd)!important}
+#app .zqrow.on button{background:color-mix(in srgb,var(--rd) 8%,var(--sf))!important;border-radius:16px!important}
+/* video dictation: play first, answer box like paper */
+#app .zqdc .zqsn{flex-direction:row-reverse;justify-content:flex-end!important;gap:12px}
+#app .zqdc .zqsn .round{width:52px!important;height:52px!important;border:0!important;background:var(--rd)!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(229,23,79,.8)!important}
+#app .zqdc textarea#lv,body[data-pg="practice/listen"] #app textarea{border:0!important;border-radius:18px!important;background:color-mix(in srgb,var(--mr) 4%,var(--sf)) repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px) 0 12px!important;line-height:32px!important;padding:12px 16px!important;font-size:17px!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mr) 12%,transparent)!important;min-height:120px}
+#app .zqdc textarea#lv:focus,body[data-pg="practice/listen"] #app textarea:focus{box-shadow:inset 0 0 0 2px var(--mr)!important;outline:none}
+.sd-sub{font-size:12.5px;color:var(--mu);font-weight:400}
+/* text-only shadow header and card */
+body[data-pg="practice/shadow"] #app .ph~.g:first-of-type{border-radius:22px!important;border:0!important}
+body[data-pg="practice/shadow"] #app .ph~.g[style*="padding:16px 20px"]{border:0!important;box-shadow:var(--shd)!important;background:var(--sf)!important}
+
+body[data-pg="practice/shadow"] #app .ph~.g[style*="padding:16px 20px"] .s{color:#E5174F!important;font-size:15px!important;margin-top:8px!important;padding-top:8px;border-top:1px dashed color-mix(in srgb,#7B5866 16%,transparent)}
+</style>
+<script id="sd2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function fix(){if(!window.S||S.tab!=='practice')return;var app=document.getElementById('app');if(!app)return;
+ if(S.view==='shadow'){
+  // text-only clips: convert step pills to the stepper used by video clips
+  var pills=[].slice.call(app.querySelectorAll('div[style*="display:flex;gap:8px"]>div[style*="border-radius:20px"]'));
+  if(pills.length===3&&!app.querySelector('.zqstepper')){var box=pills[0].parentNode,on=pills.map(function(p){return /var\(--ac\)/.test(p.getAttribute('style'))}),ai=on.indexOf(true);
+   box.outerHTML='<div class="zqstepper">'+pills.map(function(p,i){var t=p.textContent.trim().replace(/^\d\s*/,'');return '<span class="zqstp'+(i===ai?' on':'')+(i<ai?' done':'')+'"'+(i===ai?' aria-current="step"':'')+'><i>'+(i+1)+'</i><em>'+t+'</em></span>'}).join('')+'</div>'}
+  var row=app.querySelector('.row[style*="space-evenly"]');
+  if(row&&!row.classList.contains('sd-dock')&&row.querySelector('[data-a="shrec"]')){var bs=[].slice.call(row.children),cap={shsay:O('Listen','ຟັງ'),shrec:O('Record','ອັດສຽງ'),shspd:O('Speed','ຄວາມໄວ')};
+   row.className='sd-dock';row.removeAttribute('style');bs.forEach(function(b){var w=document.createElement('div');if(b.dataset.a==='shrec')w.className='mid';b.parentNode.insertBefore(w,b);w.appendChild(b);w.insertAdjacentHTML('beforeend','<span class="cap">'+(cap[b.dataset.a]||'')+'</span>')})}
+  var sh=app.querySelector('.zqsh'),cs=sh?sh.querySelectorAll(':scope>.zqc'):[];
+  if(cs.length>1&&!sh.querySelector('.sd-tt')){var last=cs[cs.length-1],n=last.querySelectorAll('.zqrow').length;last.insertAdjacentHTML('beforebegin','<div class="sd-tt"><b>'+O('Transcript','ບົດຖອດຄວາມ')+'</b><span>'+n+' '+O('lines · tap to jump','ປະໂຫຍກ · ແຕະເພື່ອຂ້າມໄປ')+'</span></div>')}
+ }
+ if(S.view==='listen'){var ta=app.querySelector('textarea');if(ta&&!ta.placeholder)ta.placeholder=O('Type what you hear…','ພິມສິ່ງທີ່ເຈົ້າໄດ້ຍິນ…');
+  var sn=app.querySelector('.zqdc .zqsn>span');if(sn&&!sn.querySelector('.sd-sub')){var ct=sn.querySelector('.zqct');sn.innerHTML='<span style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:8px;color:var(--ink)">'+O('Sentence','ປະໂຫຍກ')+' '+(ct?ct.outerHTML:'')+'</span><span class="sd-sub">'+O('Tap play, then type what you hear','ກົດຟັງ ແລ້ວພິມສິ່ງທີ່ໄດ້ຍິນ')+'</span></span>'}}
+}
+var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};
+new MutationObserver(function(){try{fix()}catch(e){}}).observe(document.getElementById('app')||document.body,{childList:true});
+})();
+</script>
