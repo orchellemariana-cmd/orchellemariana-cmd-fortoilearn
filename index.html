@@ -7403,3 +7403,59 @@ var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='game'&&
  a.innerHTML=(v==='syhome'?syHome():v==='syplay'?syPlay():v==='sydone'?syDone():v==='pkhome'?pkHome():v==='pkplay'?pkPlay():pkDone())+navH;document.body.dataset.pg='game/'+v}}catch(e){if(window.console)console.error(e)}};
 })();
 </script>
+
+<!-- ===== Profile v2 (designer pass) ===== -->
+<style id="pf2">
+body[data-pg="profile/hub"] #app{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;--shd:0 10px 24px -16px rgba(150,40,80,.45)}
+/* identity card */
+body[data-pg="profile/hub"] #app .g.hero{border:0!important;border-radius:28px!important;padding:20px!important;color:#FFF3F5!important;background:radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21)!important;box-shadow:0 18px 36px -18px rgba(90,20,48,.6)!important;gap:14px!important}
+body[data-pg="profile/hub"] #app .g.hero .sinh{display:none!important}
+body[data-pg="profile/hub"] #app .g.hero [data-a="pav"] img{border-color:var(--gd)!important;box-shadow:0 0 0 5px rgba(242,184,59,.18)!important}
+body[data-pg="profile/hub"] #app .g.hero [data-a="pav"]>span{background:var(--gd)!important;color:#3E0D21!important;border-color:#3E0D21!important}
+body[data-pg="profile/hub"] #app .g.hero .s{color:rgba(255,236,240,.7)!important}
+body[data-pg="profile/hub"] #app .g.hero input{background:transparent!important;border:0!important;border-bottom:1.5px dashed rgba(255,255,255,.28)!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;padding:4px 0!important;min-height:36px!important}
+body[data-pg="profile/hub"] #app .g.hero input#pn{font:700 22px/1.2 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important}
+body[data-pg="profile/hub"] #app .g.hero input#pbio{font-size:14px!important;color:rgba(255,236,240,.85)!important}
+body[data-pg="profile/hub"] #app .g.hero input::placeholder{color:rgba(255,236,240,.5)}
+body[data-pg="profile/hub"] #app .g.hero input:focus{outline:none;border-bottom-color:var(--gd)!important;border-bottom-style:solid!important}
+body[data-pg="profile/hub"] #app .g.hero .big{color:#fff!important;font-family:'Newsreader',Georgia,serif!important}
+body[data-pg="profile/hub"] #app .g.hero .big small{color:rgba(255,236,240,.65)!important}
+body[data-pg="profile/hub"] #app .g.hero .bar{background:rgba(255,255,255,.14)!important;height:8px!important;border-radius:8px!important}
+body[data-pg="profile/hub"] #app .g.hero .bar i{background:linear-gradient(90deg,#FF7A9E,var(--gd))!important;border-radius:8px}
+body[data-pg="profile/hub"] #app .g.hero .row[style*="gap:8px"]>div{background:rgba(255,255,255,.08)!important;border-radius:16px!important}
+body[data-pg="profile/hub"] #app .g.hero .row[style*="gap:8px"] .w{color:#fff!important;font-family:'Newsreader',Georgia,serif!important}
+/* section titles */
+body[data-pg="profile/hub"] #app .sec{text-transform:none!important;letter-spacing:0!important;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important;color:var(--ink)!important;margin:14px 2px 0!important}
+/* cards */
+body[data-pg="profile/hub"] #app .g:not(.hero):not(nav){border:0!important;border-radius:22px!important;background:var(--sf)!important;box-shadow:var(--shd)!important}
+/* background picker: shorter swatches */
+body[data-pg="profile/hub"] #app [data-a="pbg"]>span:first-child{aspect-ratio:4/3!important;border-radius:16px!important;border-width:2px!important;border-color:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mr) 12%,transparent)}
+body[data-pg="profile/hub"] #app [data-a="pbg"][aria-pressed="true"]>span:first-child{border:0!important;box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--mr)!important}
+body[data-pg="profile/hub"] #app [data-a="pbg"][aria-pressed="true"]>span.s{color:var(--mr)!important}
+/* selections in maroon */
+body[data-pg="profile/hub"] #app .chip{border:0!important;background:color-mix(in srgb,var(--mr) 6%,transparent)!important;color:var(--ink)!important;box-shadow:none!important;min-height:40px!important;padding:0 13px!important;font-weight:600}
+body[data-pg="profile/hub"] #app .chip.on{background:var(--mr)!important;color:#fff!important}
+body[data-pg="profile/hub"] #app [role="group"]{background:color-mix(in srgb,var(--mr) 6%,transparent)!important;border:0!important}
+body[data-pg="profile/hub"] #app [role="group"] button[style*="background:var(--ac)"]{background:var(--sf)!important;color:var(--ink)!important;box-shadow:0 2px 8px -3px rgba(150,40,80,.35)}
+body[data-pg="profile/hub"] #app [role="switch"][aria-checked="true"]{background:#1F9D61!important;border-color:#1F9D61!important}
+body[data-pg="profile/hub"] #app [data-a="rmopen"].chip{background:transparent!important;color:var(--mu)!important;padding:0 4px!important}
+/* backup: two calm buttons */
+body[data-pg="profile/hub"] #app [data-a="bkp"],body[data-pg="profile/hub"] #app label.btn{border:0!important;border-radius:16px!important;background:color-mix(in srgb,var(--mr) 6%,transparent)!important;color:var(--ink)!important;box-shadow:none!important;min-height:52px!important;font-weight:700;font-size:14px!important;line-height:1.3!important;padding:6px 10px!important}
+/* plan card */
+body[data-pg="profile/hub"] #app .g:has([data-a="upg"]){background:linear-gradient(160deg,#FFF6DC,#FFE7A6)!important;box-shadow:0 14px 28px -16px rgba(217,142,28,.8)!important}
+body[data-pg="profile/hub"] #app .g:has([data-a="upg"]) b:before{content:"👑 "}
+body[data-pg="profile/hub"] #app .g:has([data-a="upg"]) .s{color:#6B4A12!important}
+body[data-pg="profile/hub"] #app [data-a="upg"]{background:var(--mr)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 20px -10px rgba(91,21,48,.7)!important}
+/* footer */
+body[data-pg="profile/hub"] #app [data-a="pout"]{color:#B3123F!important;font-weight:700}
+body[data-pg="profile/hub"] #app [data-a="phelp"]{color:var(--mu)!important}
+</style>
+<script id="pf2js">
+(function(){var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function fix(){if(!window.S||S.tab!=='profile'||S.view!=='hub')return;var a=document.getElementById('app');if(!a||a.querySelector('.pf2-done'))return;
+ var h=a.querySelector('.g.hero');if(!h)return;h.classList.add('pf2-done');
+ /* show what each stat means clearly and make the name field feel like a title */
+ var lab=h.querySelector('.s');if(lab&&/ຊື່ຫຼິ້ນ|Nickname|Name/i.test(lab.textContent))lab.textContent=O('Tap to edit your name','ແຕະເພື່ອແກ້ຊື່');
+ var sub=a.querySelector('.gx-sub');if(sub&&sub.firstChild)sub.firstChild.textContent=O('Your profile, goals and settings','ໂປຣໄຟລ໌ · ເປົ້າໝາຍ · ການຕັ້ງຄ່າ')}
+var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};try{fix()}catch(_){}})();
+</script>
