@@ -2946,15 +2946,15 @@ GFT=[['☕','Coffee','ກາເຟ'],['🌹','Rose','ດອກກຸຫຼາບ
 FMENU=[['fphoto','Photo','ຮູບ','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5a1 1 0 100-.01'],['ffile','File','ໄຟລ໌','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],['fsticker','Sticker','ສະຕິກເກີ','M12 3a9 9 0 100 18 9 9 0 000-18zM8.5 10v1M15.5 10v1M8 14.5c1 1.6 2.4 2.3 4 2.3s3-.7 4-2.3'],['fgiftm','Gift','ຂອງຂວັນ','M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5-1s3 1 5 1zM12 7c1-3 5-3 5-1s-3 1-5 1z']],
 OKI=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/,OKD=/^data:[\w.+\/-]*;base64,[A-Za-z0-9+\/=]*$/,
 FSVG=function(p,z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'};
-function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|bee|beeres|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
-function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='bee'?'🐝 '+o('Spelling Bee challenge','ຄຳທ້າສະກົດຄຳ'):x.t==='beeres'?'🏁 '+o('Spelling Bee result','ຜົນການທ້າສະກົດຄຳ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
+function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|bee|beeres|rush|rushres|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
+function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='rush'?'⚡ '+o('Word Rush challenge','ຄຳທ້າແຂ່ງຄຳສັບ'):x.t==='rushres'?'🏁 '+o('Word Rush result','ຜົນແຂ່ງຄຳສັບ'):x.t==='bee'?'🐝 '+o('Spelling Bee challenge','ຄຳທ້າສະກົດຄຳ'):x.t==='beeres'?'🏁 '+o('Spelling Bee result','ຜົນການທ້າສະກົດຄຳ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
 function fxSize(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function fxStk(i){var k=STK[i];if(k[2])return '<span class="fx-s"><img class="fx-si" src="'+((window.GXS||{})[k[2]]||'')+'" alt=""><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>';return '<span class="fx-s"><span class="fx-se'+(k[4]?' sa-'+k[4]:'')+'">'+k[0]+'</span><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>'}
 function fxCls(m){var x=fxParse(m.body);return x?(x.t==='img'?' fxmed':x.t==='stk'?' stkm':''):''}
 function fxBody(m){var x=fxParse(m.body);if(!x)return null;
 if(x.t==='img')return OKI.test(x.v)?'<img class="fx-img" data-a="fimg" data-i="'+m.id+'" src="'+x.v+'" alt="'+o('Photo','ຮູບ')+'">':'📷';
 if(x.t==='file'){var p=x.v.split('|'),nm=p[0]||'file',sz=+p[1]||0,u=p.slice(2).join('|');return '<a class="fx-file"'+(OKD.test(u)?' href="'+u+'" download="'+esc(nm)+'"':'')+'><span class="fx-fi">'+FSVG(FMENU[1][3],24)+'</span><span class="fx-fn"><b>'+esc(nm)+'</b><i>'+fxSize(sz)+'</i></span></a>'}
-if(x.t==='bee'||x.t==='beeres'){var bzr=window.FXR&&window.FXR[x.t];try{return bzr?bzr(m,x.v,m.a===me(),peerNm()):'🐝'}catch(e){return '🐝'}}
+if(x.t==='bee'||x.t==='beeres'||x.t==='rush'||x.t==='rushres'){var bzr=window.FXR&&window.FXR[x.t];try{return bzr?bzr(m,x.v,m.a===me(),peerNm()):'🐝'}catch(e){return '🐝'}}
 if(x.t==='clip')return clipCard(m,x.v);
 if(x.t==='clipres')return resCard(m,x.v);
 if(x.t==='stk')return STK[+x.v]?fxStk(+x.v):'😊';
@@ -6879,5 +6879,171 @@ FXR.beeres=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '�
  if(!mine){/* I am the challenger: record and award once */var o=get('bzout',{}),ch2=0;for(var kk in o)if(o[kk].k===p.k&&o[kk].to===m.a){if(!o[kk].r){o[kk].r=them;ch2=1}if(cmp(ch,them)>0)award('win:'+kk,XP_WIN)}if(ch2)put('bzout',o)}
  var meS=mine?them:ch,opS=mine?ch:them,c=cmp(meS,opS);
  return '<div class="fx-clip bzc"><div class="fx-clh">🏁 '+O('Spelling Bee result','ຜົນການແຂ່ງສະກົດຄຳ')+'</div><div class="bzc-sc"><span class="'+(c>0?'win':'')+'">'+O('You','ເຈົ້າ')+'<b>'+meS.s+'/10</b>'+fmt(meS.t)+'</span><span class="'+(c<0?'win':'')+'">'+e2(peer)+'<b>'+opS.s+'/10</b>'+fmt(opS.t)+'</span></div><div class="bzc-st">'+(c>0?'🏆 '+O('You won! +20 XP','ເຈົ້າຊະນະ! +20 XP'):c<0?O(e2(peer)+' won · +10 XP for playing',e2(peer)+' ຊະນະ · +10 XP ສຳລັບການຫຼິ້ນ'):O('Draw · +10 XP each','ສະເໝີ · +10 XP ທັງສອງ'))+'</div><div class="fx-clb"><button class="fx-clgo" data-a="bzduel">⚔️ '+O('Rematch','ແຂ່ງອີກຮອບ')+'</button></div></div>'};
+})();
+</script>
+
+<!-- ===== Word Rush: 60s combo + challenge a friend ===== -->
+<style id="rz2">
+#app .bz .rz-ring{position:relative;width:132px;height:132px;flex:none}
+.rz-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rz-ring .bg{fill:none;stroke:color-mix(in srgb,var(--mr) 10%,transparent);stroke-width:10}
+.rz-ring .fg{fill:none;stroke:var(--rd);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.rz-ring.low .fg{stroke:#E0A800}
+.rz-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rz-ring .c b{font:700 40px/1 'Newsreader',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rz-ring .c span{font-size:11.5px;color:var(--mu)}
+.rz-hud{display:flex;align-items:center;gap:16px;background:var(--sf);border-radius:26px;box-shadow:var(--shd);padding:14px 18px}
+.rz-st{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.rz-sc small{display:block;font-size:12px;color:var(--mu)}
+.rz-sc b{font:700 34px/1 'Newsreader',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rz-combo{display:flex;align-items:center;gap:8px}
+.rz-combo i{font-style:normal;font-weight:800;font-size:15px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--mr) 8%,transparent);color:var(--mu)}
+.rz-combo i.x2{background:#FCE7B4;color:#7A4E00}.rz-combo i.x3{background:var(--rd);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--rd) 16%,transparent)}
+.rz-combo u{flex:1;height:6px;border-radius:6px;background:color-mix(in srgb,var(--mr) 8%,transparent);position:relative;overflow:hidden;text-decoration:none}
+.rz-combo u s{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#F2B83B,var(--rd));border-radius:6px;transition:width .2s}
+.rz-opp{font-size:12.5px;color:var(--mu)}.rz-opp b{color:var(--ink)}
+.rz-q{position:relative;background:var(--sf);border-radius:26px;box-shadow:var(--shd);padding:26px 18px;text-align:center}
+.rz-q small{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px}
+.rz-q b{font:600 30px/1.3 'Noto Serif Lao','Noto Sans Lao',serif;color:var(--ink)}
+.rz-pop{position:absolute;right:18px;top:12px;font:800 20px/1 'Atkinson Hyperlegible',sans-serif;color:#1F9D61;animation:rzpop .7s ease-out forwards;pointer-events:none}
+.rz-pop.no{color:#B3123F}
+@keyframes rzpop{from{opacity:1;transform:translateY(0) scale(1.2)}to{opacity:0;transform:translateY(-26px) scale(1)}}
+.rz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app .bz .rz-o{min-height:74px;border-radius:20px;background:var(--sf);box-shadow:0 4px 0 color-mix(in srgb,var(--mr) 14%,transparent),var(--shd);font:700 17px/1.25 'Atkinson Hyperlegible',sans-serif;color:var(--ink);padding:10px;transition:transform .06s}
+#app .bz .rz-o:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--mr) 14%,transparent)}
+#app .bz .rz-o.ok{background:#1F9D61;color:#fff;box-shadow:none}
+#app .bz .rz-o.no{background:#D9344F;color:#fff;box-shadow:none}
+.rz-ready{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 0}
+.rz-ready b{font:700 72px/1 'Newsreader',Georgia,serif;color:var(--rd)}
+.rz-ready span{font-size:14px;color:var(--mu)}
+.rz-wk{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:4px 0;overflow:hidden}
+.rz-wk .bz-row .rk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--mr) 8%,transparent);color:var(--mr)}
+.rz-wk .bz-row:first-child .rk{background:#F2B83B;color:#3E0D21}
+.rz-wk .bz-row.me{background:color-mix(in srgb,var(--rd) 6%,transparent)}
+.rz-wk .bz-row strong{font:700 18px/1 'Newsreader',Georgia,serif;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.rz-pop{animation:none;display:none}}
+</style>
+<script id="rz2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+var DUR=60000,CIRC=2*Math.PI*56;
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function put(k,v){try{sv(k,v)}catch(e){}}
+function me(){try{return window.FXS&&FXS.me()}catch(e){return ''}}
+function canFr(){try{return !!(window.FXS&&FXS.ok())}catch(e){return false}}
+function award(key,n){var g=get('bzxp',{});if(g[key])return 0;g[key]=n;put('bzxp',g);for(var i=0;i<n;i++){try{bump('rush')}catch(e){}}return n*10}
+function newId(){return 'rz'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function week(d){d=d||new Date();var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-'+Math.ceil(((t-y)/864e5+1)/7)}
+function pool(){var a=(window.W||[]).filter(function(x){return x&&x.w&&x.lo});return a}
+function rnd(n){return Math.floor(Math.random()*n)}
+function seq(){var a=pool(),ids=[];for(var i=0;i<a.length;i++)ids.push(i);for(i=ids.length-1;i>0;i--){var j=rnd(i+1),t=ids[i];ids[i]=ids[j];ids[j]=t}return ids.slice(0,60)}
+function optsFor(qi){var a=pool(),c=a[qi],o=[qi],guard=0;while(o.length<4&&guard++<200){var k=rnd(a.length);if(o.indexOf(k)<0&&a[k].w!==c.w)o.push(k)}for(var i=o.length-1;i>0;i--){var j=rnd(i+1),t=o[i];o[i]=o[j];o[j]=t}return o}
+function mult(c){return c>=6?3:c>=3?2:1}
+function cmp(a,b){return (a.s||0)-(b.s||0)}
+var R=window.RZ={mode:'',q:[],i:0,o:[],sc:0,ok:0,bad:0,cb:0,best:0,t0:0,iv:0,pk:-1,k:'',opp:null,sent:{},busy:'',err:'',xp:0,res:null,cd:0,pop:'',lock:0};
+window.RZC=window.RZC||{};
+
+function lane(){return ''}
+function vHome(){var inb=get('rzin',{}),done=get('rzdone',{}),outs=get('rzout',{}),wk=week(),wb=get('rzwk',{});var myBest=wb.w===wk?wb.s:0;
+ var pend=Object.keys(inb).filter(function(k){return !done[k]}).map(function(k){return inb[k]}).sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,5);
+ /* this week's board: me + friends whose scores I've seen this week */
+ var bd={};bd.__me={n:O('You','ເຈົ້າ'),s:myBest,me:1};
+ Object.keys(inb).forEach(function(k){var c=inb[k];if(week(new Date(c.at||0))===wk){var id=c.from||c.name;if(!bd[id]||bd[id].s<c.s)bd[id]={n:c.name,s:c.s}}});
+ Object.keys(outs).forEach(function(k){var o=outs[k];if(o.r&&week(new Date(o.at||0))===wk){var id=o.to;if(!bd[id]||bd[id].s<o.r.s)bd[id]={n:o.name,s:o.r.s}}});
+ var board=Object.keys(bd).map(function(k){return bd[k]}).filter(function(x){return x.me||x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,8);
+ var hist=[];Object.keys(done).forEach(function(k){var d=done[k],c=inb[k];if(c)hist.push({at:d.at||0,n:c.name,me:d,op:{s:c.s}})});
+ Object.keys(outs).forEach(function(k){var o=outs[k];hist.push({at:o.at||0,n:o.name||O('Friend','ໝູ່'),me:{s:o.s},op:o.r?{s:o.r.s}:null})});
+ hist.sort(function(a,b){return b.at-a.at});hist=hist.slice(0,6);
+ return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="rzback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Word Rush','ແຂ່ງຄຳສັບ')+'</b><small>Word Rush</small></span></div>'
+ +'<div class="bz-hero"><span class="k">⚡ '+O('60 seconds · answer fast · build combos','60 ວິນາທີ · ຕອບໃຫ້ໄວ · ສະສົມຄອມໂບ')+'</span><h2>'+O('How many can you get?','ເຈົ້າຈະໄດ້ຈັກຄະແນນ?')+'</h2><p>'+O('Each right answer scores 10. Get 3 in a row for ×2, 6 in a row for ×3. One mistake resets your combo.','ຕອບຖືກ = 10 ຄະແນນ. ຖືກຕິດກັນ 3 ຂໍ້ ×2, 6 ຂໍ້ ×3. ຜິດຄັ້ງດຽວ ຄອມໂບຫາຍ.')+'</p></div>'
+ +'<div class="bz-modes">'
+ +'<button class="bz-m duel" data-a="rzduel"><span class="ic">⚔️</span><span class="bzt"><b>'+O('Beat my score','ທ້າໝູ່ເອົາຊະນະຄະແນນ')+'</b><small>'+O('Play, then send your score. Your friend gets the same questions.','ຫຼິ້ນ ແລ້ວສົ່ງຄະແນນໃຫ້ໝູ່. ໝູ່ຈະໄດ້ຄຳຖາມຊຸດດຽວກັນ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="rzsolo"><span class="ic">⚡</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('This week’s best','ດີສຸດອາທິດນີ້')+': '+myBest+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="rzlevels"><span class="ic">🗺️</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້')+'</small></span><span class="go">›</span></button>'
+ +'</div>'
+ +'<div class="bz-sec"><b>'+O('This week','ອາທິດນີ້')+'</b><span>'+O('You and friends','ເຈົ້າ ແລະ ໝູ່')+'</span></div><div class="rz-wk">'+board.map(function(x,i){return '<div class="bz-row'+(x.me?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="bzt"><b>'+e2(x.n)+'</b></span><strong>'+x.s+'</strong></div>'}).join('')+(board.length<2?'<div class="bz-empty">'+O('Challenge friends to see their scores here.','ທ້າໝູ່ ເພື່ອເຫັນຄະແນນຂອງເຂົາຢູ່ນີ້.')+'</div>':'')+'</div>'
+ +'<div class="bz-sec"><b>'+O('Waiting for you','ຄຳທ້າທີ່ລໍຖ້າເຈົ້າ')+'</b><span>'+pend.length+'</span></div><div class="bz-list">'
+ +(pend.length?pend.map(function(c){return '<div class="bz-row"><span class="bzt"><b>'+e2(c.name||O('Friend','ໝູ່'))+'</b><small>'+O('Score to beat','ຄະແນນທີ່ຕ້ອງເອົາຊະນະ')+': '+c.s+'</small></span><button data-a="rzgo" data-k="'+e2(c.k)+'">'+O('Accept','ຮັບຄຳທ້າ')+'</button></div>'}).join(''):'<div class="bz-empty">'+O('No challenges yet. Challenges from friends appear here and in your chat.','ຍັງບໍ່ມີຄຳທ້າ. ຄຳທ້າຈາກໝູ່ຈະສະແດງຢູ່ນີ້ ແລະ ໃນແຊັດ.')+'</div>')+'</div>'
+ +(hist.length?'<div class="bz-sec"><b>'+O('Recent challenges','ການທ້າຫຼ້າສຸດ')+'</b></div><div class="bz-list">'+hist.map(function(h){var r=h.op?cmp(h.me,h.op):null,tag=r==null?'<em class="p">'+O('Waiting','ລໍຖ້າ')+'</em>':r>0?'<em class="w">'+O('Won','ຊະນະ')+'</em>':r<0?'<em class="l">'+O('Lost','ແພ້')+'</em>':'<em class="d">'+O('Draw','ສະເໝີ')+'</em>';return '<div class="bz-row"><span class="bzt"><b>'+e2(h.n)+'</b><small>'+O('You','ເຈົ້າ')+' '+h.me.s+(h.op?'  ·  '+e2(h.n)+' '+h.op.s:'')+'</small></span>'+tag+'</div>'}).join('')+'</div>':'')
+ +'</div>'}
+function left(){return Math.max(0,DUR-(Date.now()-R.t0))}
+function vPlay(){var top='<div class="bz-top"><button class="bz-back" data-a="rzquit" aria-label="'+O('Quit','ອອກ')+'">'+BACK+'</button><span class="bzt"><b>'+(R.mode==='solo'?O('Play alone','ຫຼິ້ນຄົນດຽວ'):O('Beat the score','ເອົາຊະນະຄະແນນ'))+'</b><small>Word Rush</small></span></div>';
+ if(R.cd>0)return '<div class="bz">'+top+'<div class="rz-q rz-ready"><b>'+R.cd+'</b><span>'+O('Get ready…','ກຽມຕົວ…')+'</span></div></div>';
+ var a=pool(),c=a[R.q[R.i]]||{},ms=left(),m=mult(R.cb),pc=R.cb>=6?100:R.cb>=3?(R.cb-3)/3*100:R.cb/3*100;
+ return '<div class="bz">'+top
+ +'<div class="rz-hud"><div class="rz-ring'+(ms<10000?' low':'')+'"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="bg" cx="66" cy="66" r="56"/><circle class="fg" id="rzfg" cx="66" cy="66" r="56" stroke-dasharray="'+CIRC.toFixed(1)+'" stroke-dashoffset="'+(CIRC*(1-ms/DUR)).toFixed(1)+'"/></svg><div class="c"><b id="rzclk">'+Math.ceil(ms/1000)+'</b><span>'+O('seconds','ວິນາທີ')+'</span></div></div>'
+ +'<div class="rz-st"><div class="rz-sc"><small>'+O('Score','ຄະແນນ')+'</small><b>'+R.sc+'</b></div><div class="rz-combo"><i class="x'+m+'">×'+m+'</i><u><s style="width:'+pc+'%"></s></u></div>'
+ +(R.opp?'<div class="rz-opp">'+O('To beat','ຕ້ອງເອົາຊະນະ')+': <b>'+e2(R.opp.name)+' '+R.opp.s+'</b></div>':'')+'</div></div>'
+ +'<div class="rz-q"><small>'+O('Which English word means','ຄຳອັງກິດໃດແປວ່າ')+'</small><b>'+e2(c.lo||'')+'</b>'+(R.pop?'<span class="rz-pop'+(R.pop[0]==='-'?' no':'')+'">'+e2(R.pop)+'</span>':'')+'</div>'
+ +'<div class="rz-opts">'+R.o.map(function(k,j){var cls=R.pk<0?'':k===R.q[R.i]?' ok':j===R.pk?' no':'';return '<button class="rz-o'+cls+'" data-a="rzpick" data-j="'+j+'">'+e2(a[k].w)+'</button>'}).join('')+'</div></div>'}
+function vDone(){var r=R.res,h='';
+ if(R.mode==='accept'){var c=cmp(r,R.opp),ti=c>0?O('You win!','ເຈົ້າຊະນະ!'):c<0?O(R.opp.name+' wins',R.opp.name+' ຊະນະ'):O('It’s a draw','ສະເໝີກັນ');
+  h='<div class="bz-res"><div class="big">'+(c>0?'🏆':c<0?'💪':'🤝')+'</div><h2>'+e2(ti)+'</h2><p>'+O('Result sent to','ສົ່ງຜົນໃຫ້')+' '+e2(R.opp.name)+'</p><div class="bz-vs"><div class="'+(c>0?'win':'')+'"><small>'+O('You','ເຈົ້າ')+'</small><b>'+r.s+'</b><small>'+r.ok+' '+O('correct','ຖືກ')+'</small></div><em>VS</em><div class="'+(c<0?'win':'')+'"><small>'+e2(R.opp.name)+'</small><b>'+R.opp.s+'</b><small>'+(R.opp.ok!=null?R.opp.ok+' '+O('correct','ຖືກ'):'')+'</small></div></div>'+(R.xp?'<span class="bz-xp">+'+R.xp+' XP</span>':'')+'</div>'
+  +'<button class="bz-go gold" data-a="rzduel">⚔️ '+O('Challenge '+R.opp.name+' back','ທ້າ '+R.opp.name+' ຄືນ')+'</button>';
+ }else{h='<div class="bz-res"><div class="big">'+(R.newBest?'🏆':'⚡')+'</div><h2>'+r.s+' '+O('points','ຄະແນນ')+'</h2><p>'+r.ok+' '+O('correct','ຖືກ')+' · '+O('best combo','ຄອມໂບສູງສຸດ')+' '+r.bc+(R.newBest?' · '+O('New best this week!','ສະຖິຕິໃໝ່ຂອງອາທິດ!'):'')+'</p>'+(R.xp?'<span class="bz-xp">+'+R.xp+' XP</span>':'')+'</div>';
+  if(R.mode==='send'){h+='<div class="bz-sec"><b>'+O('Send “beat my score” to','ສົ່ງຄຳທ້າໃຫ້')+'</b><span>'+O('Same questions','ຄຳຖາມຊຸດດຽວກັນ')+'</span></div>';
+   if(!canFr())h+='<div class="bz-list"><div class="bz-empty">'+O('Sign in to challenge friends. Your score is saved.','ເຂົ້າສູ່ລະບົບເພື່ອທ້າທາຍໝູ່. ຄະແນນຂອງເຈົ້າຖືກບັນທຶກແລ້ວ.')+'</div></div>';
+   else{var fr=[];try{fr=FXS.friends()}catch(e){}
+    h+=(R.err?'<div class="bz-fb no" role="alert">'+e2(R.err)+'</div>':'')+'<div class="bz-friends">'+(fr.length?fr.map(function(u){var s=R.sent[u.id],b=R.busy===u.id;return '<div class="bz-fr"><span class="av">'+(function(){try{return FXS.av(u.id,40)}catch(e){return '⚡'}})()+'</span><b>'+e2(u.name)+'</b><button class="'+(s?'sent':'')+'" data-a="rzsend" data-id="'+e2(u.id)+'" data-n="'+e2(u.name)+'"'+(b||s?' disabled':'')+'>'+(b?'…':s?'✓ '+O('Sent','ສົ່ງແລ້ວ'):O('Challenge','ທ້າ'))+'</button></div>'}).join(''):'<div class="bz-empty">'+O('No friends yet. Learners on the leaderboard appear here.','ຍັງບໍ່ມີໝູ່. ຜູ້ຮຽນໃນອັນດັບຈະສະແດງຢູ່ນີ້.')+'</div>')+'</div>'}
+  }else h+='<button class="bz-go gold" data-a="rzduel">⚔️ '+O('Challenge a friend','ທ້າທາຍໝູ່')+'</button>';
+  h+='<button class="bz-go ghost" data-a="rzsolo">'+O('Play again','ຫຼິ້ນອີກ')+'</button>'}
+ var a=pool(),miss=R.miss||[];
+ if(miss.length)h+='<div class="bz-sec"><b>'+O('Words to review','ຄຳທີ່ຄວນທົບທວນ')+'</b><span>'+miss.length+'</span></div><div class="bz-review">'+miss.slice(0,12).map(function(k){var x=a[k]||{};return '<div><u>'+e2(x.w)+'</u><span>'+e2(x.lo)+'</span></div>'}).join('')+'</div>';
+ return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="rzhome" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Word Rush','ແຂ່ງຄຳສັບ')+'</b><small>'+(R.mode==='accept'?O('Challenge result','ຜົນການທ້າ'):O('Time’s up','ໝົດເວລາ'))+'</small></span></div>'+h+'</div>'}
+
+function start(mode,q,opp,k){clearInterval(R.iv);R.mode=mode;R.q=q;R.i=0;R.sc=0;R.ok=0;R.bad=0;R.cb=0;R.bc=0;R.pk=-1;R.opp=opp||null;R.k=k||newId();R.sent={};R.busy='';R.err='';R.xp=0;R.res=null;R.miss=[];R.pop='';R.lock=0;R.newBest=0;
+ R.o=optsFor(R.q[0]);S.tab='game';S.gm='rush';S.view='rzplay';R.cd=3;
+ R.iv=setInterval(function(){if(S.view!=='rzplay'){clearInterval(R.iv);return}
+  if(R.cd>0){R.cd--;if(R.cd===0){R.t0=Date.now()}render();return}
+  var ms=left(),c=document.getElementById('rzclk'),fg=document.getElementById('rzfg');if(c)c.textContent=Math.ceil(ms/1000);if(fg){fg.setAttribute('stroke-dashoffset',(CIRC*(1-ms/DUR)).toFixed(1));if(ms<10000)fg.parentNode.parentNode.classList.add('low')}
+  if(ms<=0)finish()},250)}
+function next(){R.i++;if(R.i>=R.q.length){R.q=R.q.concat(seq());}R.o=optsFor(R.q[R.i]);R.pk=-1;R.lock=0;R.pop='';render()}
+function pick(j){if(R.lock||R.cd>0||left()<=0)return;R.lock=1;R.pk=j;var ok=R.o[j]===R.q[R.i];
+ if(ok){R.cb++;R.bc=Math.max(R.bc,R.cb);var g=10*mult(R.cb);R.sc+=g;R.ok++;R.pop='+'+g}else{R.cb=0;R.bad++;R.miss.push(R.q[R.i]);R.pop='×'}
+ render();setTimeout(next,ok?260:650)}
+function finish(){clearInterval(R.iv);var res={s:R.sc,ok:R.ok,bc:R.bc};R.res=res;var wk=week(),wb=get('rzwk',{});if(wb.w!==wk||res.s>wb.s){R.newBest=wb.w===wk||res.s>0;put('rzwk',{w:wk,s:res.s})}
+ if(R.mode==='accept'){var c=cmp(res,R.opp);R.xp=award('rin:'+R.k,1+(c>0?1:0));var d=get('rzdone',{});d[R.k]={s:res.s,ok:res.ok,at:Date.now()};put('rzdone',d);
+  try{if(canFr()&&R.opp.from)FXS.send(R.opp.from,'[[rushres]]'+JSON.stringify({k:R.k,s:res.s,ok:res.ok,cs:R.opp.s}),function(){})}catch(e){}}
+ else R.xp=R.mode==='solo'?award('rsolo:'+R.k,1):0;
+ S.view='rzdone';render();try{if(R.newBest&&typeof confetti==='function')confetti()}catch(e){}}
+
+var go0=A.gopen;A.gopen=function(d){if(d&&d.m==='rush'){S.gm='rush';S.gl=null;S.gt=null;S.view='rzhome';return}return go0.apply(this,arguments)};
+A.rzback=function(){A.back()};
+A.rzhome=function(){clearInterval(R.iv);S.tab='game';S.gm='rush';S.view='rzhome'};
+A.rzlevels=function(){S.gm='rush';S.gl=null;S.gt=null;S.view='map'};
+A.rzsolo=function(){start('solo',seq())};
+A.rzduel=function(){start('send',seq())};
+A.rzquit=function(){clearInterval(R.iv);S.view='rzhome'};
+A.rzpick=function(d){pick(+d.j)};
+A.rzgo=function(d){var c=(window.RZC||{})[d.k]||get('rzin',{})[d.k];if(!c){try{FXS.toast(O('Challenge not found','ບໍ່ພົບຄຳທ້າ'))}catch(e){}return}
+ if(get('rzdone',{})[c.k]){S.tab='game';S.gm='rush';S.view='rzhome';return}
+ var n=pool().length,q=(c.q||[]).filter(function(x){return x>=0&&x<n});if(q.length<10)q=q.concat(seq());
+ start('accept',q,{s:c.s,ok:c.ok,name:c.name||O('Friend','ໝູ່'),from:c.from},c.k)};
+A.rzsend=function(d){var id=d.id;if(!canFr()||R.busy||R.sent[id])return;R.busy=id;R.err='';
+ var pl={k:R.k,q:R.q.slice(0,Math.max(R.i+10,40)),s:R.res.s,ok:R.res.ok,by:me()};
+ FXS.send(id,'[[rush]]'+JSON.stringify(pl),function(ok){R.busy='';if(ok){R.sent[id]=1;var o=get('rzout',{}),kk=R.k+':'+id;if(!o[kk]){o[kk]={k:R.k,to:id,name:d.n,s:R.res.s,at:Date.now()};put('rzout',o);var nx=award('rout:'+R.k,1);if(nx)R.xp+=nx}}else R.err=O('Could not send. Try again.','ສົ່ງບໍ່ໄດ້. ລອງໃໝ່.');render()})};
+var bk=A.back;A.back=function(){if(S.tab==='game'&&/^rz/.test(S.view||'')){clearInterval(R.iv);S.view=S.view==='rzhome'?'hub':'rzhome';return}return bk.apply(this,arguments)};
+
+var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='game'&&/^rz/.test(S.view||'')){var a=document.getElementById('app'),nv=a.querySelector('nav'),navH=nv?nv.outerHTML:'';
+ a.innerHTML=(S.view==='rzhome'?vHome():S.view==='rzplay'?vPlay():vDone())+navH;document.body.dataset.pg='game/'+S.view}}catch(e){if(window.console)console.error(e)}};
+
+window.FXR=window.FXR||{};
+FXR.rush=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '⚡'}if(!p)return '⚡';
+ var c={k:String(p.k||''),q:(Array.isArray(p.q)?p.q:[]).map(function(x){return +x}).filter(function(x){return x>=0}).slice(0,120),s:+p.s||0,ok:+p.ok||0,from:m.a,name:mine?'':peer,at:Date.parse(m.created_at)||Date.now()};
+ window.RZC[c.k]=c;if(!mine){var inb=get('rzin',{});if(!inb[c.k]){inb[c.k]=c;put('rzin',inb)}}
+ var d=get('rzdone',{})[c.k],res=null;if(mine){var o=get('rzout',{});for(var kk in o)if(o[kk].k===c.k&&o[kk].r)res=o[kk].r}
+ var head=mine?O('You challenged '+e2(peer)+' to Word Rush','ເຈົ້າທ້າ '+e2(peer)+' ແຂ່ງຄຳສັບ'):O(e2(peer)+' says: beat my Word Rush score!',e2(peer)+' ທ້າເຈົ້າ: ເອົາຊະນະຄະແນນຂ້ອຍໃຫ້ໄດ້!');
+ var body='<div class="fx-clq">⚡ '+(mine?O('Your score','ຄະແນນຂອງເຈົ້າ'):O('Score to beat','ຄະແນນທີ່ຕ້ອງເອົາຊະນະ'))+': '+c.s+'</div><div class="fx-cls">'+O('60 seconds · same questions · combos ×2 ×3','60 ວິນາທີ · ຄຳຖາມດຽວກັນ · ຄອມໂບ ×2 ×3')+' · +10 / +20 XP</div>',foot;
+ if(mine)foot='<div class="bzc-st">'+(res?(c.s>res.s?'🏆 '+O('You won','ເຈົ້າຊະນະ'):c.s<res.s?O(e2(peer)+' won',e2(peer)+' ຊະນະ'):O('Draw','ສະເໝີ'))+' · '+e2(peer)+' '+res.s:'⏳ '+O('Waiting for '+e2(peer),'ລໍຖ້າ '+e2(peer)))+'</div>';
+ else if(d)foot='<div class="bzc-st">'+O('You scored','ເຈົ້າໄດ້')+' '+d.s+' — '+(d.s>c.s?'🏆 '+O('You won','ເຈົ້າຊະນະ'):d.s<c.s?O('You lost','ເຈົ້າແພ້'):O('Draw','ສະເໝີ'))+'</div>';
+ else foot='<div class="fx-clb"><button class="fx-clgo" data-a="rzgo" data-k="'+e2(c.k)+'">⚡ '+O('Accept challenge','ຮັບຄຳທ້າ')+'</button></div>';
+ return '<div class="fx-clip bzc"><div class="fx-clh">'+head+'</div>'+body+foot+'</div>'};
+FXR.rushres=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '🏁'}if(!p)return '🏁';
+ var them={s:+p.s||0},ch={s:+p.cs||0};
+ if(!mine){var o=get('rzout',{}),ch2=0;for(var kk in o)if(o[kk].k===p.k&&o[kk].to===m.a){if(!o[kk].r){o[kk].r=them;ch2=1}if(ch.s>them.s)award('rwin:'+kk,1)}if(ch2)put('rzout',o)}
+ var meS=mine?them:ch,opS=mine?ch:them,c=meS.s-opS.s;
+ return '<div class="fx-clip bzc"><div class="fx-clh">🏁 '+O('Word Rush result','ຜົນແຂ່ງຄຳສັບ')+'</div><div class="bzc-sc"><span class="'+(c>0?'win':'')+'">'+O('You','ເຈົ້າ')+'<b>'+meS.s+'</b></span><span class="'+(c<0?'win':'')+'">'+e2(peer)+'<b>'+opS.s+'</b></span></div><div class="bzc-st">'+(c>0?'🏆 '+O('You won! +20 XP','ເຈົ້າຊະນະ! +20 XP'):c<0?O(e2(peer)+' won · +10 XP for playing',e2(peer)+' ຊະນະ · +10 XP ສຳລັບການຫຼິ້ນ'):O('Draw · +10 XP each','ສະເໝີ · +10 XP ທັງສອງ'))+'</div><div class="fx-clb"><button class="fx-clgo" data-a="rzduel">⚡ '+O('Rematch','ແຂ່ງອີກຮອບ')+'</button></div></div>'};
 })();
 </script>
