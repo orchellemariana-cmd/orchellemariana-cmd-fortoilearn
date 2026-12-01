@@ -2946,15 +2946,15 @@ GFT=[['☕','Coffee','ກາເຟ'],['🌹','Rose','ດອກກຸຫຼາບ
 FMENU=[['fphoto','Photo','ຮູບ','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5a1 1 0 100-.01'],['ffile','File','ໄຟລ໌','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],['fsticker','Sticker','ສະຕິກເກີ','M12 3a9 9 0 100 18 9 9 0 000-18zM8.5 10v1M15.5 10v1M8 14.5c1 1.6 2.4 2.3 4 2.3s3-.7 4-2.3'],['fgiftm','Gift','ຂອງຂວັນ','M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5-1s3 1 5 1zM12 7c1-3 5-3 5-1s-3 1-5 1z']],
 OKI=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/,OKD=/^data:[\w.+\/-]*;base64,[A-Za-z0-9+\/=]*$/,
 FSVG=function(p,z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'};
-function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|bee|beeres|rush|rushres|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
-function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='rush'?'⚡ '+o('Word Rush challenge','ຄຳທ້າແຂ່ງຄຳສັບ'):x.t==='rushres'?'🏁 '+o('Word Rush result','ຜົນແຂ່ງຄຳສັບ'):x.t==='bee'?'🐝 '+o('Spelling Bee challenge','ຄຳທ້າສະກົດຄຳ'):x.t==='beeres'?'🏁 '+o('Spelling Bee result','ຜົນການທ້າສະກົດຄຳ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
+function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|bee|beeres|rush|rushres|note|npage|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
+function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='note'?'📝 '+o('Shared a note','ແບ່ງປັນບັນທຶກ'):x.t==='npage'?'📒 '+o('Shared a notebook page','ແບ່ງປັນໜ້າບັນທຶກ'):x.t==='rush'?'⚡ '+o('Word Rush challenge','ຄຳທ້າແຂ່ງຄຳສັບ'):x.t==='rushres'?'🏁 '+o('Word Rush result','ຜົນແຂ່ງຄຳສັບ'):x.t==='bee'?'🐝 '+o('Spelling Bee challenge','ຄຳທ້າສະກົດຄຳ'):x.t==='beeres'?'🏁 '+o('Spelling Bee result','ຜົນການທ້າສະກົດຄຳ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
 function fxSize(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function fxStk(i){var k=STK[i];if(k[2])return '<span class="fx-s"><img class="fx-si" src="'+((window.GXS||{})[k[2]]||'')+'" alt=""><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>';return '<span class="fx-s"><span class="fx-se'+(k[4]?' sa-'+k[4]:'')+'">'+k[0]+'</span><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>'}
 function fxCls(m){var x=fxParse(m.body);return x?(x.t==='img'?' fxmed':x.t==='stk'?' stkm':''):''}
 function fxBody(m){var x=fxParse(m.body);if(!x)return null;
 if(x.t==='img')return OKI.test(x.v)?'<img class="fx-img" data-a="fimg" data-i="'+m.id+'" src="'+x.v+'" alt="'+o('Photo','ຮູບ')+'">':'📷';
 if(x.t==='file'){var p=x.v.split('|'),nm=p[0]||'file',sz=+p[1]||0,u=p.slice(2).join('|');return '<a class="fx-file"'+(OKD.test(u)?' href="'+u+'" download="'+esc(nm)+'"':'')+'><span class="fx-fi">'+FSVG(FMENU[1][3],24)+'</span><span class="fx-fn"><b>'+esc(nm)+'</b><i>'+fxSize(sz)+'</i></span></a>'}
-if(x.t==='bee'||x.t==='beeres'||x.t==='rush'||x.t==='rushres'){var bzr=window.FXR&&window.FXR[x.t];try{return bzr?bzr(m,x.v,m.a===me(),peerNm()):'🐝'}catch(e){return '🐝'}}
+if(x.t==='bee'||x.t==='beeres'||x.t==='rush'||x.t==='rushres'||x.t==='note'||x.t==='npage'){var bzr=window.FXR&&window.FXR[x.t];try{return bzr?bzr(m,x.v,m.a===me(),peerNm()):'🐝'}catch(e){return '🐝'}}
 if(x.t==='clip')return clipCard(m,x.v);
 if(x.t==='clipres')return resCard(m,x.v);
 if(x.t==='stk')return STK[+x.v]?fxStk(+x.v):'😊';
@@ -7819,5 +7819,120 @@ document.addEventListener('input',function(e){var el=e.target;if(!el||!el.getAtt
 var bk=A.back;A.back=function(){if(window.S&&S.tab==='study'&&(S.view==='tpick'||S.view==='tpage')){S.view='list';return}return bk.apply(this,arguments)};
 var r0=render;render=function(){var y=window.scrollY;r0.apply(this,arguments);try{if(S.tab==='study'&&(S.view==='tpick'||S.view==='tpage')){var a=document.getElementById('app'),nv=a.querySelector('nav'),navH=nv?nv.outerHTML:'';
  var same=S.view==='tpage'&&window.__tpLast===S.tp;a.innerHTML=(S.view==='tpick'?vPick():vPage(S.tp))+navH;document.body.dataset.pg='study/'+S.view;window.__tpLast=S.view==='tpage'?S.tp:null;if(same)window.scrollTo(0,y)}else window.__tpLast=null}catch(e){if(window.console)console.error(e)}};
+})();
+</script>
+
+<!-- ===== Share notes & pages with friends ===== -->
+<style id="shr2">
+#nshr{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center}
+#nshr .ov{position:absolute;inset:0;background:rgba(40,10,25,.45);animation:nsf .2s both}
+#nshr .sh{position:relative;width:100%;max-width:480px;max-height:82vh;overflow:auto;border-radius:28px 28px 0 0;background:#FFF8FA;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(60,10,30,.25);animation:nsu .28s cubic-bezier(.2,.9,.3,1.1) both;color:#3E1F2B}
+@keyframes nsf{from{opacity:0}}@keyframes nsu{from{transform:translateY(40px);opacity:0}}
+#nshr .gr{width:44px;height:5px;border-radius:5px;background:#E8CDD7;margin:0 auto 12px}
+#nshr .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#nshr .hd b{flex:1;font:700 20px/1.2 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif}
+#nshr .x{width:36px;height:36px;border-radius:50%;border:0;background:rgba(91,21,48,.07);font-size:16px;color:#5B1530}
+#nshr .pv{position:relative;border-radius:18px;padding:14px 16px;background:#FFFDF7;box-shadow:0 8px 18px -12px rgba(120,40,70,.5),inset 0 0 0 1.5px #F3D9E1;margin-bottom:12px;transform:rotate(-.8deg)}
+#nshr .pv:before{content:"";position:absolute;left:50%;top:-7px;width:54px;height:14px;margin-left:-27px;background:rgba(255,214,226,.85);transform:rotate(-3deg)}
+#nshr .pv .tg{display:inline-block;font:600 11.5px/1 'Noto Sans Lao',sans-serif;padding:4px 8px 5px;border-radius:3px;background:#FFE68A;margin-bottom:4px}
+#nshr .pv .tx{font:600 19px/1.35 'Newsreader',Georgia,serif}
+#nshr .pv .lo{font:600 14.5px/1.5 'Noto Sans Lao',sans-serif;color:#C2185B}
+#nshr .pv small{display:block;font-size:12.5px;color:#8A6873;margin-top:2px}
+#nshr input.msg{width:100%;box-sizing:border-box;min-height:46px;border-radius:16px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #F0D3DD;padding:0 14px;font:500 15px 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:#3E1F2B;margin-bottom:12px}
+#nshr input.msg:focus{outline:none;box-shadow:inset 0 0 0 2px #5B1530}
+#nshr .sec{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px;font:700 16px/1.3 'Noto Sans Lao',sans-serif}
+#nshr .sec span{font-size:12.5px;font-weight:400;color:#8A6873}
+#nshr .lst{background:#fff;border-radius:20px;box-shadow:0 10px 24px -18px rgba(150,40,80,.5);overflow:hidden;margin-bottom:12px}
+#nshr .nsf{display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative}
+#nshr .nsf+.fr:before{content:"";position:absolute;left:66px;right:14px;top:0;border-top:1px solid #F3E3E9}
+#nshr .nsf .av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#FFE0EA}
+#nshr .nsf .av img{width:100%;height:100%;object-fit:cover}
+#nshr .nsf b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nshr .nsf button{flex:none;height:38px;padding:0 16px;border-radius:999px;border:0;background:#5B1530;color:#fff;font:700 13.5px 'Noto Sans Lao',sans-serif}
+#nshr .nsf button.ok{background:#DDF3E6;color:#1F7A4D}
+#nshr .em{padding:18px 16px;text-align:center;font-size:13.5px;color:#8A6873;line-height:1.5}
+#nshr .err{color:#B3123F;font-weight:700;font-size:13.5px;margin:0 2px 10px}
+#nshr .oth{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:999px;border:0;background:rgba(91,21,48,.07);color:#3E1F2B;font:700 15px 'Noto Sans Lao',sans-serif}
+/* share buttons on notes and pages */
+#app .nb .nb-act .shr{background:#FFF1C9;color:#7A4E00}
+#app .nb .nb-top .tp-shr{flex:none;width:42px;height:42px;padding:0;justify-content:center;font-size:18px!important;border-radius:50%;background:#5B1530;color:#fff;font:700 14px 'Noto Sans Lao',sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 10px 20px -12px rgba(91,21,48,.8)}
+/* chat cards */
+.fx-clip.ncd{background:#FFFDF7!important;border-color:#F3D9E1!important;background-image:repeating-linear-gradient(180deg,transparent 0 27px,#F7E3EA 27px 28px)!important;background-position:0 52px!important}
+.ncd .ntg{display:inline-block;font:600 11.5px/1 'Noto Sans Lao',sans-serif;padding:4px 8px 5px;border-radius:3px;background:#FFE68A;color:#3E1F2B}
+.ncd .ntg.phrase{background:#FFC2D4}.ncd .ntg.sentence{background:#C9E9C4}
+.ncd .ntx{font:600 20px/28px 'Newsreader',Georgia,serif;color:#3E1F2B}
+.ncd .nlo{font:600 15px/28px 'Noto Sans Lao',sans-serif;color:#C2185B}
+.ncd .nmsg{font-size:13.5px;color:#7A5666;font-style:italic}
+.ncd .npl{display:flex;flex-direction:column;gap:2px;align-self:stretch;background:rgba(255,227,236,.6);border-radius:12px;padding:8px 10px}
+.ncd .npl div{font-size:13.5px;line-height:1.4;color:#3E1F2B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncd .npl div i{font-style:normal;color:#C2185B;margin-right:4px}
+.ncd .fx-clgo.sv{background:#1F9D61!important}
+</style>
+<script id="shr2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function put(k,v){try{sv(k,v)}catch(e){}}
+var TY={word:['Word','ຄຳສັບ'],phrase:['Phrase','ວະລີ'],sentence:['Sentence','ປະໂຫຍກ']};
+var SH={open:0,kind:'',item:null,sent:{},busy:'',err:''};
+function canFr(){try{return !!(window.FXS&&FXS.ok())}catch(e){return false}}
+function NL(){return window.notes||[]}
+function TPL(){return (window.NTP&&NTP.T)||{}}
+function pageLines(p){/* readable summary of a filled template page */var t=TPL()[p.tpl],d=p.d||{},out=[];if(!t)return out;
+ t.s.forEach(function(s){var vals=[];Object.keys(d).forEach(function(k){if(k===s.id||k.indexOf(s.id+'.')===0){var v=d[k];if(typeof v==='string'&&v.trim())vals.push(v.trim())}});
+  if(s.t==='mood'&&d[s.id])vals=[['😄','😊','😐','😢','😴'][d[s.id]-1]];if(s.t==='water'&&d[s.id])vals=[d[s.id]+'/'+s.n];if(s.t==='stars'&&d[s.id])vals=['★'.repeat(d[s.id])];
+  if(vals.length)out.push({ic:s.ic,en:s.en,lo:s.lo,v:vals.slice(0,6).join(' · ')})});return out}
+function textOf(){var it=SH.item;if(SH.kind==='note')return it.text+(it.meaning?' — '+it.meaning:'');var t=TPL()[it.tpl]||{};return (t.ic||'📒')+' '+(t.en||'Notes')+'\n'+pageLines(it).map(function(l){return l.ic+' '+l.en+': '+l.v}).join('\n')}
+function preview(){var it=SH.item;if(SH.kind==='note')return '<div class="pv"><span class="tg">'+O(TY[it.type]?TY[it.type][0]:'Note',TY[it.type]?TY[it.type][1]:'ບັນທຶກ')+'</span><div class="tx">'+e2(it.text)+'</div>'+(it.meaning?'<div class="lo">→ '+e2(it.meaning)+'</div>':'')+'</div>';
+ var t=TPL()[it.tpl]||{},ls=pageLines(it);return '<div class="pv"><div class="tx">'+(t.ic||'📒')+' '+O(t.en||'Page',t.lo||'ໜ້າ')+'</div><small>'+(ls.length?ls.length+' '+O('sections filled','ພາກທີ່ຂຽນແລ້ວ'):O('Empty page','ໜ້າວ່າງ'))+'</small></div>'}
+function draw(){var e=document.getElementById('nshr');if(!SH.open){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='nshr';document.body.appendChild(e)}
+ var msg=(document.getElementById('nshmsg')||{}).value||SH.msg||'',body='';
+ if(!canFr())body='<div class="lst"><div class="em">'+O('Sign in to share with friends in the app.','ເຂົ້າສູ່ລະບົບ ເພື່ອແບ່ງປັນໃຫ້ໝູ່ໃນແອັບ.')+'</div></div>';
+ else{var fr=[];try{fr=FXS.friends()}catch(_){}
+  body=(SH.err?'<div class="err" role="alert">'+e2(SH.err)+'</div>':'')+'<div class="lst">'+(fr.length?fr.map(function(u){var s=SH.sent[u.id],b=SH.busy===u.id;return '<div class="nsf"><span class="av">'+(function(){try{return FXS.av(u.id,40)}catch(_){return '🙂'}})()+'</span><b>'+e2(u.name)+'</b><button class="'+(s?'ok':'')+'" data-ns="send" data-id="'+e2(u.id)+'"'+(b||s?' disabled':'')+'>'+(b?'…':s?'✓ '+O('Sent','ສົ່ງແລ້ວ'):O('Send','ສົ່ງ'))+'</button></div>'}).join(''):'<div class="em">'+O('No friends yet. Learners on the leaderboard appear here.','ຍັງບໍ່ມີໝູ່. ຜູ້ຮຽນໃນອັນດັບຈະສະແດງຢູ່ນີ້.')+'</div>')+'</div>'}
+ e.innerHTML='<div class="ov" data-ns="x"></div><div class="sh" role="dialog" aria-modal="true" aria-label="'+O('Share','ແບ່ງປັນ')+'"><div class="gr"></div><div class="hd"><b>💌 '+O('Share with friends','ແບ່ງປັນໃຫ້ໝູ່')+'</b><button class="x" data-ns="x" aria-label="'+O('Close','ປິດ')+'">✕</button></div>'
+ +preview()+(canFr()?'<input id="nshmsg" class="msg" maxlength="100" value="'+e2(msg)+'" placeholder="'+O('Add a message (optional) ♡','ເພີ່ມຂໍ້ຄວາມ (ບໍ່ບັງຄັບ) ♡')+'">':'')
+ +'<div class="sec">'+O('Send to a friend','ສົ່ງໃຫ້ໝູ່')+'<span>'+O('in the chat','ໃນແຊັດ')+'</span></div>'+body
+ +(navigator.share||navigator.clipboard?'<button class="oth" data-ns="other">↗ '+(navigator.share?O('Share to other apps','ແບ່ງປັນໄປແອັບອື່ນ'):O('Copy text','ກັອບປີ້ຂໍ້ຄວາມ'))+'</button>':'')+'</div>'}
+function openShare(kind,item){SH={open:1,kind:kind,item:item,sent:{},busy:'',err:'',msg:''};draw();try{if(canFr())FXS.load(function(){if(SH.open)draw()})}catch(e){}}
+function payload(){var it=SH.item,msg=((document.getElementById('nshmsg')||{}).value||'').trim().slice(0,100);SH.msg=msg;
+ if(SH.kind==='note')return '[[note]]'+JSON.stringify({ty:it.type,t:String(it.text).slice(0,300),m:String(it.meaning||'').slice(0,300),n:msg});
+ var d={},src=it.d||{};Object.keys(src).forEach(function(k){var v=src[k];if(typeof v==='string')v=v.slice(0,300);d[k]=v});return '[[npage]]'+JSON.stringify({tpl:it.tpl,d:d,n:msg})}
+function send(id){if(!canFr()||SH.busy||SH.sent[id])return;var body=payload();if(body.length>12000){SH.err=O('This page is too long to send.','ໜ້ານີ້ຍາວເກີນໄປ ສົ່ງບໍ່ໄດ້.');draw();return}
+ SH.busy=id;SH.err='';draw();FXS.send(id,body,function(ok){SH.busy='';if(ok)SH.sent[id]=1;else SH.err=O('Could not send. Try again.','ສົ່ງບໍ່ໄດ້. ລອງໃໝ່.');draw()})}
+function other(){var tx=textOf()+'\n\n— IELTS for Lao Learners';if(navigator.share){navigator.share({text:tx}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){try{FXS.toast(O('Copied','ກັອບປີ້ແລ້ວ'))}catch(e){}})}}
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-ns]');if(!el||!SH.open)return;var a=el.getAttribute('data-ns');if(a==='x'){SH.open=0;draw()}else if(a==='send')send(el.getAttribute('data-id'));else if(a==='other')other()});
+document.addEventListener('keydown',function(e){if(SH.open&&e.key==='Escape'){SH.open=0;draw()}});
+var bk=A.back;A.back=function(){if(SH.open){SH.open=0;draw();return}return bk.apply(this,arguments)};
+
+A.nshare=function(d){var n=null;NL().forEach(function(x){if(String(x.id)===String(d.id))n=x});if(n)openShare('note',n)};
+A.pshare=function(d){var p=null;((window.NTP&&NTP.pages())||[]).forEach(function(x){if(String(x.id)===String(d.id))p=x});if(p)openShare('page',p)};
+
+/* add share buttons to notebook rows and template pages after each render */
+var r0=render;render=function(){r0.apply(this,arguments);try{if(window.S&&S.tab==='study'){
+ if(S.view==='list')[].forEach.call(document.querySelectorAll('.nb-n .nb-act'),function(ac){if(ac.querySelector('.shr'))return;var del=ac.querySelector('[data-a="ndel"]');if(!del)return;ac.insertAdjacentHTML('afterbegin','<button class="shr" data-a="nshare" data-id="'+e2(del.dataset.id)+'" aria-label="'+O('Share','ແບ່ງປັນ')+'">↗</button>')});
+ if(S.view==='tpage'){var top=document.querySelector('.tpp .nb-top'),dl=top&&top.querySelector('.tp-del');if(dl&&!top.querySelector('.tp-shr'))dl.insertAdjacentHTML('beforebegin','<button class="tp-shr" data-a="pshare" data-id="'+e2(dl.dataset.id)+'" aria-label="'+O('Share','ແບ່ງປັນ')+'">↗</button>')}}}catch(e){}};
+
+/* ---------- chat cards ---------- */
+window.FXR=window.FXR||{};
+function saved(key){return !!get('nshsv',{})[key]}
+function markSaved(key){var g=get('nshsv',{});g[key]=1;put('nshsv',g)}
+FXR.note=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '📝'}if(!p||!p.t)return '📝';var ty=TY[p.ty]?p.ty:'word',k='n:'+m.id;
+ window.__NSC=window.__NSC||{};__NSC[m.id]={k:'note',p:p};
+ var sv0=saved(k)||NL().some(function(n){return n.text===p.t});
+ return '<div class="fx-clip ncd"><div class="fx-clh">📝 '+(mine?O('You shared a note','ເຈົ້າແບ່ງປັນບັນທຶກ'):O(e2(peer)+' shared a note with you',e2(peer)+' ແບ່ງປັນບັນທຶກໃຫ້ເຈົ້າ'))+'</div><span class="ntg '+ty+'">'+O(TY[ty][0],TY[ty][1])+'</span><div class="ntx">'+e2(p.t)+'</div>'+(p.m?'<div class="nlo">→ '+e2(p.m)+'</div>':'')+(p.n?'<div class="nmsg">“'+e2(p.n)+'”</div>':'')
+ +(mine?'':'<div class="fx-clb"><button class="fx-clgo'+(sv0?' sv':'')+'" data-a="nsave" data-i="'+e2(m.id)+'"'+(sv0?' disabled':'')+'>'+(sv0?'✓ '+O('In my notes','ຢູ່ໃນບັນທຶກແລ້ວ'):'+ '+O('Save to my notes','ບັນທຶກໄວ້'))+'</button></div>')+'</div>'};
+FXR.npage=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '📒'}if(!p||!p.tpl)return '📒';var t=TPL()[p.tpl]||{ic:'📒',en:'Notebook page',lo:'ໜ້າບັນທຶກ'},k='p:'+m.id;
+ window.__NSC=window.__NSC||{};__NSC[m.id]={k:'page',p:p};
+ var ls=pageLines({tpl:p.tpl,d:p.d||{}}).slice(0,4),sv0=saved(k);
+ return '<div class="fx-clip ncd"><div class="fx-clh">📒 '+(mine?O('You shared a page','ເຈົ້າແບ່ງປັນໜ້າບັນທຶກ'):O(e2(peer)+' shared a page with you',e2(peer)+' ແບ່ງປັນໜ້າບັນທຶກໃຫ້ເຈົ້າ'))+'</div><div class="ntx">'+t.ic+' '+O(t.en,t.lo)+'</div>'
+ +(ls.length?'<div class="npl">'+ls.map(function(l){return '<div><i>'+l.ic+'</i>'+e2(l.v)+'</div>'}).join('')+'</div>':'')+(p.n?'<div class="nmsg">“'+e2(p.n)+'”</div>':'')
+ +(mine?'':'<div class="fx-clb"><button class="fx-clgo'+(sv0?' sv':'')+'" data-a="nsave" data-i="'+e2(m.id)+'">'+(sv0?'📒 '+O('Open my copy','ເປີດສຳເນົາຂອງຂ້ອຍ'):'+ '+O('Save a copy','ບັນທຶກສຳເນົາ'))+'</button></div>')+'</div>'};
+A.nsave=function(d){var c=(window.__NSC||{})[d.i];if(!c)return;
+ if(c.k==='note'){var p=c.p;if(!NL().some(function(n){return n.text===p.t}))addNote(TY[p.ty]?p.ty:'word',String(p.t),String(p.m||''));markSaved('n:'+d.i);try{FXS.toast(O('Saved to your notes ✿','ບັນທຶກໄວ້ແລ້ວ ✿'))}catch(e){}return}
+ var g=get('nshsv',{}),key='p:'+d.i,pages=get('ntpl',[]);if(!Array.isArray(pages))pages=[];
+ var id=g[key]&&g[key]!==1?g[key]:0;if(!id||!pages.some(function(x){return x.id===id})){id=Date.now();pages.unshift({id:id,tpl:c.p.tpl,d:c.p.d||{},u:id});put('ntpl',pages);g[key]=id;put('nshsv',g)}
+ S.tab='study';S.tp=id;S.view='tpage';try{window.scrollTo(0,0)}catch(e){}};
 })();
 </script>
