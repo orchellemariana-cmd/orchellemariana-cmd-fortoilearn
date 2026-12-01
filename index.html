@@ -6362,3 +6362,125 @@ body[data-pg="study/hub"] #app:not(:has(.s2w)) .g.hero,body[data-pg="study/hub"]
 body[data-pg="study/hub"] #app:not(:has(.s2w)) .bar{height:8px!important;border-radius:8px!important;background:color-mix(in srgb,#E5174F 10%,transparent)!important}
 body[data-pg="study/hub"] #app:not(:has(.s2w)) .bar i{background:linear-gradient(90deg,#FF7A9E,#E5174F)!important;border-radius:8px}
 </style>
+
+<!-- ===== Practice v2 (designer pass) ===== -->
+<style id="prac2">
+body[data-pg^="practice/"] #app{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;--line:color-mix(in srgb,var(--mu) 16%,transparent);--shd:0 10px 24px -16px rgba(150,40,80,.45)}
+/* hub */
+#app .p3w{display:flex;flex-direction:column;gap:28px;margin-top:6px;padding-bottom:12px;color:var(--ink)}
+#app .p3w>section{display:block!important}
+#app .p3w h2{margin:0;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+#app .p3w .h2-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+#app .p3w .h2-meta{font-size:13px;color:var(--mu)}
+#app .p3w button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p3-band{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-radius:24px;color:#FFF3F5;background:radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21);box-shadow:0 18px 36px -18px rgba(90,20,48,.55)}
+.p3-band .bn{flex:none;text-align:center;min-width:64px}
+.p3-band .bn b{display:block;font:700 44px/.95 'Newsreader','Noto Serif Lao',Georgia,serif;color:#fff}
+.p3-band .bn span{font-size:11.5px;color:rgba(255,236,240,.65)}
+.p3-band .tx{flex:1;min-width:0;border-left:1px solid rgba(255,255,255,.12);padding-left:16px}
+.p3-band .tx b{display:block;font-size:15.5px;line-height:1.35;color:#fff}
+.p3-band .tx small{display:block;font-size:12.5px;color:rgba(255,236,240,.7);margin-top:2px}
+#app .p3w .p3-band .go{flex:none;border:0;border-radius:999px;padding:0 16px;height:42px;background:var(--gd);color:#3E0D21!important;font-weight:700;font-size:14px;box-shadow:0 8px 18px -8px rgba(242,184,59,.7)}
+.p3-sk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .p3w .p3-s{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;border-radius:24px;padding:16px;min-height:158px;color:#fff!important;box-shadow:0 14px 26px -16px rgba(60,20,40,.6)}
+.p3-s.k0{background:linear-gradient(155deg,#3E6FC4,#24478F)}
+.p3-s.k1{background:linear-gradient(155deg,#2F9A6B,#1B6B49)}
+.p3-s.k2{background:linear-gradient(155deg,#E0A32E,#B8761A)}
+.p3-s.k3{background:linear-gradient(155deg,#E5174F,#A80F3B)}
+.p3-s .ic3{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.p3-s .ic3 svg{width:22px;height:22px;color:#fff;stroke:#fff}
+.p3-s .art3{position:absolute;right:-18px;bottom:-22px;opacity:.16;transform:rotate(-12deg)}
+.p3-s .art3 svg{width:120px;height:120px;color:#fff;stroke:#fff}
+.p3-s b{position:relative;margin-top:auto;font-size:18px;line-height:1.25}
+.p3-s small{position:relative;font-size:12.5px;opacity:.8}
+.p3-s .pb{position:relative;width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+.p3-s .pb i{display:block;height:100%;background:#fff;border-radius:5px}
+.p3-tl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .p3w .p3-t{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:0;border-radius:22px;padding:16px;background:var(--sf);box-shadow:var(--shd);min-height:132px}
+.p3-t .ic2,.p3-r .ic2{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--rd) 10%,transparent);color:var(--rd);flex:none}
+.p3-t .ic2 svg,.p3-r .ic2 svg{width:21px;height:21px}
+.p3-t:nth-child(2) .ic2{background:#FCE7B4;color:#8A5A00}
+.p3-t b{margin-top:auto;font-size:15.5px;line-height:1.3}
+.p3-t small,.p3-r small{font-size:12.5px;color:var(--mu);line-height:1.35}
+.p3-ex{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:4px 0;overflow:hidden}
+#app .p3w .p3-r{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:13px 16px;text-align:left;position:relative}
+.p3-r+.p3-r:before{content:"";position:absolute;left:70px;right:16px;top:0;border-top:1px solid var(--line)}
+.p3-r .t{flex:1;min-width:0}.p3-r b{display:block;font-size:15.5px;line-height:1.3}
+.p3-r em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mr);background:color-mix(in srgb,var(--mr) 8%,transparent);padding:5px 9px;border-radius:999px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.p3w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.p3w>*:nth-child(2){animation-delay:.05s}.p3w>*:nth-child(3){animation-delay:.1s}.p3w>*:nth-child(4){animation-delay:.15s}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
+/* ---------- sub-screens ---------- */
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .ph{text-align:left!important;margin:2px 0 0 56px!important;padding:0!important;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .ph h1{font:700 22px/1.25 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important;margin:0!important;color:var(--ink)}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .ph .tg{justify-content:flex-start!important;font-size:12.5px!important;letter-spacing:0!important;color:var(--mu);margin:0!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .ph .tg i{display:none!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app>.round[data-a="back"]{width:42px!important;height:42px!important;background:var(--sf)!important;border:0!important;box-shadow:var(--shd)!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .g:not(nav):not(.seg){border:0!important;border-radius:22px!important;background:var(--sf)!important;box-shadow:var(--shd)!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .lr{border:0!important;border-radius:20px!important;background:var(--sf)!important;box-shadow:var(--shd)!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app .btn{min-height:50px!important;border-radius:999px!important;font-weight:700!important;font-size:15px!important;border:0!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;color:var(--ink)!important;box-shadow:none!important}
+body[data-pg^="practice/"]:not([data-pg="practice/hub"]) #app#app .btn.pri{background:var(--mr)!important;color:#fff!important;box-shadow:0 10px 20px -10px rgba(91,21,48,.7)!important}
+body[data-pg^="practice/"] #app .seg{border:0!important;background:color-mix(in srgb,var(--rd) 8%,transparent)!important;box-shadow:none!important;padding:4px!important;border-radius:16px!important}
+body[data-pg^="practice/"] #app .seg button{border-radius:12px!important;color:var(--mu)!important;background:transparent!important;box-shadow:none!important}
+body[data-pg^="practice/"] #app#app .seg button.on{background:var(--sf)!important;color:var(--ink)!important;font-weight:700;box-shadow:0 2px 8px -3px rgba(150,40,80,.35)!important}
+body[data-pg^="practice/"] #app .rec,body[data-pg^="practice/"] #app .mic{border:0!important;box-shadow:0 0 0 8px color-mix(in srgb,var(--rd) 12%,transparent),0 10px 22px -8px rgba(229,23,79,.7)!important}
+body[data-pg="practice/write"] #app textarea#wt{border:0!important;border-radius:22px!important;background:var(--sf) repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px) 0 14px!important;line-height:32px!important;padding:14px 18px!important;font-size:16px!important;box-shadow:var(--shd)!important;min-height:300px;color:var(--ink)}
+body[data-pg="practice/write"] #app #wc{font:700 22px/1 'Newsreader',Georgia,serif}
+body[data-pg="practice/write"] #app .ph+.g{background:linear-gradient(160deg,#6A1735,#3E0D21)!important;color:#fff}
+body[data-pg="practice/write"] #app .ph+.g .s{color:#F2B83B!important;font-weight:700}
+body[data-pg="practice/write"] #app .ph+.g>div:last-child{font-size:16px;line-height:1.55;color:#fff}
+body[data-pg="practice/speak"] #app #tm{font-family:'Newsreader',Georgia,serif!important;color:var(--ink)}
+body[data-pg="practice/speak"] #app .chip[data-a="prep"]{background:var(--gd)!important;color:#3E0D21!important;border:0!important;font-weight:700}
+body[data-pg="practice/mock"] #app .ph+.g{background:linear-gradient(160deg,#6A1735,#3E0D21)!important;color:#fff}
+body[data-pg="practice/mock"] #app .ph+.g b{font-family:'Newsreader',Georgia,serif;color:#fff}
+body[data-pg="practice/mock"] #app .ph+.g .s{color:rgba(255,236,240,.7)!important}
+/* full speaking test intro */
+.ft2{display:flex;flex-direction:column;gap:0;background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:6px 18px}
+.ft2 div{display:flex;gap:14px;align-items:flex-start;padding:14px 0;position:relative}
+.ft2 div+div{border-top:1px solid var(--line)}
+.ft2 i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 'Newsreader',Georgia,serif;font-style:normal;background:var(--mr);color:#fff}
+.ft2 b{display:block;font-size:15.5px}.ft2 small{font-size:13px;color:var(--mu);line-height:1.45}
+.ft2 em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--mu);white-space:nowrap}
+.ft2t{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mu);padding:0 4px}
+.ft2t:before{content:"🎧";font-size:18px}
+
+body[data-pg="practice/write"] #app#app .ph+.g,body[data-pg="practice/mock"] #app#app .ph+.g{background:linear-gradient(160deg,#6A1735,#3E0D21)!important;color:#fff!important}
+body[data-pg="practice/write"] #app#app .ph+.g>div:last-child{color:#fff!important}
+body[data-pg="practice/write"] #app#app .ph+.g .s{color:#F2B83B!important}
+body[data-pg="practice/mock"] #app#app .ph+.g b{color:#fff!important}
+body[data-pg="practice/mock"] #app#app .ph+.g .s{color:rgba(255,236,240,.72)!important}
+body[data-pg="practice/listen"] #app#app .ph{min-height:112px!important;justify-content:flex-start;padding-top:8px!important}
+
+body[data-pg^="practice/"] #app#app .chip.on{background:#5B1530!important;color:#fff!important;border-color:#5B1530!important}
+</style>
+<script id="prac2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var pc=function(a){return a&&a[1]?Math.round(a[0]/a[1]*100):null};
+function tx(el,s){var n=el&&el.querySelector(s);return n?n.textContent.trim():''}
+function hub(){if(!window.S||S.tab!=='practice'||S.view!=='hub')return;var app=document.getElementById('app');if(!app||app.querySelector('.p3w'))return;
+ var nav=app.querySelector('nav'),cards=[].slice.call(app.querySelectorAll('.g.card[data-v]'));if(!nav||!cards.length)return;
+ var lr={};[].forEach.call(app.querySelectorAll('.lr[data-v]'),function(b){lr[b.dataset.v]=b});
+ var e=window.est||0,tg=window.tgt||6.5,st0=window.st||{};
+ var sc=[pc(st0.da),pc(st0.ra),st0.wb?Math.round(st0.wb/9*100):null,st0.sa&&st0.sa[1]?Math.round(st0.sa[0]/st0.sa[1]):null];
+ var nm=[[O('Listening','ການຟັງ'),'Listening'],[O('Reading','ການອ່ານ'),'Reading'],[O('Writing','ການຂຽນ'),'Writing'],[O('Speaking','ການເວົ້າ'),'Speaking']];
+ var ic=function(b,s){var n=b&&b.querySelector(s);return n?n.innerHTML:''};
+ var h='<div class="p3w">'
+ +'<div class="p3-band"><div class="bn"><b>'+(e?e.toFixed(1):'?')+'</b><span>'+O('band','ລະດັບ')+'</span></div><div class="tx"><b>'+(e?O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+(e<tg?' · '+O((tg-e).toFixed(1)+' to go','ອີກ '+(tg-e).toFixed(1)):''):O('Find your level first','ມາຊອກຫາລະດັບກ່ອນ'))+'</b><small>'+(e?O('Pick a skill below to keep improving','ເລືອກທັກສະດ້ານລຸ່ມ ເພື່ອພັດທະນາຕໍ່'):O('10 questions · about 2 min','10 ຂໍ້ · ປະມານ 2 ນາທີ'))+'</small></div>'+(e?'':'<button class="go" data-a="retake">'+O('Start','ເລີ່ມ')+'</button>')+'</div>'
+ +'<section><div class="h2-hd"><h2>'+O('Four skills','4 ທັກສະ')+'</h2><span class="h2-meta">IELTS</span></div><div class="p3-sk">'+cards.map(function(c,i){var v=c.dataset.v,s=sc[i];return '<button class="p3-s k'+i+'" data-a="jump" data-t="practice" data-v="'+v+'"><span class="ic3">'+ic(c,'.ic')+'</span><span class="art3" aria-hidden="true">'+ic(c,'.art')+'</span><b>'+nm[i][0]+'</b><small>'+(s==null?O('Not started','ຍັງບໍ່ໄດ້ເລີ່ມ'):(i===2&&st0.wb?st0.wb.toFixed(1)+' band':s+'%'))+'</small><span class="pb"><i style="width:'+(s||0)+'%"></i></span></button>'}).join('')+'</div></section>'
+ +'<section><div class="h2-hd"><h2>'+O('Practice tools','ເຄື່ອງມືຝຶກ')+'</h2></div><div class="p3-tl">'
+ +(lr.clips?'<button class="p3-t" data-a="jump" data-t="practice" data-v="clips"><span class="ic2">'+ic(lr.clips,'.ic')+'</span><b>'+O('Video shadowing','ຮຽນແບບສຽງວິດີໂອ')+'</b><small>'+O('Repeat after the speaker','ເວົ້າຕາມຜູ້ເວົ້າ')+'</small></button>':'')
+ +(lr.listen?'<button class="p3-t" data-a="jump" data-t="practice" data-v="listen"><span class="ic2">'+ic(lr.listen,'.ic')+'</span><b>'+O('Dictation','ຂຽນຕາມສຽງ')+'</b><small>'+O('Type what you hear','ພິມສິ່ງທີ່ໄດ້ຍິນ')+'</small></button>':'')
+ +'</div></section>'
+ +'<section><div class="h2-hd"><h2>'+O('Exam mode','ສອບເໝືອນຈິງ')+'</h2><span class="h2-meta">'+O('Real timing','ຈັບເວລາຈິງ')+'</span></div><div class="p3-ex">'
+ +[['tlib',O('IELTS test library','ຄັງຂໍ້ສອບ IELTS'),O('Listening, reading, writing, speaking','ຟັງ ອ່ານ ຂຽນ ເວົ້າ'),O('By skill','ແຍກທັກສະ')],['ftest',O('Full speaking test','ທົດສອບການເວົ້າເຕັມ'),O('Examiner voice · Parts 1, 2, 3','ສຽງຜູ້ສອບ · ພາກ 1, 2, 3'),'~12 min'],['mock',O('Full mock test','ທົດລອງສອບເຕັມ'),O('All four skills in one sitting','ຄົບ 4 ທັກສະ ໃນຮອບດຽວ'),'2h 45m']].filter(function(r){return lr[r[0]]}).map(function(r){return '<button class="p3-r" data-a="jump" data-t="practice" data-v="'+r[0]+'"><span class="ic2">'+ic(lr[r[0]],'.ic')+'</span><span class="t"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><em>'+r[3]+'</em></button>'}).join('')
+ +'</div></section></div>';
+ var gx=app.querySelector('.gx');[].slice.call(app.children).forEach(function(n){if(n!==gx&&n!==nav)n.remove()});nav.insertAdjacentHTML('beforebegin',h)}
+function ftest(){if(!window.S||S.tab!=='practice'||S.view!=='ftest')return;var app=document.getElementById('app');if(!app)return;var t0=app.querySelector('.ph .tg');if(t0&&/ເຕີບໂຕ/.test(t0.textContent))t0.textContent='Full speaking test';if(app.querySelector('.ft2'))return;var go=app.querySelector('[data-a="ftgo"]');if(!go)return;
+ var tg=app.querySelector('.ph .tg');if(tg)tg.textContent=O('Full speaking test','Full speaking test');
+ var intro=go.previousElementSibling;if(intro&&intro.classList.contains('g'))intro.remove();
+ go.insertAdjacentHTML('beforebegin','<p class="ft2t" style="margin:0">'+O('The examiner reads each question aloud. Find a quiet place and allow the microphone.','ຜູ້ສອບຈະອ່ານຄຳຖາມໃຫ້ຟັງ. ຊອກບ່ອນງຽບ ແລະ ອະນຸຍາດໃຫ້ໃຊ້ໄມ.')+'</p><div class="ft2"><div><i>1</i><span><b>'+O('Introduction & interview','ແນະນຳຕົວ ແລະ ສຳພາດ')+'</b><small>'+O('6 questions about you','6 ຄຳຖາມກ່ຽວກັບຕົວເຈົ້າ')+'</small></span><em>4–5 min</em></div><div><i>2</i><span><b>'+O('Long turn','ເວົ້າຍາວ')+'</b><small>'+O('1 min to prepare, then speak up to 2 min','ກຽມ 1 ນາທີ ແລ້ວເວົ້າໄດ້ເຖິງ 2 ນາທີ')+'</small></span><em>3–4 min</em></div><div><i>3</i><span><b>'+O('Discussion','ສົນທະນາ')+'</b><small>'+O('4 deeper questions','4 ຄຳຖາມເຈາະເລິກ')+'</small></span><em>4–5 min</em></div></div>');
+ go.textContent=O('Start the test','ເລີ່ມສອບ')}
+var r0=render;render=function(){r0.apply(this,arguments);try{hub();ftest()}catch(e){}};
+var mo=new MutationObserver(function(){try{hub()}catch(e){}});mo.observe(document.getElementById('app')||document.body,{childList:true});
+try{hub()}catch(_){}
+})();
+</script>
