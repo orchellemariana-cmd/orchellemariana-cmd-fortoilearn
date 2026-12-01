@@ -7132,3 +7132,132 @@ var r0=render;render=function(){r0.apply(this,arguments);try{build()}catch(e){if
 try{build()}catch(_){}
 })();
 </script>
+
+<!-- ===== Listen & Pick (3 lives) + Phrase Pairs (memory) ===== -->
+<style id="lp2">
+.lv-hud{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:14px 16px}
+.lv-hearts{display:flex;gap:4px;font-size:24px;line-height:1}
+.lv-hearts i{font-style:normal;transition:transform .3s,filter .3s}
+.lv-hearts i.off{filter:grayscale(1) opacity(.3);transform:scale(.8)}
+.lv-hearts i.hit{animation:lvhit .5s}
+@keyframes lvhit{30%{transform:scale(1.4) rotate(-10deg)}}
+.lv-sk{text-align:right}.lv-sk b{display:block;font:700 30px/1 'Newsreader',Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}.lv-sk small{font-size:12px;color:var(--mu)}
+.lv-sk.hot b{color:var(--rd)}
+.lv-stage{position:relative;background:var(--sf);border-radius:26px;box-shadow:var(--shd);padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lv-wave{display:flex;align-items:center;gap:4px;height:34px}
+.lv-wave i{width:5px;border-radius:5px;background:color-mix(in srgb,var(--rd) 35%,transparent);height:30%}
+.lv-stage.playing .lv-wave i{background:var(--rd);animation:lvw .9s ease-in-out infinite}
+.lv-wave i:nth-child(2n){animation-delay:.15s!important}.lv-wave i:nth-child(3n){animation-delay:.3s!important}
+@keyframes lvw{50%{height:100%}}
+#app .bz .lv-big{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--rd);color:#fff;box-shadow:0 0 0 10px color-mix(in srgb,var(--rd) 12%,transparent),0 12px 24px -10px rgba(229,23,79,.8)}
+.lv-stage small{font-size:12.5px;color:var(--mu)}
+.lv-opts{display:flex;flex-direction:column;gap:10px}
+#app .bz .lv-o{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 16px 8px 8px;border-radius:20px;background:var(--sf);box-shadow:0 3px 0 color-mix(in srgb,var(--mr) 12%,transparent),var(--shd);font:700 17px/1.3 'Atkinson Hyperlegible',sans-serif;text-align:left}
+.lv-o .k{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--mr) 8%,transparent);color:var(--mr);font-size:15px}
+#app .bz .lv-o.ok{background:#1F9D61;color:#fff;box-shadow:none}#app .bz .lv-o.ok .k{background:rgba(255,255,255,.25);color:#fff}
+#app .bz .lv-o.no{background:#D9344F;color:#fff;box-shadow:none}#app .bz .lv-o.no .k{background:rgba(255,255,255,.25);color:#fff}
+.lv-o small{display:block;font:500 12.5px/1.3 'Noto Sans Lao',sans-serif;opacity:.8}
+/* memory */
+.mm-hud{display:flex;gap:10px}
+.mm-hud div{flex:1;background:var(--sf);border-radius:18px;box-shadow:var(--shd);padding:10px 12px;text-align:center}
+.mm-hud b{display:block;font:700 24px/1.1 'Newsreader',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mm-hud small{font-size:11.5px;color:var(--mu)}
+.mm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;perspective:900px}
+#app .bz .mm-c{position:relative;aspect-ratio:3/3.6;padding:0;background:none;box-shadow:none;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+#app .bz .mm-c.up,#app .bz .mm-c.done{transform:rotateY(180deg)}
+.mm-c .f,.mm-c .b{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.mm-c .f{background:radial-gradient(120% 80% at 100% 0%,#A3103C,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21);box-shadow:0 8px 16px -10px rgba(60,10,30,.8)}
+.mm-c .f:before{content:"";position:absolute;inset:7px;border-radius:13px;border:1.5px dashed rgba(242,184,59,.45)}
+.mm-c .f:after{content:"?";font:700 30px/1 'Newsreader',Georgia,serif;color:#F2B83B}
+.mm-c .b{transform:rotateY(180deg);background:var(--sf);box-shadow:0 8px 16px -10px rgba(150,40,80,.6),inset 0 0 0 1.5px color-mix(in srgb,var(--mr) 14%,transparent);font:700 15px/1.25 'Atkinson Hyperlegible',sans-serif;color:var(--ink);word-break:break-word}
+.mm-c .b.lo{font:600 15px/1.35 'Noto Sans Lao',sans-serif;color:var(--rd)}
+.mm-c .b .tg{position:absolute;left:8px;top:7px;font:800 9.5px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em;color:var(--mu)}
+#app .bz .mm-c.done .b{background:#E5F6EC;box-shadow:inset 0 0 0 2px #1F9D61}
+#app .bz .mm-c.bad .b{background:#FDE2E7;box-shadow:inset 0 0 0 2px #D9344F;animation:mmsh .35s}
+#app .bz .mm-c.fl{animation:mmfl .42s cubic-bezier(.3,1.2,.5,1)}#app .bz .mm-c.bk{animation:mmbk .42s cubic-bezier(.3,1.2,.5,1)}@keyframes mmfl{from{transform:rotateY(0)}}@keyframes mmbk{from{transform:rotateY(180deg)}}
+@keyframes mmsh{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.mm-stars{font-size:34px;letter-spacing:4px}
+.mm-stars i{font-style:normal}.mm-stars i.off{filter:grayscale(1) opacity(.35)}
+@media (prefers-reduced-motion:reduce){#app .bz .mm-c{transition:none}.lv-stage.playing .lv-wave i{animation:none}}
+</style>
+<script id="lp2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+var PLAY='<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function put(k,v){try{sv(k,v)}catch(e){}}
+function award(key,n,tag){var g=get('bzxp',{});if(g[key])return 0;g[key]=n;put('bzxp',g);for(var i=0;i<n;i++){try{bump(tag||'game')}catch(e){}}return n*10}
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(){return (window.W||[]).filter(function(x){return x&&x.w&&x.lo})}
+function top(title,sub,act){return '<div class="bz-top"><button class="bz-back" data-a="'+act+'" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+title+'</b><small>'+sub+'</small></span></div>'}
+function modeCard(act,ic,t,d,chip,cls){return '<button class="bz-m'+(cls?' '+cls:'')+'" data-a="'+act+'"><span class="ic">'+ic+'</span><span class="bzt"><b>'+t+'</b><small>'+d+'</small>'+(chip?'<span class="bz-chips">'+chip+'</span>':'')+'</span><span class="go">›</span></button>'}
+
+/* ================= Listen & Pick: 3 lives ================= */
+var V=window.LVZ={lives:3,sk:0,best:0,n:0,w:null,o:[],pk:-1,lock:0,used:[],hit:0,miss:[],xp:0,play:0};
+function lvNew(){var a=pool(),c,guard=0;do{c=rnd(a.length)}while(V.used.indexOf(c)>=0&&guard++<300);V.used.push(c);if(V.used.length>a.length-4)V.used=[];
+ var o=[c];guard=0;while(o.length<4&&guard++<300){var k=rnd(a.length);if(o.indexOf(k)<0&&a[k].w!==a[c].w)o.push(k)}V.w=c;V.o=shuf(o);V.pk=-1;V.lock=0;V.n++}
+function lvSay(r){try{say(pool()[V.w].w,r||1)}catch(e){}V.play=1;var st=document.querySelector('.lv-stage');if(st){st.classList.add('playing');clearTimeout(V.pt);V.pt=setTimeout(function(){var s2=document.querySelector('.lv-stage');if(s2)s2.classList.remove('playing')},1400)}}
+function lvHome(){var b=get('lvbest',0);return '<div class="bz">'+top(O('Listen & Pick','ຟັງແລ້ວເລືອກ'),'Listen & Pick','lvback')
+ +'<div class="bz-hero"><span class="k">❤️❤️❤️ '+O('Three lives','3 ຊີວິດ')+'</span><h2>'+O('How long can you last?','ເຈົ້າຈະຢູ່ລອດໄດ້ດົນປານໃດ?')+'</h2><p>'+O('Listen to a word and pick it. Every right answer grows your streak. Three mistakes and the game is over.','ຟັງຄຳແລ້ວເລືອກໃຫ້ຖືກ. ຕອບຖືກ ຕິດຕໍ່ກັນໄປເລື້ອຍໆ. ຜິດ 3 ເທື່ອ ເກມຈົບ.')+'</p></div>'
+ +'<div class="bz-modes">'+modeCard('lvgo','❤️',O('Survival','ເອົາຊີວິດລອດ'),O('Your best streak','ສະຖິຕິດີສຸດ')+': '+b,'<i class="l">+10 XP</i><i class="l">+10 XP '+O('at 10 in a row','ເມື່ອຖືກ 10 ຂໍ້ຕິດ')+'</i>','duel')
+ +modeCard('lvlevels','🗺️',O('Level map','ແຜນທີ່ບົດ'),O('Practise topic by topic, no lives','ຝຶກຕາມຫົວຂໍ້ ບໍ່ມີຊີວິດ'))+'</div></div>'}
+function lvPlay(){var a=pool(),hearts='';for(var i=0;i<3;i++)hearts+='<i class="'+(i>=V.lives?'off':'')+(V.hit&&i===V.lives?' hit':'')+'">❤️</i>';V.hit=0;
+ var wave='';for(i=0;i<14;i++)wave+='<i></i>';
+ return '<div class="bz">'+top(O('Survival','ເອົາຊີວິດລອດ'),O('Question','ຂໍ້ທີ')+' '+V.n,'lvquit')
+ +'<div class="lv-hud"><div class="lv-hearts" aria-label="'+V.lives+' '+O('lives','ຊີວິດ')+'">'+hearts+'</div><div class="lv-sk'+(V.sk>=5?' hot':'')+'"><b>'+(V.sk>=5?'🔥':'')+V.sk+'</b><small>'+O('streak','ຖືກຕິດກັນ')+' · '+O('best','ດີສຸດ')+' '+Math.max(V.best,get('lvbest',0))+'</small></div></div>'
+ +'<div class="lv-stage"><div class="lv-wave" aria-hidden="true">'+wave+'</div><button class="lv-big" data-a="lvsay" data-r="1" aria-label="'+O('Play word','ຟັງຄຳ')+'">'+PLAY+'</button><button class="bz-slow" data-a="lvsay" data-r=".6">🐢 '+O('Slow','ຊ້າ')+'</button><small>'+O('Tap to hear the word, then pick it','ແຕະຟັງຄຳ ແລ້ວເລືອກຄຳທີ່ໄດ້ຍິນ')+'</small></div>'
+ +'<div class="lv-opts">'+V.o.map(function(k,j){var cls=V.pk<0?'':k===V.w?' ok':j===V.pk?' no':'';return '<button class="lv-o'+cls+'" data-a="lvpick" data-j="'+j+'"><span class="k">'+'ABCD'[j]+'</span><span>'+e2(a[k].w)+(V.pk>=0&&(k===V.w||j===V.pk)?'<small>'+e2(a[k].lo)+'</small>':'')+'</span></button>'}).join('')+'</div></div>'}
+function lvDone(){var b=get('lvbest',0),a=pool();
+ return '<div class="bz">'+top(O('Listen & Pick','ຟັງແລ້ວເລືອກ'),O('Game over','ເກມຈົບ'),'lvhome')
+ +'<div class="bz-res"><div class="big">'+(V.newBest?'🏆':'💔')+'</div><h2>'+V.best+' '+O('in a row','ຂໍ້ຕິດກັນ')+'</h2><p>'+(V.newBest?O('New best streak!','ສະຖິຕິໃໝ່!'):O('Best streak','ສະຖິຕິດີສຸດ')+': '+b)+' · '+(V.n-1)+' '+O('questions','ຂໍ້')+'</p>'+(V.xp?'<span class="bz-xp">+'+V.xp+' XP</span>':'')+'</div>'
+ +'<button class="bz-go" data-a="lvgo">❤️ '+O('Play again','ຫຼິ້ນອີກ')+'</button>'
+ +(V.miss.length?'<div class="bz-sec"><b>'+O('Words you missed','ຄຳທີ່ຕອບຜິດ')+'</b></div><div class="bz-review">'+V.miss.map(function(k){return '<div><u>'+e2(a[k].w)+'</u><span>'+e2(a[k].lo)+'</span></div>'}).join('')+'</div>':'')+'</div>'}
+A.lvback=function(){A.back()};A.lvhome=function(){S.tab='game';S.gm='listen';S.view='lvhome'};A.lvquit=function(){S.view='lvhome'};
+A.lvlevels=function(){S.gm='listen';S.gl=null;S.gt=null;S.view='map'};
+A.lvgo=function(){V.lives=3;V.sk=0;V.best=0;V.n=0;V.used=[];V.miss=[];V.xp=0;V.newBest=0;V.id='lv'+Date.now();lvNew();S.tab='game';S.gm='listen';S.view='lvplay';setTimeout(function(){lvSay(1)},300)};
+A.lvsay=function(d){lvSay(+d.r||1)};
+A.lvpick=function(d){if(V.lock||V.pk>=0)return;V.lock=1;var j=+d.j;V.pk=j;var ok=V.o[j]===V.w;
+ if(ok){V.sk++;V.best=Math.max(V.best,V.sk);if(V.sk===10)V.xp+=award(V.id+':10',1,'listen')}else{V.lives--;V.hit=1;V.sk=0;V.miss.push(V.w)}
+ setTimeout(function(){if(S.view!=='lvplay')return;if(V.lives<=0){var b=get('lvbest',0);if(V.best>b){put('lvbest',V.best);V.newBest=1}V.xp+=award(V.id,1,'listen');S.view='lvdone';render();try{if(V.newBest&&typeof confetti==='function')confetti()}catch(e){}return}
+  lvNew();render();lvSay(1)},ok?550:1300)};
+
+/* ================= Phrase Pairs: memory cards ================= */
+var M=window.MMZ={cards:[],up:[],done:[],bad:[],mv:0,t0:0,iv:0,lock:0,xp:0,res:null};
+function mmDeal(){var a=pool(),ph=shuf(a.filter(function(x){return / /.test(x.w)})).slice(0,3),ws=shuf(a.filter(function(x){return !/ /.test(x.w)&&ph.indexOf(x)<0})).slice(0,6-ph.length),pick=shuf(ph.concat(ws)),c=[];
+ pick.forEach(function(x,i){c.push({p:i,en:1,t:x.w});c.push({p:i,en:0,t:x.lo})});M.cards=shuf(c);M.up=[];M.done=[];M.bad=[];M.mv=0;M.t0=0;M.lock=0;M.xp=0;M.res=null;M.pairs=pick}
+function mmStars(mv){return mv<=9?3:mv<=13?2:1}
+function fmt(ms){var s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60}
+function mmHome(){var b=get('mmbest',null);return '<div class="bz">'+top(O('Phrase Pairs','ຈັບຄູ່ວະລີ'),'Phrase Pairs','mmback')
+ +'<div class="bz-hero"><span class="k">🃏 '+O('Memory game','ເກມຄວາມຈຳ')+'</span><h2>'+O('Find every English–Lao pair','ຊອກຫາຄູ່ອັງກິດ–ລາວໃຫ້ຄົບ')+'</h2><p>'+O('12 cards face down. Flip two at a time and remember where things are. Fewer moves, more stars.','ບັດ 12 ໃບຄວ່ຳໄວ້. ເປີດເທື່ອລະ 2 ໃບ ແລ້ວຈື່ໃຫ້ໄດ້. ໃຊ້ຄັ້ງໜ້ອຍ ໄດ້ດາວຫຼາຍ.')+'</p></div>'
+ +'<div class="bz-modes">'+modeCard('mmgo','🃏',O('Memory match','ເປີດບັດຈັບຄູ່'),b?O('Best','ດີສຸດ')+': '+b.mv+' '+O('moves','ຄັ້ງ')+' · '+'★'.repeat(mmStars(b.mv)):O('6 pairs · 3 stars to win','6 ຄູ່ · ເກັບ 3 ດາວ'),'<i class="l">+10 XP</i><i class="l">+10 XP '+O('for 3 stars','ເມື່ອໄດ້ 3 ດາວ')+'</i>','duel')
+ +modeCard('mmlevels','🗺️',O('Level map','ແຜນທີ່ບົດ'),O('Classic tap-to-match, topic by topic','ຈັບຄູ່ແບບເດີມ ຕາມຫົວຂໍ້'))+'</div></div>'}
+function mmPlay(){var el=M.t0?Date.now()-M.t0:0;
+ return '<div class="bz">'+top(O('Phrase Pairs','ຈັບຄູ່ວະລີ'),O('Memory match','ເປີດບັດຈັບຄູ່'),'mmquit')
+ +'<div class="mm-hud"><div><b>'+M.mv+'</b><small>'+O('moves','ຄັ້ງ')+'</small></div><div><b>'+(M.done.length/2)+'/6</b><small>'+O('pairs','ຄູ່')+'</small></div><div><b id="mmclk">'+fmt(el)+'</b><small>'+O('time','ເວລາ')+'</small></div></div>'
+ +'<div class="mm-grid">'+M.cards.map(function(c,i){var st=M.done.indexOf(i)>=0?' done':M.up.indexOf(i)>=0?' up':'';if(M.bad.indexOf(i)>=0)st+=' bad up';if(i===M.jf)st+=' fl';if((M.bk||[]).indexOf(i)>=0)st+=' bk';return '<button class="mm-c'+st+'" data-a="mmflip" data-i="'+i+'" aria-label="'+(st?e2(c.t):O('Hidden card','ບັດຄວ່ຳ'))+'"><span class="f" aria-hidden="true"></span><span class="b'+(c.en?'':' lo')+'"><span class="tg">'+(c.en?'EN':'ລາວ')+'</span>'+e2(c.t)+'</span></button>'}).join('')+'</div>'
+ +(function(){M.jf=-1;M.bk=[];return ''})()+'<p class="bz-empty" style="padding:4px 0 0">'+O('Tap a card to flip it','ແຕະບັດເພື່ອເປີດ')+'</p></div>'}
+function mmDone(){var s=mmStars(M.mv),b=get('mmbest',null);
+ return '<div class="bz">'+top(O('Phrase Pairs','ຈັບຄູ່ວະລີ'),O('All pairs found','ຈັບຄູ່ຄົບແລ້ວ'),'mmhome')
+ +'<div class="bz-res"><div class="mm-stars">'+[0,1,2].map(function(i){return '<i class="'+(i<s?'':'off')+'">⭐</i>'}).join('')+'</div><h2>'+M.mv+' '+O('moves','ຄັ້ງ')+' · '+fmt(M.res.t)+'</h2><p>'+(M.newBest?O('New best!','ສະຖິຕິໃໝ່!'):b?O('Best','ດີສຸດ')+': '+b.mv+' '+O('moves','ຄັ້ງ'):'')+(s<3?' · '+O('9 moves or fewer for 3 stars','ບໍ່ເກີນ 9 ຄັ້ງ ໄດ້ 3 ດາວ'):'')+'</p>'+(M.xp?'<span class="bz-xp">+'+M.xp+' XP</span>':'')+'</div>'
+ +'<button class="bz-go" data-a="mmgo">🃏 '+O('Play again','ຫຼິ້ນອີກ')+'</button>'
+ +'<div class="bz-sec"><b>'+O('Pairs in this round','ຄູ່ໃນຮອບນີ້')+'</b></div><div class="bz-review">'+M.pairs.map(function(x){return '<div><u>'+e2(x.w)+'</u><span>'+e2(x.lo)+'</span></div>'}).join('')+'</div></div>'}
+A.mmback=function(){A.back()};A.mmhome=function(){clearInterval(M.iv);S.tab='game';S.gm='pairs';S.view='mmhome'};A.mmquit=function(){clearInterval(M.iv);S.view='mmhome'};
+A.mmlevels=function(){S.gm='pairs';S.gl=null;S.gt=null;S.view='map'};
+A.mmgo=function(){mmDeal();M.id='mm'+Date.now();S.tab='game';S.gm='pairs';S.view='mmplay';M.newBest=0;clearInterval(M.iv);M.iv=setInterval(function(){if(S.view!=='mmplay'){clearInterval(M.iv);return}var c=document.getElementById('mmclk');if(c&&M.t0)c.textContent=fmt(Date.now()-M.t0)},500)};
+A.mmflip=function(d){var i=+d.i;if(M.lock||M.done.indexOf(i)>=0||M.up.indexOf(i)>=0)return;if(!M.t0)M.t0=Date.now();
+ var c0=M.cards[i];if(c0.en)try{say(c0.t,1)}catch(e){}
+ M.jf=i;M.up.push(i);if(M.up.length<2)return;M.mv++;var a=M.cards[M.up[0]],b=M.cards[M.up[1]];
+ if(a.p===b.p&&a.en!==b.en){M.done.push(M.up[0],M.up[1]);M.up=[];if(M.done.length===12){M.lock=1;setTimeout(function(){clearInterval(M.iv);M.res={t:Date.now()-M.t0};var bb=get('mmbest',null);if(!bb||M.mv<bb.mv){put('mmbest',{mv:M.mv,t:M.res.t});M.newBest=!!bb}
+   M.xp=award(M.id,1,'pairs')+(mmStars(M.mv)===3?award(M.id+':3',1,'pairs'):0);S.view='mmdone';render();try{if(mmStars(M.mv)===3&&typeof confetti==='function')confetti()}catch(e){}},700)}}
+ else{M.lock=1;M.bad=M.up.slice();setTimeout(function(){M.bk=M.bad.slice();M.bad=[];M.up=[];M.lock=0;if(S.view==='mmplay')render()},950)}};
+
+/* ---------- routing ---------- */
+var go0=A.gopen;A.gopen=function(d){if(d&&d.m==='listen'){S.gm='listen';S.gl=null;S.gt=null;S.view='lvhome';return}if(d&&d.m==='pairs'){S.gm='pairs';S.gl=null;S.gt=null;S.view='mmhome';return}return go0.apply(this,arguments)};
+var bk=A.back;A.back=function(){if(S.tab==='game'&&/^(lv|mm)/.test(S.view||'')){clearInterval(M.iv);var h=S.view.slice(0,2)+'home';S.view=S.view===h?'hub':h;return}return bk.apply(this,arguments)};
+var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='game'&&/^(lv|mm)/.test(S.view||'')){var a=document.getElementById('app'),nv=a.querySelector('nav'),navH=nv?nv.outerHTML:'',v=S.view;
+ a.innerHTML=(v==='lvhome'?lvHome():v==='lvplay'?lvPlay():v==='lvdone'?lvDone():v==='mmhome'?mmHome():v==='mmplay'?mmPlay():mmDone())+navH;document.body.dataset.pg='game/'+v}}catch(e){if(window.console)console.error(e)}};
+})();
+</script>
