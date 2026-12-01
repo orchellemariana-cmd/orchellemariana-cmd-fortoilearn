@@ -5886,3 +5886,97 @@ homeV=function(){var nm='';try{nm=ld('name','')}catch(_){}
 try{if(S.tab==='home')render()}catch(_){}
 })();
 </script>
+
+<!-- ===== Progress redesign v2 (designer pass) ===== -->
+<style id="prog2">
+#app .p2w{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;display:flex;flex-direction:column;gap:28px;margin-top:6px;padding-bottom:12px;color:var(--ink)}
+#app .p2w h2{margin:0;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+#app .p2w .h2-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+#app .p2w .h2-meta{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+#app .p2w button{font:inherit;color:inherit}
+.p2-card{background:var(--sf);border-radius:22px;padding:18px;box-shadow:0 10px 24px -16px rgba(150,40,80,.45)}
+/* level hero */
+.p2-lv{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1;margin-top:6px}
+.p2-lv b{font:700 64px/0.9 'Newsreader','Noto Serif Lao',Georgia,serif;color:#fff;letter-spacing:-.03em}
+.p2-lv b small{font:600 15px/1 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:rgba(255,236,240,.7);letter-spacing:0;margin-right:6px;vertical-align:top;position:relative;top:8px}
+.p2-lv span{font-size:14px;color:rgba(255,236,240,.8);text-align:right;padding-bottom:6px;font-variant-numeric:tabular-nums}
+.p2-lv span strong{display:block;color:var(--gd);font-size:22px;font-family:'Newsreader',Georgia,serif}
+.p2-xb{position:relative;z-index:1;height:10px;border-radius:10px;background:rgba(255,255,255,.14);margin:16px 0 8px;overflow:hidden}
+.p2-xb i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#FF7A9E,var(--gd));min-width:10px}
+.p2-xn{position:relative;z-index:1;font-size:13px;color:rgba(255,236,240,.7)}
+.p2-bt{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.08);color:#FFE7ED!important;font-size:14px!important;cursor:pointer;text-align:left}
+.p2-bt em{font-style:normal;color:var(--gd);font-weight:700;white-space:nowrap}
+/* activity */
+.p2-act{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;align-items:end;height:84px}
+.p2-act div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.p2-act i{display:block;width:100%;max-width:16px;border-radius:5px;background:color-mix(in srgb,var(--rd) 12%,transparent)}
+.p2-act i.on{background:color-mix(in srgb,var(--rd) 55%,#FFB3C6)}
+.p2-act div.td i{outline:2px solid var(--rd);outline-offset:2px}
+.p2-act div.td i.on{background:var(--rd)}
+.p2-act span{font-size:10.5px;color:var(--mu);line-height:1}
+.p2-act div.td span{color:var(--rd);font-weight:700}
+.p2-emp{margin:12px 0 0;font-size:13.5px;color:var(--mu);text-align:center}
+/* skills */
+.p2-sk{display:flex;flex-direction:column;gap:16px}
+.p2-sr{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:12px}
+.p2-sr b{font-size:15px;font-weight:700}
+.p2-sr .tr{height:8px;border-radius:8px;background:color-mix(in srgb,var(--rd) 10%,transparent);position:relative;overflow:hidden}
+.p2-sr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--rd)}
+.p2-sr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px}
+.p2-sr em.no{color:var(--mu);font-weight:400}
+.p2-ft{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--mu) 30%,transparent)}
+.p2-ft div+div{padding-left:14px;border-left:1px solid color-mix(in srgb,var(--mu) 18%,transparent)}
+.p2-ft b{display:block;font:700 22px/1.1 'Newsreader',Georgia,serif}
+.p2-ft span{font-size:12.5px;color:var(--mu)}
+.p2-note{margin:14px 0 0;font-size:12.5px;color:var(--mu)}
+/* trend */
+.p2-tr svg{display:block;width:100%;height:auto}
+/* badges */
+.p2-bd{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}
+.p2-bd div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.p2-bd i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font:700 15px/1 'Newsreader',Georgia,serif;background:var(--sf);color:color-mix(in srgb,var(--mu) 60%,transparent);border:2px dashed color-mix(in srgb,var(--mu) 30%,transparent)}
+.p2-bd .on i{border:0;color:#5B1530;background:radial-gradient(circle at 35% 30%,#FFE59A,#F2B83B 55%,#D98E1C);box-shadow:0 6px 14px -6px rgba(217,142,28,.8),inset 0 -3px 0 rgba(0,0,0,.08)}
+.p2-bd span{font-size:12.5px;line-height:1.3;color:var(--mu)}
+.p2-bd .on span{color:var(--ink);font-weight:700}
+/* weak words */
+.p2-wk{display:flex;flex-wrap:wrap;gap:8px}
+.p2-wk span{padding:7px 13px;border-radius:999px;background:var(--sf);font-size:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd) 18%,transparent)}
+@media (prefers-reduced-motion:no-preference){.p2w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.p2w>*:nth-child(2){animation-delay:.05s}.p2w>*:nth-child(3){animation-delay:.1s}.p2w>*:nth-child(4){animation-delay:.15s}.p2-xb i,.p2-sr .tr i{animation:p2g 1s .2s cubic-bezier(.2,.7,.2,1) both}@keyframes p2g{from{width:0}}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+<script id="prog2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var pc=function(a){return a&&a[1]?Math.round(a[0]/a[1]*100):null};
+var DL=['ອາ','ຈ','ອ','ພ','ພຫ','ສ','ສ'],DE='SMTWTFS';
+function hero(){var x=0,lv=1;try{x=LBX.xp();lv=LBX.lv(x)}catch(_){}var lo=60*(lv-1)*(lv-1),hi=60*lv*lv,p=Math.max(0,Math.min(100,Math.round((x-lo)/(hi-lo)*100)));
+ var e=window.est||0,tg=window.tgt||6.5;
+ var bt=e?'<button class="p2-bt" data-a="retake"><span>'+O('Estimated band','ລະດັບປັດຈຸບັນ')+' <b style="color:#fff">'+e.toFixed(1)+'</b> · '+O('target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span><em>'+O('Retest','ທົດສອບໃໝ່')+' ›</em></button>'
+  :'<button class="p2-bt" data-a="retake"><span>'+O('No band yet — find out in 2 minutes','ຍັງບໍ່ມີລະດັບ — ຮູ້ໄດ້ໃນ 2 ນາທີ')+'</span><em>'+O('Take test','ທົດສອບ')+' ›</em></button>';
+ return '<section class="hx"><div class="hx-top"><span class="hx-lab">'+O('Your level','ເລເວວຂອງເຈົ້າ')+'</span></div><div class="p2-lv"><b><small>'+O('Lv','ເລເວວ')+'</small>'+lv+'</b><span><strong>'+x+'</strong>XP</span></div>'
+ +'<div class="p2-xb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><i style="width:'+p+'%"></i></div><div class="p2-xn">'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(lv+1)+'</div>'+bt+'</section>'}
+function activity(){var dc=(st&&st.dc)||{},days=(st&&st.days)||[],v=[],m=3,i,d,n,k,sk=0;try{sk=streak()}catch(_){}
+ for(i=13;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);k=fd(d);n=dc[k]||(days.indexOf(k)>=0?1:0);v.push([n,d.getDay(),d.getDate()]);if(n>m)m=n}
+ var any=v.some(function(q){return q[0]});
+ var bars=v.map(function(q,j){var h=q[0]?Math.max(14,q[0]/m*100):8;return '<div class="'+(j===13?'td':'')+'"><i class="'+(q[0]?'on':'')+'" style="height:'+h+'%"></i><span>'+q[2]+'</span></div>'}).join('');
+ return '<section><div class="h2-hd"><h2>'+O('Activity','ກິດຈະກຳ')+'</h2><span class="h2-meta">'+(sk?(L()?'ຕິດຕໍ່ກັນ '+sk+' ມື້':sk+'-day streak'):O('Last 14 days','14 ມື້ຜ່ານມາ'))+'</span></div><div class="p2-card"><div class="p2-act" role="img" aria-label="'+O('Activity, last 14 days','ກິດຈະກຳ 14 ມື້ຜ່ານມາ')+'">'+bars+'</div>'
+ +(any?'':'<p class="p2-emp">'+O('Practise today to start your streak','ຝຶກມື້ນີ້ ເພື່ອເລີ່ມນັບມື້ຕິດຕໍ່ກັນ')+'</p>')+'</div></section>'}
+function skills(){var sa=st.sa&&st.sa[1]?Math.round(st.sa[0]/st.sa[1]):null,wb=st.wb||0;
+ var R=[[O('Listening','ການຟັງ'),pc(st.da),null],[O('Reading','ການອ່ານ'),pc(st.ra),null],[O('Writing','ການຂຽນ'),wb?Math.round(wb/9*100):null,wb?wb.toFixed(1):null],[O('Speaking','ການເວົ້າ'),sa,null]];
+ var cl=(st.cl||[]).length,da=pc(st.da);
+ return '<section><div class="h2-hd"><h2>'+O('Skills','ທັກສະ')+'</h2><span class="h2-meta">'+O('From your practice','ຈາກການຝຶກຂອງເຈົ້າ')+'</span></div><div class="p2-card"><div class="p2-sk">'
+ +R.map(function(r){return '<div class="p2-sr"><b>'+r[0]+'</b><span class="tr"><i style="width:'+(r[1]||0)+'%"></i></span><em class="'+(r[1]==null?'no':'')+'">'+(r[1]==null?'—':(r[2]||r[1]+'%'))+'</em></div>'}).join('')
+ +'</div><div class="p2-ft"><div><b>'+cl+'</b><span>'+O('Clips shadowed','ຄລິບທີ່ຮຽນແບບສຽງ')+'</span></div><div><b>'+(da==null?'—':da+'%')+'</b><span>'+O('Dictation accuracy','ຄວາມຖືກຕ້ອງຂຽນຕາມສຽງ')+'</span></div></div></div></section>'}
+function trend(){var bh=st.bh||{},ks=Object.keys(bh).sort().slice(-14);if(ks.length<2)return '';var tg=window.tgt||6.5,W=300,H=110,vs=ks.map(function(k){return bh[k]}).concat([tg]),lo=Math.min.apply(0,vs)-.5,hi=Math.max.apply(0,vs)+.5,Y=function(b){return 18+(hi-b)/(hi-lo)*(H-30)},p=ks.map(function(k,i){return [12+i*((W-24)/(ks.length-1)),Y(bh[k])]}),ln=p.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' '),la=p[p.length-1];
+ return '<section><div class="h2-hd"><h2>'+O('Band trend','ແນວໂນ້ມລະດັບ')+'</h2><span class="h2-meta">'+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span></div><div class="p2-card p2-tr"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+O('Band trend','ແນວໂນ້ມລະດັບ')+'"><line x1="0" x2="'+W+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#F2B83B" stroke-width="1.5" stroke-dasharray="4 5"/><polygon points="'+ln+' '+p[p.length-1][0]+','+H+' 12,'+H+'" fill="#E5174F" fill-opacity=".08"/><polyline points="'+ln+'" fill="none" stroke="#E5174F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+la[0]+'" cy="'+la[1]+'" r="5" fill="#E5174F" stroke="#fff" stroke-width="2"/><text x="'+(la[0]-8)+'" y="'+(la[1]-10)+'" text-anchor="end" font-size="12" font-weight="700" fill="#E5174F">'+bh[ks[ks.length-1]].toFixed(1)+'</text></svg></div></section>'}
+function badges(){var x=0,lv=1,s=0;try{x=LBX.xp();lv=LBX.lv(x);s=streak()}catch(_){}var n=(st.days||[]).length;
+ var B=[['1',O('First day','ມື້ທຳອິດ'),n>=1],['3',O('3-day streak','3 ມື້ຕິດຕໍ່ກັນ'),s>=3],['7',O('7-day streak','7 ມື້ຕິດຕໍ່ກັນ'),s>=7],['100',O('100 XP','100 XP'),x>=100],['500',O('500 XP','500 XP'),x>=500],['Lv5',O('Level 5','ເລເວວ 5'),lv>=5]];
+ var got=B.filter(function(b){return b[2]}).length;
+ return '<section><div class="h2-hd"><h2>'+O('Badges','ຫຼຽນ')+'</h2><span class="h2-meta">'+got+' / '+B.length+'</span></div><div class="p2-card"><div class="p2-bd">'+B.map(function(b){return '<div class="'+(b[2]?'on':'')+'"><i aria-hidden="true">'+b[0]+'</i><span>'+b[1]+'</span></div>'}).join('')+'</div></div></section>'}
+function weak(){var wk=Object.keys(st.wk||{}).sort(function(a,b){return st.wk[b]-st.wk[a]}).slice(0,8);if(!wk.length)return '';
+ return '<section><div class="h2-hd"><h2>'+O('Words to work on','ຄຳທີ່ຕ້ອງຝຶກຕື່ມ')+'</h2></div><div class="p2-wk">'+wk.map(function(w){return '<span>'+esc(w)+'</span>'}).join('')+'</div></section>'}
+var pOld=progV;progV=function(){var h=pOld();if(S.lbv)return h;var k='<div class="seg g lbs">',i=h.indexOf(k);if(i<0)return h;
+ var j=h.indexOf('</div>',i)+6,top=h.slice(0,j);
+ try{return top+'<div class="p2w">'+hero()+activity()+skills()+trend()+badges()+weak()+'</div>'}catch(e){return h}};
+try{if(S.tab==='progress')render()}catch(_){}
+})();
+</script>
