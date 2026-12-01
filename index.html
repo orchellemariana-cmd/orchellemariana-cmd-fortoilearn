@@ -2499,7 +2499,7 @@ setInterval(tick,20000);document.addEventListener('visibilitychange',function(){
 function saved(txt){try{return notes.some(function(n){return n.text===txt})}catch(e){return false}}
 function trow(lbl,type,en,loT,ex){return '<div style="display:flex;flex-direction:column;gap:2px"><div class="s">'+lbl+'</div><div class="row" style="align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"><div style="font-size:18px;font-weight:700;line-height:1.35">'+esc(en)+'</div><div class="w" style="font-size:16px;margin-top:2px">'+esc(loT)+'</div>'+(ex?'<div class="s" style="margin-top:4px">'+esc(ex)+'</div>':'')+'</div><div class="row" style="gap:6px;flex:none"><button class="round" data-a="rmsay" data-t="'+type+'" aria-label="'+o('Listen','ຟັງ')+'" style="width:38px;height:38px">'+ic('play',14)+'</button><button class="round" data-a="rmsave" data-t="'+type+'" aria-label="'+o('Save','ບັນທຶກ')+'" style="width:38px;height:38px;font-size:18px">'+(saved(en)?''+ic('ck',14)+'':'+')+'</button></div></div></div>'}
 function todayCard(){var T=today();return '<div class="g" style="padding:16px 18px;display:flex;flex-direction:column;gap:14px"><div class="row sp"><b style="font-size:17px">'+o('Today','ມື້ນີ້')+'</b><button class="chip" data-a="rmopen" style="min-height:34px">'+o('Reminders','ການແຈ້ງເຕືອນ')+' ›</button></div>'+trow(o('Word of the day','ຄຳສັບປະຈຳມື້'),'word',T.w.en,T.w.lo,T.w.ex)+trow(o('Phrase of the day','ວະລີປະຈຳມື້'),'phrase',T.p.en,T.p.lo,T.p.ex)+trow(o('Sentence of the day','ປະໂຫຍກປະຈຳມື້'),'sentence',T.s.en,T.s.lo,'')+'</div>'}
-var home0=homeV;homeV=function(){var h=home0(),c='';try{c=todayCard()}catch(e){}var i=h.indexOf('<div class="g"');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+window.today=today;window.saved=saved;var home0=homeV;homeV=function(){var h=home0(),c='';try{c=todayCard()}catch(e){}var i=h.indexOf('<div class="g"');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
 
 /* ---------- reminders screen ---------- */
 function dname(d){return lo()?DAYS_LO[d]:DAYS_EN[d]}
@@ -5770,5 +5770,119 @@ A.upg=open;window.payOpen=open;
 function card(){var p=ld('pro',null),rq=ld('payreq',null),on=isPro();
  return '<div class="g" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1"><b style="font-size:17px">'+(on?'Pro':t('plan'))+'</b><div class="s">'+(on?t('paytill')+' '+fd(p.until):rq?t('paypend'):t('payfs'))+'</div></div><button class="btn pri" data-a="upg">'+(on?t('paymng'):rq?t('payenter'):t('upg'))+'</button></div>'}
 var pv9=profV;profV=function(){return pv9().replace(/<div class="g"[^>]*><div style="flex:1"><b[^>]*>[^<]*<\/b><div class="s">[^<]*<\/div><\/div><button[^>]*data-a="upg"[^>]*>[^<]*<\/button><\/div>/,card)};
+})();
+</script>
+
+<!-- ===== Home redesign v2 (designer pass) ===== -->
+<style id="home2">
+#app .h2w{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;display:flex;flex-direction:column;gap:28px;margin-top:4px;padding-bottom:12px;color:var(--ink)}
+#app .h2w h2{margin:0;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;letter-spacing:-.01em;color:var(--ink)}
+#app .h2w .h2-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+#app .h2w .h2-meta{font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+#app .h2w button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+
+/* band hero */
+.hx{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;color:#FFF3F5;background:
+ radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735 0%,#3E0D21 100%);
+ box-shadow:0 18px 36px -18px rgba(90,20,48,.55)}
+.hx:after{content:"";position:absolute;right:-38px;top:-38px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 22px rgba(255,255,255,.025)}
+.hx-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.hx-lab{font-size:13px;color:rgba(255,236,240,.72)}
+.hx-lnk{border:0;background:rgba(255,255,255,.1);color:#FFE7ED!important;border-radius:999px;padding:6px 12px;font-size:13px!important;min-height:0;cursor:pointer}
+.hx-num{display:flex;align-items:flex-end;gap:10px;margin:8px 0 2px;position:relative;z-index:1}
+.hx-num b{font:700 64px/0.9 'Newsreader','Noto Serif Lao',Georgia,serif;letter-spacing:-.03em;color:#fff}
+.hx-num span{font-size:14px;line-height:1.35;color:rgba(255,236,240,.78);padding-bottom:6px}
+.hx-num span strong{display:block;color:var(--gd);font-weight:700;font-size:15px}
+.hx-sc{position:relative;margin:18px 0 6px;height:30px;z-index:1}
+.hx-sc .tr{position:absolute;left:0;right:0;top:8px;height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+.hx-sc .fl{position:absolute;left:0;top:8px;height:6px;border-radius:6px;background:linear-gradient(90deg,#FF7A9E,var(--gd))}
+.hx-sc .tg{position:absolute;top:0;width:2px;height:22px;background:var(--gd);transform:translateX(-1px)}
+.hx-sc .tg:before{content:"";position:absolute;left:2px;top:0;border:5px solid transparent;border-left:8px solid var(--gd);border-top-width:4px;border-bottom-width:4px}
+.hx-sc .me{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);transform:translateX(-7px)}
+.hx-tk{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,236,240,.5);font-variant-numeric:tabular-nums;position:relative;z-index:1;margin-top:-6px}
+.hx-st{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 16px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:1}
+.hx-st div{display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:1px solid rgba(255,255,255,.1)}
+.hx-st div:first-child{padding-left:0;border-left:0}
+.hx-st b{font:700 20px/1.1 'Newsreader','Noto Serif Lao',Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+.hx-st span{font-size:12px;color:rgba(255,236,240,.62)}
+.hx-cta{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-radius:16px;padding:14px 16px 14px 18px;min-height:56px;background:var(--gd);color:#3E0D21!important;cursor:pointer;text-align:left;box-shadow:0 8px 18px -8px rgba(242,184,59,.7)}
+.hx-cta b{display:block;font-size:16px;font-weight:700}
+.hx-cta small{display:block;font-size:12.5px;opacity:.75;margin-top:1px}
+.hx-cta i{flex:none;width:34px;height:34px;border-radius:50%;background:#3E0D21;color:var(--gd);display:grid;place-items:center;font-style:normal}
+.hx-cta:active{transform:scale(.985)}
+.hx-rem{position:relative;z-index:1;margin:0 0 12px;font-size:13px;color:#FFD9E2;display:flex;gap:8px;align-items:center}
+.hx-rem:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gd);flex:none}
+
+/* plan path */
+.hp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+.hp-l:before{content:"";position:absolute;left:21px;top:26px;bottom:26px;border-left:2px dashed color-mix(in srgb,var(--rd) 30%,transparent)}
+.hp-l button{position:relative;width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 8px;border:0;background:transparent;border-radius:18px;cursor:pointer;text-align:left}
+.hp-l li:first-child button{background:var(--sf);box-shadow:0 10px 24px -16px rgba(150,40,80,.45),inset 0 0 0 1px color-mix(in srgb,var(--rd) 14%,transparent)}
+.hp-n{flex:none;width:28px;height:28px;margin-left:0;border-radius:50%;display:grid;place-items:center;font:700 13px/1 'Atkinson Hyperlegible',sans-serif;background:var(--sf);color:var(--rd);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rd) 35%,transparent);position:relative;z-index:1}
+.hp-l li:first-child .hp-n{background:var(--rd);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--rd) 15%,transparent)}
+.hp-t{flex:1;min-width:0}
+.hp-t b{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.hp-t small{display:block;font-size:13px;color:var(--mu);line-height:1.35}
+.hp-m{flex:none;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.hp-l li:first-child .hp-m{color:var(--rd);font-weight:700}
+
+/* daily words */
+.hd-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--rd) 8%,transparent);margin-bottom:12px}
+.hd-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px 4px;font-size:13.5px;color:var(--mu)!important;cursor:pointer;min-height:36px}
+.hd-tabs button[aria-selected="true"]{background:var(--sf);color:var(--ink)!important;font-weight:700;box-shadow:0 2px 8px -3px rgba(150,40,80,.35)}
+.hd-c{background:var(--sf);border-radius:22px;padding:22px 20px 18px;box-shadow:0 10px 24px -16px rgba(150,40,80,.45)}
+.hd-en{font:700 34px/1.1 'Newsreader',Georgia,serif;letter-spacing:-.015em;color:var(--ink);word-break:break-word}
+.hd-en.long{font-size:23px;line-height:1.3}
+.hd-lo{font:600 18px/1.5 'Noto Serif Lao','Noto Sans Lao',serif;color:var(--rd);margin-top:6px}
+.hd-ex{margin:12px 0 0;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--mu) 30%,transparent);font-size:15px;line-height:1.5;color:var(--mu);font-style:italic}
+.hd-a{display:flex;gap:8px;margin-top:16px}
+.hd-a button{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;min-height:40px}
+.hd-a .pl{background:var(--rd);color:#fff!important}
+.hd-a .sv{background:color-mix(in srgb,var(--rd) 9%,transparent);color:var(--rd)!important}
+.hd-a .sv.on{background:color-mix(in srgb,#1F7A4D 12%,transparent);color:#1F7A4D!important}
+.hd-bell{border:0;background:transparent;color:var(--mu)!important;display:inline-flex;align-items:center;gap:4px;font-size:13px!important;cursor:pointer;padding:4px 0;min-height:0}
+.hd-tip{margin:14px 4px 0;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.hd-tip b{flex:none;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;background:#FCE7B4;border-radius:6px;padding:5px 7px;margin-top:2px}
+@media (prefers-color-scheme:dark){.hd-tip b{background:#4A3A12;color:#F7D47A}.hd-a .sv.on{color:#67D6A0!important}}
+@media (prefers-reduced-motion:no-preference){.h2w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.h2w>*:nth-child(2){animation-delay:.06s}.h2w>*:nth-child(3){animation-delay:.12s}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+<script id="home2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var WD=['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພະຫັດ','ສຸກ','ເສົາ'],MO=['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
+function dateLbl(){var d=new Date();return L()?'ວັນ'+WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]:d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+var ARW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var PLY='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+var BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
+function band(){var e=window.est||0,tg=window.tgt||6.5,lo=4,hi=9,pc=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1)+'%'};
+ var x=0,lv=0,sk=0;try{sk=streak()}catch(_){}try{x=LBX.xp();lv=LBX.lv(x)}catch(_){}
+ var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="hx-rem">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
+ var num=e?'<b>'+e.toFixed(1)+'</b><span>'+(e<tg?'<strong>'+(tg-e).toFixed(1)+' '+O('to go','ອີກ')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>'
+  :'<b>?</b><span><strong>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</strong>'+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>';
+ var cta=e?'<button class="hx-cta" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Step 1 of 3 · Listening, 15 min','ຂັ້ນ 1 ຈາກ 3 · ການຟັງ 15 ນາທີ')+'</small></span><i>'+ARW+'</i></button>'
+  :'<button class="hx-cta" data-a="retake"><span><b>'+O('Take the level test','ເຮັດແບບທົດສອບລະດັບ')+'</b><small>'+O('10 questions · about 2 min','10 ຂໍ້ · ປະມານ 2 ນາທີ')+'</small></span><i>'+ARW+'</i></button>';
+ return '<section class="hx" aria-label="'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'"><div class="hx-top"><span class="hx-lab">'+O('Estimated band','ລະດັບຂອງເຈົ້າຕອນນີ້')+'</span><button class="hx-lnk" data-a="tab" data-t="progress">'+O('Progress','ຄວາມຄືບໜ້າ')+' ›</button></div>'
+ +'<div class="hx-num">'+num+'</div>'
+ +'<div class="hx-sc" role="img" aria-label="'+(e?e.toFixed(1):'–')+' / '+tg.toFixed(1)+'"><i class="tr"></i>'+(e?'<i class="fl" style="width:'+pc(e)+'"></i><i class="me" style="left:'+pc(e)+'"></i>':'')+'<i class="tg" style="left:'+pc(tg)+'"></i></div>'
+ +'<div class="hx-tk" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>'
+ +'<div class="hx-st"><div><b>'+sk+'</b><span>'+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div><div><b>'+x+'</b><span>XP</span></div><div><b>'+(lv||1)+'</b><span>'+O('level','ເລເວວ')+'</span></div></div>'
+ +rem+cta+'</section>'}
+function plan(){var n=0;try{n=S.q.length}catch(_){}
+ var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation — type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),n+' '+O('words to review','ຄຳ ລໍຖ້າທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 & 3','ພາກ 1, 2 ແລະ 3'),5]];
+ var tot=R.reduce(function(a,r){return a+r[4]},0);
+ return '<section><div class="h2-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span class="h2-meta">'+dateLbl()+' · '+tot+' '+O('min','ນາທີ')+'</span></div><ol class="hp-l">'
+ +R.map(function(r,i){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><i class="hp-n">'+(i+1)+'</i><span class="hp-t"><b>'+r[2]+'</b><small>'+r[3]+'</small></span><span class="hp-m">'+r[4]+' '+O('min','ນາທີ')+'</span></button></li>'}).join('')+'</ol></section>'}
+function daily(){var T;try{T=today()}catch(_){return ''}var k=window.__hdT||'word',x=k==='word'?T.w:k==='phrase'?T.p:T.s,sv=false;try{sv=saved(x.en)}catch(_){}
+ var tips=window.TIPS||[],tip=tips.length?tips[new Date().getDate()%tips.length]:'';
+ var tb=[['word',O('Word','ຄຳສັບ')],['phrase',O('Phrase','ວະລີ')],['sentence',O('Sentence','ປະໂຫຍກ')]];
+ return '<section><div class="h2-hd"><h2>'+O('Learn one thing today','ຮຽນມື້ລະໜ່ອຍ')+'</h2><button class="hd-bell" data-a="rmopen" aria-label="'+O('Reminders','ການແຈ້ງເຕືອນ')+'">'+BELL+O('Reminders','ແຈ້ງເຕືອນ')+'</button></div>'
+ +'<div class="hd-tabs" role="tablist">'+tb.map(function(b){return '<button role="tab" data-a="hdt" data-t="'+b[0]+'" aria-selected="'+(b[0]===k)+'">'+b[1]+'</button>'}).join('')+'</div>'
+ +'<div class="hd-c" role="tabpanel"><div class="hd-en'+(x.en.length>22?' long':'')+'">'+esc(x.en)+'</div><div class="hd-lo">'+esc(x.lo)+'</div>'+(x.ex?'<p class="hd-ex">'+esc(x.ex)+'</p>':'')
+ +'<div class="hd-a"><button class="pl" data-a="rmsay" data-t="'+k+'">'+PLY+O('Listen','ຟັງສຽງ')+'</button><button class="sv'+(sv?' on':'')+'" data-a="rmsave" data-t="'+k+'">'+(sv?'✓ '+O('Saved','ບັນທຶກແລ້ວ'):'+ '+O('Save','ບັນທຶກ'))+'</button></div></div>'
+ +(tip?'<p class="hd-tip"><b>Tip</b><span>'+esc(tip)+'</span></p>':'')+'</section>'}
+A.hdt=function(d){window.__hdT=d.t};
+homeV=function(){var nm='';try{nm=ld('name','')}catch(_){}
+ return head(t('todo'),0,other('hello')+(nm?', '+nm:''))+'<div class="h2w">'+band()+plan()+daily()+'</div>'};
+try{if(S.tab==='home')render()}catch(_){}
 })();
 </script>
