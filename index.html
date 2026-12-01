@@ -6040,3 +6040,110 @@ var lOld=progV;progV=function(){var h=lOld();if(!S.lbv)return h;try{
 try{if(S.tab==='progress'&&S.lbv)render()}catch(_){}
 })();
 </script>
+
+<!-- ===== Profile sheet v2 (designer pass) ===== -->
+<style id="pv2">
+#pvsh.pv2{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;background:color-mix(in srgb,#FDEFF3 92%,var(--sf))}
+@media (prefers-color-scheme:dark){#pvsh.pv2{background:var(--bg)}}
+#pvsh.pv2 .pvcov.pv2d{background:radial-gradient(120% 120% at 100% 0%,#9A2150 0%,transparent 55%),linear-gradient(160deg,#6A1735,#3E0D21)!important}
+#pvsh.pv2 .pvcov.pv2d:before{content:"";position:absolute;right:-30px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 26px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
+#pvsh.pv2 .pvcov.pv2d:after{display:none}
+#pvsh.pv2 .pvav{overflow:visible}
+#pvsh.pv2 .pv2-rk{position:absolute;right:-4px;bottom:2px;min-width:30px;height:30px;padding:0 7px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;font:700 14px/1 'Atkinson Hyperlegible',sans-serif;border:2.5px solid var(--sf);background:#fff;color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.2);z-index:4}
+#pvsh.pv2 .pv2-rk.r1{background:radial-gradient(circle at 35% 30%,#FFE59A,#F2B83B 60%,#D98E1C);color:#5B1530}
+#pvsh.pv2 .pv2-rk.r2{background:radial-gradient(circle at 35% 30%,#fff,#C9D2E3 60%,#8FA3C7);color:#27324D}
+#pvsh.pv2 .pv2-rk.r3{background:radial-gradient(circle at 35% 30%,#F8D5B5,#DDA67F 60%,#B5774A);color:#4A2A12}
+#pvsh.pv2 .pvnm{font-size:26px!important;line-height:1.2;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+#pvsh.pv2 .pv2-you{font:700 11px/1 'Noto Sans Lao',sans-serif;color:#fff;background:var(--rd);border-radius:999px;padding:4px 8px}
+#pvsh.pv2 .pv2-sub{margin-top:4px;font-size:14px;color:var(--mu);text-align:center;font-variant-numeric:tabular-nums}
+#pvsh.pv2 .pv2-sub b{color:var(--ink)}
+#pvsh.pv2 .pvbio{margin:12px auto 0!important;max-width:30ch;font-size:15px!important;line-height:1.55;color:var(--ink);text-align:center;font-style:italic}
+#pvsh.pv2 .pvbio.pvno{color:var(--mu)}
+#pvsh.pv2 .pvst{display:grid!important;grid-template-columns:repeat(3,1fr);margin:20px 0 0!important;padding:14px 4px!important;border:0!important;border-radius:20px;background:var(--sf);box-shadow:0 10px 24px -16px rgba(150,40,80,.45)}
+#pvsh.pv2 .pvt{border:0!important;padding:0 6px!important;text-align:center;position:relative}
+#pvsh.pv2 .pvt+.pvt:before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:1px solid color-mix(in srgb,var(--mu) 18%,transparent)}
+#pvsh.pv2 .pvtv{font:700 24px/1.1 'Newsreader','Noto Serif Lao',Georgia,serif!important;color:var(--ink)}
+#pvsh.pv2 .pvtl{font-size:12.5px!important;color:var(--mu);margin-top:2px}
+#pvsh.pv2 .pvbh{margin:22px 2px 10px!important;font:700 16px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important;color:var(--ink);text-transform:none!important;letter-spacing:0!important;display:flex;justify-content:space-between}
+#pvsh.pv2 .pvbh span{font-weight:400;font-size:13px;color:var(--mu)}
+#pvsh.pv2 .pvbd{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px!important}
+#pvsh.pv2 .pv2-m{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+#pvsh.pv2 .pv2-m i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 12.5px/1 'Newsreader',Georgia,serif;font-style:normal;color:color-mix(in srgb,var(--mu) 60%,transparent);border:2px dashed color-mix(in srgb,var(--mu) 28%,transparent)}
+#pvsh.pv2 .pv2-m.on i{border:0;color:#5B1530;background:radial-gradient(circle at 35% 30%,#FFE59A,#F2B83B 55%,#D98E1C);box-shadow:0 5px 12px -5px rgba(217,142,28,.8)}
+#pvsh.pv2 .pv2-m span{font-size:11px;line-height:1.25;color:var(--mu)}
+#pvsh.pv2 .pv2-m.on span{color:var(--ink);font-weight:700}
+#pvsh.pv2 .pvact{margin-top:24px!important}
+#pvsh.pv2 .pvrow{display:flex;gap:10px;align-items:center}
+#pvsh.pv2 .pvact .btn{min-height:52px!important;border-radius:999px!important;font-size:16px!important;font-weight:700}
+#pvsh.pv2 .pvact .btn.pri{background:var(--rd)!important;border:0!important;color:#fff!important;box-shadow:0 10px 20px -10px rgba(229,23,79,.8)!important}
+#pvsh.pv2 .pvact .pvf:not(.pri){background:transparent!important;border:1.5px solid color-mix(in srgb,#1F7A4D 40%,transparent)!important;color:#1F7A4D!important;box-shadow:none!important}
+#pvsh.pv2 .pvact .pvic{flex:none;width:52px!important;padding:0!important;display:grid!important;place-items:center;border:0!important;background:var(--sf)!important;color:var(--rd)!important;box-shadow:0 6px 16px -10px rgba(150,40,80,.6)!important}
+</style>
+<script id="pv2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function fix(){var o=document.getElementById('pvov'),sh=document.getElementById('pvsh');if(!o||!sh||sh.classList.contains('pv2'))return;
+ var id=o.getAttribute('data-id'),R=(window.LB&&LB.rows)||[],row=null,rk=0,me=window.LB&&id===LB.id,i;for(i=0;i<R.length;i++)if(R[i].id===id){row=R[i];rk=i+1}
+ var x=row?row.xp||0:0,lv=row?row.lvl||1:1,s=row?row.streak||0:0;
+ if(me){try{x=LBX.xp();lv=LBX.lv(x);s=streak()}catch(_){}}
+ sh.classList.add('pv2');
+ var cv=sh.querySelector('.pvcov');if(cv&&/1F2A44/i.test(cv.getAttribute('style')||''))cv.classList.add('pv2d');
+ var av=sh.querySelector('.pvav');if(av&&rk)av.insertAdjacentHTML('beforeend','<span class="pv2-rk'+(rk<4?' r'+rk:'')+'">'+(rk<4?rk:'#'+rk)+'</span>');
+ var nm=sh.querySelector('.pvnm');if(nm){nm.innerHTML=nm.innerHTML.replace(/ · [^<]*$/,'');if(me)nm.insertAdjacentHTML('beforeend','<span class="pv2-you">'+O('You','ເຈົ້າ')+'</span>')}
+ var sb=sh.querySelector('.pvsub');if(sb)sb.outerHTML='<div class="pv2-sub">'+O('Level','ເລເວວ')+' <b>'+lv+'</b> · <b>'+x.toLocaleString()+'</b> XP</div>';
+ var B=[['100',O('100 XP','100 XP'),x>=100],['500',O('500 XP','500 XP'),x>=500],['Lv5',O('Level 5','ເລເວວ 5'),lv>=5],['3',O('3-day streak','3 ມື້ຕິດ'),s>=3],['7',O('7-day streak','7 ມື້ຕິດ'),s>=7]],got=B.filter(function(b){return b[2]}).length;
+ var bh=sh.querySelector('.pvbh'),bd=sh.querySelector('.pvbd'),html='<div class="pvbh">'+O('Badges','ຫຼຽນ')+'<span>'+got+' / '+B.length+'</span></div><div class="pvbd">'+B.map(function(b){return '<div class="pv2-m'+(b[2]?' on':'')+'"><i>'+b[0]+'</i><span>'+b[1]+'</span></div>'}).join('')+'</div>';
+ if(bh&&bd){bh.remove();bd.outerHTML=html}else{var st=sh.querySelector('.pvst');if(st)st.insertAdjacentHTML('afterend',html)}}
+var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};
+try{fix()}catch(_){}
+})();
+</script>
+
+<!-- ===== 1st-place celebration v2 (designer pass) ===== -->
+<style id="lbf2">
+.lbf.v2{padding:0;background:radial-gradient(90% 60% at 50% 38%,#8E1B45 0%,#4A0F27 55%,#2A0716 100%)!important;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden;flex-direction:column;color:#FFF3F5}
+.lbf.v2 .z-rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(242,184,59,.13) 0deg 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 58%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 58%);animation:zspin 40s linear infinite;pointer-events:none}
+.lbf.v2 .z-in{position:relative;z-index:2;width:100%;max-width:400px;padding:0 28px calc(28px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0}
+.lbf.v2 .z-av{position:relative;width:148px;height:148px;margin-top:40px;animation:zpop .8s cubic-bezier(.3,1.4,.5,1) .1s both}
+.lbf.v2 .z-av img.p{width:100%;height:100%;border-radius:50%;object-fit:cover;box-sizing:border-box;border:5px solid #F2B83B;box-shadow:0 0 0 8px rgba(242,184,59,.18),0 20px 40px rgba(0,0,0,.4);background:#fff}
+.lbf.v2 .z-av svg.lbf-crown{position:absolute!important;left:50%;top:-58px;width:96px;height:74px;margin-left:-48px;transform:rotate(-8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:zdrop .7s cubic-bezier(.3,1.5,.5,1) .55s both!important}
+.lbf.v2 .z-md{position:absolute;right:-6px;bottom:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 'Newsreader',Georgia,serif;color:#5B1530;background:radial-gradient(circle at 35% 30%,#FFE59A,#F2B83B 55%,#D98E1C);border:3px solid #4A0F27;animation:zpop .6s cubic-bezier(.3,1.5,.5,1) .8s both}
+.lbf.v2 .z-k{margin:30px 0 0;font:600 13px/1 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2B83B;animation:zup .6s ease .9s both}
+.lbf.v2 .z-h{margin:10px 0 0;font:700 44px/1.15 'Noto Serif Lao','Newsreader',Georgia,serif;color:#fff;animation:zup .6s ease 1s both}
+.lbf.v2 .z-p{margin:12px 0 0;font-size:16px;line-height:1.55;color:rgba(255,236,240,.82);animation:zup .6s ease 1.1s both}
+.lbf.v2 .z-p b{color:#fff}
+.lbf.v2 .z-s{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:26px 0 0;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);animation:zup .6s ease 1.2s both}
+.lbf.v2 .z-s div+div{border-left:1px solid rgba(255,255,255,.12)}
+.lbf.v2 .z-s b{display:block;font:700 26px/1.1 'Newsreader',Georgia,serif;color:#F2B83B;font-variant-numeric:tabular-nums}
+.lbf.v2 .z-s span{font-size:12.5px;color:rgba(255,236,240,.65)}
+.lbf.v2 .z-ok{width:100%;min-height:56px;margin-top:26px;border:0;border-radius:999px;font:700 17px/1 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:#3E0D21;background:#F2B83B;box-shadow:0 12px 28px -10px rgba(242,184,59,.8);cursor:pointer;animation:zup .6s ease 1.3s both}
+.lbf.v2 .lbf-cf{display:block!important;z-index:1}
+.lbf.v2 .lbf-st{z-index:1}
+.lbf.v2 .z-h{font-size:36px!important}.lbf.v2 .z-k:lang(lo),html[lang=lo] .lbf.v2 .z-k{letter-spacing:.02em}.lbf.v2 .z-ok:focus{outline:none}.lbf.v2 .z-ok:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes zspin{to{transform:rotate(360deg)}}
+@keyframes zpop{from{opacity:0;transform:scale(.5)}}
+@keyframes zdrop{from{opacity:0;transform:translateY(-60px) rotate(-30deg)}}
+@keyframes zup{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.lbf.v2 *{animation:none!important}.lbf.v2 .lbf-cf{display:none!important}}
+</style>
+<script id="lbf2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function up(el){if(el.classList.contains('v2'))return;el.classList.add('v2');
+ var R=(window.LB&&LB.rows)||[],me=null,i;for(i=0;i<R.length;i++)if(R[i].id===LB.id)me=R[i];
+ var x=me?me.xp||0:0;try{if(!x)x=LBX.xp()}catch(_){}
+ var lead=R.length>1&&R[0]&&R[0].id===LB.id?Math.max(0,(R[0].xp||0)-(R[1].xp||0)):null;
+ var src='';try{src=avu(me||{id:LB.id})}catch(_){}
+ var crown=el.querySelector('.lbf-crown'),cw=crown?crown.outerHTML:'',cf=[].slice.call(el.querySelectorAll('.lbf-cf')).map(function(n){return n.outerHTML}).join('');
+ var who=window.__lbTop;
+ el.innerHTML='<div class="z-rays" aria-hidden="true"></div>'+cf+'<div class="z-in"><div class="z-av">'+(src?'<img class="p" src="'+src+'" alt="">':'')+cw+'<span class="z-md">1</span></div>'
+ +'<p class="z-k"'+(L()?' style="letter-spacing:.02em"':'')+'>'+O('New leader','ຜູ້ນຳຄົນໃໝ່')+'</p><h2 class="z-h">'+O('You’re number 1','ເຈົ້າຢູ່ອັນດັບ 1 ແລ້ວ')+'</h2>'
+ +'<p class="z-p">'+(who?O('You just passed <b>'+e2(who)+'</b>. Everyone is chasing you now.','ເຈົ້າຫາກໍແຊງ <b>'+e2(who)+'</b> ຂຶ້ນມາ. ຕອນນີ້ທຸກຄົນກຳລັງໄລ່ຕາມເຈົ້າ.'):O('You’re ahead of every learner. Keep going!','ເຈົ້ານຳໜ້າທຸກຄົນແລ້ວ. ຮັກສາໄວ້ເດີ!'))+'</p>'
+ +'<div class="z-s"><div><b>'+x.toLocaleString()+'</b><span>'+O('Your XP','XP ຂອງເຈົ້າ')+'</span></div><div><b>'+(lead==null?'—':'+'+lead)+'</b><span>'+O('XP ahead of #2','XP ນຳໜ້າອັນດັບ 2')+'</span></div></div>'
+ +'<button type="button" class="z-ok" id="lbfok">'+O('Keep my crown','ຮັກສາມົງກຸດໄວ້')+'</button></div>';
+ var close=function(){if(!el.parentNode)return;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},360)};
+ el.querySelector('#lbfok').onclick=close;}
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==='lbf')try{up(n)}catch(e){}})})}).observe(document.body,{childList:true});
+})();
+</script>
