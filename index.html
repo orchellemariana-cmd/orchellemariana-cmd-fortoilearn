@@ -2946,14 +2946,15 @@ GFT=[['☕','Coffee','ກາເຟ'],['🌹','Rose','ດອກກຸຫຼາບ
 FMENU=[['fphoto','Photo','ຮູບ','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5a1 1 0 100-.01'],['ffile','File','ໄຟລ໌','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],['fsticker','Sticker','ສະຕິກເກີ','M12 3a9 9 0 100 18 9 9 0 000-18zM8.5 10v1M15.5 10v1M8 14.5c1 1.6 2.4 2.3 4 2.3s3-.7 4-2.3'],['fgiftm','Gift','ຂອງຂວັນ','M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5-1s3 1 5 1zM12 7c1-3 5-3 5-1s-3 1-5 1z']],
 OKI=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/,OKD=/^data:[\w.+\/-]*;base64,[A-Za-z0-9+\/=]*$/,
 FSVG=function(p,z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'};
-function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
-function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
+function fxParse(b){var m=/^\[\[(img|file|stk|gift|clip|clipres|bee|beeres|unsent)\]\]([\s\S]*)$/.exec(String(b||''));return m?{t:m[1],v:m[2]}:null}
+function lbl(p){var x=fxParse(p);if(!x)return p;if(x.t==='unsent')return '🚫 '+o('Message unsent','ຖອນຂໍ້ຄວາມແລ້ວ');return x.t==='img'?'📷 '+o('Photo','ຮູບ'):x.t==='file'?'📎 '+(x.v.split('|')[0]||o('File','ໄຟລ໌')):x.t==='stk'?'😊 '+o('Sticker','ສະຕິກເກີ'):x.t==='bee'?'🐝 '+o('Spelling Bee challenge','ຄຳທ້າສະກົດຄຳ'):x.t==='beeres'?'🏁 '+o('Spelling Bee result','ຜົນການທ້າສະກົດຄຳ'):x.t==='clip'?clipLbl(x.v):x.t==='clipres'?resLbl(x.v):'🎁 '+o('Gift','ຂອງຂວັນ')}
 function fxSize(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function fxStk(i){var k=STK[i];if(k[2])return '<span class="fx-s"><img class="fx-si" src="'+((window.GXS||{})[k[2]]||'')+'" alt=""><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>';return '<span class="fx-s"><span class="fx-se'+(k[4]?' sa-'+k[4]:'')+'">'+k[0]+'</span><span class="fx-st">'+esc(typeof o==='function'?o(k[1],k[3]||k[1]):k[1])+'</span></span>'}
 function fxCls(m){var x=fxParse(m.body);return x?(x.t==='img'?' fxmed':x.t==='stk'?' stkm':''):''}
 function fxBody(m){var x=fxParse(m.body);if(!x)return null;
 if(x.t==='img')return OKI.test(x.v)?'<img class="fx-img" data-a="fimg" data-i="'+m.id+'" src="'+x.v+'" alt="'+o('Photo','ຮູບ')+'">':'📷';
 if(x.t==='file'){var p=x.v.split('|'),nm=p[0]||'file',sz=+p[1]||0,u=p.slice(2).join('|');return '<a class="fx-file"'+(OKD.test(u)?' href="'+u+'" download="'+esc(nm)+'"':'')+'><span class="fx-fi">'+FSVG(FMENU[1][3],24)+'</span><span class="fx-fn"><b>'+esc(nm)+'</b><i>'+fxSize(sz)+'</i></span></a>'}
+if(x.t==='bee'||x.t==='beeres'){var bzr=window.FXR&&window.FXR[x.t];try{return bzr?bzr(m,x.v,m.a===me(),peerNm()):'🐝'}catch(e){return '🐝'}}
 if(x.t==='clip')return clipCard(m,x.v);
 if(x.t==='clipres')return resCard(m,x.v);
 if(x.t==='stk')return STK[+x.v]?fxStk(+x.v):'😊';
@@ -6644,4 +6645,239 @@ var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};
 <script id="kxcls">
 (function(){function tag(){try{var a=document.getElementById('app');if(!a)return;var kx=!!a.querySelector('.kxaa'),sub=window.S&&S.tab==='study'&&S.view==='hub'&&!a.querySelector('.s2w');a.classList.toggle('kxpg',kx);a.classList.toggle('kxsub',!!sub)}catch(e){}}
 var r0=render;render=function(){r0.apply(this,arguments);tag()};tag()})();
+</script>
+
+<!-- ===== Spelling Bee: solo + challenge a friend ===== -->
+<style id="bz2">
+#app .bz{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;--mr:#5B1530;--line:color-mix(in srgb,var(--mu) 16%,transparent);--shd:0 10px 24px -16px rgba(150,40,80,.45);display:flex;flex-direction:column;gap:18px;color:var(--ink);padding-bottom:14px}
+#app .bz button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0}
+#app .bz .bz-top{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;margin-top:2px}
+#app .bz .bz-back{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sf);box-shadow:var(--shd);color:var(--ink)}
+.bz-top .bzt{flex:1;min-width:0}.bz-top b{display:block;font:700 22px/1.2 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif}.bz-top small{font-size:12.5px;color:var(--mu)}
+.bz-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#FFF3F5;background:radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21);box-shadow:0 18px 36px -18px rgba(90,20,48,.55)}
+.bz-hero .hx{position:absolute;right:-24px;top:-30px;width:170px;height:170px;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z M28 98V66l28-16 M28 66L0 50' fill='none' stroke='%23F2B83B' stroke-width='3'/%3E%3C/svg%3E") 0 0/40px 70px;border-radius:50%}
+.bz-hero .k{position:relative;font-size:12.5px;color:#F2B83B;font-weight:700;letter-spacing:.02em}
+.bz-hero h2{position:relative;margin:6px 0 4px;font:700 26px/1.25 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:#fff}
+.bz-hero p{position:relative;margin:0;font-size:14px;line-height:1.5;color:rgba(255,236,240,.8)}
+.bz-modes{display:grid;grid-template-columns:1fr;gap:12px}
+#app .bz .bz-m{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:16px;background:var(--sf);box-shadow:var(--shd)}
+#app .bz .bz-m.duel{background:linear-gradient(160deg,#FFF6DC,#FFE7A6);box-shadow:0 14px 28px -16px rgba(217,142,28,.8)}
+.bz-m .ic{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--rd) 10%,transparent)}
+#app .bz .bz-m.duel .ic{background:#5B1530!important;color:#F2B83B;font-size:24px}
+.bz-m .bzt{flex:1;min-width:0}.bz-m b{display:block;font-size:17px;line-height:1.3}.bz-m small{display:block;font-size:13px;color:var(--mu);line-height:1.4;margin-top:2px}
+.bz-m.duel small{color:#6B4A12}
+.bz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bz-chips i{font-style:normal;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:#5B1530;color:#F2B83B}
+.bz-chips i.l{background:rgba(91,21,48,.1);color:#5B1530}
+.bz-m .go{flex:none;color:var(--mu);font-size:22px}
+.bz-sec{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px -6px}
+.bz-sec b{font:700 18px/1.3 'Noto Sans Lao',sans-serif}.bz-sec span{font-size:12.5px;color:var(--mu)}
+.bz-list{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:4px 0;overflow:hidden}
+.bz-row{display:flex;align-items:center;gap:12px;padding:12px 16px;position:relative}
+.bz-row+.bz-row:before{content:"";position:absolute;left:16px;right:16px;top:0;border-top:1px solid var(--line)}
+.bz-row .bzt{flex:1;min-width:0}.bz-row b{display:block;font-size:15px}.bz-row small{font-size:12.5px;color:var(--mu)}
+#app .bz .bz-row button{flex:none;border-radius:999px;padding:0 14px;height:38px;background:var(--mr);color:#fff;font-weight:700;font-size:13.5px}
+.bz-row em{font-style:normal;font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:999px}
+.bz-row em.w{background:#DDF3E6;color:#1F7A4D}.bz-row em.l{background:#FDE2E7;color:#B3123F}.bz-row em.d{background:#EEE;color:#555}.bz-row em.p{background:#FCE7B4;color:#7A4E00}
+.bz-empty{padding:18px 16px;font-size:13.5px;color:var(--mu);text-align:center}
+/* race */
+.bz-race{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.bz-lane{display:grid;grid-template-columns:62px 1fr 54px;align-items:center;gap:10px;font-size:12.5px}
+.bz-lane .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz-lane .tr{position:relative;height:28px;border-radius:999px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--mu) 10%,transparent) 0 2px,transparent 2px 10%),color-mix(in srgb,var(--rd) 6%,transparent)}
+.bz-lane .tr:after{content:"🏁";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:14px}
+.bz-lane .bee{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:20px;transition:left .45s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.bz-lane.op .bee{filter:grayscale(.2) opacity(.75)}
+.bz-lane .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bz-clock{display:flex;justify-content:space-between;align-items:baseline}
+.bz-clock b{font:700 30px/1 'Newsreader',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bz-clock span{font-size:13px;color:var(--mu)}
+.bz-card{background:var(--sf);border-radius:26px;box-shadow:var(--shd);padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.bz-card .lo{font:600 20px/1.4 'Noto Serif Lao','Noto Sans Lao',serif;color:var(--rd)}
+.bz-card .hint{font-size:12.5px;color:var(--mu)}
+.bz-ctl{display:flex;gap:10px;align-items:center}
+#app .bz .bz-play{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--rd);color:#fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--rd) 12%,transparent),0 10px 20px -8px rgba(229,23,79,.7)}
+#app .bz .bz-slow{height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);font-weight:700;font-size:14px}
+.bz-tiles{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;cursor:text}
+.bz-tiles i{width:34px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 22px/1 ui-monospace,Menlo,monospace;font-style:normal;background:color-mix(in srgb,var(--mr) 5%,var(--sf));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mr) 18%,transparent);color:var(--ink);text-transform:lowercase}
+.bz-tiles i.on{box-shadow:inset 0 0 0 2px var(--mr);background:var(--sf)}
+.bz-tiles i.cur{box-shadow:inset 0 0 0 2px var(--rd)}
+.bz-tiles.ok i{background:#1F9D61;color:#fff;box-shadow:none}
+.bz-tiles.no i{background:#FDE2E7;color:#B3123F;box-shadow:none}
+.bz-tiles input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;background:transparent;color:transparent;caret-color:transparent}
+.bz-fb{min-height:22px;font-size:14px;font-weight:700}
+.bz-fb.ok{color:#1F7A4D}.bz-fb.no{color:#B3123F}
+#app .bz .bz-go{width:100%;min-height:54px;border-radius:999px;background:var(--mr);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 20px -10px rgba(91,21,48,.7)}
+#app .bz .bz-go.gold{background:var(--gd);color:#3E0D21;box-shadow:0 10px 20px -10px rgba(242,184,59,.8)}
+#app .bz .bz-go.ghost{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);box-shadow:none}
+/* result */
+.bz-res{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px;text-align:center;color:#FFF3F5;background:radial-gradient(120% 90% at 50% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21)}
+.bz-res .big{font-size:52px;line-height:1}
+.bz-res h2{margin:8px 0 2px;font:700 26px/1.25 'Noto Sans Lao',sans-serif;color:#fff}
+.bz-res p{margin:0;font-size:14px;color:rgba(255,236,240,.75)}
+.bz-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:16px}
+.bz-vs div{background:rgba(255,255,255,.08);border-radius:18px;padding:12px 8px}
+.bz-vs div.win{background:rgba(242,184,59,.2);box-shadow:inset 0 0 0 1.5px #F2B83B}
+.bz-vs b{display:block;font:700 26px/1.1 'Newsreader',Georgia,serif;color:#fff}
+.bz-vs small{display:block;font-size:12px;color:rgba(255,236,240,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz-vs em{font-style:normal;font-weight:800;color:#F2B83B}
+.bz-xp{display:inline-flex;margin-top:14px;padding:7px 14px;border-radius:999px;background:#F2B83B;color:#3E0D21;font-weight:800;font-size:14px}
+.bz-friends{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:4px 0;overflow:hidden}
+.bz-fr{display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative}
+.bz-fr+.bz-fr:before{content:"";position:absolute;left:66px;right:14px;top:0;border-top:1px solid var(--line)}
+.bz-fr .av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#FFE0EA}
+.bz-fr .av img{width:100%;height:100%;object-fit:cover}
+.bz-fr b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .bz .bz-fr button{flex:none;height:38px;padding:0 16px;border-radius:999px;background:var(--mr);color:#fff;font-weight:700;font-size:13.5px}
+#app .bz .bz-fr button.sent{background:#DDF3E6;color:#1F7A4D}
+.bz-review{background:var(--sf);border-radius:22px;box-shadow:var(--shd);padding:6px 16px}
+.bz-review div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14.5px}
+.bz-review div+div{border-top:1px dashed var(--line)}
+.bz-review s{color:#B3123F}.bz-review u{text-decoration:none;color:#1F7A4D;font-weight:700}
+/* chat cards */
+.fx-clip.bzc .fx-clq{font-family:'Newsreader','Noto Sans Lao',Georgia,serif;font-size:18px!important;line-height:1.35!important}
+.bzc-sc{display:flex;gap:8px;align-self:stretch}
+.bzc-sc span{flex:1;border-radius:14px;padding:8px 10px;background:rgba(163,18,56,.06);font-size:12px;line-height:1.3}
+.bzc-sc span.win{background:#FFF1C9;box-shadow:inset 0 0 0 1.5px #E0A800}
+.bzc-sc b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.bzc-st{font-size:13px;font-weight:700;color:#A31238}
+@media (prefers-reduced-motion:reduce){.bz-lane .bee{transition:none}}
+</style>
+<script id="bz2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+var PLAY='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+var XP_PLAY=1,XP_WIN=1; /* bumps: each bump = +10 XP. Everyone +10, winner +10 more = 20 */
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function put(k,v){try{sv(k,v)}catch(e){}}
+function me(){try{return window.FXS&&FXS.me()}catch(e){return ''}}
+function canFr(){try{return !!(window.FXS&&FXS.ok())}catch(e){return false}}
+function fmt(ms){var s=Math.max(0,ms)/1000,m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
+function words(){var seen={},a=(window.W||[]).filter(function(x){var w=String(x.w||'');if(!/^[a-z]{3,12}$/i.test(w)||seen[w.toLowerCase()])return false;seen[w.toLowerCase()]=1;return true});
+ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,10).map(function(x){return x.w.toLowerCase()})}
+function info(w){var a=window.W||[];for(var i=0;i<a.length;i++)if(String(a[i].w).toLowerCase()===w)return a[i];return {w:w,lo:''}}
+function cmp(a,b){/* >0 a wins */ if(a.s!==b.s)return a.s-b.s;if(a.t!==b.t)return b.t-a.t;return 0}
+function award(key,n){var g=get('bzxp',{});if(g[key])return 0;g[key]=n;put('bzxp',g);for(var i=0;i<n;i++){try{bump('bee')}catch(e){}}return n*10}
+function newId(){return 'bz'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var Z=window.BZ={mode:'',w:[],i:0,ans:[],t0:0,t:0,fb:'',k:'',opp:null,sent:{},busy:'',err:'',xp:0,res:null,iv:0,lock:0};
+window.BZC=window.BZC||{};
+
+/* ---------- views ---------- */
+function vHome(){var inb=get('bzin',{}),done=get('bzdone',{}),outs=get('bzout',{}),best=get('bzbest',null);
+ var pend=Object.keys(inb).filter(function(k){return !done[k]}).map(function(k){return inb[k]}).sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,5);
+ var hist=[];Object.keys(done).forEach(function(k){var d=done[k],c=inb[k];if(c)hist.push({at:d.at||0,n:c.name,me:d,op:{s:c.s,t:c.t}})});
+ Object.keys(outs).forEach(function(k){var o=outs[k];hist.push({at:o.at||0,n:o.name||O('Friend','ໝູ່'),me:{s:o.s,t:o.t},op:o.r?{s:o.r.s,t:o.r.t}:null})});
+ hist.sort(function(a,b){return b.at-a.at});hist=hist.slice(0,6);
+ return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="bzback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Spelling Bee','ສະກົດຄຳ')+'</b><small>Spelling Bee</small></span></div>'
+ +'<div class="bz-hero"><span class="hx" aria-hidden="true"></span><span class="k">🐝 '+O('Hear it. Spell it. Fast.','ຟັງ · ສະກົດ · ໃຫ້ໄວ')+'</span><h2>'+O('How do you want to play?','ຢາກຫຼິ້ນແບບໃດ?')+'</h2><p>'+O('Spell 10 words you hear. Every correct letter counts, and the clock is running.','ຟັງແລ້ວສະກົດ 10 ຄຳ. ຖືກຫຼາຍ ແລະ ໄວກວ່າ ຊະນະ.')+'</p></div>'
+ +'<div class="bz-modes">'
+ +'<button class="bz-m duel" data-a="bzduel"><span class="ic">⚔️</span><span class="bzt"><b>'+O('Challenge a friend','ທ້າທາຍໝູ່')+'</b><small>'+O('You both spell the same 10 words. More correct wins; if tied, the faster one wins.','ສະກົດ 10 ຄຳດຽວກັນ. ຖືກຫຼາຍກວ່າຊະນະ, ຖ້າເທົ່າກັນ ໃຜໄວກວ່າຊະນະ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="bzsolo"><span class="ic">🐝</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('Race your own best time','ແຂ່ງກັບສະຖິຕິຂອງຕົນເອງ')+(best?' · '+O('Best','ດີສຸດ')+' '+best.s+'/10 · '+fmt(best.t):'')+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="bzlevels"><span class="ic">🗺️</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Learn words topic by topic, no timer','ຮຽນຕາມຫົວຂໍ້ ບໍ່ຈັບເວລາ')+'</small></span><span class="go">›</span></button>'
+ +'</div>'
+ +'<div class="bz-sec"><b>'+O('Waiting for you','ຄຳທ້າທີ່ລໍຖ້າເຈົ້າ')+'</b><span>'+pend.length+'</span></div><div class="bz-list">'
+ +(pend.length?pend.map(function(c){return '<div class="bz-row"><span class="bzt"><b>'+e2(c.name||O('Friend','ໝູ່'))+'</b><small>'+O('Score to beat','ຄະແນນທີ່ຕ້ອງເອົາຊະນະ')+': '+c.s+'/10 · '+fmt(c.t)+'</small></span><button data-a="bzgo" data-k="'+e2(c.k)+'">'+O('Accept','ຮັບຄຳທ້າ')+'</button></div>'}).join(''):'<div class="bz-empty">'+O('No challenges yet. Challenges from friends appear here and in your chat.','ຍັງບໍ່ມີຄຳທ້າ. ຄຳທ້າຈາກໝູ່ຈະສະແດງຢູ່ນີ້ ແລະ ໃນແຊັດ.')+'</div>')+'</div>'
+ +(hist.length?'<div class="bz-sec"><b>'+O('Recent challenges','ການທ້າຫຼ້າສຸດ')+'</b></div><div class="bz-list">'+hist.map(function(h){var r=h.op?cmp(h.me,h.op):null,tag=r==null?'<em class="p">'+O('Waiting','ລໍຖ້າ')+'</em>':r>0?'<em class="w">'+O('Won','ຊະນະ')+'</em>':r<0?'<em class="l">'+O('Lost','ແພ້')+'</em>':'<em class="d">'+O('Draw','ສະເໝີ')+'</em>';return '<div class="bz-row"><span class="bzt"><b>'+e2(h.n)+'</b><small>'+O('You','ເຈົ້າ')+' '+h.me.s+'/10 · '+fmt(h.me.t)+(h.op?'  ·  '+e2(h.n)+' '+h.op.s+'/10 · '+fmt(h.op.t):'')+'</small></span>'+tag+'</div>'}).join('')+'</div>':'')
+ +'</div>'}
+function lane(cls,name,done,val){var p=Math.min(100,6+done/10*84);return '<div class="bz-lane '+cls+'"><span class="n">'+e2(name)+'</span><span class="tr"><span class="bee" style="left:'+p+'%">🐝</span></span><span class="v">'+val+'</span></div>'}
+function oppDone(){if(!Z.opp)return 0;var el=Date.now()-Z.t0;return Math.min(10,Math.floor(el/(Z.opp.t/10)))}
+function vPlay(){var w=Z.w[Z.i]||'',inf=info(w),n=w.length,el=Z.t0?Date.now()-Z.t0:0,v=Z.fbv||'';
+ var tiles='';for(var i=0;i<n;i++){var ch=Z.fb?(Z.fb==='ok'?w[i]:(w[i])):(v[i]||'');tiles+='<i class="'+(!Z.fb&&v[i]?'on':'')+(!Z.fb&&i===v.length?' cur':'')+'">'+e2(ch)+'</i>'}
+ return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="bzquit" aria-label="'+O('Quit','ອອກ')+'">'+BACK+'</button><span class="bzt"><b>'+(Z.mode==='solo'?O('Play alone','ຫຼິ້ນຄົນດຽວ'):O('Challenge','ທ້າທາຍ'))+'</b><small>'+O('Word','ຄຳທີ')+' '+(Z.i+1)+' / 10</small></span></div>'
+ +'<div class="bz-race"><div class="bz-clock"><b id="bzclk">'+fmt(el)+'</b><span>'+Z.ans.filter(function(a){return a.ok}).length+' '+O('correct','ຖືກ')+'</span></div>'
+ +lane('me',O('You','ເຈົ້າ'),Z.i,Z.ans.filter(function(a){return a.ok}).length+'/10')
+ +(Z.opp?lane('op',Z.opp.name,oppDone(),Z.opp.s+'/10'):Z.mode==='solo'&&get('bzbest',null)?lane('op',O('Best','ດີສຸດ'),Math.min(10,Math.floor(el/(get('bzbest').t/10))),fmt(get('bzbest').t)):'')
+ +'</div>'
+ +'<div class="bz-card"><div class="bz-ctl"><button class="bz-play" data-a="bzsay" data-r="1" aria-label="'+O('Play word','ຟັງຄຳ')+'">'+PLAY+'</button><button class="bz-slow" data-a="bzsay" data-r=".6">🐢 '+O('Slow','ຊ້າ')+'</button></div>'
+ +(inf.lo?'<div class="lo">'+e2(inf.lo)+'</div>':'')+'<div class="hint">'+n+' '+O('letters','ຕົວອັກສອນ')+'</div>'
+ +'<label class="bz-tiles'+(Z.fb?' '+Z.fb:'')+'" for="bzin">'+tiles+(Z.fb?'':'<input id="bzin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="'+n+'" value="'+e2(v)+'" aria-label="'+O('Type the word','ພິມຄຳສັບ')+'">')+'</label>'
+ +'<div class="bz-fb '+(Z.fb||'')+'" role="status">'+(Z.fb==='ok'?'✓ '+O('Correct!','ຖືກແລ້ວ!'):Z.fb==='no'?O('Answer','ຄຳຕອບ')+': '+e2(w):'')+'</div></div>'
+ +(Z.fb?'':'<button class="bz-go" data-a="bzcheck">'+O('Check','ກວດ')+'</button>')
+ +'</div>'}
+function vDone(){var r=Z.res,ok=r.s,h='';
+ if(Z.mode==='accept'){var c=cmp(r,Z.opp),em=c>0?'🏆':c<0?'💪':'🤝',ti=c>0?O('You win!','ເຈົ້າຊະນະ!'):c<0?O(Z.opp.name+' wins',''+Z.opp.name+' ຊະນະ'):O('It’s a draw','ສະເໝີກັນ');
+  h='<div class="bz-res"><div class="big">'+em+'</div><h2>'+e2(ti)+'</h2><p>'+O('Result sent to','ສົ່ງຜົນໃຫ້')+' '+e2(Z.opp.name)+'</p>'
+  +'<div class="bz-vs"><div class="'+(c>0?'win':'')+'"><small>'+O('You','ເຈົ້າ')+'</small><b>'+r.s+'/10</b><small>'+fmt(r.t)+'</small></div><em>VS</em><div class="'+(c<0?'win':'')+'"><small>'+e2(Z.opp.name)+'</small><b>'+Z.opp.s+'/10</b><small>'+fmt(Z.opp.t)+'</small></div></div>'
+  +(Z.xp?'<span class="bz-xp">+'+Z.xp+' XP</span>':'')+'</div>'
+  +'<button class="bz-go gold" data-a="bzduel">⚔️ '+O('Challenge '+Z.opp.name+' again','ທ້າ '+Z.opp.name+' ອີກ')+'</button>';
+ }else{var best=get('bzbest',null),nb=Z.newBest;
+  h='<div class="bz-res"><div class="big">'+(ok>=8?'🏆':ok>=5?'⭐':'🐝')+'</div><h2>'+ok+'/10 · '+fmt(r.t)+'</h2><p>'+(nb?O('New personal best!','ສະຖິຕິໃໝ່ຂອງເຈົ້າ!'):best?O('Best','ດີສຸດ')+': '+best.s+'/10 · '+fmt(best.t):'')+'</p>'+(Z.xp?'<span class="bz-xp">+'+Z.xp+' XP</span>':'')+'</div>';
+  if(Z.mode==='send'){
+   h+='<div class="bz-sec"><b>'+O('Send this challenge to','ສົ່ງຄຳທ້ານີ້ໃຫ້')+'</b><span>'+O('Same 10 words','10 ຄຳດຽວກັນ')+'</span></div>';
+   if(!canFr())h+='<div class="bz-list"><div class="bz-empty">'+O('Sign in to challenge friends. Your score is saved.','ເຂົ້າສູ່ລະບົບເພື່ອທ້າທາຍໝູ່. ຄະແນນຂອງເຈົ້າຖືກບັນທຶກແລ້ວ.')+'</div></div>';
+   else{var fr=[];try{fr=FXS.friends()}catch(e){}
+    h+=(Z.err?'<div class="bz-fb no" role="alert">'+e2(Z.err)+'</div>':'')+'<div class="bz-friends">'+(fr.length?fr.map(function(u){var s=Z.sent[u.id],b=Z.busy===u.id;return '<div class="bz-fr"><span class="av">'+(function(){try{return FXS.av(u.id,40)}catch(e){return '🐝'}})()+'</span><b>'+e2(u.name)+'</b><button class="'+(s?'sent':'')+'" data-a="bzsend" data-id="'+e2(u.id)+'" data-n="'+e2(u.name)+'"'+(b||s?' disabled':'')+'>'+(b?'…':s?'✓ '+O('Sent','ສົ່ງແລ້ວ'):O('Challenge','ທ້າ'))+'</button></div>'}).join(''):'<div class="bz-empty">'+O('No friends yet. Learners on the leaderboard appear here.','ຍັງບໍ່ມີໝູ່. ຜູ້ຮຽນໃນອັນດັບຈະສະແດງຢູ່ນີ້.')+'</div>')+'</div>'}
+  }else h+='<button class="bz-go gold" data-a="bzduel">⚔️ '+O('Challenge a friend with new words','ທ້າທາຍໝູ່ດ້ວຍຄຳໃໝ່')+'</button>';
+  h+='<button class="bz-go ghost" data-a="bzsolo">'+O('Play again','ຫຼິ້ນອີກ')+'</button>';
+ }
+ h+='<div class="bz-sec"><b>'+O('Your words','ຄຳຂອງເຈົ້າ')+'</b></div><div class="bz-review">'+Z.ans.map(function(a){return '<div><span>'+(a.ok?'<u>'+e2(a.w)+'</u>':'<s>'+e2(a.v||'—')+'</s> → <u>'+e2(a.w)+'</u>')+'</span><span>'+e2(info(a.w).lo||'')+'</span></div>'}).join('')+'</div>';
+ return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="bzhome" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Spelling Bee','ສະກົດຄຳ')+'</b><small>'+(Z.mode==='accept'?O('Challenge result','ຜົນການທ້າ'):O('Finished','ສຳເລັດ'))+'</small></span></div>'+h+'</div>'}
+
+/* ---------- game flow ---------- */
+function start(mode,ws,opp,k){clearInterval(Z.iv);Z.mode=mode;Z.w=ws;Z.i=0;Z.ans=[];Z.fb='';Z.fbv='';Z.t0=0;Z.opp=opp||null;Z.k=k||newId();Z.sent={};Z.busy='';Z.err='';Z.xp=0;Z.res=null;Z.newBest=0;Z.lock=0;
+ S.tab='game';S.gm='bee';S.view='bzplay';setTimeout(function(){Z.t0=Date.now();sayW(1);focusIn();tick()},350)}
+function tick(){clearInterval(Z.iv);Z.iv=setInterval(function(){if(S.view!=='bzplay'){clearInterval(Z.iv);return}var c=document.getElementById('bzclk');if(c)c.textContent=fmt(Date.now()-Z.t0);
+ if(Z.opp){var b=document.querySelector('.bz-lane.op .bee');if(b)b.style.left=Math.min(100,6+oppDone()/10*84)+'%'}},100)}
+function sayW(r){try{say(Z.w[Z.i],r||1)}catch(e){}}
+function focusIn(){setTimeout(function(){var e=document.getElementById('bzin');if(e)try{e.focus({preventScroll:true})}catch(_){e.focus()}},60)}
+function check(){if(Z.fb||Z.lock)return;var e=document.getElementById('bzin'),v=(e?e.value:Z.fbv||'').trim().toLowerCase(),w=Z.w[Z.i];if(!v)return;Z.lock=1;
+ var ok=v===w;Z.ans.push({w:w,v:v,ok:ok});Z.fb=ok?'ok':'no';Z.fbv=v;render();
+ setTimeout(function(){Z.fb='';Z.fbv='';Z.lock=0;Z.i++;if(Z.i>=Z.w.length){finish();return}render();sayW(1);focusIn()},ok?650:1500)}
+function finish(){clearInterval(Z.iv);var t=Date.now()-Z.t0,s=Z.ans.filter(function(a){return a.ok}).length;Z.res={s:s,t:t};
+ if(Z.mode==='accept'){var c=cmp(Z.res,Z.opp);Z.xp=award('in:'+Z.k,XP_PLAY+(c>0?XP_WIN:0));var d=get('bzdone',{});d[Z.k]={s:s,t:t,at:Date.now()};put('bzdone',d);
+  var pl={k:Z.k,s:s,t:t,cs:Z.opp.s,ct:Z.opp.t,w:Z.w};try{if(canFr()&&Z.opp.from)FXS.send(Z.opp.from,'[[beeres]]'+JSON.stringify(pl),function(){})}catch(e){}}
+ else{var b=get('bzbest',null);if(!b||cmp(Z.res,b)>0){put('bzbest',{s:s,t:t});Z.newBest=!!b}
+  Z.xp=Z.mode==='solo'?award('solo:'+Z.k,XP_PLAY):0}
+ S.view='bzdone';render();try{if(s>=8&&typeof confetti==='function')confetti()}catch(e){}}
+
+/* ---------- actions ---------- */
+var go0=A.gopen;A.gopen=function(d){if(d&&d.m==='bee'){S.gm='bee';S.gl=null;S.gt=null;S.view='bzhome';return}return go0.apply(this,arguments)};
+A.bzback=function(){A.back()};A.bzhome=function(){clearInterval(Z.iv);S.tab='game';S.gm='bee';S.view='bzhome'};
+A.bzlevels=function(){S.gm='bee';S.gl=null;S.gt=null;S.view='map'};
+A.bzsolo=function(){start('solo',words())};
+A.bzduel=function(){start('send',words())};
+A.bzsay=function(d){try{say(Z.w[Z.i],+d.r||1)}catch(e){}focusIn()};
+A.bzcheck=function(){check()};
+A.bzquit=function(){clearInterval(Z.iv);S.view='bzhome'};
+A.bzgo=function(d){var c=(window.BZC||{})[d.k]||get('bzin',{})[d.k];if(!c){try{FXS.toast(O('Challenge not found','ບໍ່ພົບຄຳທ້າ'))}catch(e){}return}
+ if(get('bzdone',{})[c.k]){S.tab='game';S.gm='bee';S.view='bzhome';return}
+ start('accept',c.w.slice(0,10),{s:c.s,t:c.t,name:c.name||O('Friend','ໝູ່'),from:c.from},c.k)};
+A.bzsend=function(d){var id=d.id;if(!canFr()||Z.busy||Z.sent[id])return;Z.busy=id;Z.err='';
+ var pl={k:Z.k,w:Z.w,s:Z.res.s,t:Z.res.t,by:me()};
+ FXS.send(id,'[[bee]]'+JSON.stringify(pl),function(ok){Z.busy='';if(ok){Z.sent[id]=1;var o=get('bzout',{});var kk=Z.k+':'+id;if(!o[kk]){o[kk]={k:Z.k,to:id,name:d.n,s:Z.res.s,t:Z.res.t,at:Date.now()};put('bzout',o);
+   var nx=award('out:'+Z.k,XP_PLAY);if(nx){Z.xp+=nx}}}else Z.err=O('Could not send. Try again.','ສົ່ງບໍ່ໄດ້. ລອງໃໝ່.');render()})};
+var bk=A.back;A.back=function(){if(S.tab==='game'&&/^bz/.test(S.view||'')){clearInterval(Z.iv);S.view=S.view==='bzhome'?'hub':'bzhome';return}return bk.apply(this,arguments)};
+
+/* typing: update tiles without a full re-render; Enter checks */
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='bzin')return;var v=e.target.value.toLowerCase().replace(/[^a-z]/g,'');if(v!==e.target.value)e.target.value=v;Z.fbv=v;
+ var ts=document.querySelectorAll('.bz-tiles i');for(var i=0;i<ts.length;i++){ts[i].textContent=v[i]||'';ts[i].className=(v[i]?'on':'')+(i===v.length?' cur':'')}
+ if(v.length===(Z.w[Z.i]||'').length){setTimeout(check,120)}});
+document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='bzin'&&e.key==='Enter'){e.preventDefault();check()}});
+
+/* render hook */
+var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='game'&&/^bz/.test(S.view||'')){var a=document.getElementById('app'),nv=a.querySelector('nav'),navH=nv?nv.outerHTML:'';
+ a.innerHTML=(S.view==='bzhome'?vHome():S.view==='bzplay'?vPlay():vDone())+navH;document.body.dataset.pg='game/'+S.view;if(S.view==='bzplay'&&!Z.fb)focusIn()}}catch(e){if(window.console)console.error(e)}};
+
+/* ---------- chat cards ---------- */
+window.FXR=window.FXR||{};
+FXR.bee=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '🐝'}if(!p||!Array.isArray(p.w))return '🐝';
+ var c={k:String(p.k||''),w:p.w.map(function(x){return String(x).toLowerCase().replace(/[^a-z]/g,'')}).filter(Boolean).slice(0,10),s:+p.s||0,t:+p.t||0,from:m.a,name:mine?'':peer,at:Date.parse(m.created_at)||Date.now()};
+ window.BZC[c.k]=c;
+ if(!mine){var inb=get('bzin',{});if(!inb[c.k]){inb[c.k]=c;put('bzin',inb)}}
+ var d=get('bzdone',{})[c.k],res=null;if(mine){var o=get('bzout',{});for(var kk in o)if(o[kk].k===c.k&&o[kk].r)res=o[kk].r}
+ var head=mine?O('You challenged '+e2(peer)+' to a Spelling Bee','ເຈົ້າທ້າ '+e2(peer)+' ແຂ່ງສະກົດຄຳ'):O(e2(peer)+' challenged you to a Spelling Bee!',e2(peer)+' ທ້າເຈົ້າແຂ່ງສະກົດຄຳ!');
+ var body='<div class="fx-clq">🐝 '+(mine?O('Your score','ຄະແນນຂອງເຈົ້າ'):O('Score to beat','ຄະແນນທີ່ຕ້ອງເອົາຊະນະ'))+': '+c.s+'/10 · '+fmt(c.t)+'</div><div class="fx-cls">'+O('10 words · more correct wins, then faster','10 ຄຳ · ຖືກຫຼາຍກວ່າຊະນະ, ແລ້ວໃຜໄວກວ່າ')+' · +10 XP / +20 XP '+O('winner','ຜູ້ຊະນະ')+'</div>';
+ var foot='';
+ if(mine)foot='<div class="bzc-st">'+(res?(cmp({s:c.s,t:c.t},res)>0?'🏆 '+O('You won','ເຈົ້າຊະນະ'):cmp({s:c.s,t:c.t},res)<0?O(e2(peer)+' won',e2(peer)+' ຊະນະ'):O('Draw','ສະເໝີ'))+' · '+e2(peer)+' '+res.s+'/10 · '+fmt(res.t):'⏳ '+O('Waiting for '+e2(peer),'ລໍຖ້າ '+e2(peer)))+'</div>';
+ else if(d)foot='<div class="bzc-st">'+O('You played','ເຈົ້າຫຼິ້ນແລ້ວ')+': '+d.s+'/10 · '+fmt(d.t)+' — '+(cmp(d,c)>0?'🏆 '+O('You won','ເຈົ້າຊະນະ'):cmp(d,c)<0?O('You lost','ເຈົ້າແພ້'):O('Draw','ສະເໝີ'))+'</div>';
+ else foot='<div class="fx-clb"><button class="fx-clgo" data-a="bzgo" data-k="'+e2(c.k)+'">⚔️ '+O('Accept challenge','ຮັບຄຳທ້າ')+'</button></div>';
+ return '<div class="fx-clip bzc"><div class="fx-clh">'+head+'</div>'+body+foot+'</div>'};
+FXR.beeres=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e){return '🏁'}if(!p)return '🏁';
+ var them={s:+p.s||0,t:+p.t||0},ch={s:+p.cs||0,t:+p.ct||0};
+ if(!mine){/* I am the challenger: record and award once */var o=get('bzout',{}),ch2=0;for(var kk in o)if(o[kk].k===p.k&&o[kk].to===m.a){if(!o[kk].r){o[kk].r=them;ch2=1}if(cmp(ch,them)>0)award('win:'+kk,XP_WIN)}if(ch2)put('bzout',o)}
+ var meS=mine?them:ch,opS=mine?ch:them,c=cmp(meS,opS);
+ return '<div class="fx-clip bzc"><div class="fx-clh">🏁 '+O('Spelling Bee result','ຜົນການແຂ່ງສະກົດຄຳ')+'</div><div class="bzc-sc"><span class="'+(c>0?'win':'')+'">'+O('You','ເຈົ້າ')+'<b>'+meS.s+'/10</b>'+fmt(meS.t)+'</span><span class="'+(c<0?'win':'')+'">'+e2(peer)+'<b>'+opS.s+'/10</b>'+fmt(opS.t)+'</span></div><div class="bzc-st">'+(c>0?'🏆 '+O('You won! +20 XP','ເຈົ້າຊະນະ! +20 XP'):c<0?O(e2(peer)+' won · +10 XP for playing',e2(peer)+' ຊະນະ · +10 XP ສຳລັບການຫຼິ້ນ'):O('Draw · +10 XP each','ສະເໝີ · +10 XP ທັງສອງ'))+'</div><div class="fx-clb"><button class="fx-clgo" data-a="bzduel">⚔️ '+O('Rematch','ແຂ່ງອີກຮອບ')+'</button></div></div>'};
+})();
 </script>
