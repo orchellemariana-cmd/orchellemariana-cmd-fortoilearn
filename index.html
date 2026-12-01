@@ -6147,3 +6147,82 @@ function up(el){if(el.classList.contains('v2'))return;el.classList.add('v2');
 new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==='lbf')try{up(n)}catch(e){}})})}).observe(document.body,{childList:true});
 })();
 </script>
+
+<!-- ===== Study hub v2 (designer pass) ===== -->
+<style id="study2">
+#app .s2w{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;display:flex;flex-direction:column;gap:28px;margin-top:6px;padding-bottom:12px;color:var(--ink)}
+#app .s2w h2{margin:0;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:var(--ink)}
+#app .s2w .h2-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+#app .s2w .h2-meta{font-size:13px;color:var(--mu)}
+#app .s2w>section{display:block!important}
+#app .s2w button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .s2w .hero.s2h{all:unset;display:block;position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#FFF3F5;background:radial-gradient(120% 90% at 100% 0%,#8E1B45 0%,transparent 60%),linear-gradient(160deg,#6A1735,#3E0D21);box-shadow:0 18px 36px -18px rgba(90,20,48,.55)}
+.s2h-n{display:flex;align-items:flex-end;gap:10px;margin:6px 0 0}
+.s2h-n b{font:700 64px/.9 'Newsreader','Noto Serif Lao',Georgia,serif;color:#fff;letter-spacing:-.03em}
+.s2h-n span{font-size:15px;color:rgba(255,236,240,.78);padding-bottom:6px}
+.s2h-b{height:8px;border-radius:8px;background:rgba(255,255,255,.14);margin:16px 0 6px;overflow:hidden}
+.s2h-b i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#FF7A9E,var(--gd));min-width:8px}
+.s2h-c{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,236,240,.6);font-variant-numeric:tabular-nums}
+#app .s2w .hx-cta{margin-top:16px}
+/* chips */
+#app .s2w .s2-ch{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+#app .s2w .s2-ch::-webkit-scrollbar{display:none}
+#app .s2w .s2-ch .chip{flex:none;min-height:38px!important;padding:0 15px!important;border-radius:999px!important;border:0!important;background:var(--sf)!important;color:var(--ink)!important;font-size:14px!important;font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd) 14%,transparent)!important;white-space:nowrap}
+#app .s2w .s2-ch .chip.on{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+/* modes */
+.s2-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .s2w .s2-t{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;border:0;border-radius:22px;padding:16px;min-height:150px;background:var(--sf);box-shadow:0 10px 24px -16px rgba(150,40,80,.45);position:relative;overflow:hidden}
+.s2-t .ic2{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--rd) 10%,transparent);color:var(--rd)}
+.s2-t .ic2 svg{width:21px;height:21px}
+.s2-t:nth-child(2) .ic2{background:#FCE7B4;color:#8A5A00}
+.s2-t:nth-child(3) .ic2{background:color-mix(in srgb,#6A1735 12%,transparent);color:#6A1735}
+.s2-t:nth-child(4) .ic2{background:#FFE0EA;color:#C2185B}
+.s2-t .n{margin-top:auto;padding-top:14px;font:700 30px/1 'Newsreader',Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.s2-t b{font-size:15.5px;line-height:1.3;margin-top:6px}
+.s2-t small{font-size:12.5px;color:var(--mu);line-height:1.3}
+/* notes row */
+#app .s2w .s2-r{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;padding:14px 16px;background:var(--sf);text-align:left;box-shadow:0 10px 24px -16px rgba(150,40,80,.45)}
+.s2-r .ic2{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--rd) 10%,transparent);color:var(--rd)}
+.s2-r .ic2 svg{width:21px;height:21px}
+.s2-r span.t{flex:1;min-width:0}.s2-r b{display:block;font-size:15.5px}.s2-r small{font-size:12.5px;color:var(--mu)}
+.s2-r em{font-style:normal;font:700 20px/1 'Newsreader',Georgia,serif;color:var(--ink)}
+.s2-r i.ch{font-style:normal;color:var(--mu);font-size:20px;margin-left:2px}
+/* kids */
+.s2-k{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .s2w .s2-kt{border:0;border-radius:22px;padding:16px;min-height:132px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;position:relative;overflow:hidden;color:#4A1B2C!important}
+.s2-kt.a{background:linear-gradient(160deg,#FFE9A8,#FFC94D)}
+.s2-kt.b{background:linear-gradient(160deg,#FFD3E0,#FF9DBA)}
+.s2-kt .g2{position:absolute;right:12px;top:8px;font:700 64px/1 'Newsreader',Georgia,serif;color:rgba(255,255,255,.55);letter-spacing:-.04em}
+.s2-kt b{position:relative;font-size:15.5px;line-height:1.3;margin-top:auto}
+.s2-kt small{position:relative;font-size:12.5px;opacity:.75}
+@media (prefers-reduced-motion:no-preference){.s2w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.s2w>*:nth-child(2){animation-delay:.05s}.s2w>*:nth-child(3){animation-delay:.1s}.s2w>*:nth-child(4){animation-delay:.15s}.s2w>*:nth-child(5){animation-delay:.2s}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
+</style>
+<script id="study2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var ARW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function tx(el,s){var n=el&&el.querySelector(s);return n?n.textContent.trim():''}
+function build(){if(!window.S||S.tab!=='study'||S.view!=='hub')return;var app=document.getElementById('app');if(!app||app.querySelector('.s2w'))return;
+ var hero=app.querySelector('.sthero'),nav=app.querySelector('nav');if(!hero||!nav)return;
+ var big=tx(hero,'.big'),left=parseInt(big,10)||0,cap=tx(hero,'.stcap'),m=cap.match(/(\d+)\s*\/\s*(\d+)/),done=m?+m[1]:0,tot=m?+m[2]:left,pct=tot?Math.round(done/tot*100):0;
+ var cta=hero.querySelector('button[data-a]'),ca=cta?' data-a="'+cta.getAttribute('data-a')+'"'+(cta.dataset.v?' data-v="'+cta.dataset.v+'"':'')+(cta.dataset.t?' data-t="'+cta.dataset.t+'"':''):' data-a="go" data-v="words"';
+ var chips=app.querySelector('[data-a="topic"]'),chRow=chips?chips.parentNode:null;
+ var modes=[].slice.call(app.querySelectorAll('.lr[data-a="jump"][data-t="study"]')),notes=modes.filter(function(b){return b.dataset.v==='list'})[0];modes=modes.filter(function(b){return b.dataset.v!=='list'});
+ var kx=app.querySelector('[data-a="kxopen"]'),kn=app.querySelector('[data-a="knopen"]');
+ var ON={words:['Words & phrases','ຄຳສັບ ແລະ ວະລີ'],sent:['Sentences','ປະໂຫຍກ'],para:['Paragraphs','ວັກ'],talk:['Conversations','ບົດສົນທະນາ']};
+ var h='<div class="s2w">'
+ +'<div class="hero s2h"><span class="hx-lab">'+O('Words to review','ຄຳສັບລໍຖ້າທົບທວນ')+'</span><div class="s2h-n"><b>'+left+'</b><span>'+O('words left','ຄຳ ທີ່ຍັງເຫຼືອ')+'</span></div>'
+ +'<div class="s2h-b" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><div class="s2h-c"><span>'+O('Reviewed','ທົບທວນແລ້ວ')+' '+done+' / '+tot+'</span><span>'+pct+'%</span></div>'
+ +'<button class="hx-cta"'+ca+'><span><b>'+(done?O('Continue reviewing','ທົບທວນຕໍ່'):O('Start reviewing','ເລີ່ມທົບທວນ'))+'</b><small>'+O('Words & phrases · about 10 min','ຄຳສັບ ແລະ ວະລີ · ປະມານ 10 ນາທີ')+'</small></span><i>'+ARW+'</i></button></div>'
+ +(chRow?'<section><div class="h2-hd"><h2>'+O('Topics','ຫົວຂໍ້')+'</h2><span class="h2-meta">'+chRow.querySelectorAll('.chip').length+' '+O('topics','ຫົວຂໍ້')+'</span></div><div class="s2-ch" role="group" aria-label="Topic">'+[].map.call(chRow.querySelectorAll('.chip'),function(c){return c.outerHTML}).join('')+'</div></section>':'')
+ +'<section><div class="h2-hd"><h2>'+O('Ways to learn','ຮູບແບບການຮຽນ')+'</h2></div><div class="s2-g">'+modes.map(function(b){var v=b.dataset.v,n=tx(b,':scope > .s'),o=ON[v]||[tx(b,'b'),tx(b,'b')],ic=b.querySelector('.ic');return '<button class="s2-t" data-a="jump" data-t="study" data-v="'+v+'"><span class="ic2">'+(ic?ic.innerHTML:'')+'</span><span class="n">'+esc(n)+'</span><b>'+o[1]+'</b><small>'+o[0]+'</small></button>'}).join('')+'</div></section>'
+ +(notes?'<section><button class="s2-r" data-a="jump" data-t="study" data-v="list"><span class="ic2">'+(notes.querySelector('.ic')?notes.querySelector('.ic').innerHTML:'')+'</span><span class="t"><b>'+O('My notes','ບັນທຶກຂອງຂ້ອຍ')+'</b><small>'+O('Words you saved','ຄຳທີ່ເຈົ້າບັນທຶກໄວ້')+'</small></span><em>'+esc(tx(notes,':scope > .s'))+'</em><i class="ch">›</i></button></section>':'')
+ +((kx||kn)?'<section class="kxcard"><div class="h2-hd"><h2>'+O('For kids','ສຳລັບເດັກນ້ອຍ')+'</h2></div><div class="s2-k">'+(kx?'<button class="s2-kt a" data-a="kxopen"><span class="g2">Aa</span><b>'+O('Alphabet A–Z','ຕົວອັກສອນ A–Z')+'</b><small>'+O('Play & learn','ຫຼິ້ນແລະຮຽນ')+'</small></button>':'')+(kn?'<button class="s2-kt b" data-a="knopen"><span class="g2">123</span><b>'+O('Numbers 1–20','ຕົວເລກ 1–20')+'</b><small>'+O('Count & play','ນັບແລະຫຼິ້ນ')+'</small></button>':'')+'</div></section>':'')
+ +'</div>';
+ var gx=app.querySelector('.gx'),kids=[].slice.call(app.children).filter(function(n){return n!==gx&&n!==nav});
+ kids.forEach(function(n){n.remove()});nav.insertAdjacentHTML('beforebegin',h)}
+var r0=render;render=function(){r0.apply(this,arguments);try{build()}catch(e){}};
+var mo=new MutationObserver(function(){try{build()}catch(e){}});mo.observe(document.getElementById('app')||document.body,{childList:true});
+try{build()}catch(_){}
+})();
+</script>
