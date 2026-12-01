@@ -5851,7 +5851,7 @@ var pv9=profV;profV=function(){return pv9().replace(/<div class="g"[^>]*><div st
 .hd-bell{border:0;background:transparent;color:var(--mu)!important;display:inline-flex;align-items:center;gap:4px;font-size:13px!important;cursor:pointer;padding:4px 0;min-height:0}
 .hd-tip{margin:14px 4px 0;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .hd-tip b{flex:none;font:700 11px/1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8A5A00;background:#FCE7B4;border-radius:6px;padding:5px 7px;margin-top:2px}
-@media (prefers-color-scheme:dark){.hd-tip b{background:#4A3A12;color:#F7D47A}.hd-a .sv.on{color:#67D6A0!important}}
+html[data-theme="dark"] .hd-tip b{background:#4A3A12;color:#F7D47A}html[data-theme="dark"] .hd-a .sv.on{color:#67D6A0!important}
 @media (prefers-reduced-motion:no-preference){.h2w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.h2w>*:nth-child(2){animation-delay:.06s}.h2w>*:nth-child(3){animation-delay:.12s}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
 </style>
 <script id="home2js">
@@ -6052,7 +6052,7 @@ try{if(S.tab==='progress'&&S.lbv)render()}catch(_){}
 <!-- ===== Profile sheet v2 (designer pass) ===== -->
 <style id="pv2">
 #pvsh.pv2{--ink:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--rd:#E5174F;--gd:#F2B83B;background:color-mix(in srgb,#FDEFF3 92%,var(--sf))}
-@media (prefers-color-scheme:dark){#pvsh.pv2{background:var(--bg)}}
+html[data-theme="dark"] #pvsh.pv2{background:var(--bg)}
 #pvsh.pv2 .pvcov.pv2d{background:radial-gradient(120% 120% at 100% 0%,#9A2150 0%,transparent 55%),linear-gradient(160deg,#6A1735,#3E0D21)!important}
 #pvsh.pv2 .pvcov.pv2d:before{content:"";position:absolute;right:-30px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 26px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
 #pvsh.pv2 .pvcov.pv2d:after{display:none}
@@ -7535,7 +7535,7 @@ var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};t
 #app .nb .nb-btns button{flex:1;min-height:52px;border-radius:999px;font-weight:700;font-size:15px}
 #app .nb .nb-btns .c{background:rgba(91,21,48,.07)}
 #app .nb .nb-btns .s{flex:1.4;background:var(--mr);color:#fff;box-shadow:0 10px 20px -10px rgba(91,21,48,.7)}
-@media (prefers-color-scheme:dark){#app .nb{--paper:#2E2027;--line:#4A3039;--ink:#FBEFF3;--mu:#C9A9B4}#app .nb .nb-tab,#app .nb .nb-back{background:#3A2A31}#app .nb .nb-tab.on{color:#3E1F2B}.nb-book{box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}}
+html[data-theme="dark"] #app .nb{--paper:#2E2027;--line:#4A3039;--ink:#FBEFF3;--mu:#C9A9B4}html[data-theme="dark"] #app .nb .nb-tab,html[data-theme="dark"] #app .nb .nb-back{background:#3A2A31}html[data-theme="dark"] #app .nb .nb-tab.on{color:#3E1F2B}html[data-theme="dark"] .nb-book{box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
 </style>
 <script id="nb2js">
 (function(){
@@ -7695,7 +7695,7 @@ try{var an0=addNote;addNote=function(){var b=NL().length;an0.apply(this,argument
 .tp-ft b{font-size:46px;line-height:1;padding-bottom:6px}
 .tp-saved{text-align:center;font:700 16px/1 'Caveat',sans-serif;color:#8A6873;opacity:.5;transition:opacity .2s;margin:4px 0}
 .tp-saved.on{opacity:1;color:#1F9D61}
-@media (prefers-color-scheme:dark){.tp{color:#4A2232}}
+html[data-theme="dark"] .tp{color:#4A2232}
 </style>
 <script id="tpl2js">(function(){
 var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
