@@ -7943,3 +7943,89 @@ A.nsave=function(d){var c=(window.__NSC||{})[d.i];if(!c)return;
  S.tab='study';S.tp=id;S.view='tpage';try{window.scrollTo(0,0)}catch(e){}};
 })();
 </script>
+
+<!-- ===== Chat v2 (designer pass) ===== -->
+<style id="ch2">
+/* ---------- chat list ---------- */
+body[data-pg^="fr/"] #app>.s[style*="uppercase"]{text-transform:none!important;letter-spacing:0!important;font:700 19px/1.3 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important;color:var(--gx-ink,#4A1B2C)!important;margin:22px 2px 10px!important}
+body[data-pg^="fr/"] #app>.g{border:0!important;border-radius:22px!important;background:var(--gx-s,#fff)!important;box-shadow:0 10px 24px -16px rgba(150,40,80,.45)!important;padding:4px 14px!important}
+body[data-pg^="fr/"] #app [data-a="fopen"]{border-bottom-color:color-mix(in srgb,#7B5866 12%,transparent)!important;padding:12px 2px!important}
+body[data-pg^="fr/"] #app [data-a="fopen"] .fav{width:50px!important;height:50px!important;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #FFD1E0}
+body[data-pg^="fr/"] #app [data-a="fopen"] span[style*="border-radius:11px"]{background:#E5174F!important;color:#fff!important;box-shadow:0 4px 10px -4px rgba(229,23,79,.7)}
+.ch2-q{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:0 14px;height:46px;border-radius:16px;background:var(--gx-s,#fff);box-shadow:inset 0 0 0 1.5px #F3D9E1}
+.ch2-q svg{flex:none;color:#B08A98}
+#app .ch2-q input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:none;padding:0!important;min-height:0!important;font:500 15px 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif;color:#3E1F2B}
+.ch2-q input::placeholder{color:#B99AA6}
+.ch2-none{display:none!important}
+/* ---------- chat room ---------- */
+#fr.fx-chatroom{--cme1:#F0457A;--cme2:#D61D5E}
+#fr .fx-chd{background:rgba(255,250,252,.9)!important;box-shadow:0 1px 0 rgba(150,40,80,.08),0 8px 20px -16px rgba(150,40,80,.4);min-height:60px}
+html[data-theme="dark"] #fr .fx-chd{background:rgba(32,22,27,.9)!important}
+#fr .fx-chd .fav{width:42px!important;height:42px!important;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #FFD1E0}
+#fr .fx-chn b{font:700 18px/1.2 'Noto Sans Lao','Atkinson Hyperlegible',sans-serif!important}
+#fr .fx-ps{font-size:12.5px!important;color:#9A7A87!important}
+#fr .fx-chd .round{width:42px!important;height:42px!important;border:0!important;background:#FFF0F5!important;color:#D61D5E!important;box-shadow:none!important}
+/* own avatar is not needed — it's always you */
+#fr .fx-crow.me>img.fav{display:none!important}
+#fr .fx-crow.me{padding-right:8px}#fr .fx-crow:not(.me){padding-left:2px}
+#fr .fx-crow>img.fav{width:34px!important;height:34px!important;align-self:flex-end;margin-bottom:20px}
+#fr .fx-crow{gap:8px}
+#fr .fx-cw{max-width:76%}
+/* bubbles */
+#fr .fx-cb{padding:10px 15px!important;font-size:16px!important;line-height:1.4!important;border-radius:20px 20px 20px 6px!important;background:#fff!important;color:#3E1F2B!important;box-shadow:0 2px 10px -4px rgba(150,40,80,.25)!important}
+#fr .fx-crow.me .fx-cb{border-radius:20px 20px 6px 20px!important;background:linear-gradient(160deg,var(--cme1),var(--cme2))!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(214,29,94,.7)!important}
+html[data-theme="dark"] #fr .fx-cb{background:#3A2A31!important;color:#FBEFF3!important}
+/* group consecutive messages */
+#fr .fx-crow.g-top{margin-top:-3px}
+#fr .fx-crow.g-top:not(.me) .fx-cb{border-top-left-radius:6px!important}
+#fr .fx-crow.g-top.me .fx-cb{border-top-right-radius:6px!important}
+#fr .fx-crow.g-next .fx-ct{display:none!important}
+#fr .fx-crow.g-next>img.fav{visibility:hidden}
+#fr .fx-crow.g-next:not(.me) .fx-cb{border-bottom-left-radius:6px!important}
+#fr .fx-crow.g-next.me .fx-cb{border-bottom-right-radius:6px!important}
+#fr .fx-ct{font-size:11.5px!important;color:#A88796!important;padding:0 4px!important}
+/* cards, stickers, media and voice keep their own look */
+#fr .fx-cb.vo,#fr .fx-cb.stkm,#fr .fx-cb.fxmed,#fr .fx-crow .fx-cb.cardb,#fr .fx-crow.me .fx-cb.cardb,#fr .fx-crow.me .fx-cb.vo,#fr .fx-crow.me .fx-cb.stkm{background:none!important;box-shadow:none!important;padding:0!important}
+#fr .fx-cb>.fx-clip{margin:0!important}
+#fr .fx-cb.fxmed{padding:4px!important;background:#fff!important}
+/* date separators */
+#fr .fx-cdate:before,#fr .fx-cdate:after{display:none}
+#fr .fx-cdate{justify-content:center;margin:14px 0 6px!important}
+#fr .fx-cdate span{padding:5px 12px!important;border-radius:999px!important;background:rgba(255,255,255,.75)!important;color:#8A6873!important;font-size:12px!important;font-weight:600;box-shadow:0 2px 8px -4px rgba(150,40,80,.3)}
+/* composer */
+#fr .fx-ccomp{background:rgba(255,250,252,.92)!important;box-shadow:0 -1px 0 rgba(150,40,80,.08)}
+html[data-theme="dark"] #fr .fx-ccomp{background:rgba(32,22,27,.92)!important}
+#fr .fx-cin{background:#fff!important;border:0!important;box-shadow:inset 0 0 0 1.5px #F3D9E1!important;border-radius:999px!important}
+#fr .fx-cin:focus-within{box-shadow:inset 0 0 0 2px #E3427D!important}
+#fr .fx-cplus,#fr .fx-cmic{border:0!important;background:#FFF0F5!important;color:#D61D5E!important;box-shadow:none!important}
+#fr .fx-csend{background:linear-gradient(160deg,var(--cme1),var(--cme2))!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(214,29,94,.8)!important;border:0!important}
+/* shared-note card: clean paper, no lines crossing text */
+.fx-clip.ncd{background-image:none!important;background:#FFFDF7!important;box-shadow:0 6px 16px -10px rgba(120,40,70,.5)!important}
+.ncd .ntx{line-height:1.3!important;margin:2px 0}.ncd .nlo{line-height:1.5!important}
+/* challenge cards: tidy heading size */
+.fx-clip.bzc .fx-clq{font-size:17px!important}
+</style>
+<script id="ch2js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var GAP=5; /* minutes between messages that still count as one group */
+function mins(t){var m=/(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1])*60+(+m[2]):null}
+function group(){var box=document.getElementById('fms');if(!box)return;var rows=box.children,prev=null,i;
+ for(i=0;i<rows.length;i++){var r=rows[i];if(!r.classList||!r.classList.contains('fx-crow')){prev=null;continue}
+  r.classList.remove('g-top','g-next');var cb=r.querySelector('.fx-cb');if(cb&&cb.querySelector('.fx-clip'))cb.classList.add('cardb');
+  if(prev){var same=prev.classList.contains('me')===r.classList.contains('me'),a=mins((prev.querySelector('.fx-ct')||{}).textContent),b=mins((r.querySelector('.fx-ct')||{}).textContent);
+   if(same&&a!=null&&b!=null&&b-a>=0&&b-a<=GAP){prev.classList.add('g-next');r.classList.add('g-top')}}
+  prev=r}}
+var mo=null,tm=0;
+function watch(){var box=document.getElementById('fms');if(!box){if(mo){mo.disconnect();mo=null}return}
+ if(mo&&mo.__box===box)return;if(mo)mo.disconnect();mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(group,30)});mo.__box=box;mo.observe(box,{childList:true});group()}
+/* search on the chat list */
+function search(){if(!window.S||S.tab!=='fr'||document.getElementById('fr'))return;var app=document.getElementById('app');if(!app||app.querySelector('.ch2-q'))return;
+ var rows=app.querySelectorAll('[data-a="fopen"]');if(rows.length<4)return;var hd=app.querySelector('.gx');if(!hd)return;
+ hd.insertAdjacentHTML('afterend','<label class="ch2-q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ch2q" type="search" placeholder="'+O('Search friends','ຊອກຫາໝູ່')+'" aria-label="'+O('Search friends','ຊອກຫາໝູ່')+'" autocomplete="off"></label>')}
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='ch2q')return;var q=e.target.value.trim().toLowerCase();
+ [].forEach.call(document.querySelectorAll('#app [data-a="fopen"]'),function(b){var n=((b.querySelector('b')||{}).textContent||'').toLowerCase();b.classList.toggle('ch2-none',!!q&&n.indexOf(q)<0)})});
+var r0=render;render=function(){r0.apply(this,arguments);try{if(window.S&&S.tab==='fr')document.body.dataset.pg='fr/'+(document.getElementById('fr')?'room':'list');search();watch()}catch(e){}};
+setInterval(function(){try{if(window.S&&S.tab==='fr')watch()}catch(e){}},800);
+})();
+</script>
