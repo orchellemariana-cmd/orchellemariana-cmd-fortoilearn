@@ -8051,15 +8051,26 @@ function geo(){
   var I=new Uint16Array(u.buffer,o,m.nt*3);
   GEO={P:P,UV:UV,N:N,I:I,m:m};return GEO;
 }
-var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 M,VP;uniform vec3 mn,sc;varying vec2 vt;varying vec3 vn,vw;'+
-'void main(){vec3 q=mn+p*sc;vec4 w=M*vec4(q,1.);vw=w.xyz;vn=mat3(M)*(n/127.);vt=t;gl_Position=VP*w;}';
-var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;varying vec2 vt;varying vec3 vn,vw;'+
+var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 M,VP;uniform vec3 mn,sc;uniform vec2 wg;varying vec2 vt;varying vec3 vn,vw,vo;'+
+'void main(){vec3 q=mn+p*sc;vec3 nn=n/127.;vo=q;'+
+/* wings: bend outward from the shoulder, more toward the tip */
+'float s=q.x<0.?-1.:1.;float w=smoothstep(.165,.27,abs(q.x))*(1.-smoothstep(.26,.35,q.y));'+
+'float an=(s>0.?wg.x:wg.y)*w*s;vec2 pv=vec2(s*.19,.34);vec2 d=q.xy-pv;float c=cos(an),sn=sin(an);'+
+'q.xy=pv+vec2(c*d.x-sn*d.y,sn*d.x+c*d.y);nn.xy=vec2(c*nn.x-sn*nn.y,sn*nn.x+c*nn.y);q.z+=abs(an)*w*.05;'+
+'vec4 ww=M*vec4(q,1.);vw=ww.xyz;vn=mat3(M)*nn;vt=t;gl_Position=VP*ww;}';
+var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;uniform float bk;varying vec2 vt;varying vec3 vn,vw,vo;'+
 'void main(){vec3 N=normalize(vn);vec3 V=normalize(cam-vw);vec3 c=texture2D(tx,vt).rgb;'+
-'vec3 L=normalize(vec3(-.45,.75,.65));float d=max(dot(N,L),0.);'+
+/* eyelids: close over each eye from the top */
+'if(bk>.01&&vo.z>.12&&vo.z<.215){float ex=vo.x<0.?-.137:.137;vec2 e=vec2((vo.x-ex)/.088,(vo.y-.552)/.074);float r=dot(e,e);'+
+' if(r<1.){float edge=1.-1.78*bk+.34*e.x*e.x*bk;vec3 lid=mix(vec3(.95,.62,.75),vec3(1.,.8,.87),clamp(e.y*.5+.5,0.,1.))*(.93+.07*(1.-r));'+
+'  if(e.y>edge)c=lid;else if(bk>.6)c=mix(c,lid,clamp((bk-.6)*3.,0.,1.));'+
+'  float lw=.1*(.45+bk);if(abs(e.y-edge)<lw&&bk>.22)c=mix(c,vec3(.34,.1,.22),.92*smoothstep(1.,.82,r));'+
+' }}'+
+'vec3 L=normalize(vec3(-.45,.75,.65));float dd=max(dot(N,L),0.);'+
 'float h=.5+.5*N.y;vec3 amb=mix(vec3(.74,.62,.66),vec3(1.,.97,.97),h);'+
 'float rim=pow(1.-max(dot(N,V),0.),2.6);'+
 'vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),40.)*.18;'+
-'vec3 col=c*(amb*.62+d*.5)+sp+rim*vec3(1.,.78,.86)*.32;'+
+'vec3 col=c*(amb*.62+dd*.5)+sp+rim*vec3(1.,.78,.86)*.32;'+
 'gl_FragColor=vec4(pow(col,vec3(.96)),1.);}';
 function mul(a,b){var r=new Float32Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s}return r}
 function persp(f,a,n,fa){var t=1/Math.tan(f/2),r=new Float32Array(16);r[0]=t/a;r[5]=t;r[10]=(fa+n)/(n-fa);r[11]=-1;r[14]=2*fa*n/(n-fa);return r}
@@ -8086,7 +8097,7 @@ function mount(host,opt){
   function buf(a,loc,sz,type,norm){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);var l=gl.getAttribLocation(pr,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,type,norm,0,0)}
   buf(g.P,'p',3,gl.UNSIGNED_SHORT,true);buf(g.UV,'t',2,gl.UNSIGNED_SHORT,true);buf(g.N,'n',3,gl.BYTE,false);
   var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,g.I,gl.STATIC_DRAW);
-  var U={};['M','VP','mn','sc','cam','tx'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+  var U={};['M','VP','mn','sc','cam','tx','wg','bk'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
   gl.uniform3fv(U.mn,g.m.mn);gl.uniform3fv(U.sc,g.m.sc);
   var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([236,150,170,255]));
@@ -8098,7 +8109,7 @@ function mount(host,opt){
   img.src=D.t;
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
   var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FACE=-.28,st={ry:FACE,vy:0,drag:0,lx:0,hop:0,hopA:1,t0:performance.now(),raf:0,spin:0,fly:0,last:0};
+  var FACE=-.28,st={ry:FACE,vy:0,drag:0,lx:0,hop:0,hopA:1,t0:performance.now(),raf:0,spin:0,fly:0,last:0,nb:performance.now()+1800,bt:0,dbl:0,flap:0,nf:performance.now()+5000};
   function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);var w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h)}
   function frame(now){
     st.raf=0;if(api.dead)return;
@@ -8121,6 +8132,25 @@ function mount(host,opt){
     if(st.hop>0){var ht=(now-st.hop)/620;if(ht>=1)st.hop=0;else{
       if(ht<.14){sq=1-.1*st.hopA*Math.sin(ht/.14*Math.PI)}else{var u=(ht-.14)/.86;hop=Math.sin(u*Math.PI)*.13*st.hopA;sq=1+.05*st.hopA*Math.sin(u*Math.PI)}}}
     var bob=red?0:(Math.sin(t*2.1)*.012+flut*Math.sin(t*14)*.018),tilt=red?0:(Math.sin(t*1.05)*.035+flut*Math.sin(t*7)*.09);
+    /* wings */
+    var wl=0,wr=0;
+    if(red){wl=wr=0}
+    else if(fly>=0){var amp=.22+.38*(1-fly);wl=wr=amp*(.55+.45*Math.sin(t*17))}
+    else{
+      var br=.035+.035*Math.sin(t*2.1);wl=wr=br;
+      if(st.hop){var hh=(now-st.hop)/620;if(hh<1){var f=.5*st.hopA*Math.sin(hh*Math.PI)*(.6+.4*Math.sin(hh*Math.PI*6));wl+=f;wr+=f}}
+      if(now>st.nf&&!st.flap){st.flap=now;st.fs=Math.random()<.4?1:0;st.nf=now+6000+Math.random()*5000}
+      if(st.flap){var ft=(now-st.flap)/1100;if(ft>=1)st.flap=0;else{var env=Math.sin(ft*Math.PI),f2=.42*env*(.5+.5*Math.sin(ft*Math.PI*6-1.57));
+        if(st.fs===1){wr+=f2*1.25}else{wl+=f2;wr+=f2}}}   /* sometimes a one-wing wave */
+    }
+    /* blinking */
+    var bk=0;
+    if(!red&&fly<0){
+      if(!st.bt&&now>st.nb){st.bt=now;st.dbl=Math.random()<.25?1:0}
+      if(st.bt){var bt=(now-st.bt)/170;if(bt>=1){if(st.dbl){st.dbl=0;st.bt=now+90}else{st.bt=0;st.nb=now+2200+Math.random()*3300}}else if(bt>0)bk=bt<.42?bt/.42:1-(bt-.42)/.58}
+    }
+    var X=window.O3DBG;if(X){wr=wl=X.w;bk=X.b;st.ry=X.ry}
+    gl.uniform2f(U.wg,wr,wl);gl.uniform1f(U.bk,Math.max(0,Math.min(1,bk)));
     var M=model(st.ry,tilt,bob+hop,1,sq);
     var a=cv.width/cv.height,cam=[0,.74,3.15];
     var VP=mul(persp(.42,a,.1,20),look(cam,[0,.6,0],[0,1,0]));
@@ -8133,6 +8163,7 @@ function mount(host,opt){
   function go(){if(!st.raf&&!api.dead)st.raf=requestAnimationFrame(frame)}
   api.go=go;
   api.hop=function(a){st.hop=performance.now();st.hopA=a||1;go()};
+  api.blink=function(){st.bt=performance.now();st.dbl=0;go()};api.flap=function(){st.flap=performance.now();st.fs=0;go()};
   api.spin=function(){if(!red)st.spin=Math.PI*2;go()};
   var sx=0,sy=0;
   cv.style.touchAction='pan-y';
