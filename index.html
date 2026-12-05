@@ -8521,18 +8521,21 @@ function scene(host,opt){
   var yT=a.fixYaw!=null?a.fixYaw:yawFor(a),dy=yT-a.yaw;if(Math.abs(dy)>.003)a.yaw+=dy*(1-Math.pow(1-.12,dt));
   var useIK=a.pose==='write'&&a.pen&&Math.abs(dy)<.6;if(useIK){if(!a.ikT)a.ikT=now}else a.ikT=0;
   a.reach+=((useIK?1:0)-a.reach)*(1-Math.pow(1-.12,dt));if(Math.abs(a.reach-(useIK?1:0))<.004)a.reach=useIK?1:0;
-  a.atBoard=useIK&&a.reach>.96&&Math.abs(dy)<.08;
+  a.atBoard=useIK&&a.reach>.96&&Math.abs(dy)<.08&&(a.dbgErr==null||a.dbgErr<.015);
   var hop=0,sq=1;
   if(a.hop){var ht=(now-a.hop)/560;if(ht>=1)a.hop=0;else{if(ht<.15)sq=1-.06*Math.sin(ht/.15*Math.PI);else{var u=(ht-.15)/.85;hop=Math.sin(u*Math.PI)*.09;sq=1+.025*Math.sin(u*Math.PI)}}}
   if(a.walk>0&&!red)hop+=Math.abs(Math.sin(tt*11))*.018*a.walk;
   if(a.pose==='cheer'&&!red)hop+=Math.abs(Math.sin(tt*4.5))*.045;
   a.hy=hop;var yaw=a.yaw;if(a.shake){var sk=(now-a.shake)/600;if(sk>=1)a.shake=0;else yaw+=Math.sin(sk*Math.PI*6)*.16*(1-sk)}
-  var Mw=model(a.x,hop,a.z,yaw,a.s,sq,0),tgt=null;
+  if(!a.adj)a.adj=[0,0];var Mw=model(a.x+a.adj[0],hop,a.z+a.adj[1],yaw,a.s,sq,0),tgt=null;
   if(a.pen&&a.reach>0){var A3=new Float32Array([Mw[0],Mw[4],Mw[8],Mw[12],Mw[1],Mw[5],Mw[9],Mw[13],Mw[2],Mw[6],Mw[10],Mw[14]]),iA=SKW.util.inv(A3),pw=a.pen;
    tgt=[iA[0]*pw[0]+iA[1]*pw[1]+iA[2]*pw[2]+iA[3],iA[4]*pw[0]+iA[5]*pw[1]+iA[6]*pw[2]+iA[7],iA[8]*pw[0]+iA[9]*pw[1]+iA[10]*pw[2]+iA[11]]}
   var pn=SKW.pose(a,a.R,now,{target:tgt,cheer:a.pose==='cheer'&&!red,sad:a.pose==='sad'});
   var ok=SKW.draw(gl,a.key,a.R,Mw,VP,CAM.e,a.tint);gl.useProgram(pr);
-  if(pn&&ok){var tip=m4p(Mw,pn.tip),bk=m4p(Mw,pn.back);a.dbgTip=[+tip[0].toFixed(3),+tip[1].toFixed(3),+tip[2].toFixed(3),a.pen?+a.pen[2].toFixed(3):null];a.dbgG=m4p(Mw,a.fistDbg.c);drawPen(tip,bk,a.ink,a.s)}
+  if(pn&&ok){var tip=m4p(Mw,pn.tip),bk=m4p(Mw,pn.back);
+   /* weight shift: if the marker can't reach the letter, ease the body a little toward it (max 12 cm); relax back otherwise */
+   if(a.pen&&a.reach>.98&&a.walk<.05){var ex=a.pen[0]-tip[0],ez=a.pen[2]-tip[2],k2=Math.min(1,.18*dt);a.adj[0]=Math.max(-.12,Math.min(.12,a.adj[0]+ex*k2));a.adj[1]=Math.max(-.12,Math.min(.12,a.adj[1]+ez*k2))}
+   else if(!a.pen||a.reach<.5){a.adj[0]*=Math.pow(.9,dt);a.adj[1]*=Math.pow(.9,dt)}a.dbgTip=[+tip[0].toFixed(3),+tip[1].toFixed(3),+tip[2].toFixed(3),a.pen?+a.pen[2].toFixed(3):null];a.dbgErr=a.pen?+Math.hypot(tip[0]-a.pen[0],tip[1]-a.pen[1],tip[2]-a.pen[2]).toFixed(4):null;a.dbgG=m4p(Mw,a.fistDbg.c);drawPen(tip,bk,a.ink,a.s)}
   return 1}
  function frame(now){
   st.raf=0;if(st.dead)return;if(!cv.isConnected)return;
@@ -8734,28 +8737,91 @@ Rig.prototype.curl=function(s,sd,F,Th){var self=this;
 Rig.prototype.fist=function(s){var self=this,acc=[0,0,0],n=0;FINGERS.forEach(function(f){[1,2,3].forEach(function(j){var q=self.c.idx[s+f+j];if(q!=null){acc=add(acc,pos(self.G[q]));n++}})});
  var ctr=scl(acc,1/n),ax=nrm(sub(this.p(s+'Index1'),this.p(s+'Pinky1')));return {c:ctr,a:ax}};
 Rig.prototype.skin=function(out){var c=this.c;for(var j=0;j<c.ub.length;j++){var b=c.ub[j],S=mul(this.G[b],c.off[b]);out.set(S,j*12)}};
+/* tripod pen grip on the sculpted fist: straighten the index along the marker, middle supports, ring/little stay tucked */
+var PENF=[[.4,.55,.3],[.95,1.05,.6],[1.35,1.35,.8],[1.45,1.35,.8]];
+function tipOf(R,a,b){var u=SKW.util,A=R.p(a),B=R.p(b);return u.add(B,u.scl(u.sub(B,A),.95))}
+/* put the fingers back to the sculpted (bind) hand shape, so the grip is always the same */
+Rig.prototype.resetHand=function(s){var c=this.c,self=this;FINGERS.concat(['Thumb']).forEach(function(f){for(var j=1;j<=3;j++){var i=c.idx[s+f+j];if(i==null)continue;var p=c.par[i];self.L[i]=mul(inv(c.bind[p]),c.bind[i])}});this.sub(c.idx[s+'Hand'])};
+/* target joint bends (radians, measured from a straight finger) - same shape on any sculpted hand */
+var RELAXF=[[.3,.35,.2],[.35,.4,.25],[.45,.45,.3],[.5,.5,.3]];
+function bindBend(c,s,sd,f,j){var B=function(n){var i=c.idx[n];return i==null?null:pos(c.bind[i])},u=SKW.util,ax=[0,0,-sd];
+ var P0=B(s+'Hand'),P1=B(s+f+'1'),P2=B(s+f+'2'),P3=B(s+f+'3');if(!P1||!P2||!P3)return 0;
+ var seg=[u.sub(P1,P0),u.sub(P2,P1),u.sub(P3,P2)];function ang(a,b){var x=u.nrm(a),y=u.nrm(b),cr=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];return Math.atan2(u.dot(cr,ax),u.dot(x,y))}
+ var b1=ang(seg[0],seg[1]),b2=ang(seg[1],seg[2]);return j===1?b1:j===2?b2:b2*.7}
+Rig.prototype.shape=function(s,sd,TGT){var self=this,c=this.c;this.resetHand(s);if(!c.bb)c.bb={};
+ FINGERS.forEach(function(f,fi){for(var j=1;j<=3;j++){var n=s+f+j;if(c.idx[n]==null)continue;var k=n;if(c.bb[k]==null)c.bb[k]=bindBend(c,s,sd,f,j);self.rotG(n,rot(self.nowDir(n,[0,0,-sd]),TGT[fi][j-1]-c.bb[k]))}})};
+Rig.prototype.relax=function(s,sd){this.shape(s,sd,RELAXF)};
+/* ===== marker grip: marker attached to the HAND BONE; fingers and thumb solved to touch it ===== */
+var RP=.0105,RF=.0062;                       /* marker radius, finger radius (model units) */
+var TMAX=[[1.15,1.35,.85],[1.25,1.45,.9],[1.35,1.5,.9],[1.45,1.55,.9]],TMIN=[[.15,.15,.08],[.15,.15,.08],[.2,.2,.1],[.2,.2,.1]];
+function segDist(p,a,b){var u=SKW.util,ab=u.sub(b,a),t=Math.max(0,Math.min(1,u.dot(u.sub(p,a),ab)/u.dot(ab,ab)));return u.len(u.sub(p,u.add(a,u.scl(ab,t))))}
+/* hand-local attachment, computed once from the bind skeleton */
+function attach(c,s,sd){var key='att'+s;if(c[key])return c[key];var u=SKW.util,B=function(n){return pos(c.bind[c.idx[n]])},H=c.bind[c.idx[s+'Hand']];
+ var I1=B(s+'Index1'),M1=B(s+'Mid1'),R1=B(s+'Ring1'),P1=B(s+'Pinky1'),W=B(s+'Hand');
+ var f=u.nrm(u.sub(u.scl(u.add(u.add(I1,M1),u.add(R1,P1)),.25),W)),ax=[0,0,-sd],n=u.nrm([ax[1]*f[2]-ax[2]*f[1],ax[2]*f[0]-ax[0]*f[2],ax[0]*f[1]-ax[1]*f[0]]);
+ var across=u.nrm(u.sub(I1,P1)),Pc=u.add(u.scl(u.add(u.add(I1,M1),u.add(R1,P1)),.25*.62),u.scl(W,.38));
+ /* seat the marker on this character's real palm skin: measure the mesh along the palm normal */
+ var skin=.012,P=c.P,mn=c.m.mn,sc=c.m.sc;for(var i=0;i<c.m.nv;i++){var q=[mn[0]+P[i*3]/65535*sc[0]-Pc[0],mn[1]+P[i*3+1]/65535*sc[1]-Pc[1],mn[2]+P[i*3+2]/65535*sc[2]-Pc[2]],al=u.dot(q,n);if(al<=0||al>.05)continue;
+  var pp=u.len(u.sub(q,u.scl(n,al)));if(pp<.008&&al>skin)skin=al}
+ c['skin'+s]=skin;var M=u.add(u.add(Pc,u.scl(n,skin+RP+.001)),u.scl(f,.006));
+ var back=u.nrm(u.add(u.add(u.scl(across,-.8),u.scl(f,-.42)),u.scl(n,.12)));      /* back end toward the heel of the hand (little-finger side) */
+ var toL=function(p){var d=u.sub(p,[H[3],H[7],H[11]]);return [H[0]*d[0]+H[4]*d[1]+H[8]*d[2],H[1]*d[0]+H[5]*d[1]+H[9]*d[2],H[2]*d[0]+H[6]*d[1]+H[10]*d[2]]};
+ var toLv=function(v){return [H[0]*v[0]+H[4]*v[1]+H[8]*v[2],H[1]*v[0]+H[5]*v[1]+H[9]*v[2],H[2]*v[0]+H[6]*v[1]+H[10]*v[2]]};
+ return c[key]={m:toL(M),b:toLv(back),n:toLv(n)}}
+Rig.prototype.penAxis=function(s){var u=SKW.util,c=this.c,sd=s==='R_'?-1:1,A=attach(c,s,sd),H=this.G[c.idx[s+'Hand']];
+ var M=[H[0]*A.m[0]+H[1]*A.m[1]+H[2]*A.m[2]+H[3],H[4]*A.m[0]+H[5]*A.m[1]+H[6]*A.m[2]+H[7],H[8]*A.m[0]+H[9]*A.m[1]+H[10]*A.m[2]+H[11]],bk=u.nrm(rv(H,A.b));
+ return {c:M,d:u.scl(bk,-1),tip:u.add(M,u.scl(bk,-.075)),back:u.add(M,u.scl(bk,.062))}};
+/* set one finger to bends (absolute, measured from straight) */
+Rig.prototype.setFinger=function(s,sd,f,bends){var c=this.c,self=this;if(!c.bb)c.bb={};
+ for(var j=1;j<=3;j++){var i=c.idx[s+f+j];if(i==null)continue;this.L[i]=mul(inv(c.bind[c.par[i]]),c.bind[i])}
+ var i1=c.idx[s+f+'1'];this.G[i1]=mul(this.G[c.par[i1]],this.L[i1]);this.sub(i1);
+ for(var j2=1;j2<=3;j2++){var n=s+f+j2;if(c.idx[n]==null)continue;if(c.bb[n]==null)c.bb[n]=bindBend(c,s,sd,f,j2);this.rotG(n,rot(this.nowDir(n,[0,0,-sd]),bends[j2-1]-c.bb[n]))}};
+Rig.prototype.fingerPts=function(s,f){var P=[this.p(s+f+'1'),this.p(s+f+'2'),this.p(s+f+'3')];P.push(tipOf(this,s+f+'2',s+f+'3'));return P};
+/* wrap: curl each finger until its pads reach the marker surface (no gap, no penetration) */
+Rig.prototype.penGrip=function(s,sd){var u=SKW.util,self=this,c=this.c,pa=this.penAxis(s),A0=pa.tip,A1=pa.back,touch=RP+RF;this.resetHand(s);
+ var rep=c.gripRep=c.gripRep||{};
+ FINGERS.forEach(function(f,fi){var lo=0,hi=1,bend=function(t){return [0,1,2].map(function(j){return TMIN[fi][j]+(TMAX[fi][j]-TMIN[fi][j])*t})};
+  for(var it=0;it<12;it++){var m=(lo+hi)/2;self.setFinger(s,sd,f,bend(m));var P=self.fingerPts(s,f),dmin=9;
+   for(var k=2;k<P.length;k++){for(var q=0;q<=4;q++){var x=u.add(P[k-1],u.scl(u.sub(P[k],P[k-1]),q/4));dmin=Math.min(dmin,segDist(x,A0,A1))}} /* the pads (middle + tip segments) must reach the marker */
+   if(dmin>touch)lo=m;else hi=m}
+  self.setFinger(s,sd,f,bend(lo));rep[f]=lo});
+ /* thumb: bend lightly, then swing across until its pad presses the marker opposite the index */
+ for(var j=2;j<=3;j++){var n=s+'Thumb'+j;if(c.idx[n]!=null)this.rotG(n,rot(this.nowDir(n,[0,0,-sd]),.25))}
+ var T1=this.p(s+'Thumb1'),tip=tipOf(this,s+'Thumb2',s+'Thumb3'),I2=this.p(s+'Index2'),cl=function(p){var ab=u.sub(A1,A0),t=Math.max(0,Math.min(1,u.dot(u.sub(p,A0),ab)/u.dot(ab,ab)));return u.add(A0,u.scl(ab,t))};
+ var onAx=cl(I2),opp=u.add(onAx,u.scl(u.nrm(u.sub(onAx,I2)),touch)),v=u.sub(tip,T1),w=u.sub(opp,T1),axis=u.nrm([v[1]*w[2]-v[2]*w[1],v[2]*w[0]-v[0]*w[2],v[0]*w[1]-v[1]*w[0]]),ang=Math.acos(Math.max(-1,Math.min(1,u.dot(u.nrm(v),u.nrm(w)))));
+ var lo2=0,hi2=1;for(var it2=0;it2<14;it2++){var m2=(lo2+hi2)/2,R3=u.rot(axis,ang*m2),tp=u.add(T1,[R3[0]*v[0]+R3[1]*v[1]+R3[2]*v[2],R3[3]*v[0]+R3[4]*v[1]+R3[5]*v[2],R3[6]*v[0]+R3[7]*v[1]+R3[8]*v[2]]);
+  if(segDist(tp,A0,A1)>touch)lo2=m2;else hi2=m2}
+ this.rotG(s+'Thumb1',u.rot(axis,ang*lo2));
+ /* report: closest approach of every finger/thumb sample to the marker axis */
+ var all=FINGERS.map(function(f){return self.fingerPts(s,f)});all.push([this.p(s+'Thumb1'),this.p(s+'Thumb2'),this.p(s+'Thumb3'),tipOf(this,s+'Thumb2',s+'Thumb3')]);
+ rep.d=all.map(function(P){var d=9;for(var k=1;k<P.length;k++)for(var q=0;q<=6;q++)d=Math.min(d,segDist(u.add(P[k-1],u.scl(u.sub(P[k],P[k-1]),q/6)),A0,A1));return +d.toFixed(4)});
+ rep.palm=+Math.min(segDist(this.p(s+'Hand'),A0,A1),segDist(this.p(s+'Mid1'),A0,A1)).toFixed(4)};
 var GRIP=[[.95,1.25,.75],[1.15,1.35,.8],[1.3,1.4,.85],[1.4,1.45,.9]],GRIPT=[.55,.45,.5],RELAX=[[.25,.35,.2],[.3,.4,.25],[.35,.45,.3],[.4,.5,.3]],RELAXT=[.1,.1,.1];
 window.SKW={load:load,gpu:gpu,Rig:Rig,GRIP:GRIP,util:{mul:mul,inv:inv,pos:pos,rot:rot,rotTo:rotTo,nrm:nrm,sub:sub,add:add,scl:scl,dot:dot,len:len},
  /* pose one actor for this frame; returns pen {tip,back} in model space or null */
  pose:function(a,R,now,o){var u=SKW.util,c=R.c,sd=-1,s='R_',t=(now-(a.t0||0))/1000;R.base(t+(a.phase||0)*3);
   var reach=a.reach||0,hold=a.hold;
   /* the other hand: relaxed curl */
-  R.curl('L_',1,RELAX,RELAXT);
+  R.relax('L_',1);
   if(o.cheer){var w=Math.sin(now/1000*9)*.05;R.ik('L_',[ .24, .98+w, .1],[ .6,-.2,-.6]);R.ik('R_',[-.24,1.0-w,.1],[-.6,-.2,-.6])}
   if(o.sad){R.rotG('Head',u.rot([1,0,0],.32));}
-  if(hold)R.curl(s,sd,GRIP,GRIPT);else R.curl(s,sd,RELAX,RELAXT);
+  if(hold)R.penGrip(s,sd);else R.relax(s,sd);
   var pen=null;
-  if(o.target&&reach>0){/* writing: tip on the letter, marker in the fist, wrist aims it */
-   var P=o.target,U=u.nrm([sd*.28,-.42,-1]),Lp=.13,gT=u.add(P,u.scl(U,Lp*.5)),W0=R.p(s+'Hand');
-   var f0=R.fist(s),T=u.add(W0,u.scl(u.sub(gT,f0.c),reach));var pole=[sd*.7,-.55,-.35];
-   for(var it=0;it<3;it++){R.base(t+(a.phase||0)*3);R.curl('L_',1,RELAX,RELAXT);R.curl(s,sd,GRIP,GRIPT);R.ik(s,T,pole);
-    var f=R.fist(s),Rh=u.rotTo(f.a,u.scl(U,-1),1.3*reach);if(Rh)R.rotG(s+'Hand',Rh);f=R.fist(s);
-    var want=u.add(u.scl(W0,1-reach),u.scl(gT,reach));T=u.add(T,u.sub(want,f.c))}
-   /* look at the letter */
+  if(o.target&&reach>0){/* writing: marker tip on the letter; the wrist turns the pen into the board, the arm reaches */
+   var P=o.target,D=u.nrm([sd*.05,.15,1]); /* pen direction back->tip: into the board, a little up and toward the body side */
+   var W0=R.p(s+'Hand'),pa=R.penAxis(s),T=u.add(W0,u.scl(u.sub(P,pa.tip),reach)),pole=[sd*.8,-.5,-.3];
+   for(var it=0;it<6;it++){R.base(t+(a.phase||0)*3);R.relax('L_',1);R.penGrip(s,sd);R.ik(s,T,pole);
+    pa=R.penAxis(s);var Rh=u.rotTo(pa.d,D,.75*reach);if(Rh)R.rotG(s+'Hand',Rh);pa=R.penAxis(s);
+    var want=u.add(u.scl(u.add(W0,u.sub(pa.tip,R.p(s+'Hand'))),1-reach),u.scl(P,reach));T=u.add(T,u.sub(want,pa.tip))}
+   /* if the arm alone can't reach, lean the upper body toward the letter (small, natural) and solve again */
+   var miss=u.len(u.sub(R.penAxis(s).tip,P));a.lean=a.lean||0;var settled=reach>.98&&(a.walk||0)<.05,wantLean=Math.min(.3,Math.max(0,a.lean+(settled&&miss>.004?miss*1.5:settled?-.002:-.02)));a.lean+=(wantLean-a.lean)*.35;
+   if(a.lean>.005&&reach>.5){for(var it2=0;it2<3;it2++){R.base(t+(a.phase||0)*3);R.relax('L_',1);
+     var sp=R.p('Spine02'),Rl=u.rotTo(u.sub(R.p(s+'Upperarm'),sp),u.sub(P,sp),a.lean*reach);if(Rl)R.rotG('Spine02',Rl);
+     R.penGrip(s,sd);R.ik(s,T,pole);pa=R.penAxis(s);var Rh2=u.rotTo(pa.d,D,.75*reach);if(Rh2)R.rotG(s+'Hand',Rh2);pa=R.penAxis(s);T=u.add(T,u.sub(P,pa.tip))}}
    var hd=R.p('Head'),dv=u.nrm(u.sub(P,hd));R.rotG('Head',u.rotTo(R.nowDir('Head',[0,0,1]),dv,.35*reach));
-   var f2=R.fist(s),tip0=u.add(f2.c,u.scl(f2.a,.075)),tipW=u.add(u.scl(tip0,1-reach),u.scl(P,reach)),dB=u.nrm(u.sub(f2.c,tipW));pen={tip:tipW,back:u.add(f2.c,u.scl(dB,.06))}; /* marker always runs from its tip through the fist */
-  }else if(hold){var f3=R.fist(s);pen={tip:u.add(f3.c,u.scl(f3.a,.075)),back:u.add(f3.c,u.scl(f3.a,-.065))}}
-  a.fistDbg=R.fist(s);a.tgtDbg=o.target;return pen},
+   pa=R.penAxis(s);pen={tip:pa.tip,back:pa.back};
+  }else if(hold){var pa2=R.penAxis(s);pen={tip:pa2.tip,back:pa2.back}}
+  a.fistDbg={c:hold?R.penAxis(s).c:R.fist(s).c};a.tgtDbg=o.target;return pen},
  draw:function(gl,key,R,M,VP,cam,tint){var c=CH[key],G=gpu(gl,key);if(!G||!G.ready)return false;gl.useProgram(G.pr);
   R.skin(G.buf);if(G.tex){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G.bt);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,G.nb*3,1,gl.RGBA,gl.FLOAT,G.buf);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(G.U.BT,1);gl.uniform1f(G.U.BW,G.nb*3)}else gl.uniform4fv(G.U.B,G.buf);
   gl.uniformMatrix4fv(G.U.M,false,M);gl.uniformMatrix4fv(G.U.VP,false,VP);gl.uniform3fv(G.U.cam,cam);gl.uniform3fv(G.U.mn,c.m.mn);gl.uniform3fv(G.U.sc,c.m.sc);gl.uniform1i(G.U.tx,0);
