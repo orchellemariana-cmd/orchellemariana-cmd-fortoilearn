@@ -8365,6 +8365,31 @@ html[data-theme="dark"] .wb-vs>span{background:#3A2530}
 html[data-theme="dark"] .wb-chc.on{background:#3A2029}
 html[data-theme="dark"] .wb-chc.soon{background:repeating-linear-gradient(135deg,#2A1820 0 10px,#33202A 10px 20px)}
 html[data-theme="dark"] .wb-inv{background:rgba(42,24,32,.96);color:#F6E7EC}
+/* ===== Kids A–Z Spelling Bee ===== */
+.wbk-row{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 6px;padding:14px 16px;border:0;border-radius:24px;text-align:left;cursor:pointer;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#F2B83B 0%,rgba(242,184,59,0) 45%),linear-gradient(150deg,#E5174F,#7A1238);box-shadow:0 14px 26px -14px rgba(122,18,56,.75);font:inherit}
+.wbk-bee{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);animation:wbkb 2.4s ease-in-out infinite}
+@keyframes wbkb{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+.wbk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wbk-t small{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#FFE2A6}
+.wbk-t b{font-size:19px;line-height:1.2}
+.wbk-t span{font-size:13px;line-height:1.35;color:rgba(255,240,244,.85)}
+.wbk-go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F2B83B;color:#3E0D21;font-size:22px;font-weight:900;line-height:1}
+@media(prefers-reduced-motion:reduce){.wbk-bee{animation:none}}
+.wb-kg{margin:12px 0 4px;padding:14px;border-radius:22px;background:var(--sf);box-shadow:0 8px 20px -14px rgba(62,13,33,.4)}
+.wb-kgh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.wb-kgh b{font-size:16px;color:var(--ink)}.wb-kgh small{font-size:12px;opacity:.65;color:var(--ink)}
+.wb-kgc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wb-kgc button,.wb-kgm button{height:44px;border:0;border-radius:14px;font:800 16px/1 system-ui,-apple-system,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer;transition:transform .1s}
+.wb-kgc button.on{background:#E5174F;color:#fff;box-shadow:0 6px 14px -6px rgba(229,23,79,.7)}
+.wb-kgc button:active,.wb-kgm button:active{transform:scale(.96)}
+.wb-kgw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:12px 0 2px;font-size:24px;line-height:1.2}
+.wb-kgm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.wb-kgm button{font-size:14px}
+.wb-kgm button.on{background:#3E0D21;color:#F2B83B}
+.wb-pick.kids .wb-chs{margin-top:4px}
+.wb-emo{display:inline-block;margin-right:8px;font-size:1.6em;vertical-align:-.18em}
+.wb-kb.abc button{font-size:21px;text-transform:uppercase}
+.wb-kb.abc .r:nth-child(1) button:nth-child(odd),.wb-kb.abc .r:nth-child(2) button:nth-child(even),.wb-kb.abc .r:nth-child(3) button:nth-child(odd):not(.del){background:color-mix(in srgb,#F2B83B 22%,var(--sf))}
 </style>
 <script id="wbjs">/* C3D v2: whiteboard scene, posable 3D characters with arm IK + a marker (no libraries) */
 (function(){
@@ -8904,9 +8929,10 @@ function put(k,v){try{sv(k,v)}catch(e){}}
 function fmt(ms){var s=Math.max(0,ms)/1000,m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1)}
 function cmp(a,b){if(a.s!==b.s)return a.s-b.s;if(a.t!==b.t)return b.t-a.t;return 0}
 function award(key,n){var g=get('bzxp',{});if(g[key])return 0;g[key]=n;put('bzxp',g);for(var i=0;i<n;i++){try{bump('bee')}catch(e){}}return n*10}
-function words(){var seen={},a=(window.W||[]).filter(function(x){var w=String(x.w||'');if(!/^[a-z]{3,7}$/i.test(w)||seen[w.toLowerCase()])return false;seen[w.toLowerCase()]=1;return true});
+function words(){if(M.kids)return kidsWords(M.kg);var seen={},a=(window.W||[]).filter(function(x){var w=String(x.w||'');if(!/^[a-z]{3,7}$/i.test(w)||seen[w.toLowerCase()])return false;seen[w.toLowerCase()]=1;return true});
  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,10).map(function(x){return x.w.toLowerCase()})}
-function info(w){var a=window.W||[];for(var i=0;i<a.length;i++)if(String(a[i].w).toLowerCase()===w)return a[i];return {w:w,lo:''}}
+function info(w){if(KW[w]&&(M.kids||!wIn(w)))return {w:w,lo:KW[w][0],e:KW[w][1]};var a=window.W||[];for(var i=0;i<a.length;i++)if(String(a[i].w).toLowerCase()===w)return a[i];return {w:w,lo:''}}
+function wIn(w){var a=window.W||[];for(var i=0;i<a.length;i++)if(String(a[i].w).toLowerCase()===w)return 1;return 0}
 function myName(){var n='';try{n=ld('name','')||''}catch(e){}return n||O('You','ເຈົ້າ')}
 function sbx(){try{var c=window.frCtx&&frCtx();return c&&c.sb?c:null}catch(e){return null}}
 function meId(){try{return (window.FXS&&FXS.me())||''}catch(e){return ''}}
@@ -8921,6 +8947,27 @@ function chOk(k){return C3D.has(k)}
 function chOf(k){for(var i=0;i<CH.length;i++)if(CH[i].k===k)return CH[i];return CH[0]}
 function myCh(){var c=get('wbch','boy');return chOk(c)?c:'boy'}
 function anyCh(k){return chOk(k)?k:'boy'}
+/* ---------- kids A–Z words (English for Kids alphabet) ---------- */
+var KW={ant:['ມົດ','🐜'],angel:['ນາງຟ້າ','👼'],apple:['ໝາກແອັບເປິ້ນ','🍎'],airplane:['ເຮືອບິນ','✈️'],bear:['ໝີ','🐻'],ball:['ໝາກບານ','⚽'],banana:['ໝາກກ້ວຍ','🍌'],bus:['ລົດເມ','🚌'],
+cat:['ແມວ','🐱'],car:['ລົດ','🚗'],cake:['ເຄັກ','🍰'],cow:['ງົວ','🐮'],dog:['ໝາ','🐶'],duck:['ເປັດ','🦆'],drum:['ກອງ','🥁'],dolphin:['ປາໂລມາ','🐬'],
+elephant:['ຊ້າງ','🐘'],egg:['ໄຂ່','🥚'],eagle:['ນົກອິນຊີ','🦅'],eye:['ຕາ','👁️'],fish:['ປາ','🐟'],frog:['ກົບ','🐸'],flower:['ດອກໄມ້','🌸'],fire:['ໄຟ','🔥'],
+giraffe:['ຢີລາບ','🦒'],grapes:['ໝາກອະງຸ່ນ','🍇'],guitar:['ກີຕາ','🎸'],gift:['ຂອງຂວັນ','🎁'],horse:['ມ້າ','🐴'],house:['ເຮືອນ','🏠'],hat:['ໝວກ','🎩'],heart:['ຫົວໃຈ','❤️'],
+island:['ເກາະ','🏝️'],insect:['ແມງໄມ້','🐛'],iguana:['ແລນ','🦎'],ice:['ນ້ຳກ້ອນ','🧊'],juice:['ນ້ຳໝາກໄມ້','🧃'],jacket:['ເສື້ອກັນໜາວ','🧥'],jeans:['ໂສ້ງຢີນ','👖'],jet:['ເຮືອບິນໄອພົ່ນ','🛩️'],
+kite:['ວ່າວ','🪁'],king:['ກະສັດ','🤴'],kangaroo:['ຈິງໂຈ້','🦘'],key:['ກະແຈ','🔑'],lion:['ສິງໂຕ','🦁'],lemon:['ໝາກນາວ','🍋'],leaf:['ໃບໄມ້','🍃'],ladybug:['ແມງເຕົ່າທອງ','🐞'],
+monkey:['ລີງ','🐵'],moon:['ດວງເດືອນ','🌙'],mouse:['ໜູ','🐭'],milk:['ນົມ','🥛'],nose:['ດັງ','👃'],nut:['ໝາກຖົ່ວ','🥜'],noodles:['ເສັ້ນໝີ່','🍜'],notebook:['ປຶ້ມບັນທຶກ','📓'],
+octopus:['ປາໝຶກ','🐙'],orange:['ໝາກກ້ຽງ','🍊'],owl:['ນົກເຄົ້າ','🦉'],onion:['ຜັກບົ່ວ','🧅'],pig:['ໝູ','🐷'],pizza:['ພິດຊ່າ','🍕'],penguin:['ນົກເພັນກວິນ','🐧'],panda:['ໝີແພນດ້າ','🐼'],
+queen:['ລາຊິນີ','👸'],question:['ຄຳຖາມ','❓'],quill:['ປາກກາຂົນນົກ','🪶'],rabbit:['ກະຕ່າຍ','🐰'],rainbow:['ຮຸ້ງກິນນ້ຳ','🌈'],robot:['ຫຸ່ນຍົນ','🤖'],rocket:['ບັ້ງໄຟ','🚀'],
+sun:['ຕາເວັນ','☀️'],star:['ດາວ','⭐'],snake:['ງູ','🐍'],strawberry:['ສະຕໍເບີຣີ','🍓'],tiger:['ເສືອ','🐯'],tree:['ຕົ້ນໄມ້','🌳'],turtle:['ເຕົ່າ','🐢'],train:['ລົດໄຟ','🚆'],
+umbrella:['ຄັນຮົ່ມ','☂️'],unicorn:['ມ້າຢູນິຄອນ','🦄'],violin:['ໄວໂອລິນ','🎻'],volcano:['ພູເຂົາໄຟ','🌋'],van:['ລົດຕູ້','🚐'],vegetables:['ຜັກ','🥦'],
+watermelon:['ໝາກໂມ','🍉'],whale:['ປາວານ','🐳'],watch:['ໂມງແຂນ','⌚'],wolf:['ໝາປ່າ','🐺'],xylophone:['ລະນາດ','🎹'],yacht:['ເຮືອໃບ','⛵'],yellow:['ສີເຫຼືອງ','💛'],yak:['ງົວຈາມລີ','🐂'],
+zebra:['ມ້າລາຍ','🦓'],zero:['ສູນ','0️⃣'],zoo:['ສວນສັດ','🦁']};
+var KG=[['az','A–Z'],['ae','A–E'],['fj','F–J'],['ko','K–O'],['pt','P–T'],['uz','U–Z']];
+function kidsWords(g){var r=g&&g!=='az'?[g.charCodeAt(0),g.charCodeAt(1)]:[97,122],a=Object.keys(KW).filter(function(w){var c=w.charCodeAt(0);return c>=r[0]&&c<=r[1]});
+ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+ if(g==='az'||!g){var by={},out=[];a.forEach(function(w){if(!by[w[0]]&&out.length<10){by[w[0]]=1;out.push(w)}});out.sort();return out}
+ return a.slice(0,10).sort()}
+function lvKey(){return M.kids?'wbcpuk':'wbcpu'}
+function lvGet(){return get(lvKey(),M.kids?1:2)}
 var RIVAL_TINT=[.98,.55,.62];
 var CPUN=function(){return O('Bee Bot','ບີ ບອດ')};
 
@@ -8985,7 +9032,7 @@ function side(c,k,o){var x0=k?BW/2+34:46,x1=k?BW-46:BW/2-34,cx=(x0+x1)/2;
  }else{c.strokeStyle=o.col;c.lineWidth=4;c.lineCap='round';for(var q=0;q<Math.min(o.n||0,n)&&q<=lim;q++){if(q===lim&&!cut)break;c.save();if(q===lim){var t2=tipTex(k);c.beginPath();c.rect(sx+q*cw-2,0,t2[0]-(sx+q*cw)+4,BH);c.clip()}scribble(c,sx+q*cw+cw*.16,by-4,cw*.68,q*1.3+o.i);c.restore()}}
 }
 var BX0=-1.3,BX1=1.3,BY0=.34,BY1=1.24,BZ=-.3,CW=40,BYL=166; /* writing line sits at raised-hand height, top of the board */
-function wordX0(k){return k?610:193}
+function wordX0(k){var n=(M.w[k?(M.op?M.op.i:0):M.i]||'').length;return k?610-Math.max(0,n*CW-368):193-Math.max(0,193+n*CW-478)}
 function letterW(k,i){var tx=wordX0(k)+i*CW+CW/2,ty=BYL-17;return [BX0+tx/BW*(BX1-BX0),BY1-ty/BH*(BY1-BY0),BZ+.004]}
 var CS=1.12,ROOTOFF=-.26,CZ=-.14; /* right hand writes, so the body stands to the left of the letter */
 /* the marker writes each letter: one clock drives both the ink on the board and the marker tip */
@@ -9039,12 +9086,16 @@ function pickIdle(who){var h=document.getElementById('wbsc');if(!h)return;stopId
 /* ---------- views ---------- */
 function top(back,title,sub,right){return '<div class="wb-top"><button class="wb-back" data-a="'+back+'" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="wb-tt"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'</div>'}
 function vPick(){var c=myCh(),flow=M.flow;
- return '<div class="wbx wb-pick">'+top('wbhome',O('Choose your player','ເລືອກຕົວລະຄອນ'),O('Spelling Bee · whiteboard match','ສະກົດຄຳ · ແຂ່ງຂຽນກະດານ'))
+ return '<div class="wbx wb-pick'+(M.kids?' kids':'')+'">'+top('wbhome',M.kids?O('Spelling Bee for Kids','ສະກົດຄຳສຳລັບເດັກ'):O('Choose your player','ເລືອກຕົວລະຄອນ'),M.kids?O('A–Z words · write on the whiteboard','ຄຳ A–Z · ຂຽນໃສ່ກະດານ'):O('Spelling Bee · whiteboard match','ສະກົດຄຳ · ແຂ່ງຂຽນກະດານ'))
  +'<div class="wb-stage"><div id="wbsc" class="wb-sc wb-scp"></div><div class="wb-spot" aria-hidden="true"></div></div>'
  +'<div class="wb-chs" role="radiogroup" aria-label="'+O('Character','ຕົວລະຄອນ')+'">'+CH.map(function(x){var ok=chOk(x.k),on=ok&&x.k===c;
    return '<button class="wb-chc'+(on?' on':'')+(ok?'':' soon')+'" role="radio" aria-checked="'+on+'" data-a="wbpickc" data-k="'+x.k+'"'+(ok?'':' disabled')+'><span class="wb-chi">'+(x.k==='boy'?'👦':'👧')+'</span><b>'+O(x.en,x.lo)+'</b><small>'+(ok?(on?O('Selected','ເລືອກແລ້ວ'):O('Tap to choose','ແຕະເພື່ອເລືອກ')):O('Coming soon','ໄວໆນີ້'))+'</small></button>'}).join('')+'</div>'
- +'<button class="wb-cta" data-a="'+(flow==='live'?'wbfriends':'wbcpu')+'">'+(flow==='live'?'⚡ '+O('Choose a friend','ເລືອກໝູ່'):'🤖 '+O('Start vs '+CPUN(),'ເລີ່ມແຂ່ງກັບ '+CPUN()))+'</button>'
+ +(M.kids?kidsPick():'')+'<button class="wb-cta" data-a="'+(flow==='live'?'wbfriends':'wbcpu')+'">'+(flow==='live'?'⚡ '+O('Choose a friend','ເລືອກໝູ່'):'🤖 '+O('Start vs '+CPUN(),'ເລີ່ມແຂ່ງກັບ '+CPUN()))+'</button>'
  +'<p class="wb-note">'+(flow==='live'?O('You both write the same 10 words at the same time. More correct wins; if tied, the faster one wins.','ຂຽນ 10 ຄຳດຽວກັນພ້ອມກັນ. ຖືກຫຼາຍກວ່າຊະນະ, ຖ້າເທົ່າກັນ ໃຜໄວກວ່າຊະນະ.'):O(CPUN()+' gets faster as you win. +10 XP for playing, +20 XP if you win.',CPUN()+' ຈະໄວຂຶ້ນເມື່ອເຈົ້າຊະນະ. +10 XP ສຳລັບການຫຼິ້ນ, +20 XP ຖ້າຊະນະ.'))+'</p></div>'}
+function kidsPick(){var g=M.kg||'az',n=Object.keys(KW).length;
+ return '<div class="wb-kg"><div class="wb-kgh"><b>'+O('Pick your letters','ເລືອກຕົວອັກສອນ')+'</b><small>'+n+' '+O('picture words','ຄຳມີຮູບ')+'</small></div><div class="wb-kgc" role="radiogroup">'+KG.map(function(x){var on=x[0]===g;return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="wbkg" data-g="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+ +'<div class="wb-kgw" aria-hidden="true">'+Object.keys(KW).filter(function(w){if(g==='az')return 1;var c=w.charCodeAt(0);return c>=g.charCodeAt(0)&&c<=g.charCodeAt(1)}).slice(0,14).map(function(w){return '<span>'+KW[w][1]+'</span>'}).join('')+'</div>'
+ +'<div class="wb-kgm" role="radiogroup"><button role="radio" aria-checked="'+(M.flow!=='live')+'" class="'+(M.flow!=='live'?'on':'')+'" data-a="wbkf" data-f="cpu">🤖 '+O('vs '+CPUN(),'ກັບ '+CPUN())+'</button><button role="radio" aria-checked="'+(M.flow==='live')+'" class="'+(M.flow==='live'?'on':'')+'" data-a="wbkf" data-f="live">⚡ '+O('With a friend','ກັບໝູ່')+'</button></div></div>'}
 function vFriends(){var fr=[];try{fr=FXS.friends()}catch(e){}var ok=!!(window.FXS&&FXS.ok());
  return '<div class="wbx wb-fr">'+top('wbpick',O('Invite a friend','ເຊີນໝູ່'),O('Live match · they need to be online','ແຂ່ງສົດ · ໝູ່ຕ້ອງອອນລາຍ'))
  +(!ok?'<div class="wb-empty">'+O('Sign in to play live with friends.','ເຂົ້າສູ່ລະບົບເພື່ອແຂ່ງກັບໝູ່.')+'</div>':
@@ -9065,14 +9116,14 @@ function raceHTML(){var o=M.op||{ans:[],i:0,n:0},ms=M.ans.filter(function(a){ret
   +row('op',(M.op&&M.op.name)||CPUN(),M.mode==='cpu'?'🤖':((M.op&&M.op.ch)==='girl'?'👧':'👦'),os,o.ans||[],o.i,o.done,writing)}
 function raceUp(){var r=document.getElementById('wbrace');if(r)r.innerHTML=raceHTML()}
 var KB=['qwertyuiop','asdfghjkl','zxcvbnm'];
-function kbHTML(dis){return '<div class="wb-kb'+(dis?' off':'')+'" id="wbkb" role="group" aria-label="'+O('Keyboard','ແປ້ນພິມ')+'">'+KB.map(function(r,ri){return '<div class="r">'+(ri===2?'<span class="sp"></span>':'')+r.split('').map(function(c){return '<button type="button" data-k="'+c+'" aria-label="'+c+'">'+c+'</button>'}).join('')+(ri===2?'<button type="button" class="del" data-k="del" aria-label="'+O('Delete','ລຶບ')+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':'')+'</div>'}).join('')+'</div>'}
-function vPlay(){var w=M.w[M.i]||'',inf=info(w),lv=get('wbcpu',2);
+function kbHTML(dis){return '<div class="wb-kb'+(dis?' off':'')+(M.kids?' abc':'')+'" id="wbkb" role="group" aria-label="'+O('Keyboard','ແປ້ນພິມ')+'">'+(M.kids?['abcdefghi','jklmnopqr','stuvwxyz']:KB).map(function(r,ri){return '<div class="r">'+(ri===2?'<span class="sp"></span>':'')+r.split('').map(function(c){return '<button type="button" data-k="'+c+'" aria-label="'+c+'">'+c+'</button>'}).join('')+(ri===2?'<button type="button" class="del" data-k="del" aria-label="'+O('Delete','ລຶບ')+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':'')+'</div>'}).join('')+'</div>'}
+function vPlay(){var w=M.w[M.i]||'',inf=info(w),lv=lvGet();
  var head='<div class="wb-top"><button class="wb-back" data-a="wbquit" aria-label="'+O('Leave match','ອອກຈາກການແຂ່ງ')+'">'+BACK+'</button><span class="wb-tt"><b>'+O('Spelling Bee','ສະກົດຄຳ')+'</b><small>'+(M.mode==='cpu'?O('vs ','ແຂ່ງກັບ ')+CPUN()+' · '+O('Level','ເລເວວ')+' '+lv:O('Live vs ','ແຂ່ງສົດກັບ ')+e2(M.op?M.op.name:''))+'</small></span><span class="wb-clk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span id="wbclk">'+fmt(M.t0?Date.now()-M.t0:0)+'</span></span></div>';
  var stage='<div class="wb-stage"><div id="wbsc" class="wb-sc"></div>'+(M.cd>0?'<div class="wb-cd" id="wbcd"><b>'+M.cd+'</b><span>'+O('Get ready!','ກຽມພ້ອມ!')+'</span></div>':'')+(M.op&&M.op.gone?'<div class="wb-ban">'+O(e2(M.op.name)+' disconnected…','ໝູ່ຂາດການເຊື່ອມຕໍ່…')+'</div>':'')+'</div>';
  var race='<div class="wb-race" id="wbrace">'+raceHTML()+'</div>';
  if(M.done)return '<div class="wbx wb-play">'+head+stage+race+'<div class="wb-wait"><span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+O('Waiting for '+e2(M.op&&M.op.name)+' to finish…','ລໍຖ້າ '+e2(M.op&&M.op.name)+' ຂຽນໃຫ້ສຳເລັດ…')+'</div></div>';
  var card='<div class="wb-word"><button class="wb-say" data-a="wbsay" data-r="1" aria-label="'+O('Hear the word','ຟັງຄຳ')+'"'+(M.cd>0?' disabled':'')+'>'+SPK+'</button>'
-  +'<div class="wb-hint"><small class="n">'+O('Word','ຄຳທີ')+' '+Math.min(10,M.i+1)+' / 10</small><b>'+(M.cd>0?O('Get ready…','ກຽມພ້ອມ…'):e2(inf.lo||O('Listen and write','ຟັງແລ້ວຂຽນ')))+'</b><small>'+(M.cd>0?'':w.length+' '+O('letters','ຕົວອັກສອນ'))+'</small></div>'
+  +'<div class="wb-hint"><small class="n">'+O('Word','ຄຳທີ')+' '+Math.min(10,M.i+1)+' / 10</small><b>'+(M.cd>0?O('Get ready…','ກຽມພ້ອມ…'):(inf.e?'<span class="wb-emo">'+inf.e+'</span>':'')+e2(inf.lo||O('Listen and write','ຟັງແລ້ວຂຽນ')))+'</b><small>'+(M.cd>0?'':w.length+' '+O('letters','ຕົວອັກສອນ'))+'</small></div>'
   +'<button class="wb-slow" data-a="wbsay" data-r=".6"'+(M.cd>0?' disabled':'')+'>🐢<span>'+O('Slow','ຊ້າ')+'</span></button></div>'
   +'<div class="wb-tiles'+(M.fb?' '+M.fb:'')+'" id="wbtiles" aria-live="polite">'+tiles()+'</div>'
   +'<div class="wb-fbk" id="wbfbk"></div>';
@@ -9121,7 +9172,7 @@ function finishMe(){M.done=1;var t=Date.now()-M.t0,s=M.ans.filter(function(a){re
 function maybeEnd(){if(!M.done||!M.res)return;if(M.op&&(M.op.res||M.op.forfeit)){endMatch()}}
 function endMatch(){if(S.view!=='wbplay')return;clearInterval(IV);stopCpu();var o=M.op.res,c=M.op.forfeit?1:cmp(M.res,o);
  var key=(M.mode==='cpu'?'cpu:':'live:')+(M.room||M.id);M.xp=award(key,c>0?2:1);
- if(M.mode==='cpu'){var lv=get('wbcpu',2);lv=c>0?Math.min(5,lv+1):c<0?Math.max(1,lv-1):lv;put('wbcpu',lv)}
+ if(M.mode==='cpu'){var lv=lvGet();lv=c>0?Math.min(5,lv+1):c<0?Math.max(1,lv-1):lv;put(lvKey(),lv)}
  var h=get('wbhist',[]);h.unshift({at:Date.now(),m:M.mode,n:M.op.name,me:M.res,op:o||null,c:c});put('wbhist',h.slice(0,8));
  S.view='wbdone';render();
  if(M.op.forfeit&&OP){OP.hidden=1;if(SC)SC.go()}
@@ -9134,7 +9185,7 @@ function opEv(ev,p){var o=M.op;if(!o||S.view!=='wbplay')return;
  else if(ev==='f'){o.done=1;o.res={s:+p.s||0,t:+p.t||0};if(OP)OP.set('wait');boardUp();maybeEnd()}}
 /* ---------- computer rival ---------- */
 function stopCpu(){if(CPU){clearTimeout(CPU.t);CPU=null}}
-function runCpu(){stopCpu();var lv=get('wbcpu',2),spd=[0,560,470,390,330,280][lv],acc=[0,.7,.78,.85,.9,.94][lv];CPU={i:0,n:0,t:0};
+function runCpu(){stopCpu();var lv=lvGet(),spd=(M.kids?[0,820,720,620,540,470]:[0,560,470,390,330,280])[lv],acc=(M.kids?[0,.62,.7,.78,.85,.9]:[0,.7,.78,.85,.9,.94])[lv];CPU={i:0,n:0,t:0};
  function word(){if(!CPU||S.view!=='wbplay')return;if(CPU.i>=M.w.length){opEv('f',{s:M.op.ans.filter(function(a){return a.ok}).length,t:Date.now()-M.t0});return}
   var w=M.w[CPU.i],ok=Math.random()<acc,typed=w;if(!ok){var a=w.split(''),k=1+Math.floor(Math.random()*(a.length-1));a[k]='aeiou'[Math.floor(Math.random()*5)];typed=a.join('');if(typed===w)typed=w.slice(0,-1)+(w.slice(-1)==='e'?'a':'e')}
   CPU.n=0;var think=700+Math.random()*900;
@@ -9170,13 +9221,13 @@ setInterval(inbox,2000);
 function fresh(p){return p&&p.room&&Date.now()-(+p.at||0)<180000}
 function invToast(p){if(!fresh(p)||p.from===meId())return;var old=document.getElementById('wbinv');if(old)old.remove();
  var el=document.createElement('div');el.id='wbinv';el.className='wb-inv';el.setAttribute('role','alertdialog');
- el.innerHTML='<span class="wb-inv-i" aria-hidden="true">🐝</span><span class="wb-inv-t"><b>'+O(e2(p.name)+' wants to race you!','ທ້າແຂ່ງສະກົດຄຳສົດ!')+'</b><small>'+(L()?e2(p.name)+' ':'')+O('Live Spelling Bee · whiteboard','ແຂ່ງສະກົດຄຳສົດ · ກະດານ')+'</small></span><button class="no">'+O('Later','ພາຍຫຼັງ')+'</button><button class="go">'+O('Join','ເຂົ້າຮ່ວມ')+'</button>';
+ el.innerHTML='<span class="wb-inv-i" aria-hidden="true">🐝</span><span class="wb-inv-t"><b>'+O(e2(p.name)+' wants to race you!','ທ້າແຂ່ງສະກົດຄຳສົດ!')+'</b><small>'+(L()?e2(p.name)+' ':'')+O('Live Spelling Bee · whiteboard','ແຂ່ງສະກົດຄຳສົດ · ກະດານ')+(p.k?' · '+O('Kids A–Z','ເດັກ A–Z'):'')+'</small></span><button class="no">'+O('Later','ພາຍຫຼັງ')+'</button><button class="go">'+O('Join','ເຂົ້າຮ່ວມ')+'</button>';
  document.body.appendChild(el);try{say&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}
  el.querySelector('.go').onclick=function(){el.remove();joinInvite(p)};
  el.querySelector('.no').onclick=function(){el.remove();declineInvite(p)};
  setTimeout(function(){if(el.isConnected)el.remove()},30000)}
 function joinInvite(p){if(!fresh(p)){toast(O('This invite has expired','ຄຳເຊີນໝົດເວລາແລ້ວ'));return}
- M.mode='lobby';M.host=0;M.room=p.room;M.peer=p.from;M.peerName=p.name||O('Friend','ໝູ່');M.inv=p;M.msg='';M.peerIn=1;M.op=null;
+ M.kids=p.k?1:0;M.mode='lobby';M.host=0;M.room=p.room;M.peer=p.from;M.peerName=p.name||O('Friend','ໝູ່');M.inv=p;M.msg='';M.peerIn=1;M.op=null;
  S.tab='game';S.gm='bee';S.view='wblobby';killScene();render();
  joinRoom(p.room,function(ok){if(!ok){M.msg=O('Could not connect. Try again.','ເຊື່ອມຕໍ່ບໍ່ໄດ້. ລອງໃໝ່.');render();return}
   RC.send({type:'broadcast',event:'hi',payload:{from:meId(),name:myName(),ch:myCh()}});M.msg=O('Connected! Starting…','ເຊື່ອມຕໍ່ແລ້ວ! ກຳລັງເລີ່ມ…');render()})}
@@ -9185,7 +9236,7 @@ function invite(id,name){var room='r'+Date.now().toString(36)+Math.random().toSt
  M.mode='lobby';M.host=1;M.room=room;M.peer=id;M.peerName=name;M.msg='';M.peerIn=0;M.op=null;M.inv={ch:'boy'};M.lobbyT=Date.now()+180000;
  S.view='wblobby';killScene();render();
  joinRoom(room,function(ok){if(!ok){M.msg=O('Could not connect. Check your internet.','ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກວດອິນເຕີເນັດ.');render();return}
-  var p={live:1,room:room,from:meId(),name:myName(),ch:myCh(),at:Date.now()};
+  var p={live:1,room:room,from:meId(),name:myName(),ch:myCh(),at:Date.now(),k:M.kids?1:0};
   poke(id,'inv',p);
   try{FXS.send(id,'[[bee]]'+JSON.stringify(p),function(){})}catch(e){}});
  clearInterval(M.lobIv);M.lobIv=setInterval(function(){if(S.view!=='wblobby'){clearInterval(M.lobIv);return}var left=Math.max(0,Math.ceil((M.lobbyT-Date.now())/1000));var el=document.getElementById('wblt');
@@ -9193,20 +9244,23 @@ function invite(id,name){var room='r'+Date.now().toString(36)+Math.random().toSt
   if(!left){clearInterval(M.lobIv);M.msg=O('No answer. Try again later.','ບໍ່ມີຄຳຕອບ. ລອງໃໝ່ພາຍຫຼັງ.');render();leaveRoom()}},1000)}
 
 /* ---------- actions ---------- */
-A.wbhome=function(){clearInterval(IV);stopCpu();leaveRoom();killScene();S.tab='game';S.gm='bee';S.view='bzhome'};
+function toKids(){S.tab='study';S.view='kx';try{A.kxopen()}catch(e){}}
+A.wbhome=function(){clearInterval(IV);stopCpu();leaveRoom();killScene();if(M.kids){toKids();return}S.tab='game';S.gm='bee';S.view='bzhome'};
+A.wbkids=function(){M.kids=1;M.kg=M.kg||'az';M.flow=M.flow==='live'?'live':'cpu';S.tab='game';S.gm='bee';S.view='wbpick'};
+A.wbkg=function(d){M.kg=d.g};A.wbkf=function(d){M.flow=d.f==='live'?'live':'cpu'};
 A.wbpick=function(){S.view='wbpick'};
 A.wbpickc=function(d){if(!chOk(d.k))return;put('wbch',d.k);if(SC&&ME){killScene()}render()};
 A.wbcpu=function(){begin('cpu',words(),{name:CPUN(),ch:CH.filter(function(c){return c.k!==myCh()&&chOk(c.k)}).map(function(c){return c.k})[0]||myCh()})};
 A.wbfriends=function(){S.view='wbfriends';try{FXS.load(function(){if(S.view==='wbfriends')render()})}catch(e){}};
 A.wbinvite=function(d){invite(d.id,d.n)};
-A.wbleave=function(){clearInterval(M.lobIv);leaveRoom();killScene();S.view=M.host?'wbfriends':'bzhome'};
-A.wbquit=function(){clearInterval(IV);stopCpu();if(M.mode==='live')leaveRoom();killScene();S.view='bzhome'};
+A.wbleave=function(){clearInterval(M.lobIv);leaveRoom();killScene();if(!M.host&&M.kids){toKids();return}S.view=M.host?'wbfriends':'bzhome'};
+A.wbquit=function(){clearInterval(IV);stopCpu();if(M.mode==='live')leaveRoom();killScene();if(M.kids){S.view='wbpick';return}S.view='bzhome'};
 A.wbsay=function(d){if(M.cd>0)return;sayW(+d.r||1);focusIn()};
 A.wbagain=function(){if(M.mode==='cpu'){A.wbcpu();return}invite(M.peer,M.peerName||(M.op&&M.op.name))};
 A.wbjoin=function(d){var p=(window.WBINV||{})[d.r];if(p)joinInvite(p)};
 /* Spelling Bee menu: replace the old modes with whiteboard ones */
-A.bzsolo=function(){M.flow='cpu';S.tab='game';S.gm='bee';S.view='wbpick'};
-A.bzduel=function(){M.flow='live';S.tab='game';S.gm='bee';S.view='wbpick'};
+A.bzsolo=function(){M.kids=0;M.flow='cpu';S.tab='game';S.gm='bee';S.view='wbpick'};
+A.bzduel=function(){M.kids=0;M.flow='live';S.tab='game';S.gm='bee';S.view='wbpick'};
 var bk=A.back;A.back=function(){if(S.tab==='game'&&/^wb/.test(S.view||'')){(S.view==='wbplay'?A.wbquit:S.view==='wblobby'?A.wbleave:A.wbhome)();return}return bk.apply(this,arguments)};
 
 document.addEventListener('input',function(e){if(!e.target||e.target.id!=='wbin')return;var v=e.target.value.toLowerCase().replace(/[^a-z]/g,'');var n=(M.w[M.i]||'').length;v=v.slice(0,n);if(v!==e.target.value)e.target.value=v;onType(v)});
@@ -9218,8 +9272,14 @@ function homeCards(a){var m=a.querySelector('.bz-modes');if(!m)return;
  if(d){d.querySelector('.ic').textContent='⚡';d.querySelector('b').textContent=O('Live match with a friend','ແຂ່ງສົດກັບໝູ່');d.querySelector('small').textContent=O('Stand at the whiteboard together and write the same words at the same time.','ຢືນຢູ່ໜ້າກະດານນຳກັນ ແລ້ວຂຽນຄຳດຽວກັນພ້ອມກັນ.')}
  if(s){s.querySelector('.ic').textContent='🤖';s.querySelector('b').textContent=O('Race '+CPUN(),'ແຂ່ງກັບ '+CPUN());var lv=get('wbcpu',2);s.querySelector('small').textContent=O('A computer rival at the whiteboard · level ','ຄູ່ແຂ່ງຄອມພິວເຕີ · ລະດັບ ')+lv+'/5';
   var chp=s.querySelector('.bz-chips');if(chp)chp.innerHTML='<i>+10 XP</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i>'}}
+/* English for Kids hub: Spelling Bee entry */
+function kidsRow(a){if(!a||a.querySelector('.wbk-row'))return;var q=a.querySelector('[data-kx="md"][data-m="quiz"]');if(!q)return;var lv=get('wbcpuk',1);
+ var b=document.createElement('button');b.className='wbk-row';b.setAttribute('data-a','wbkids');
+ b.innerHTML='<span class="wbk-bee" aria-hidden="true">🐝</span><span class="wbk-t"><small>'+O('New · whiteboard game','ໃໝ່ · ເກມກະດານ')+'</small><b>'+O('Spelling Bee A–Z','ສະກົດຄຳ A–Z')+'</b><span>'+O('Hear a word, write it on the board. Race '+CPUN()+' or a friend!','ຟັງຄຳ ແລ້ວຂຽນໃສ່ກະດານ. ແຂ່ງກັບ '+CPUN()+' ຫຼື ໝູ່!')+'</span></span><span class="wbk-go" aria-hidden="true">›</span>';
+ var list=q.closest('.list');var sec=list&&list.previousElementSibling;(sec&&sec.classList.contains('sec')?sec:list).insertAdjacentElement('beforebegin',b)}
 var r0=render;render=function(){r0.apply(this,arguments);try{
  if(S.tab==='game'&&S.view==='bzhome'){homeCards(document.getElementById('app'))}
+ if(S.tab==='study'&&S.view==='kx')kidsRow(document.getElementById('app'));
  if(S.tab==='game'&&/^wb/.test(S.view||'')){var a=document.getElementById('app'),nv=a.querySelector('nav'),navH=nv?nv.outerHTML:'';
   var v=S.view,h=v==='wbpick'?vPick():v==='wbfriends'?vFriends():v==='wblobby'?vLobby():v==='wbplay'?vPlay():v==='wbdone'?vDone():'';
   a.innerHTML=h+(v==='wbplay'?'':navH);document.body.dataset.pg='game/'+v;
