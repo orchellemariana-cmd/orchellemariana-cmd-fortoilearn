@@ -987,8 +987,8 @@ function avu(r){var p=r.id===LB.id?PAV:(okAv(r.av)?{k:'u',u:r.av}:(typeof r.ai==
 function lrow(r,n){var me=r.id===LB.id,on=isF(r.id);return '<div class="lr'+(me?' me':'')+'"><span class="w lrk">'+n+'</span>'+av(r,56,0).replace('<img ','<img data-a="pview" data-i="'+esc(r.id)+'" ')+'<div style="flex:1;min-width:0"><div class="w lnm" data-a="pview" data-i="'+esc(r.id)+'">'+esc(r.name||'Learner')+(me?' \u00b7 '+t('you'):'')+'</div><div class="lxp">'+STAR+(r.xp||0).toLocaleString()+' XP</div></div>'+(me?'':'<button class="fbtn'+(on?' on':'')+'" data-a="fol" data-i="'+esc(r.id)+'" aria-pressed="'+(on?'true':'false')+'">'+(on?ic('ck',16):UPL)+t(on?'fold':'fol')+'</button>')+'</div>'}
 var UPL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.6-3.6 3.4-5.6 6.5-5.6s5.9 2 6.5 5.6"/><path d="M19 8v6M16 11h6"/></svg>',PPL='<svg width="26" height="26" viewBox="0 0 24 24" fill="#B3263E" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><circle cx="4.6" cy="9.6" r="2.4"/><circle cx="19.4" cy="9.6" r="2.4"/><path d="M5.5 20c.4-3.6 3-5.6 6.5-5.6s6.1 2 6.5 5.6z"/><path d="M0.8 18c.2-2.3 1.7-3.8 3.8-3.8 1 0 1.8.3 2.4.7-1.2 1-2 2.2-2.4 3.1z"/><path d="M23.2 18c-.2-2.3-1.7-3.8-3.8-3.8-1 0-1.8.3-2.4.7 1.2 1 2 2.2 2.4 3.1z"/></svg>';
 var FOL=ld('fol',[]);if(!Array.isArray(FOL))FOL=[];
-function isF(id){return FOL.indexOf(id)>=0}
-A.fol=function(d){var i=FOL.indexOf(d.i);if(i<0)FOL.push(d.i);else FOL.splice(i,1);sv('fol',FOL)};
+function isF(id){var f=ld('fol',[]);return Array.isArray(f)&&f.indexOf(id)>=0}
+A.fol=function(d){FOL=ld('fol',[]);if(!Array.isArray(FOL))FOL=[];var i=FOL.indexOf(d.i);if(i<0)FOL.push(d.i);else FOL.splice(i,1);sv('fol',FOL)};
 A.fall=function(){S.fall=!S.fall};
 function folCard(){var R=(LB.rows||[]).filter(function(r){return isF(r.id)&&r.id!==LB.id}),n=R.length,all=!!S.fall,sh=all?R:R.slice(0,5),L=S.lang==='lo';return '<div class="fcard"><div class="row sp"><div class="fh">'+PPL+'<b class="w">'+t('folg')+'</b><span class="s">('+n+(L?' \u0e84\u0ebb\u0e99':'')+')</span></div>'+(n>5?'<button class="fall" data-a="fall">'+t(all?'fless':'fall')+' \u203a</button>':'')+'</div>'+(n?'<div class="fav">'+sh.map(function(r){return '<div class="fa" data-a="pview" data-i="'+esc(r.id)+'"><span class="fr">'+'<img src="'+avu(r)+'" alt="">'+'</span><span class="w fnm">'+esc(r.name||'Learner')+'</span></div>'}).join('')+'</div>':'<div class="s" style="margin-top:8px">'+t('fnone')+'</div>')+'</div>'}
 function wreath(w,c){var s='',B=function(t,x0,y0,x1,y1,x2,y2){var u=1-t;return[u*u*x0+2*u*t*x1+t*t*x2,u*u*y0+2*u*t*y1+t*t*y2]},k,i,p,q,a,r,o,cx,cy;for(k=0;k<8;k++){p=B(.04+k*.125,50,128,12,78,46,8);q=B(.06+k*.125,50,128,12,78,46,8);a=Math.atan2(q[1]-p[1],q[0]-p[0]);for(i=0;i<2;i++){o=i?6:-6;cx=p[0]-Math.sin(a)*o;cy=p[1]+Math.cos(a)*o;r=a*180/Math.PI+(i?-38:38);s+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="10" ry="4.4" transform="rotate('+r.toFixed(1)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"/>'}}return '<svg viewBox="0 0 200 140" width="'+w+'" aria-hidden="true" style="position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:0;pointer-events:none;fill:'+c+';opacity:.85"><g>'+s+'</g><g transform="translate(200 0) scale(-1 1)">'+s+'</g></svg>'}
@@ -10424,7 +10424,7 @@ function loadList(){var c=sb(),id=me();FL.err='';
  var qg=c.from('follows').select('followee_id,created_at').eq('follower_id',id).order('created_at',{ascending:false}).limit(300);
  Promise.all([qf,qg]).then(function(r){if(r[0].error)throw r[0].error;
   var fr=(r[0].data||[]).map(function(x){return{id:x.follower_id,name:x.follower_name,ts:x.created_at}});
-  var gi=(r[1].data||[]).map(function(x){return x.followee_id});FL.srv={};gi.forEach(function(x){FL.srv[x]=1});FL.unf={};folLocal().forEach(function(x){if(gi.indexOf(x)<0)gi.push(x)});
+  var gi=(r[1].data||[]).map(function(x){return x.followee_id});FL.srv={};gi.forEach(function(x){FL.srv[x]=1});FL.unf={};try{window.__syncFol&&__syncFol(true)}catch(x){}folLocal().forEach(function(x){if(gi.indexOf(x)<0)gi.push(x)});
   var ids=fr.map(function(x){return x.id}).concat(gi).filter(function(v,i,a){return v&&a.indexOf(v)===i});
   var fin=function(rows){var M={};(rows||[]).forEach(function(d){M[d.user_id]=d});
    var mk=function(id,nm,ts){var d=M[id]||{};return{id:id,name:d.name||nm||'Learner',xp:d.xp||0,lvl:d.lvl||1,ai:typeof d.ai==='number'?d.ai:-1,av:d.av||'',ts:ts}};
@@ -10460,7 +10460,7 @@ window.PF3FL={open:openFL,close:closeFL,state:FL};
 document.addEventListener('click',function(e){var b=e.target.closest('[data-fl]');
  if(!b){if(FL.open&&e.target.id==='pf3fl')closeFL();
   /* a Follow tap inside the sheet: redraw after the app saves it */
-  if(FL.open&&e.target.closest('#pf3fl [data-a="fol"]'))setTimeout(draw,30);return}
+  var fb=FL.open&&e.target.closest('#pf3fl [data-a="fol"]');if(fb){var fid=fb.getAttribute('data-i');setTimeout(function(){var now=folLocal().indexOf(fid)>=0;FL.srv[fid]=now?1:0;FL.unf[fid]=now?0:1;draw()},30)}return}
  var k=b.getAttribute('data-fl');
  if(k==='open')openFL(b.getAttribute('data-t'));
  else if(k==='x')closeFL();
@@ -10485,5 +10485,22 @@ function pick(){var el=document.getElementById('pf3pk');var on=S.tab==='profile'
  var y=(el.querySelector('.pf3-sheet')||{}).scrollTop||0;el.innerHTML=h;var sh=el.querySelector('.pf3-sheet');if(sh)sh.scrollTop=y}
 
 var r1=render;render=function(){r1.apply(this,arguments);try{pick();if(S.tab==='profile'&&(S.view==='hub'||!S.view))loadCounts();if(FL.open&&S.tab!=='profile'&&S.tab!=='progress'){}}catch(e){}};
+})();
+
+/* ===== keep "who I follow" the same on every phone: the server list is the truth ===== */
+(function(){
+function sb(){try{return window.__SB&&window.__SB()}catch(e){return null}}
+var last=0,busy=0;
+function syncFol(force){var c=sb(),id=window.LB&&LB.id;if(!c||!id||busy)return;if(!force&&Date.now()-last<60000)return;busy=1;last=Date.now();
+ c.from('follows').select('followee_id').eq('follower_id',id).limit(1000).then(function(r){busy=0;if(!r||r.error||!Array.isArray(r.data))return;
+  var srv=r.data.map(function(x){return x.followee_id}).filter(Boolean),cur=[];try{cur=ld('fol',[])||[]}catch(e){}
+  var same=srv.length===cur.length&&srv.every(function(x){return cur.indexOf(x)>=0});if(same)return;
+  try{sv('fol',srv)}catch(e){}
+  try{if(S.pvw||S.tab==='progress'||S.tab==='profile')render()}catch(e){}},function(){busy=0})}
+window.__syncFol=syncFol;
+var pv=A.pview;if(pv)A.pview=function(d){var r=pv.apply(this,arguments);syncFol(true);return r};
+setInterval(function(){if(!document.hidden)syncFol(false)},15000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)syncFol(true)});
+setTimeout(function(){syncFol(true)},4000);
 })();
 </script>
