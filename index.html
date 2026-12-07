@@ -2115,7 +2115,7 @@ else out('no saved session found in this browser')}}).catch(function(){})}
 if(SBU&&SBK){
 Object.assign(T.en,{lboff:'Sign in with an account to see the leaderboard. Your XP still counts.'});
 Object.assign(T.lo,{lboff:'\u0ec0\u0e82\u0ebb\u0ec9\u0eb2\u0eaa\u0eb9\u0ec8\u0ea5\u0eb0\u0e9a\u0ebb\u0e9a\u0e94\u0ec9\u0ea7\u0e8d\u0e9a\u0eb1\u0e99\u0e8a\u0eb5\u0ec0\u0e9e\u0eb7\u0ec8\u0ead\u0ec0\u0e9a\u0eb4\u0ec8\u0e87\u0ead\u0eb1\u0e99\u0e94\u0eb1\u0e9a. XP \u0e82\u0ead\u0e87\u0e97\u0ec8\u0eb2\u0e99\u0e8d\u0eb1\u0e87\u0e99\u0eb1\u0e9a\u0e8d\u0eb9\u0ec8.'});
-var lbPrev='';
+var lbPrev='';window.__SB=function(){return SB};
 function lbFetch(){if(!SB||!LB.db)return;SB.from('leaderboard').select('user_id,name,xp,lvl,streak,ai,av,bio,bg').order('xp',{ascending:false}).limit(20).then(function(r){var ch=0;if(r.error){if(!LB.err){LB.err=true;ch=1}}else{var rows=(r.data||[]).map(function(d){return{id:d.user_id,name:d.name,xp:d.xp,lvl:d.lvl,streak:d.streak,ai:d.ai,av:d.av,bio:d.bio||'',bg:d.bg|0}}),j=JSON.stringify(rows);if(LB.err||!LB.ready||j!==lbPrev){lbPrev=j;LB.rows=rows;LB.err=false;LB.ready=true;LB.av=LB.av||{};ch=1}}if(ch&&S.tab==='progress'&&S.lbv)render()}).catch(function(){LB.err=true})}
 function lbInit(user){if(!SB||!user)return;LB.id=user.id;LB.err=false;
 LB.db={collection:function(){return{doc:function(){return{
@@ -2172,6 +2172,7 @@ function pvBadges(x,l,s){var L=S.lang==='lo',a=[['100 XP',x>=100],['500 XP',x>=5
  return a.filter(function(b){return b[1]}).map(function(b){return '<span class="tag" style="padding:7px 12px;font-size:13px">'+ic('ck',14)+' '+b[0]+'</span>'}).join('')}
 var PVA=['','#8A1030','#1F6B2B'];
 function pvSheet(){var id=S.pvw,me=id===LB.id,row=null,rk=0,i;for(i=0;i<(LB.rows||[]).length;i++)if(LB.rows[i].id===id){row=LB.rows[i];rk=i+1}
+ if(!row&&window.__pvx&&__pvx[id])row=__pvx[id];
  if(me){var mx=LBX.xp();row=Object.assign({},row||{},{id:id,name:LBX.nm(),xp:mx,lvl:LBX.lv(mx),streak:(typeof streak==='function'?streak():0),bio:ld('bio',''),bg:(+ld('pbg',0)||0)})}
  if(!row)return '';
  var bgi=+row.bg||0;if(bgi<0||bgi>2||!BGS[bgi])bgi=0;
@@ -6092,6 +6093,7 @@ html[data-theme="dark"] #pvsh.pv2{background:var(--bg)}
 var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
 function fix(){var o=document.getElementById('pvov'),sh=document.getElementById('pvsh');if(!o||!sh||sh.classList.contains('pv2'))return;
  var id=o.getAttribute('data-id'),R=(window.LB&&LB.rows)||[],row=null,rk=0,me=window.LB&&id===LB.id,i;for(i=0;i<R.length;i++)if(R[i].id===id){row=R[i];rk=i+1}
+ if(!row&&window.__pvx&&__pvx[id])row=__pvx[id];
  var x=row?row.xp||0:0,lv=row?row.lvl||1:1,s=row?row.streak||0:0;
  if(me){try{x=LBX.xp();lv=LBX.lv(x);s=streak()}catch(_){}}
  sh.classList.add('pv2');
@@ -10104,5 +10106,384 @@ var r0=render;render=function(){var on=S.tab==='study'&&VIEW2C[S.view]&&S.hsm!==
   if(S.hs&&cur()&&cur().ty==='type'&&!S.hs.a){var i=document.getElementById('hsin');if(i)setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},60)}
  }catch(e){if(window.console)console.error(e)}};
 window.HS={items:items,score:scoreAll,D:D};
+})();
+</script>
+<style id="pf3css">/* ===== Profile v3 ===== */
+.pf3{--r:#E5174F;--g:#F2B83B;--m:#5B1530;--k:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--ln:color-mix(in srgb,var(--k) 9%,transparent);color:var(--k);display:flex;flex-direction:column;gap:14px;padding-bottom:120px}
+.pf3 button,.pf3 label{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.pf3 h1{margin:0;font-size:22px;color:#fff;letter-spacing:.01em}
+.pf3-h{margin:14px 4px 0;font-size:18px;font-weight:700}
+/* cover */
+.pf3-cv{position:relative;height:212px;margin:0 -2px;border-radius:30px;overflow:hidden;background:radial-gradient(90% 120% at 100% 0%,#B8325F 0%,transparent 55%),radial-gradient(70% 90% at 0% 100%,#E5174F55 0%,transparent 60%),linear-gradient(155deg,#7A1E3E,#4A1027 70%);box-shadow:0 24px 40px -28px rgba(91,21,48,.9)}
+.pf3-cv.img{background-position:center 38%!important}
+.pf3-cv.img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,22,.55) 0%,rgba(40,8,22,0) 34%,rgba(40,8,22,0) 70%,rgba(40,8,22,.28) 100%)}
+.pf3-cv.img h1{text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.pf3-ct{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+.pf3-plan{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:16px;font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pf3-plan svg{color:var(--g)}
+.pf3-plan.pro{background:linear-gradient(135deg,#FFD978,#F2B83B);color:#4A2C00}.pf3-plan.pro svg{color:#4A2C00}
+.pf3-cv .sp{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);opacity:.9}
+.pf3-cv .sp:before,.pf3-cv .sp:after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%)}
+.pf3-cv .sp:before{width:1.5px;height:100%}.pf3-cv .sp:after{height:1.5px;width:100%}
+.pf3-cv .s1{width:18px;height:18px;left:18%;top:62%}.pf3-cv .s2{width:12px;height:12px;left:78%;top:58%;opacity:.7}.pf3-cv .s3{width:9px;height:9px;left:62%;top:30%;opacity:.6}
+.pf3-cv.img .sp{display:none}
+/* identity card */
+.pf3-id{position:relative;margin:-38px 6px 0;padding:64px 18px 18px;border-radius:28px;background:var(--sf);display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 22px 44px -30px rgba(91,21,48,.75),inset 0 0 0 1px var(--ln);z-index:3}
+.pf3-av{position:absolute;top:-56px;left:50%;transform:translateX(-50%);width:112px;height:112px;border:0;padding:0;background:none;cursor:pointer}
+.pf3-av .rg{display:block;width:112px;height:112px;border-radius:50%;padding:4px;box-sizing:border-box;background:conic-gradient(from 210deg,#FFE29A,#F2B83B,#E5174F,#F2B83B,#FFE29A);box-shadow:0 14px 28px -12px rgba(91,21,48,.75)}
+.pf3-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--sf);box-sizing:border-box;background:var(--sf)}
+.pf3-av .cm{position:absolute;right:2px;bottom:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;border:3px solid var(--sf)}
+.pf3-av .lv{position:absolute;left:-2px;bottom:6px;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FFD978,#F2B83B);color:#4A2C00;font-weight:800;font-size:14px;border:3px solid var(--sf)}
+.pf3-nm,.pf3-bio{width:100%;display:block}
+.pf3 #pn,.pf3 #pbio{width:100%;box-sizing:border-box;text-align:center;border:0!important;background:transparent!important;color:var(--k)!important;box-shadow:none!important;padding:4px 8px!important;min-height:0!important;border-radius:12px!important}
+.pf3 #pn{font:700 26px/1.25 Newsreader,'Noto Serif Lao',serif!important}
+.pf3 #pbio{font-size:14.5px!important;color:var(--mu)!important}
+.pf3 #pn:focus,.pf3 #pbio:focus{outline:none;background:color-mix(in srgb,var(--r) 6%,transparent)!important}
+.pf3 #pn::placeholder{color:color-mix(in srgb,var(--k) 35%,transparent)}
+.pf3-lv{align-self:stretch;margin-top:8px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,var(--g) 13%,transparent)}
+.pf3-lv .t{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.pf3-lv .t span{font-weight:800;color:#B07A00;font-variant-numeric:tabular-nums}
+.pf3-lv i{display:block;height:10px;margin:8px 0 6px;border-radius:5px;background:color-mix(in srgb,var(--k) 9%,transparent);overflow:hidden}
+.pf3-lv u{display:block;height:100%;min-width:6px;border-radius:5px;background:linear-gradient(90deg,#F2B83B,#FFD978,#F2B83B);background-size:200% 100%;animation:pf3sh 3s linear infinite}
+@keyframes pf3sh{to{background-position:-200% 0}}
+.pf3-lv small{font-size:12.5px;color:var(--mu)}
+.pf3-st{align-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.pf3-st div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 2px 9px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.pf3-st .f{--c:#F05A28}.pf3-st .x{--c:#E8A317}.pf3-st .c{--c:#E5174F}.pf3-st .n{--c:#7C3AED}
+.pf3-st svg{color:var(--c)}
+.pf3-st b{font-size:20px;font-variant-numeric:tabular-nums;line-height:1.3}
+.pf3-st span{font-size:11px;color:var(--mu);text-align:center;line-height:1.25}
+/* avatar picker (moved panel) */
+.pf3-pick{border-radius:24px!important}
+/* goal */
+.pf3-goal,.pf3-list,.pf3-acc{border-radius:24px;background:var(--sf);box-shadow:0 14px 30px -26px rgba(91,21,48,.7),inset 0 0 0 1px var(--ln)}
+.pf3-goal{padding:16px;display:flex;flex-direction:column;gap:14px}
+.pf3-band{display:flex;align-items:center;gap:14px}
+.pf3-band .bn{flex:none;width:86px;height:86px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(155deg,#E5174F,#9C0F37);box-shadow:0 14px 26px -14px rgba(229,23,79,.9)}
+.pf3-band .bn span{font-size:10.5px;opacity:.85;text-align:center;line-height:1.2;padding:0 4px}
+.pf3-band .bn b{font:700 34px/1.1 Newsreader,'Noto Serif Lao',serif}
+.pf3-pills{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.pf3-pills button{flex:1;min-width:52px;min-height:42px;border:0;border-radius:14px;background:color-mix(in srgb,var(--k) 6%,transparent);font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s}
+.pf3-pills button:active{transform:scale(.95)}
+.pf3-pills button[aria-pressed="true"]{background:var(--m);color:#fff;box-shadow:0 8px 16px -10px rgba(91,21,48,.9)}
+.pf3-pills.sm button{min-height:38px;font-size:13.5px}
+.pf3-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf3-exam,.pf3-test{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:18px;border:0;text-align:left;cursor:pointer;background:color-mix(in srgb,var(--k) 4%,transparent)}
+.pf3-exam>svg{color:var(--r);flex:none;margin-top:2px}.pf3-test>svg{color:#7C3AED;flex:none;margin-top:2px}
+.pf3-exam span,.pf3-test span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pf3-exam small,.pf3-test small{font-size:12px;color:var(--mu)}
+.pf3-exam b,.pf3-test b{font-size:15px;line-height:1.3}
+.pf3-exam em,.pf3-test em{font-style:normal;font-size:12px;font-weight:700;color:var(--r)}
+.pf3-test em{color:#7C3AED}
+.pf3-exam input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.pf3-daily{display:flex;flex-direction:column;gap:8px}
+.pf3-daily>span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--mu)}
+/* backgrounds */
+.pf3-bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf3-bgs button{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pf3-bgs span{display:block;width:100%;aspect-ratio:4/3;border-radius:18px;box-shadow:inset 0 0 0 1px var(--ln);transition:transform .15s}
+.pf3-bgs button[aria-pressed="true"] span{box-shadow:0 0 0 3px var(--sf),0 0 0 5.5px var(--r)}
+.pf3-bgs small{font-size:12.5px;font-weight:600;color:var(--mu)}
+.pf3-bgs button[aria-pressed="true"] small{color:var(--r);font-weight:800}
+/* settings list */
+.pf3-list{overflow:hidden}
+.pf3-r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:none;text-align:left;box-sizing:border-box;cursor:default}
+button.pf3-r{cursor:pointer}
+.pf3-r+.pf3-r{border-top:1px solid var(--ln)}
+.pf3-r .ti{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 6px 12px -8px var(--c)}
+.pf3-r .lb{flex:1;min-width:0;display:flex;flex-direction:column}
+.pf3-r .lb b{font-size:15.5px;font-weight:600}
+.pf3-r .lb small{font-size:12.5px;color:var(--mu)}
+.pf3-r .vl{font-size:14px;color:var(--mu);font-weight:600}
+.pf3-r .cv{color:var(--mu);flex:none}
+.pf3-seg{display:flex;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--k) 7%,transparent)}
+.pf3-seg button{border:0;background:none;min-width:46px;min-height:34px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mu)}
+.pf3-seg button[aria-pressed="true"]{background:var(--sf);color:var(--k);box-shadow:0 3px 8px -4px rgba(0,0,0,.3)}
+.pf3-sw{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:color-mix(in srgb,var(--k) 18%,transparent);transition:background .2s}
+.pf3-sw:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .2s}
+[aria-checked="true"] .pf3-sw{background:#1F9D61}[aria-checked="true"] .pf3-sw:after{transform:translateX(20px)}
+/* account */
+.pf3-acc{padding:16px;display:flex;flex-direction:column;gap:12px}
+.pf3-acc>p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mu)}
+.pf3-bk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border:0;border-radius:18px;text-align:left;cursor:pointer;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.pf3-bk svg{color:var(--m);margin-bottom:4px}
+.pf3-bk b{font-size:15px}.pf3-bk small{font-size:12px;color:var(--mu)}
+.pf3-bk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pf3-kp{margin:0!important;border-radius:16px!important;box-shadow:none!important;background:color-mix(in srgb,var(--k) 4%,transparent)!important}
+/* Pro card (moved) */
+.pf3-pay{position:relative;overflow:hidden;border-radius:24px!important;padding:16px!important;background:linear-gradient(135deg,#FFF1C9,#FFD978 55%,#F2B83B)!important;box-shadow:0 16px 30px -20px rgba(180,120,0,.8)!important;color:#4A2C00!important;border:0!important}
+.pf3-pay:after{content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.35)}
+.pf3-pay>*{position:relative;z-index:1}
+.pf3-pay b{color:#4A2C00!important}.pf3-pay .s{color:#6B4A00!important}
+.pf3-pic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.55);color:#9A6400}
+.pf3-pay>div:first-of-type{display:flex;flex-direction:column}
+.pf3 .pf3-pay [data-a="upg"],#app .pf3 .pf3-pay .btn.pri[data-a="upg"]{background:var(--m)!important;color:#fff!important;border:0!important;border-radius:20px!important;min-height:44px;padding:0 18px!important;font-weight:700}
+.pf3-ft{display:flex;justify-content:space-between;gap:10px;padding:4px 4px 0}
+.pf3-ft button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;min-height:44px;font-size:14.5px;font-weight:600;color:var(--mu);cursor:pointer}
+.pf3-ft .out{color:var(--r)}
+body.pf3-on #app .gx-top{display:none}
+@media(prefers-color-scheme:dark){.pf3-lv .t span{color:#FFD36B}.pf3-bk svg{color:#FF8FB0}.pf3-pills button[aria-pressed="true"]{background:var(--r)}}
+[data-theme="dark"] .pf3-lv .t span{color:#FFD36B}[data-theme="dark"] .pf3-bk svg{color:#FF8FB0}[data-theme="dark"] .pf3-pills button[aria-pressed="true"]{background:var(--r)}
+@media(prefers-reduced-motion:reduce){.pf3-lv u{animation:none}}
+
+/* followers row */
+.pf3-fw{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px 0 2px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--r) 6%,transparent)}
+.pf3-fw button{flex:1;min-width:110px;display:flex;flex-direction:column;align-items:center;padding:8px 10px;border:0;border-radius:14px;background:none;cursor:pointer;transition:background .15s}
+.pf3-fw button:active{background:color-mix(in srgb,var(--r) 10%,transparent)}
+.pf3-fw b{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.2}
+.pf3-fw span{font-size:12.5px;color:var(--mu)}
+.pf3-fw i{width:1px;height:30px;background:var(--ln)}
+/* bottom sheets */
+.pf3-ov{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center;background:rgba(36,8,20,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pf3f .2s ease;padding:0!important;gap:0!important}
+.pf3-ov.out{animation:pf3fo .22s ease forwards}.pf3-ov.out .pf3-sheet{animation:pf3d .22s ease forwards}
+@keyframes pf3f{from{opacity:0}}@keyframes pf3fo{to{opacity:0}}@keyframes pf3u{from{transform:translateY(60%)}}@keyframes pf3d{to{transform:translateY(100%)}}
+.pf3-sheet{width:100%;max-width:520px;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;overflow:auto;box-sizing:border-box;background:var(--sf);border-radius:28px 28px 0 0;padding:8px 18px calc(env(safe-area-inset-bottom,0px) + 18px);animation:pf3u .3s cubic-bezier(.2,.9,.3,1.05);box-shadow:0 -14px 40px rgba(36,8,20,.3)}
+.pf3-grab{flex:none;width:42px;height:5px;border-radius:3px;margin:0 auto 8px;background:color-mix(in srgb,var(--k) 18%,transparent)}
+.pf3-shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pf3-shd h3{margin:0;font-size:21px}
+.pf3-shd .x{width:38px;height:38px;border-radius:50%;border:0;background:color-mix(in srgb,var(--k) 7%,transparent);font-size:24px;line-height:1;cursor:pointer;color:var(--k)}
+.pf3-tabs{flex:none;display:flex;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--r) 8%,transparent);margin-bottom:12px}
+.pf3-tabs button{flex:1;min-height:42px;border:0;border-radius:14px;background:none;font-weight:700;font-size:15px;color:var(--mu);cursor:pointer}
+.pf3-tabs button i{font-style:normal;font-size:12.5px;margin-left:4px;padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--k) 8%,transparent)}
+.pf3-tabs button[aria-selected="true"]{background:var(--sf);color:var(--r);box-shadow:0 6px 14px -8px rgba(150,40,80,.5)}
+.pf3-tabs button[aria-selected="true"] i{background:var(--r);color:#fff}
+.pf3-flb{flex:1;min-height:180px;overflow:auto}
+.pf3-fs{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:44px;border-radius:14px;background:color-mix(in srgb,var(--k) 5%,transparent);margin-bottom:10px;color:var(--mu)}
+.pf3-fs input{flex:1;border:0!important;background:none!important;box-shadow:none!important;font:inherit;font-size:15px;color:var(--k);min-height:40px;padding:0!important;outline:none}
+.pf3-fll{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pf3-fll li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:16px}
+.pf3-fll .who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.pf3-fll img{flex:none;width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center 20%;box-shadow:0 0 0 2px var(--sf),0 0 0 3.5px color-mix(in srgb,var(--g) 70%,transparent)}
+.pf3-fll .who span{min-width:0;display:flex;flex-direction:column}
+.pf3-fll .who b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf3-fll .who small{font-size:12.5px;color:var(--mu)}
+.pf3-fll .fb{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--r);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.pf3-fll .fb.on{background:color-mix(in srgb,var(--k) 8%,transparent);color:var(--k)}
+.pf3-fll .sk i{width:50px;height:50px;border-radius:50%;background:color-mix(in srgb,var(--k) 8%,transparent)}
+.pf3-fll .sk span{flex:1;display:flex;flex-direction:column;gap:6px}.pf3-fll .sk u{display:block;height:11px;border-radius:6px;background:color-mix(in srgb,var(--k) 8%,transparent);width:60%}.pf3-fll .sk u+u{width:40%}
+.pf3-fll .sk i,.pf3-fll .sk u{animation:pf3p 1.2s ease-in-out infinite alternate}@keyframes pf3p{to{opacity:.45}}
+.pf3-fe{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 10px}
+.pf3-fe span{font-size:40px}.pf3-fe b{font-size:17px}.pf3-fe p{margin:0;font-size:14px;line-height:1.55;color:var(--mu);max-width:320px}
+.pf3-fe button{margin-top:8px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--m);color:#fff;font-weight:700;cursor:pointer}
+.pf3-fn{text-align:center;color:var(--mu);font-size:14px}
+/* photo sheet */
+.pf3-pv{display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--g) 13%,transparent);margin-bottom:12px}
+.pf3-pv .rg{flex:none;width:76px;height:76px;border-radius:50%;padding:3px;box-sizing:border-box;background:conic-gradient(from 210deg,#FFE29A,#F2B83B,#E5174F,#F2B83B,#FFE29A)}
+.pf3-pv img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;border:3px solid var(--sf);box-sizing:border-box;display:block}
+.pf3-pv b{display:block;font-size:16px}.pf3-pv small{font-size:13px;color:var(--mu)}
+.pf3-up{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:26px;background:var(--r);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;box-shadow:0 12px 22px -14px rgba(229,23,79,.9)}
+.pf3-up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pf3-or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:13px;color:var(--mu)}
+.pf3-or:before,.pf3-or:after{content:"";flex:1;height:1px;background:var(--ln)}
+.pf3-avg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pf3-avg button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--k) 5%,transparent);cursor:pointer;transition:transform .15s}
+.pf3-avg button:active{transform:scale(.94)}
+.pf3-avg img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 15%;display:block}
+.pf3-avg button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sf),0 0 0 5.5px var(--r)}
+.pf3-avg i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;font-style:normal;font-size:13px;font-weight:800;border:2.5px solid var(--sf)}
+.pf3-two2{display:flex;gap:10px;margin-top:16px}
+.pf3-two2 button{flex:1;min-height:50px;border-radius:25px;border:0;font-weight:700;font-size:15px;cursor:pointer}
+.pf3-two2 .gh{background:color-mix(in srgb,var(--k) 7%,transparent);color:var(--k)}.pf3-two2 .ok{background:var(--m);color:#fff}
+.pf3-av img{object-position:center 20%}
+/* public profile sheet: show more of the background */
+.pvtop{height:168px!important}.pvcov{background-position:center 40%!important}
+</style>
+<script id="pf3js">/* ===== Profile v3: redesigned page. Every control keeps its original action (data-a / id),
+   so all existing logic (sync, avatar, backup, Pro, reminders…) keeps working. ===== */
+(function(){
+if(!window.S||typeof render!=='function')return;
+var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function txt(el){return el?(el.textContent||'').replace(/\s+/g,' ').trim():''}
+var MON=['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'],MOE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var ICO={
+ globe:'<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+ wifi:'<path d="M2.5 8.8a14 14 0 0 1 19 0M5.8 12.4a9 9 0 0 1 12.4 0M9.2 15.9a4 4 0 0 1 5.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
+ bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/>',
+ down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+ up:'<path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/>',
+ save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+ target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ test:'<path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M8.5 12l2 2 4-4M8.5 17h7"/>',
+ help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17" r=".9" fill="currentColor"/>',
+ out:'<path d="M14 4h4.5v16H14M10 8l-4 4 4 4M6 12h10"/>',
+ cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ fire:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.5 1 2.3 2 2.6-.6-3 .2-5.7 1-8z"/>',
+ star:'<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/>',
+ film:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/>',
+ note:'<path d="M6 3.5h9l3.5 3.5v13.5H6zM9 11h6M9 15h6"/>',
+ crown:'<path d="M4 8l4 3.5L12 5l4 6.5L20 8l-1.5 10h-13z"/>',
+ pal:'<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 1.8-1 1.4-2-.5-1.1.2-2.3 1.5-2.3H17a3.5 3.5 0 0 0 3.5-3.5c0-5.2-3.8-9.2-8.5-9.2z"/><circle cx="7.8" cy="12" r="1.2" fill="currentColor"/><circle cx="10" cy="8" r="1.2" fill="currentColor"/><circle cx="14.5" cy="8" r="1.2" fill="currentColor"/>'};
+function ic(k,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>'}
+function chev(){return '<svg class="cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}
+
+function fc(k){try{return window.__pf3fc?window.__pf3fc(k):'–'}catch(e){return'–'}}
+function build(app){
+ var q=function(s){return app.querySelector(s)},qa=function(s){return[].slice.call(app.querySelectorAll(s))};
+ /* --- read current values from the original page --- */
+ var avBtn=q('[data-a="pav"]'),avImg=avBtn&&avBtn.querySelector('img'),avSrc=avImg?avImg.getAttribute('src'):'';
+ var hero=q('.g.hero'),tiles=hero?[].slice.call(hero.querySelectorAll('.row>div')).filter(function(d){return d.querySelector('.w')}):[];
+ var tv=function(i){var t=tiles[i];return t?txt(t.querySelector('.w')):'0'};
+ var x=0,L=1,a0=0,hi=60;try{x=LBX.xp();L=LBX.lv(x);a0=60*(L-1)*(L-1);hi=60*L*L}catch(e){}
+ var pc=Math.max(0,Math.min(100,Math.round((x-a0)/Math.max(1,hi-a0)*100)));
+ var pro=false;try{pro=!!(window.isPro&&isPro())}catch(e){}
+ var nm=get('name',''),bio=get('bio','');
+ var band=(function(){var b=qa('[data-a="tgt"]').filter(function(b){return/\bon\b/.test(b.className)||b.getAttribute('aria-pressed')==='true'})[0];return b?b.getAttribute('data-b'):''})();
+ var goal=+get('goal',20)||20,td=get('tdate',''),theme=document.documentElement.getAttribute('data-theme')||get('theme','light'),wifi=!!get('wifi',true);
+ var rmTxt=txt(q('[data-a="rmopen"]')).replace('›','').trim(),offN=(txt(q('[data-a="poff"]')).match(/\d+/)||['0'])[0];
+ var lvlTxt=(function(){var r=q('[data-a="retake"]');if(!r)return'–';var s=r.querySelectorAll('span');return txt(s[s.length-1]).replace('›','').trim()||'–'})();
+ var bgs=qa('[data-a="pbg"]').map(function(b){var sp=b.querySelector('span');return{i:b.getAttribute('data-i'),on:b.getAttribute('aria-pressed')==='true',bg:sp?sp.style.background||sp.style.backgroundImage:'',nm:b.getAttribute('aria-label')||''}});
+ var curBg=bgs.filter(function(b){return b.on})[0];
+ /* --- pieces we move over untouched --- */
+ var keep=[];var picker=q('#pfile');picker=picker&&picker.closest('.g');
+ var upg=q('[data-a="upg"]'),payCard=upg&&upg.closest('.g');
+ var used=[q('header.gx-top'),q('.gx'),hero,picker,payCard];
+ ['pbg','tgt','goal','retake','lang','ptheme','owifi','rmopen','poff','bkp','phelp','pout','est'].forEach(function(a){qa('[data-a="'+a+'"]').forEach(function(b){used.push(b)})});
+ used.push(q('#pd'),q('#rfile'));
+ [].slice.call(app.children).forEach(function(ch){if(ch.tagName==='NAV')return;if(ch.classList.contains('sec'))return;
+  var hit=used.some(function(u){return u&&(u===ch||ch.contains(u))});if(!hit&&txt(ch))keep.push(ch)});
+ /* --- countdown --- */
+ var dl='';if(td){var d=new Date(td+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);var k=Math.round((d-n)/864e5);dl=k>0?k:k===0?0:null;var ds=lo()?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear():d.getDate()+' '+MOE[d.getMonth()]+' '+d.getFullYear()}
+ var h='';
+ /* ===== cover + identity ===== */
+ h+='<section class="pf3-cv'+(curBg&&curBg.i!=='0'?' img':'')+'"'+(curBg&&curBg.i!=='0'&&curBg.bg?' style="background:'+E(curBg.bg).replace(/&quot;/g,"'")+';background-size:cover;background-position:center"':'')+'>'
+  +'<div class="pf3-ct"><h1>'+O('Profile','ໂປຣໄຟລ໌')+'</h1><span class="pf3-plan'+(pro?' pro':'')+'">'+ic('crown',14)+(pro?'Pro':O('Free','ຟຣີ'))+'</span></div>'
+  +'<i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></section>';
+ h+='<section class="pf3-id"><button class="pf3-av" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'"><span class="rg"><img src="'+E(avSrc)+'" alt=""></span><span class="cm">'+ic('cam',15)+'</span><span class="lv">'+L+'</span></button>'
+  +'<label class="pf3-nm"><input id="pn" value="'+E(nm)+'" placeholder="'+O('Your name','ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'"></label>'
+  +'<label class="pf3-bio"><input id="pbio" value="'+E(bio)+'" placeholder="'+O('Write something about you ✎','ຂຽນກ່ຽວກັບຕົວເຈົ້າ ✎')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'"></label>'
+  +'<div class="pf3-fw"><button data-fl="open" data-t="f"><b id="pf3-nf">'+fc('f')+'</b><span>'+O('Followers','ຜູ້ຕິດຕາມ')+'</span></button><i></i><button data-fl="open" data-t="g"><b id="pf3-ng">'+fc('g')+'</b><span>'+O('Following','ກຳລັງຕິດຕາມ')+'</span></button></div>'
+  +'<div class="pf3-lv"><div class="t"><b>'+O('Level','ເລເວວ')+' '+L+'</b><span>'+x+' XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(L+1)+'</small></div>'
+  +'<div class="pf3-st">'
+   +'<div class="f">'+ic('fire',20)+'<b>'+E(tv(0))+'</b><span>'+O('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div>'
+   +'<div class="x">'+ic('star',20)+'<b>'+x+'</b><span>XP</span></div>'
+   +'<div class="c">'+ic('film',20)+'<b>'+E(tv(1))+'</b><span>'+O('Clips','ຄລິບ')+'</span></div>'
+   +'<div class="n">'+ic('note',20)+'<b>'+E(tv(2))+'</b><span>'+O('Notes','ບັນທຶກ')+'</span></div></div></section>';
+ h+='<div class="pf3-slot" data-k="pick"></div>';
+ /* ===== goals ===== */
+ h+='<h2 class="pf3-h">'+O('My IELTS goal','ເປົ້າໝາຍ IELTS ຂອງຂ້ອຍ')+'</h2><section class="pf3-goal">'
+  +'<div class="pf3-band"><div class="bn"><span>'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'</span><b>'+(band?(+band).toFixed(1):'–')+'</b></div><div class="pf3-pills" role="group" aria-label="'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'">'
+  +['5.5','6','6.5','7','7.5'].map(function(b){return '<button data-a="tgt" data-b="'+b+'" aria-pressed="'+(band===b)+'">'+(+b).toFixed(1)+'</button>'}).join('')+'</div></div>'
+  +'<div class="pf3-two"><label class="pf3-exam">'+ic('cal',18)+'<span><small>'+O('Exam date','ວັນສອບ')+'</small><b>'+(td?ds:O('Choose a date','ເລືອກວັນ'))+'</b>'+(td&&dl!==null?'<em>'+(dl===0?O('Today! Good luck','ມື້ນີ້! ໂຊກດີ'):dl+' '+O('days to go','ມື້ ກ່ອນສອບ'))+'</em>':'')+'</span><input type="date" id="pd" value="'+E(td)+'" aria-label="'+O('Exam date','ວັນສອບ')+'"></label>'
+  +'<button class="pf3-test" data-a="retake">'+ic('test',18)+'<span><small>'+O('Level test','ທົດສອບລະດັບ')+'</small><b>'+E(lvlTxt)+'</b><em>'+O('Take it again','ເຮັດອີກຄັ້ງ')+' ›</em></span></button></div>'
+  +'<div class="pf3-daily"><span>'+ic('clock',16)+O('Daily study goal','ເປົ້າໝາຍປະຈຳວັນ')+'</span><div class="pf3-pills sm">'+[10,20,30,45].map(function(m){return '<button data-a="goal" data-m="'+m+'" aria-pressed="'+(goal===m)+'">'+m+' '+O('min','ນາທີ')+'</button>'}).join('')+'</div></div></section>';
+ /* ===== look ===== */
+ if(bgs.length)h+='<h2 class="pf3-h">'+O('Profile background','ພື້ນຫຼັງໂປຣໄຟລ໌')+'</h2><div class="pf3-bgs">'+bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'" aria-label="'+E(b.nm)+'"><span style="background:'+(b.i==='0'?'linear-gradient(150deg,#7A1E3E,#4A1027)':E(b.bg).replace(/&quot;/g,"'"))+';background-size:cover;background-position:center"></span><small>'+E(b.nm)+'</small></button>'}).join('')+'</div>';
+ /* ===== settings ===== */
+ var row=function(ico,col,label,sub,ctl,a,extra){return '<'+(a?'button data-a="'+a+'"'+(extra||''):'div')+' class="pf3-r"><span class="ti" style="--c:'+col+'">'+ic(ico,18)+'</span><span class="lb"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+ctl+'</'+(a?'button':'div')+'>'};
+ h+='<h2 class="pf3-h">'+O('Settings','ການຕັ້ງຄ່າ')+'</h2><section class="pf3-list">'
+  +row('globe','#3B82F6',O('Language','ພາສາ'),'','<span class="pf3-seg"><button data-a="lang" data-l="lo" aria-pressed="'+lo()+'">ລາວ</button><button data-a="lang" data-l="en" aria-pressed="'+!lo()+'">EN</button></span>')
+  +row('moon','#7C3AED',O('Appearance','ຮູບລັກສະນະ'),'','<span class="pf3-seg"><button data-a="ptheme" data-t="light" aria-pressed="'+(theme!=='dark')+'">☀️</button><button data-a="ptheme" data-t="dark" aria-pressed="'+(theme==='dark')+'">🌙</button></span>')
+  +row('wifi','#0EA5A4',O('Download on Wi-Fi only','ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ'),'','<span class="pf3-sw" aria-hidden="true"></span>','owifi',' role="switch" aria-checked="'+wifi+'"')
+  +row('bell','#E5174F',O('Reminders','ການແຈ້ງເຕືອນ'),O('Daily word and study times','ຄຳສັບປະຈຳວັນ ແລະ ເວລາຮຽນ'),'<span class="vl">'+E(rmTxt)+'</span>'+chev(),'rmopen')
+  +row('down','#E8A317',O('Downloads','ດາວໂຫຼດ'),O('Clips saved for offline','ຄລິບທີ່ບັນທຶກໄວ້ໃຊ້ອອບລາຍ'),'<span class="vl">'+E(offN)+'</span>'+chev(),'poff')
+  +'</section>';
+ /* ===== account ===== */
+ h+='<h2 class="pf3-h">'+O('Account & data','ບັນຊີ ແລະ ຂໍ້ມູນ')+'</h2><section class="pf3-acc"><p>'+O('Your notes, stats and progress are kept on this phone. Save a backup so you never lose them.','ບັນທຶກ, ສະຖິຕິ ແລະ ຄວາມຄືບໜ້າ ເກັບໄວ້ໃນໂທລະສັບນີ້. ສຳຮອງໄວ້ ເພື່ອບໍ່ໃຫ້ເສຍ.')+'</p>'
+  +'<div class="pf3-two"><button class="pf3-bk" data-a="bkp">'+ic('save',20)+'<b>'+O('Back up','ສຳຮອງຂໍ້ມູນ')+'</b><small>'+O('Save a file','ບັນທຶກເປັນໄຟລ໌')+'</small></button>'
+  +'<label class="pf3-bk">'+ic('up',20)+'<b>'+O('Restore','ກູ້ຄືນ')+'</b><small>'+O('From a backup file','ຈາກໄຟລ໌ສຳຮອງ')+'</small><input id="rfile" type="file" accept="application/json" aria-label="'+O('Restore','ກູ້ຄືນ')+'"></label></div>'
+  +'<div class="pf3-slot" data-k="keep"></div></section>';
+ h+='<div class="pf3-slot" data-k="pay"></div>';
+ h+='<div class="pf3-ft"><button data-a="phelp">'+ic('help',18)+O('Help & feedback','ຄວາມຊ່ວຍເຫຼືອ')+'</button><button data-a="pout" class="out">'+ic('out',18)+O('Sign out','ອອກຈາກລະບົບ')+'</button></div>';
+ var nav=app.querySelector('nav');
+ var w=document.createElement('div');w.className='pf3';w.innerHTML=h;
+ var put=function(k,el){var s=w.querySelector('.pf3-slot[data-k="'+k+'"]');if(!s)return;if(el){s.replaceWith(el)}else s.remove()};
+ put('pick');
+ if(payCard){payCard.classList.add('pf3-pay');if(!payCard.querySelector('.pf3-pic'))payCard.insertAdjacentHTML('afterbegin','<span class="pf3-pic">'+ic('crown',22)+'</span>');put('pay',payCard)}else put('pay');
+ var ks=w.querySelector('.pf3-slot[data-k="keep"]');keep.forEach(function(el){el.classList.add('pf3-kp');ks.parentNode.insertBefore(el,ks)});ks.remove();
+ app.innerHTML='';app.appendChild(w);if(nav)app.appendChild(nav);
+ app.setAttribute('data-pf3','1');document.body.dataset.pg='profile/me'}
+
+var r0=render;render=function(){r0.apply(this,arguments);
+ try{if(S.tab==='profile'&&(S.view==='hub'||!S.view)){var app=document.getElementById('app');if(app&&!app.querySelector('.pf3')&&app.querySelector('[data-a="pav"]'))build(app);if(app&&app.querySelector('.pf3'))document.body.dataset.pg='profile/me';document.body.classList.add('pf3-on')}else document.body.classList.remove('pf3-on')}catch(e){if(window.console)console.error(e)}};
+try{render()}catch(e){}
+})();
+
+/* ===== followers, photo picker ===== */
+(function(){
+if(!window.S||typeof render!=='function')return;
+var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function sb(){try{return window.__SB&&window.__SB()}catch(e){return null}}
+function me(){try{return LB&&LB.id}catch(e){return null}}
+function folLocal(){try{var a=ld('fol',[]);return Array.isArray(a)?a:[]}catch(e){return[]}}
+var CNT={f:null,g:null,t:0},FL={tab:'f',f:null,g:null,busy:0,err:'',open:0,srv:{},unf:{}};
+window.__pf3fc=function(k){var v=CNT[k];if(k==='g'&&v==null){var n=folLocal().length;return n?n:'–'}return v==null?'–':v};
+function loadCounts(force){var c=sb(),id=me();if(!c||!id)return;if(!force&&Date.now()-CNT.t<30000)return;CNT.t=Date.now();
+ c.rpc('follow_counts',{target:id}).then(function(r){if(r.error||!r.data)return;var d=Array.isArray(r.data)?r.data[0]:r.data;if(!d)return;CNT.f=+d.followers;CNT.g=+d.following;
+  var a=document.getElementById('pf3-nf'),b=document.getElementById('pf3-ng');if(a)a.textContent=CNT.f;if(b)b.textContent=CNT.g}).catch(function(){})}
+/* who follows me / who I follow, with names, photos and levels from the leaderboard */
+function loadList(){var c=sb(),id=me();FL.err='';
+ if(!c||!id){FL.err='nosign';draw();return}
+ FL.busy=1;draw();
+ var qf=c.from('follows').select('follower_id,follower_name,created_at').eq('followee_id',id).order('created_at',{ascending:false}).limit(300);
+ var qg=c.from('follows').select('followee_id,created_at').eq('follower_id',id).order('created_at',{ascending:false}).limit(300);
+ Promise.all([qf,qg]).then(function(r){if(r[0].error)throw r[0].error;
+  var fr=(r[0].data||[]).map(function(x){return{id:x.follower_id,name:x.follower_name,ts:x.created_at}});
+  var gi=(r[1].data||[]).map(function(x){return x.followee_id});FL.srv={};gi.forEach(function(x){FL.srv[x]=1});FL.unf={};folLocal().forEach(function(x){if(gi.indexOf(x)<0)gi.push(x)});
+  var ids=fr.map(function(x){return x.id}).concat(gi).filter(function(v,i,a){return v&&a.indexOf(v)===i});
+  var fin=function(rows){var M={};(rows||[]).forEach(function(d){M[d.user_id]=d});
+   var mk=function(id,nm,ts){var d=M[id]||{};return{id:id,name:d.name||nm||'Learner',xp:d.xp||0,lvl:d.lvl||1,ai:typeof d.ai==='number'?d.ai:-1,av:d.av||'',ts:ts}};
+   FL.f=fr.map(function(x){return mk(x.id,x.name,x.ts)});FL.g=gi.map(function(x){return mk(x,'',null)});CNT.f=FL.f.length;CNT.g=FL.g.length;FL.busy=0;draw();
+   var a=document.getElementById('pf3-nf'),b=document.getElementById('pf3-ng');if(a)a.textContent=CNT.f;if(b)b.textContent=CNT.g};
+  if(!ids.length){fin([]);return}
+  c.from('leaderboard').select('user_id,name,xp,lvl,ai,av').in('user_id',ids).then(function(q){fin(q.data||[])}).catch(function(){fin([])})})
+ .catch(function(e){FL.busy=0;FL.err=String((e&&e.message)||e||'error').slice(0,120);draw()})}
+function av(r){try{return LBX.avu(r)}catch(e){return(window.AVS||[])[0]||''}}
+function ago(ts){if(!ts)return'';var d=(Date.now()-new Date(ts))/864e5;if(d<1)return O('today','ມື້ນີ້');if(d<2)return O('yesterday','ມື້ວານ');if(d<30)return Math.floor(d)+' '+O('days ago','ມື້ກ່ອນ');return new Date(ts).toLocaleDateString(lo()?'lo-LA':'en-GB',{day:'numeric',month:'short'})}
+function draw(){var el=document.getElementById('pf3fl');if(!FL.open){if(el)el.remove();return}
+ var L=FL[FL.tab],fol=folLocal(),q=(FL.q||'').toLowerCase();
+ var body;
+ if(FL.err==='nosign')body='<div class="pf3-fe"><span>👥</span><b>'+O('Sign in to see your followers','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຜູ້ຕິດຕາມ')+'</b><p>'+O('Followers are saved with your account. Sign in with Google or phone to follow friends and see who follows you.','ຜູ້ຕິດຕາມຖືກບັນທຶກກັບບັນຊີຂອງເຈົ້າ. ເຂົ້າສູ່ລະບົບດ້ວຍ Google ຫຼື ເບີໂທ ເພື່ອຕິດຕາມໝູ່ ແລະ ເບິ່ງວ່າໃຜຕິດຕາມເຈົ້າ.')+'</p></div>';
+ else if(FL.err)body='<div class="pf3-fe"><span>⚠️</span><b>'+O('Could not load the list','ໂຫຼດລາຍຊື່ບໍ່ໄດ້')+'</b><p>'+E(FL.err)+'</p><button data-fl="retry">↻ '+O('Try again','ລອງໃໝ່')+'</button></div>';
+ else if(FL.busy||!L)body='<ul class="pf3-fll">'+[0,1,2,3].map(function(){return '<li class="sk"><i></i><span><u></u><u></u></span></li>'}).join('')+'</ul>';
+ else{var R=L.filter(function(r){return!q||String(r.name).toLowerCase().indexOf(q)>=0});
+  body=!L.length?'<div class="pf3-fe"><span>'+(FL.tab==='f'?'🌱':'🔍')+'</span><b>'+(FL.tab==='f'?O('No followers yet','ຍັງບໍ່ມີຜູ້ຕິດຕາມ'):O('You are not following anyone','ເຈົ້າຍັງບໍ່ໄດ້ຕິດຕາມໃຜ'))+'</b><p>'+(FL.tab==='f'?O('Keep practising and climb the leaderboard. Learners who like your progress can follow you.','ຝຶກຕໍ່ໄປ ແລະ ຂຶ້ນກະດານຜູ້ນຳ. ຄົນທີ່ມັກຄວາມຄືບໜ້າຂອງເຈົ້າຈະຕິດຕາມເຈົ້າໄດ້.'):O('Open the leaderboard and tap Follow on learners you like.','ເປີດກະດານຜູ້ນຳ ແລ້ວກົດ ຕິດຕາມ ຄົນທີ່ເຈົ້າມັກ.'))+'</p><button data-fl="lb">'+O('Open leaderboard','ເປີດກະດານຜູ້ນຳ')+' ›</button></div>'
+  :(L.length>6?'<label class="pf3-fs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="pf3fq" placeholder="'+O('Search','ຊອກຫາ')+'" value="'+E(FL.q||'')+'" autocomplete="off"></label>':'')
+   +'<ul class="pf3-fll">'+R.map(function(r){var loc=fol.indexOf(r.id)>=0,on=loc||(FL.srv[r.id]&&!FL.unf[r.id]);
+    return '<li><button class="who" data-fl="view" data-i="'+E(r.id)+'"><img src="'+E(av(r))+'" alt=""><span><b>'+E(r.name)+'</b><small>'+O('Level','ເລເວວ')+' '+r.lvl+' · '+(+r.xp||0).toLocaleString()+' XP'+(r.ts?' · '+ago(r.ts):'')+'</small></span></button>'
+    +'<button class="fb'+(on?' on':'')+'" '+(on&&!loc?'data-fl="unf"':'data-a="fol"')+' data-i="'+E(r.id)+'" aria-pressed="'+!!on+'">'+(on?O('Following','ຕິດຕາມແລ້ວ'):(FL.tab==='f'?O('Follow back','ຕິດຕາມກັບ'):O('Follow','ຕິດຕາມ')))+'</button></li>'}).join('')+'</ul>'+(!R.length?'<p class="pf3-fn">'+O('No one matches','ບໍ່ພົບຊື່ນີ້')+'</p>':'')}
+ var nf=FL.f?FL.f.length:window.__pf3fc('f'),ng=FL.g?FL.g.length:window.__pf3fc('g');
+ var h='<div class="pf3-sheet" role="dialog" aria-modal="true" aria-label="'+O('Followers','ຜູ້ຕິດຕາມ')+'"><div class="pf3-grab"></div><div class="pf3-shd"><h3>'+O('My people','ຄົນຂອງຂ້ອຍ')+'</h3><button class="x" data-fl="x" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
+  +'<div class="pf3-tabs" role="tablist"><button role="tab" data-fl="tab" data-t="f" aria-selected="'+(FL.tab==='f')+'">'+O('Followers','ຜູ້ຕິດຕາມ')+' <i>'+nf+'</i></button><button role="tab" data-fl="tab" data-t="g" aria-selected="'+(FL.tab==='g')+'">'+O('Following','ກຳລັງຕິດຕາມ')+' <i>'+ng+'</i></button></div>'
+  +'<div class="pf3-flb">'+body+'</div></div>';
+ var sc=el&&el.querySelector('.pf3-flb'),y=sc?sc.scrollTop:0,foc=document.activeElement&&document.activeElement.id==='pf3fq';
+ if(!el){el=document.createElement('div');el.id='pf3fl';el.className='pf3-ov pf3';document.body.appendChild(el)}
+ el.innerHTML=h;var sc2=el.querySelector('.pf3-flb');if(sc2)sc2.scrollTop=y;if(foc){var i=document.getElementById('pf3fq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+function openFL(t){FL.open=1;FL.tab=t||'f';FL.q='';draw();loadList()}
+function closeFL(){var el=document.getElementById('pf3fl');FL.open=0;if(el){el.classList.add('out');setTimeout(function(){if(!FL.open&&el.parentNode)el.remove()},220)}}
+window.PF3FL={open:openFL,close:closeFL,state:FL};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-fl]');
+ if(!b){if(FL.open&&e.target.id==='pf3fl')closeFL();
+  /* a Follow tap inside the sheet: redraw after the app saves it */
+  if(FL.open&&e.target.closest('#pf3fl [data-a="fol"]'))setTimeout(draw,30);return}
+ var k=b.getAttribute('data-fl');
+ if(k==='open')openFL(b.getAttribute('data-t'));
+ else if(k==='x')closeFL();
+ else if(k==='tab'){FL.tab=b.getAttribute('data-t');FL.q='';draw()}
+ else if(k==='retry')loadList();
+ else if(k==='unf'){var uid=b.getAttribute('data-i'),c=sb();FL.unf[uid]=1;draw();try{c.from('follows').delete().eq('follower_id',me()).eq('followee_id',uid).then(function(){},function(){})}catch(x){}}
+ else if(k==='view'){var id=b.getAttribute('data-i');window.__pvx=window.__pvx||{};[].concat(FL.f||[],FL.g||[]).forEach(function(r){if(r.id===id)__pvx[id]={id:r.id,name:r.name,xp:r.xp,lvl:r.lvl,ai:r.ai,av:r.av}});closeFL();try{A.pview({i:id});render()}catch(x){}}
+ else if(k==='lb'){closeFL();try{S.tab='progress';S.view='hub';S.lbv=true;render();window.scrollTo(0,0)}catch(x){}}});
+document.addEventListener('input',function(e){if(e.target.id==='pf3fq'){FL.q=e.target.value;draw()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&FL.open)closeFL()});
+
+/* ===== profile photo sheet (replaces the old inline panel) ===== */
+function pick(){var el=document.getElementById('pf3pk');var on=S.tab==='profile'&&S.pav;
+ if(!on){if(el)el.remove();return}
+ var A_=window.AVS||[],P=window.PAV,cur='';try{cur=LBX.avu({id:LB.id,name:''})}catch(e){}
+ var h='<div class="pf3-sheet" role="dialog" aria-modal="true" aria-label="'+O('Profile photo','ຮູບໂປຣໄຟລ໌')+'"><div class="pf3-grab"></div><div class="pf3-shd"><h3>'+O('Profile photo','ຮູບໂປຣໄຟລ໌')+'</h3><button class="x" data-a="pav" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
+  +'<div class="pf3-pv"><span class="rg"><img src="'+E(cur)+'" alt=""></span><div><b>'+O('Looking good!','ງາມຫຼາຍ!')+'</b><small>'+O('Everyone on the leaderboard sees this photo.','ທຸກຄົນໃນກະດານຜູ້ນຳຈະເຫັນຮູບນີ້.')+'</small></div></div>'
+  +'<label class="pf3-up"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'+O('Upload my own photo','ອັບໂຫຼດຮູບຂອງຂ້ອຍ')+'<input id="pfile" type="file" accept="image/*" aria-label="'+O('Upload my own photo','ອັບໂຫຼດຮູບຂອງຂ້ອຍ')+'"></label>'
+  +'<p class="pf3-or">'+O('or choose a character','ຫຼື ເລືອກຕົວລະຄອນ')+'</p><div class="pf3-avg">'+A_.map(function(u,k){var sel=P&&P.k==='p'&&P.i===k;return '<button data-a="pset" data-i="'+k+'" aria-pressed="'+sel+'" aria-label="'+O('Character','ຕົວລະຄອນ')+' '+(k+1)+'"><img src="'+u+'" alt="">'+(sel?'<i>✓</i>':'')+'</button>'}).join('')+'</div>'
+  +'<div class="pf3-two2">'+(P?'<button class="gh" data-a="prm">'+O('Use default','ໃຊ້ຮູບເລີ່ມຕົ້ນ')+'</button>':'')+'<button class="ok" data-a="pav">'+O('Done','ສຳເລັດ')+'</button></div></div>';
+ if(!el){el=document.createElement('div');el.id='pf3pk';el.className='pf3-ov pf3';document.body.appendChild(el);el.addEventListener('click',function(e){if(e.target===el){S.pav=false;render()}})}
+ var y=(el.querySelector('.pf3-sheet')||{}).scrollTop||0;el.innerHTML=h;var sh=el.querySelector('.pf3-sheet');if(sh)sh.scrollTop=y}
+
+var r1=render;render=function(){r1.apply(this,arguments);try{pick();if(S.tab==='profile'&&(S.view==='hub'||!S.view))loadCounts();if(FL.open&&S.tab!=='profile'&&S.tab!=='progress'){}}catch(e){}};
 })();
 </script>
