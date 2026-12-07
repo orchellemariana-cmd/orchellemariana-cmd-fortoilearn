@@ -8298,6 +8298,64 @@ try{put()}catch(e){}
 .wb-inv-t{flex:1;min-width:0;display:flex;flex-direction:column}.wb-inv-t b{font-size:14.5px;line-height:1.25}.wb-inv-t small{font-size:12px;color:#7B5866}
 .wb-inv button{border:0;border-radius:999px;padding:9px 13px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .wb-inv .no{background:#FAF1F4;color:#7B5866}.wb-inv .go{background:#E5174F;color:#fff}
+/* ===== match screen v2 ===== */
+.wb-play{gap:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+.wb-play .wb-top{min-height:40px}
+.wb-play .wb-tt b{font-size:20px}
+.wb-clk{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:var(--sf);box-shadow:var(--shd);color:var(--rd);font-weight:800;font-size:14px}
+.wb-clk #wbclk{font-size:14px}
+.wb-play .wb-stage{height:clamp(180px,calc(100dvh - 560px),320px);margin-top:-2px;border-radius:0 0 28px 28px}
+.wb-cd{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(255,240,245,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.wb-cd b{font:800 86px/1 'Newsreader','Noto Serif Lao',Georgia,serif;color:var(--rd);text-shadow:0 8px 24px rgba(229,23,79,.35)}
+.wb-cd span{font-weight:800;color:var(--mr);font-size:16px}
+.wb-cd.t b{animation:wbcd .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes wbcd{from{transform:scale(1.8);opacity:0}}
+/* race scoreboard */
+.wb-race{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:20px;background:var(--sf);box-shadow:var(--shd);margin-top:-30px;position:relative;z-index:2}
+.wb-rr{display:flex;align-items:center;gap:10px}
+.wb-rr .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#FCE4EC}
+.wb-rr.op .av{background:#E3ECFB}
+.wb-rr .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.wb-rr .nm b{font-size:13.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-rr.me .nm b{color:var(--rd)}.wb-rr.op .nm b{color:var(--bl)}
+.wb-rr .pp{display:flex;gap:3px}
+.wb-rr .pp i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.wb-rr .pp i.ok{background:#1E9E5A}.wb-rr .pp i.no{background:#D23B3B}
+.wb-rr.me .pp i.cur{background:color-mix(in srgb,var(--rd) 55%,transparent);animation:wbpp 1s ease-in-out infinite}
+.wb-rr.op .pp i.cur{background:color-mix(in srgb,var(--bl) 55%,transparent);animation:wbpp 1s ease-in-out infinite}
+@keyframes wbpp{50%{opacity:.4}}
+.wb-rr .wr{flex:none;font-size:12px;font-weight:700;color:var(--bl);font-variant-numeric:tabular-nums}
+.wb-rr .wr.dn{color:#1E9E5A}
+.wb-rr .sc{flex:none;min-width:40px;text-align:right;font-weight:800;font-size:15px;color:#1E9E5A;font-variant-numeric:tabular-nums}
+/* word card */
+.wb-word{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:22px;background:var(--sf);box-shadow:var(--shd)}
+.wb-word .wb-say{width:58px;height:58px;border-radius:20px}
+.wb-word .wb-hint{flex:1}
+.wb-word .wb-hint .n{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.wb-word .wb-hint b{font-size:19px}
+.wb-word .wb-slow{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;width:54px;height:54px;justify-content:center;border-radius:18px;font-size:20px;padding:0}
+.wb-word .wb-slow span{font-size:11px;font-weight:800}
+.wb-word .wb-slow:disabled,.wb-say:disabled{opacity:.4}
+.wb-play .wb-tiles{padding:12px 8px;gap:5px;cursor:default;box-shadow:none;background:transparent}
+.wb-play .wb-tiles i{width:min(40px,10vw);height:50px;font-size:26px;background:var(--sf);box-shadow:0 6px 14px -10px rgba(150,40,80,.5)}
+.wb-play .wb-tiles i.pop{animation:wbpop .2s}
+@keyframes wbpop{50%{transform:translateY(-4px) scale(1.08)}}
+.wb-fbk{min-height:0;height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;font-size:15px;transition:all .2s;margin-top:-6px}
+.wb-fbk.on{height:44px;margin-top:0}
+.wb-fbk.ok{background:#E3F6EC;color:#1E7A48}.wb-fbk.no{background:#FDE7E7;color:#B42B2B}
+.wb-fbk u{text-decoration:none;font-weight:800;letter-spacing:.06em;font-size:17px}
+/* on-screen keyboard */
+.wb-kb{display:flex;flex-direction:column;gap:7px;margin:0 -8px;padding:8px 4px 4px;transition:opacity .2s}
+.wb-kb .r{display:flex;justify-content:center;gap:5px}
+.wb-kb button{flex:1;max-width:44px;height:48px;border:0;border-radius:10px;background:var(--sf);color:var(--ink);font:700 20px/1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s}
+.wb-kb button.dn{transform:translateY(2px);background:#FCE4EC;box-shadow:none}
+.wb-kb .del{flex:1.5;max-width:64px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,var(--sf))}
+.wb-kb .sp{flex:.5;max-width:22px}
+.wb-kb.off{opacity:.4;pointer-events:none}
+html[data-theme="dark"] .wb-kb button.dn{background:#4A2A36}
+html[data-theme="dark"] .wb-rr .av{background:#4A2A36}html[data-theme="dark"] .wb-rr.op .av{background:#263452}
+html[data-theme="dark"] .wb-cd{background:rgba(30,16,22,.55)}
+html[data-theme="dark"] .wb-fbk.ok{background:#173A28;color:#7DDBA6}html[data-theme="dark"] .wb-fbk.no{background:#4A1F22;color:#FF9C9C}
 html[data-theme="dark"] .wbx{--ink:#F6E7EC;--mu:#C9A9B5;--sf:#2A1820}
 html[data-theme="dark"] .wb-stage{background:radial-gradient(120% 70% at 50% 108%,rgba(229,23,79,.16),transparent 60%),linear-gradient(180deg,#3A2029 0 76%,#2C1820 76% 100%)}
 html[data-theme="dark"] .wb-pick .wb-stage{background:radial-gradient(60% 55% at 50% 92%,rgba(242,184,59,.25),transparent 70%),linear-gradient(180deg,#3A2029,#2C1820)}
@@ -8949,7 +9007,7 @@ function aimAll(){if(!SC||!/^wb(play|lobby|done)$/.test(S.view||''))return;
   a.set('write');a.penFn=function(){var t=tipTex(k),p=texToW(t[0],t[1]);return {p:p,tx:p[0]+ROOTOFF}};var t0=a.penFn();a.pen=t0.p;a.tx=t0.tx;go()}
  function go(){if(SC)SC.go()}
  one(ME,0,M.done);if(M.op)one(OP,1,M.op.done)}
-var BRAF=0;function boardUp(){aimAll();if(BRAF)return;BRAF=requestAnimationFrame(function(){BRAF=0;drawBoard();if(SC)SC.boardDirty()})}
+var BRAF=0;function boardUp(){aimAll();try{raceUp()}catch(e){}if(BRAF)return;BRAF=requestAnimationFrame(function(){BRAF=0;drawBoard();if(SC)SC.boardDirty()})}
 
 /* ---------- scene ---------- */
 var SC=null,SK='',ME=null,OP=null;
@@ -8992,12 +9050,27 @@ function vLobby(){var left=Math.max(0,Math.ceil((M.lobbyT-Date.now())/1000));
  +(M.host?'<small id="wblt">'+O('The match starts as soon as they join','ເລີ່ມທັນທີເມື່ອໝູ່ເຂົ້າມາ')+' · '+Math.floor(left/60)+':'+('0'+left%60).slice(-2)+'</small>':'')+'</div>'
  +'<button class="wb-cta ghost" data-a="wbleave">'+O('Cancel','ຍົກເລີກ')+'</button></div>'}
 function tiles(){var w=M.w[M.i]||'',n=w.length,v=M.v,h='';for(var i=0;i<n;i++)h+='<i class="'+(v[i]?'on':'')+(i===v.length&&!M.fb?' cur':'')+'">'+e2(v[i]||'')+'</i>';return h}
-function vPlay(){var w=M.w[M.i]||'',inf=info(w);
- var head=top('wbquit',M.mode==='cpu'?O('vs ','ແຂ່ງກັບ ')+CPUN():O('vs ','ແຂ່ງກັບ ')+e2(M.op?M.op.name:''),'<span id="wbclk">'+fmt(M.t0?Date.now()-M.t0:0)+'</span>');
- var ctl=M.done?'<div class="wb-wait"><span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+O('Waiting for '+e2(M.op&&M.op.name)+' to finish…','ລໍຖ້າ '+e2(M.op&&M.op.name)+' ຂຽນໃຫ້ສຳເລັດ…')+'</div>'
-  :'<div class="wb-ctl"><button class="wb-say" data-a="wbsay" data-r="1" aria-label="'+O('Hear the word','ຟັງຄຳ')+'"'+(M.cd>0?' disabled':'')+'>'+SPK+'</button><div class="wb-hint"><b>'+(M.cd>0?O('Get ready…','ກຽມພ້ອມ…'):e2(inf.lo||O('Listen and write','ຟັງແລ້ວຂຽນ')))+'</b><small>'+(M.cd>0?'':w.length+' '+O('letters','ຕົວອັກສອນ')+' · <button class="wb-slow" data-a="wbsay" data-r=".6">🐢 '+O('slow','ຊ້າ')+'</button>')+'</small></div></div>'
-  +'<label class="wb-tiles'+(M.fb?' '+M.fb:'')+'" for="wbin">'+tiles()+'<input id="wbin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="'+w.length+'" value="'+e2(M.v)+'" aria-label="'+O('Type the word you hear','ພິມຄຳທີ່ໄດ້ຍິນ')+'"'+(M.cd>0?' disabled':'')+'></label>';
- return '<div class="wbx wb-play">'+head+'<div class="wb-stage"><div id="wbsc" class="wb-sc"></div>'+(M.op&&M.op.gone?'<div class="wb-ban">'+O(e2(M.op.name)+' disconnected…','ໝູ່ຂາດການເຊື່ອມຕໍ່…')+'</div>':'')+'</div>'+ctl+'</div>'}
+/* race scoreboard: both players, 10 word pips each, live writing progress */
+function pips(ans,cur,done){var h='';for(var i=0;i<10;i++){var a=ans[i];h+='<i class="'+(a?(a.ok?'ok':'no'):(!done&&i===cur?'cur':''))+'"></i>'}return h}
+function raceHTML(){var o=M.op||{ans:[],i:0,n:0},ms=M.ans.filter(function(a){return a.ok}).length,os=(o.ans||[]).filter(function(a){return a.ok}).length,ow=M.w[o.i]||'';
+ var row=function(cls,nm,ini,sc,ans,cur,done,extra){return '<div class="wb-rr '+cls+'"><span class="av">'+ini+'</span><span class="nm"><b>'+e2(nm)+'</b><span class="pp">'+pips(ans,cur,done)+'</span></span>'+(extra||'')+'<span class="sc">✓ '+sc+'</span></div>'};
+ var writing=!o.done&&o.n>0&&ow?'<span class="wr" aria-label="'+O('writing','ກຳລັງຂຽນ')+'">✏️ '+o.n+'/'+ow.length+'</span>':o.done?'<span class="wr dn">'+O('done','ແລ້ວ')+'</span>':'';
+ return row('me',myName(),myCh()==='girl'?'👧':'👦',ms,M.ans,M.i,M.done,M.done?'<span class="wr dn">'+O('done','ແລ້ວ')+'</span>':'')
+  +row('op',(M.op&&M.op.name)||CPUN(),M.mode==='cpu'?'🤖':((M.op&&M.op.ch)==='girl'?'👧':'👦'),os,o.ans||[],o.i,o.done,writing)}
+function raceUp(){var r=document.getElementById('wbrace');if(r)r.innerHTML=raceHTML()}
+var KB=['qwertyuiop','asdfghjkl','zxcvbnm'];
+function kbHTML(dis){return '<div class="wb-kb'+(dis?' off':'')+'" id="wbkb" role="group" aria-label="'+O('Keyboard','ແປ້ນພິມ')+'">'+KB.map(function(r,ri){return '<div class="r">'+(ri===2?'<span class="sp"></span>':'')+r.split('').map(function(c){return '<button type="button" data-k="'+c+'" aria-label="'+c+'">'+c+'</button>'}).join('')+(ri===2?'<button type="button" class="del" data-k="del" aria-label="'+O('Delete','ລຶບ')+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':'')+'</div>'}).join('')+'</div>'}
+function vPlay(){var w=M.w[M.i]||'',inf=info(w),lv=get('wbcpu',2);
+ var head='<div class="wb-top"><button class="wb-back" data-a="wbquit" aria-label="'+O('Leave match','ອອກຈາກການແຂ່ງ')+'">'+BACK+'</button><span class="wb-tt"><b>'+O('Spelling Bee','ສະກົດຄຳ')+'</b><small>'+(M.mode==='cpu'?O('vs ','ແຂ່ງກັບ ')+CPUN()+' · '+O('Level','ເລເວວ')+' '+lv:O('Live vs ','ແຂ່ງສົດກັບ ')+e2(M.op?M.op.name:''))+'</small></span><span class="wb-clk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg><span id="wbclk">'+fmt(M.t0?Date.now()-M.t0:0)+'</span></span></div>';
+ var stage='<div class="wb-stage"><div id="wbsc" class="wb-sc"></div>'+(M.cd>0?'<div class="wb-cd" id="wbcd"><b>'+M.cd+'</b><span>'+O('Get ready!','ກຽມພ້ອມ!')+'</span></div>':'')+(M.op&&M.op.gone?'<div class="wb-ban">'+O(e2(M.op.name)+' disconnected…','ໝູ່ຂາດການເຊື່ອມຕໍ່…')+'</div>':'')+'</div>';
+ var race='<div class="wb-race" id="wbrace">'+raceHTML()+'</div>';
+ if(M.done)return '<div class="wbx wb-play">'+head+stage+race+'<div class="wb-wait"><span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+O('Waiting for '+e2(M.op&&M.op.name)+' to finish…','ລໍຖ້າ '+e2(M.op&&M.op.name)+' ຂຽນໃຫ້ສຳເລັດ…')+'</div></div>';
+ var card='<div class="wb-word"><button class="wb-say" data-a="wbsay" data-r="1" aria-label="'+O('Hear the word','ຟັງຄຳ')+'"'+(M.cd>0?' disabled':'')+'>'+SPK+'</button>'
+  +'<div class="wb-hint"><small class="n">'+O('Word','ຄຳທີ')+' '+Math.min(10,M.i+1)+' / 10</small><b>'+(M.cd>0?O('Get ready…','ກຽມພ້ອມ…'):e2(inf.lo||O('Listen and write','ຟັງແລ້ວຂຽນ')))+'</b><small>'+(M.cd>0?'':w.length+' '+O('letters','ຕົວອັກສອນ'))+'</small></div>'
+  +'<button class="wb-slow" data-a="wbsay" data-r=".6"'+(M.cd>0?' disabled':'')+'>🐢<span>'+O('Slow','ຊ້າ')+'</span></button></div>'
+  +'<div class="wb-tiles'+(M.fb?' '+M.fb:'')+'" id="wbtiles" aria-live="polite">'+tiles()+'</div>'
+  +'<div class="wb-fbk" id="wbfbk"></div>';
+ return '<div class="wbx wb-play">'+head+stage+race+card+kbHTML(M.cd>0||M.fb)+'</div>'}
 function vDone(){var r=M.res,o=M.op&&M.op.res,c=o?cmp(r,o):1,win=c>0;
  var ti=M.op&&M.op.forfeit?O('You win! '+e2(M.op.name)+' left','ເຈົ້າຊະນະ! '+e2(M.op.name)+' ອອກໄປ'):c>0?O('You win!','ເຈົ້າຊະນະ!'):c<0?O(e2(M.op.name)+' wins','ໝູ່ຊະນະ'):O('It’s a draw','ສະເໝີ');
  return '<div class="wbx wb-done">'+top('wbhome',O('Match result','ຜົນການແຂ່ງ'),'')
@@ -9014,19 +9087,27 @@ function clock(){clearInterval(IV);IV=setInterval(function(){if(S.view!=='wbplay
 function begin(mode,ws,op){clearInterval(IV);stopCpu();WA=[{i:-1,shown:0,p:0},{i:-1,shown:0,p:0}];M.pend=0;M.mode=mode;M.w=ws;M.i=0;M.v='';M.ans=[];M.t0=0;M.fb='';M.lock=0;M.done=0;M.res=null;M.xp=0;
  M.op=Object.assign({i:0,n:0,ans:[],done:0,res:null,gone:0},op);M.id='m'+Date.now().toString(36);
  S.tab='game';S.gm='bee';S.view='wbplay';killScene();M.cd=3;render();boardUp();
- var tk=function(){if(S.view!=='wbplay')return;M.cd--;boardUp();if(M.cd>0){setTimeout(tk,800);return}
+ var tk=function(){if(S.view!=='wbplay')return;M.cd--;boardUp();if(M.cd>0){var c=document.getElementById('wbcd');if(c){c.querySelector('b').textContent=M.cd;c.classList.remove('t');void c.offsetWidth;c.classList.add('t')}setTimeout(tk,800);return}
   M.t0=Date.now();clock();render();sayW(1);focusIn();boardUp();if(M.mode==='cpu')runCpu()};
  setTimeout(tk,900)}
 function sayW(r){try{say(M.w[M.i],r||1)}catch(e){}}
-function focusIn(){setTimeout(function(){var e=document.getElementById('wbin');if(e&&!e.disabled)try{e.focus({preventScroll:true})}catch(_){e.focus()}},60)}
-function onType(v){if(M.fb||M.done||M.cd>0)return;var n0=M.v.length;M.v=v;if(v.length>n0&&ME){ME.write()}
- var ts=document.querySelectorAll('.wb-tiles i');for(var i=0;i<ts.length;i++){ts[i].textContent=v[i]||'';ts[i].className=(v[i]?'on':'')+(i===v.length?' cur':'')}
+/* no system keyboard: our own on-screen keys (iPhone only opens its keyboard on a direct tap, which broke typing) */
+function focusIn(){}
+function onType(v){if(M.fb||M.done||M.cd>0||M.lock)return;var len=(M.w[M.i]||'').length;v=String(v).toLowerCase().replace(/[^a-z]/g,'').slice(0,len);var n0=M.v.length;if(v===M.v)return;M.v=v;if(v.length>n0&&ME){ME.write()}
+ var ts=document.querySelectorAll('.wb-tiles i');for(var i=0;i<ts.length;i++){ts[i].textContent=v[i]||'';ts[i].className=(v[i]?'on':'')+(i===v.length?' cur':'')+(i===v.length-1&&v.length>n0?' pop':'')}
  boardUp();net('p',{i:M.i,n:v.length});
- if(v.length===(M.w[M.i]||'').length)M.pend=1}
+ M.pend=v.length===len?1:0}
+function key(k){if(S.view!=='wbplay')return;if(k==='del')onType(M.v.slice(0,-1));else onType(M.v+k);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('#wbkb [data-k]');if(!b)return;e.preventDefault();if(b.closest('.off'))return;b.classList.add('dn');setTimeout(function(){b.classList.remove('dn')},120);key(b.getAttribute('data-k'))});
+document.addEventListener('keydown',function(e){if(S.view!=='wbplay'||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&/^(INPUT|TEXTAREA)$/.test(t.tagName))return;
+ if(/^[a-z]$/i.test(e.key)){e.preventDefault();key(e.key.toLowerCase())}else if(e.key==='Backspace'){e.preventDefault();key('del')}});
+function fbk(ok,w,v){var f=document.getElementById('wbfbk');if(!f)return;f.className='wb-fbk on '+(ok?'ok':'no');f.innerHTML=ok?'<b>✓ '+O('Correct!','ຖືກຕ້ອງ!')+'</b>':'<b>✗ '+O('Not quite','ຍັງບໍ່ຖືກ')+'</b><span>'+O('It’s spelled','ສະກົດວ່າ')+' <u>'+e2(w)+'</u></span>';
+ var k=document.getElementById('wbkb');if(k)k.classList.add('off')}
 function check(){if(M.fb||M.lock||M.done)return;var w=M.w[M.i],v=M.v;if(!v)return;M.lock=1;var ok=v===w;
  M.ans.push({w:w,v:v,ok:ok});M.fb=ok?'ok':'no';net('w',{i:M.i,ok:ok,v:v});
  if(ME){if(ok){ME.hopNow()}else ME.no()}
  var tl=document.querySelector('.wb-tiles');if(tl)tl.classList.add(M.fb);
+ fbk(ok,w,v);try{(ok?(window.HS&&HS.ding):(window.HS&&HS.buzz))()}catch(e){}
  boardUp();
  setTimeout(function(){M.fb='';M.lock=0;M.v='';M.i++;if(M.i>=M.w.length){finishMe();return}render();boardUp();sayW(1);focusIn()},ok?600:1500)}
 function finishMe(){M.done=1;var t=Date.now()-M.t0,s=M.ans.filter(function(a){return a.ok}).length;M.res={s:s,t:t};net('f',{s:s,t:t});
