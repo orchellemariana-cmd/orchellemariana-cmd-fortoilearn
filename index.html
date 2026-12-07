@@ -9273,3 +9273,345 @@ setTimeout(function(){try{SK3D.ok()}catch(e){}},2500);
 if(/[?&]sk3\b/.test(location.search))setTimeout(function(){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99999;background:#5B1530;color:#fff;font:600 14px/1.4 system-ui;padding:10px 14px;border-radius:14px';
  var m='?';try{m=SK3D.mode()}catch(e){m='error: '+e.message}d.textContent='3D character: '+m;document.body.appendChild(d);setTimeout(function(){try{charFx('ok')}catch(e){}},600);setTimeout(function(){d.remove()},9000)},1500);
 </script>
+<style id="plancss">/* ===== My plan (study planner with reminders) ===== */
+.pl-w,.pl-sh,.pl-tst{--pr:#E5174F;--pg:#E8A317;--pn:#7A8BA8;--pk:var(--gx-ink,#4A1B2C);--pmu:var(--gx-mut,#7B5866);--psf:var(--gx-s,#fff);--prim:var(--gx-rim,rgba(255,255,255,.95));color:var(--pk)}
+.pl-sec{margin-top:4px}
+.pl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.pl-hd h2{margin:0}
+.pl-add{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:18px;font:inherit;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--pr) 12%,transparent);color:var(--pr)}
+.pl-add.big{min-height:52px;padding:0 22px;border-radius:26px;font-size:16px;background:var(--pr);color:#fff;box-shadow:0 12px 26px -12px rgba(229,23,79,.7)}
+.pl-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.pl-it{position:relative;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;border-radius:20px;background:var(--psf);box-shadow:0 10px 24px -18px rgba(150,40,80,.5),inset 0 0 0 1px color-mix(in srgb,var(--pr) 10%,transparent);overflow:hidden}
+.pl-it:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--pn)}
+.pl-it.u:before{background:var(--pr)}.pl-it.i:before{background:var(--pg)}
+.pl-ck{flex:none;width:30px;height:30px;margin-left:4px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pk) 28%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;color:#fff}
+.pl-ck svg{opacity:0}
+.pl-it.dn .pl-ck{background:#1F9D61;border-color:#1F9D61}.pl-it.dn .pl-ck svg{opacity:1}
+.pl-em{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--pr) 8%,transparent)}
+.pl-tx{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pl-tx b{display:block;font-size:16px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-tx small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px;font-size:12.5px;color:var(--pmu)}
+.pl-tx .nt{display:block;margin-top:3px;font-size:13px;color:var(--pmu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-it.dn .pl-tx b{text-decoration:line-through;opacity:.55}.pl-it.dn .pl-em,.pl-it.dn .pl-tx small{opacity:.55}
+.pl-bd{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:9px;font-size:11.5px;font-weight:700;line-height:1.6}
+.pl-bd.u{background:color-mix(in srgb,var(--pr) 14%,transparent);color:var(--pr)}
+.pl-bd.i{background:color-mix(in srgb,var(--pg) 20%,transparent);color:#9A6400}
+.pl-bd.late{background:var(--pr);color:#fff}
+.pl-bd.bell{background:none;padding:0;color:var(--pmu);font-weight:600}
+.pl-go{flex:none;border:0;cursor:pointer;min-height:40px;padding:0 14px;border-radius:20px;background:var(--pr);color:#fff;font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:5px;box-shadow:0 8px 18px -10px rgba(229,23,79,.8)}
+.pl-it.dn .pl-go{background:color-mix(in srgb,var(--pk) 8%,transparent);color:var(--pmu);box-shadow:none}
+.pl-emp{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--psf);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pr) 18%,transparent);border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pl-emp .pl-em{font-size:24px;width:48px;height:48px}
+.pl-emp b{display:block;font-size:16px}.pl-emp span{font-size:13.5px;color:var(--pmu);line-height:1.45}
+.pl-more{display:block;margin:10px auto 0;border:0;background:none;color:var(--pr);font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.pl-ask{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:color-mix(in srgb,#1F9D61 10%,var(--psf));margin-bottom:10px;font-size:14px}
+.pl-ask span{flex:1}
+.pl-ask button{border:0;cursor:pointer;min-height:36px;padding:0 12px;border-radius:18px;font:inherit;font-weight:700;font-size:13.5px;background:#1F9D61;color:#fff}
+.pl-ask button.no{background:transparent;color:var(--pmu)}
+/* full page */
+.pl-w{padding-bottom:180px}.pl-sec,.pl-sh,.pl-fab{padding-bottom:0}
+.pl-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pl-top h1{margin:0;font-size:24px;flex:1}
+.pl-bk{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--psf);box-shadow:0 6px 16px -10px rgba(150,40,80,.5);display:grid;place-items:center;cursor:pointer;color:var(--pk)}
+.pl-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.pl-days::-webkit-scrollbar{display:none}
+.pl-day{flex:none;width:52px;padding:8px 0 7px;border-radius:18px;border:0;background:var(--psf);color:var(--pk);cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pr) 10%,transparent)}
+.pl-day small{font-size:11.5px;color:var(--pmu)}.pl-day b{font-size:19px;line-height:1.2}
+.pl-day i{width:6px;height:6px;border-radius:50%;background:transparent}.pl-day i.on{background:var(--pr)}
+.pl-day[aria-pressed="true"]{background:var(--pr);color:#fff;box-shadow:0 10px 20px -10px rgba(229,23,79,.8)}
+.pl-day[aria-pressed="true"] small{color:rgba(255,255,255,.85)}.pl-day[aria-pressed="true"] i.on{background:#fff}
+.pl-sum{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;margin-bottom:14px;background:linear-gradient(135deg,#7A1E3E,#4A1027);color:#fff}
+.pl-sum b{font-size:26px;font-family:Newsreader,'Noto Serif Lao',serif}
+.pl-sum div{flex:1;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+.pl-ring{width:52px;height:52px;flex:none}
+.pl-grp{margin:18px 2px 8px;font-size:13px;font-weight:700;color:var(--pmu);display:flex;align-items:center;gap:6px}
+.pl-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;margin-bottom:12px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,var(--pg) 14%,var(--psf))}
+.pl-note button{border:0;cursor:pointer;min-height:34px;padding:0 12px;border-radius:17px;font:inherit;font-weight:700;font-size:13px;background:var(--pk);color:var(--psf);flex:none}
+.pl-note span{flex:1}
+.pl-fab{position:fixed;right:max(18px,calc(50% - 222px));bottom:calc(env(safe-area-inset-bottom,0px) + 98px);z-index:30}
+/* notebook entry card */
+.pl-nbc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border:0;border-radius:18px;background:var(--psf);font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 22px -16px rgba(150,40,80,.55),inset 0 0 0 1px color-mix(in srgb,var(--pr) 14%,transparent)}
+.pl-nbc .pl-em{background:color-mix(in srgb,var(--pr) 12%,transparent)}
+.pl-nbc>span:not(.pl-em){flex:1;min-width:0}.pl-nbc b{display:block;font-size:16px}.pl-nbc small{font-size:13px;color:var(--pmu)}
+.pl-nbc em{font-style:normal;color:var(--pr);font-weight:700;font-size:20px}
+/* add / edit sheet */
+.pl-sh{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(40,10,22,.42);animation:plf .2s ease}
+.pl-sh>form{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--psf);border-radius:28px 28px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 18px);animation:plu .28s cubic-bezier(.2,.9,.3,1.1);box-sizing:border-box}
+@keyframes plf{from{opacity:0}}@keyframes plu{from{transform:translateY(40%)}}
+.pl-grab{width:40px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--pk) 18%,transparent);margin:0 auto 10px}
+.pl-sh h3{margin:0 0 4px;font-size:21px}
+.pl-lb{display:block;margin:16px 0 8px;font-size:13.5px;font-weight:700;color:var(--pmu)}
+.pl-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pl-act{border:0;cursor:pointer;font:inherit;color:inherit;padding:9px 2px 8px;border-radius:16px;background:color-mix(in srgb,var(--pk) 5%,transparent);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;line-height:1.25;text-align:center;min-height:68px}
+.pl-act i{font-style:normal;font-size:22px}
+.pl-act[aria-pressed="true"]{background:color-mix(in srgb,var(--pr) 13%,transparent);box-shadow:inset 0 0 0 2px var(--pr);color:var(--pr);font-weight:700}
+.pl-in{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px!important;border-radius:14px!important;border:1.5px solid color-mix(in srgb,var(--pk) 16%,transparent)!important;background:color-mix(in srgb,var(--pk) 3%,transparent)!important;color:inherit;font:inherit;font-size:16px}
+.pl-in:focus{outline:none;border-color:var(--pr)}
+.pl-row{display:flex;gap:8px;flex-wrap:wrap}
+.pl-ch{border:0;cursor:pointer;font:inherit;color:inherit;min-height:42px;padding:0 14px;border-radius:21px;background:color-mix(in srgb,var(--pk) 6%,transparent);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.pl-ch[aria-pressed="true"]{background:var(--pk);color:var(--psf)}
+.pl-ch.u[aria-pressed="true"]{background:var(--pr);color:#fff}
+.pl-ch.i[aria-pressed="true"]{background:var(--pg);color:#3A2600}
+.pl-ch.n[aria-pressed="true"]{background:var(--pn);color:#fff}
+.pl-dt{position:relative}.pl-dt input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.pl-tm{display:flex;align-items:center;gap:10px}
+.pl-tm .pl-in{width:auto;flex:1;max-width:170px}
+.pl-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--pk) 4%,transparent)}
+.pl-sw span{font-size:15px;font-weight:600}.pl-sw small{display:block;font-weight:400;font-size:12.5px;color:var(--pmu)}
+.pl-tg{flex:none;width:52px;height:32px;border-radius:16px;border:0;background:color-mix(in srgb,var(--pk) 18%,transparent);position:relative;cursor:pointer;padding:0;transition:background .2s}
+.pl-tg:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .2s}
+.pl-tg[aria-checked="true"]{background:#1F9D61}.pl-tg[aria-checked="true"]:after{transform:translateX(20px)}
+.pl-btns{display:flex;gap:10px;margin-top:20px}
+.pl-btns button{flex:1;min-height:52px;border-radius:26px;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:700}
+.pl-sv{background:var(--pr);color:#fff}
+.pl-cn{background:color-mix(in srgb,var(--pk) 7%,transparent);color:inherit}
+.pl-xtra{display:flex;gap:8px;margin-top:12px}
+.pl-xtra button{flex:1;min-height:44px;border-radius:22px;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;background:transparent;color:var(--pmu);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pk) 12%,transparent)}
+.pl-xtra button.del{color:var(--pr)}
+.pl-err{color:var(--pr);font-size:13.5px;margin-top:8px;min-height:1em}
+/* reminder pop-up */
+.pl-tst{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:456px;margin:0 auto;z-index:2147483001;padding:14px 16px 12px;border-radius:22px;background:var(--psf);box-shadow:0 18px 40px -12px rgba(60,10,30,.45),inset 0 0 0 1px color-mix(in srgb,var(--pr) 18%,transparent);animation:pld .35s cubic-bezier(.2,.9,.3,1.2)}
+.pl-tst.u{box-shadow:0 18px 40px -12px rgba(229,23,79,.55),inset 0 0 0 2px var(--pr)}
+@keyframes pld{from{transform:translateY(-120%)}}
+.pl-tst .r1{display:flex;gap:12px;align-items:center}
+.pl-tst .pl-em{width:46px;height:46px;font-size:24px}
+.pl-tst .r1 div{flex:1;min-width:0}
+.pl-tst b{display:block;font-size:16.5px}.pl-tst small{font-size:13px;color:var(--pmu)}
+.pl-tst .x{flex:none;border:0;background:none;color:var(--pmu);font-size:22px;width:36px;height:36px;cursor:pointer}
+.pl-tst .r2{display:flex;gap:8px;margin-top:12px}
+.pl-tst .r2 button{flex:1;min-height:42px;border-radius:21px;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--pk) 7%,transparent);color:inherit}
+.pl-tst .r2 .go{flex:1.4;background:var(--pr);color:#fff}
+@media (prefers-reduced-motion:reduce){.pl-sh,.pl-sh>form,.pl-tst{animation:none}}
+
+@media(prefers-color-scheme:dark){.pl-bd.i{color:#F5C451}}
+[data-theme="dark"] .pl-bd.i{color:#F5C451}
+</style>
+<script id="planjs">/* ===== My plan: learners write what they will study, when, and how important it is.
+   Check items off, jump straight into the lesson, and get reminded at the time. ===== */
+(function(){
+if(!window.S||!window.A||typeof render!=='function')return;
+var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var KEY='myplan',FK='myplanf';
+/* what a plan item can open: key, English, Lao, icon, how to open it */
+var ACT=[
+ ['words','Vocabulary','ທົບທວນຄຳສັບ','📚',{a:'jump',t:'study',v:'words'}],
+ ['sent','Sentences','ປະໂຫຍກ','✏️',{a:'jump',t:'study',v:'sent'}],
+ ['talk','Conversations','ບົດສົນທະນາ','💬',{a:'jump',t:'study',v:'talk'}],
+ ['para','Paragraphs','ວັກ','📄',{a:'jump',t:'study',v:'para'}],
+ ['xlisten','Listening','ການຟັງ','🎧',{a:'jump',t:'practice',v:'xlisten'}],
+ ['xread','Reading','ການອ່ານ','📖',{a:'jump',t:'practice',v:'xread'}],
+ ['write','Writing','ການຂຽນ','📝',{a:'jump',t:'practice',v:'write'}],
+ ['speak','Speaking','ການເວົ້າ','🗣️',{a:'jump',t:'practice',v:'speak'}],
+ ['listen','Dictation','ຂຽນຕາມສຽງ','✍️',{a:'jump',t:'practice',v:'listen'}],
+ ['clips','Video lessons','ຮຽນຈາກວິດີໂອ','🎬',{a:'jump',t:'practice',v:'clips'}],
+ ['mock','Mock test','ທົດລອງສອບ','⏱️',{a:'jump',t:'practice',v:'mock'}],
+ ['bee','Spelling Bee','ສະກົດຄຳ','🐝',{tab:'game',a:'gopen',m:'bee'}],
+ ['rush','Word Rush','ແຂ່ງຄຳສັບ','⚡',{tab:'game',a:'gopen',m:'rush'}],
+ ['kids','Kids A–Z','ເດັກນ້ອຍ A–Z','🔤',{a:'kxopen'}],
+ ['notes','My notes','ບັນທຶກ','🗒️',{a:'jump',t:'study',v:'list'}],
+ ['other','Other','ອື່ນໆ','⭐',null]];
+var AK={};ACT.forEach(function(a){AK[a[0]]=a});
+var PR={u:['Urgent','ດ່ວນ','🔴'],i:['Important','ສຳຄັນ','🟡'],n:['Normal','ທຳມະດາ','⚪']},PO={u:0,i:1,n:2};
+var DW=[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['ອາ','ຈ','ອ','ພ','ພຫ','ສ','ສ.']];
+var DWL=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'],MOL=['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
+var MOE=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function p2(n){return(n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function pd(s){var a=String(s).split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function addD(s,n){var d=pd(s);d.setDate(d.getDate()+n);return ymd(d)}
+function today(){return ymd(new Date())}
+function mins(t){var m=/^(\d\d?):(\d\d)/.exec(t||'');return m?+m[1]*60+ +m[2]:-1}
+function hm(m){m=((m%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)}
+function nowM(){var n=new Date();return n.getHours()*60+n.getMinutes()}
+function dayName(s){var d=pd(s),t=today();if(s===t)return O('Today','ມື້ນີ້');if(s===addD(t,1))return O('Tomorrow','ມື້ອື່ນ');
+ return lo()?DWL[d.getDay()]+' '+d.getDate()+' '+MOL[d.getMonth()]:DW[0][d.getDay()]+' '+d.getDate()+' '+MOE[d.getMonth()]}
+function ld_(k,d){try{return ld(k,d)}catch(e){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(x){return d}}}
+function sv_(k,v){try{sv(k,v)}catch(e){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}}
+function all(){var a=ld_(KEY,[]);return Array.isArray(a)?a:[]}
+function save(a){sv_(KEY,a)}
+function on(it,d){return it.r?d>=it.d:it.d===d}
+function dn(it,d){return !!(it.dn&&it.dn[d])}
+function title(it){var a=AK[it.k]||AK.other;return it.tx&&it.k==='other'?it.tx:(lo()?a[2]:a[1])}
+function sub(it){return it.k!=='other'&&it.tx?it.tx:''}
+function icon(it){return(AK[it.k]||AK.other)[3]}
+function forDay(d){return all().filter(function(it){return on(it,d)}).sort(function(a,b){
+ var x=dn(a,d)-dn(b,d);if(x)return x;x=PO[a.p||'n']-PO[b.p||'n'];if(x)return x;
+ var ma=mins(a.tm),mb=mins(b.tm);return(ma<0?9999:ma)-(mb<0?9999:mb)||a.id-b.id})}
+function late(it,d){return d===today()&&!dn(it,d)&&mins(it.tm)>=0&&mins(it.tm)<nowM()}
+var CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var PLAY='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+var BELL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg>';
+var BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+
+/* ---------- one row ---------- */
+function row(it,d){var D=dn(it,d),p=it.p||'n',m=[];
+ if(it.tm)m.push(E(it.tm));
+ if(p!=='n')m.push('<span class="pl-bd '+p+'">'+(lo()?PR[p][1]:PR[p][0])+'</span>');
+ if(late(it,d))m.push('<span class="pl-bd late">'+O('Late','ກາຍເວລາ')+'</span>');
+ if(it.nt&&it.tm&&!D)m.push('<span class="pl-bd bell">'+BELL+'</span>');
+ if(it.r)m.push(O('Every day','ທຸກມື້'));
+ var s=sub(it),go=AK[it.k]&&AK[it.k][4];
+ return '<li class="pl-it '+p+(D?' dn':'')+'"><button class="pl-ck" data-a="pltog" data-i="'+it.id+'" data-d="'+d+'" role="checkbox" aria-checked="'+D+'" aria-label="'+O('Done','ສຳເລັດ')+'">'+CK+'</button>'
+  +'<span class="pl-em" aria-hidden="true">'+icon(it)+'</span>'
+  +'<button class="pl-tx" data-a="pledit" data-i="'+it.id+'"><b>'+E(title(it))+'</b>'+(s?'<span class="nt">'+E(s)+'</span>':'')+(m.length?'<small>'+m.join('<span aria-hidden="true">·</span>')+'</small>':'')+'</button>'
+  +(go?'<button class="pl-go" data-a="plgo" data-i="'+it.id+'">'+(D?O('Again','ອີກ'):PLAY+O('Start','ເລີ່ມ'))+'</button>':'')+'</li>'}
+
+/* "did you finish?" after the learner pressed Start */
+function askDone(){var a=S.plAct;if(!a||Date.now()-a.t<45000)return'';var it=all().filter(function(x){return x.id===a.i})[0];
+ if(!it||dn(it,a.d)){S.plAct=null;return''}
+ return '<div class="pl-ask" role="status"><span>'+O('Finished “','ຮຽນ “')+E(title(it))+O('”?','” ແລ້ວບໍ?')+'</span><button data-a="plyes">✓ '+O('Done','ແລ້ວ')+'</button><button class="no" data-a="plno">'+O('Not yet','ຍັງ')+'</button></div>'}
+
+/* ---------- home section ---------- */
+function homeSec(){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
+ var h='<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'"><div class="pl-hd"><h2>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h2><button class="pl-add" data-a="pladd">+ '+O('Add','ເພີ່ມ')+'</button></div>'+askDone();
+ if(!L.length)return h+'<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">📝</span><span><b>'+O('What will you learn today?','ມື້ນີ້ຈະຮຽນຫຍັງ?')+'</b><span>'+O('Write your plan, choose a time and how important it is. We remind you on time.','ຂຽນແຜນ, ເລືອກເວລາ ແລະ ຄວາມສຳຄັນ. ແອັບຈະແຈ້ງເຕືອນເມື່ອຮອດເວລາ.')+'</span></span></button></section>';
+ return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length+' ›':(left?left+' '+O('left today','ລາຍການທີ່ຍັງເຫຼືອ'):'🎉 '+O('All done today','ມື້ນີ້ຮຽນຄົບແລ້ວ'))+' · '+O('Open plan ›','ເປີດແຜນ ›'))+'</button></section>'}
+
+/* ---------- full page ---------- */
+function ring(a,b){var r=21,c=2*Math.PI*r,f=b?a/b:0;return '<svg class="pl-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="#F2B83B" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'" transform="rotate(-90 26 26)"/></svg>'}
+function permNote(){var hasN='Notification' in window,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ st=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ var timed=all().some(function(x){return x.nt&&x.tm});if(!timed)return'';
+ if(ios&&!st&&!hasN)return '<div class="pl-note"><span>📱 '+O('On iPhone: tap Share → “Add to Home Screen”, open the app from there, then turn on notifications. For alerts when the app is closed, use “Add to phone calendar” on a plan.','ໃນ iPhone: ກົດ ແບ່ງປັນ → “ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ”, ເປີດແອັບຈາກນັ້ນ ແລ້ວເປີດການແຈ້ງເຕືອນ. ຖ້າຢາກໃຫ້ເຕືອນຕອນປິດແອັບ, ກົດ “ເພີ່ມໃສ່ປະຕິທິນ” ໃນແຜນ.')+'</span></div>';
+ if(hasN&&Notification.permission==='default')return '<div class="pl-note"><span>🔔 '+O('Allow notifications so your plan can remind you.','ອະນຸຍາດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ແຜນເຕືອນເຈົ້າໄດ້.')+'</span><button data-a="plperm">'+O('Allow','ອະນຸຍາດ')+'</button></div>';
+ if(hasN&&Notification.permission==='denied')return '<div class="pl-note"><span>🔕 '+O('Notifications are blocked for this app. You still see reminders while the app is open. Turn them on in your phone or browser settings.','ການແຈ້ງເຕືອນຖືກປິດໄວ້. ຍັງເຫັນການເຕືອນຕອນເປີດແອັບຢູ່. ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງໂທລະສັບ ຫຼື ບຣາວເຊີ.')+'</span></div>';
+ return''}
+function pageV(){var t=today(),d=S.pld||t,L=forDay(d),k=L.filter(function(x){return dn(x,d)}).length,days='';
+ for(var i=0;i<7;i++){var s=addD(t,i),x=pd(s),n=forDay(s).filter(function(y){return!dn(y,s)}).length;
+  days+='<button class="pl-day" data-a="plday" data-d="'+s+'" aria-pressed="'+(s===d)+'"><small>'+(i===0?O('Today','ມື້ນີ້'):DW[lo()?1:0][x.getDay()])+'</small><b>'+x.getDate()+'</b><i class="'+(n?'on':'')+'"></i></button>'}
+ var h='<div class="pl-w"><div class="pl-top"><button class="pl-bk" data-a="plback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><h1>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h1></div>'
+  +'<div class="pl-days" role="group" aria-label="'+O('Day','ວັນ')+'">'+days+'</div>'+permNote()+askDone();
+ h+='<div class="pl-sum">'+ring(k,L.length)+'<div><b>'+k+'/'+L.length+'</b><br>'+E(dayName(d))+' · '+(L.length?(k===L.length?O('everything done 🎉','ສຳເລັດໝົດແລ້ວ 🎉'):O('tap Start to learn now','ກົດ ເລີ່ມ ເພື່ອຮຽນເລີຍ')):O('nothing planned yet','ຍັງບໍ່ມີແຜນ'))+'</div></div>';
+ if(!L.length)h+='<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">🗓️</span><span><b>'+O('Plan this day','ວາງແຜນສຳລັບມື້ນີ້')+'</b><span>'+O('Pick what to learn, a time, and mark it urgent or important.','ເລືອກສິ່ງທີ່ຈະຮຽນ, ເວລາ ແລະ ໝາຍວ່າດ່ວນ ຫຼື ສຳຄັນ.')+'</span></span></button>';
+ else{var G=[['u',O('Urgent','ດ່ວນ')],['i',O('Important','ສຳຄັນ')],['n',O('Other plans','ແຜນອື່ນໆ')]];
+  var todo=L.filter(function(x){return!dn(x,d)}),fin=L.filter(function(x){return dn(x,d)});
+  G.forEach(function(g){var a=todo.filter(function(x){return(x.p||'n')===g[0]});if(a.length)h+='<div class="pl-grp">'+PR[g[0]][2]+' '+g[1]+' · '+a.length+'</div><ul class="pl-list">'+a.map(function(it){return row(it,d)}).join('')+'</ul>'});
+  if(fin.length)h+='<div class="pl-grp">✅ '+O('Done','ສຳເລັດແລ້ວ')+' · '+fin.length+'</div><ul class="pl-list">'+fin.map(function(it){return row(it,d)}).join('')+'</ul>'}
+ return h+'</div><div class="pl-w pl-fab"><button class="pl-add big" data-a="pladd">+ '+O('Add plan','ເພີ່ມແຜນ')+'</button></div>'}
+
+/* ---------- add / edit sheet ---------- */
+var F=null;
+function sheet(){var x=document.querySelector('.pl-sh');if(x)x.remove();if(!F)return;
+ var it=F,t=today(),dsel=it.d===t?'t':it.d===addD(t,1)?'m':'o';
+ var acts=ACT.map(function(a){return '<button type="button" class="pl-act" data-pl="k" data-v="'+a[0]+'" aria-pressed="'+(it.k===a[0])+'"><i aria-hidden="true">'+a[3]+'</i>'+(lo()?a[2]:a[1])+'</button>'}).join('');
+ var pr=['u','i','n'].map(function(p){return '<button type="button" class="pl-ch '+p+'" data-pl="p" data-v="'+p+'" aria-pressed="'+(it.p===p)+'">'+PR[p][2]+' '+(lo()?PR[p][1]:PR[p][0])+'</button>'}).join('');
+ var h='<div class="pl-sh pl-w" role="dialog" aria-modal="true" aria-label="'+O('Plan','ແຜນ')+'"><form novalidate><div class="pl-grab"></div><h3>'+(it.id?O('Edit plan','ແກ້ໄຂແຜນ'):O('New plan','ແຜນໃໝ່'))+'</h3>'
+  +'<span class="pl-lb">'+O('What do you want to do?','ຈະຮຽນຫຍັງ?')+'</span><div class="pl-acts">'+acts+'</div>'
+  +'<span class="pl-lb">'+(it.k==='other'?O('Your plan','ແຜນຂອງເຈົ້າ'):O('Note (optional)','ບັນທຶກ (ບໍ່ບັງຄັບ)'))+'</span><input class="pl-in" id="pltx" maxlength="80" autocomplete="off" value="'+E(it.tx||'')+'" placeholder="'+(it.k==='other'?O('e.g. Read 2 pages of my book','ເຊັ່ນ ອ່ານປຶ້ມ 2 ໜ້າ'):O('e.g. 20 words about food','ເຊັ່ນ ຄຳສັບອາຫານ 20 ຄຳ'))+'">'
+  +'<span class="pl-lb">'+O('Which day?','ມື້ໃດ?')+'</span><div class="pl-row"><button type="button" class="pl-ch" data-pl="d" data-v="t" aria-pressed="'+(dsel==='t')+'">'+O('Today','ມື້ນີ້')+'</button><button type="button" class="pl-ch" data-pl="d" data-v="m" aria-pressed="'+(dsel==='m')+'">'+O('Tomorrow','ມື້ອື່ນ')+'</button><label class="pl-ch pl-dt" aria-pressed="'+(dsel==='o')+'">📅 '+(dsel==='o'?E(dayName(it.d)):O('Pick a date','ເລືອກວັນທີ'))+'<input type="date" id="pldt" min="'+t+'" value="'+E(it.d)+'" aria-label="'+O('Date','ວັນທີ')+'"></label></div>'
+  +'<span class="pl-lb">'+O('What time?','ເວລາຈັກໂມງ?')+'</span><div class="pl-tm"><input class="pl-in" type="time" id="pltm" value="'+E(it.tm||'')+'" aria-label="'+O('Time','ເວລາ')+'">'+(it.tm?'<button type="button" class="pl-ch" data-pl="notime">'+O('No time','ບໍ່ກຳນົດເວລາ')+'</button>':'')+'</div>'
+  +'<span class="pl-lb">'+O('How important?','ສຳຄັນແຄ່ໃດ?')+'</span><div class="pl-row">'+pr+'</div>'
+  +'<div class="pl-sw"><span>'+O('Remind me','ແຈ້ງເຕືອນຂ້ອຍ')+'<small>'+(it.p==='u'?O('At the time, and 10 minutes before','ຕອນຮອດເວລາ ແລະ ກ່ອນ 10 ນາທີ'):O('When it is time','ເມື່ອຮອດເວລາ'))+'</small></span><button type="button" class="pl-tg" role="switch" data-pl="nt" aria-checked="'+!!it.nt+'" aria-label="'+O('Remind me','ແຈ້ງເຕືອນຂ້ອຍ')+'"></button></div>'
+  +'<div class="pl-sw"><span>'+O('Every day','ທຸກມື້')+'<small>'+O('Repeat this plan daily','ເຮັດແຜນນີ້ຊ້ຳທຸກມື້')+'</small></span><button type="button" class="pl-tg" role="switch" data-pl="r" aria-checked="'+!!it.r+'" aria-label="'+O('Every day','ທຸກມື້')+'"></button></div>'
+  +'<div class="pl-err" id="plerr" role="alert"></div>'
+  +'<div class="pl-btns"><button type="button" class="pl-cn" data-pl="cancel">'+O('Cancel','ຍົກເລີກ')+'</button><button type="submit" class="pl-sv" data-pl="save">'+O('Save','ບັນທຶກ')+'</button></div>'
+  +(it.id?'<div class="pl-xtra">'+(it.tm?'<button type="button" data-pl="ics">📅 '+O('Add to phone calendar','ເພີ່ມໃສ່ປະຕິທິນ')+'</button>':'')+'<button type="button" class="del" data-pl="del">'+O('Delete','ລຶບ')+'</button></div>':'')
+  +'</form></div>';
+ document.body.insertAdjacentHTML('beforeend',h);var f=document.querySelector('.pl-sh form');
+ f.addEventListener('submit',function(e){e.preventDefault();doSave()})}
+function readIn(){var a=document.getElementById('pltx'),b=document.getElementById('pltm');if(F){if(a)F.tx=a.value.trim();if(b)F.tm=b.value}}
+function closeSheet(){F=null;var x=document.querySelector('.pl-sh');if(x)x.remove()}
+function open(it){var d=S.view==='plan'&&S.pld?S.pld:today();
+ F=it?JSON.parse(JSON.stringify(it)):{id:0,k:'words',tx:'',d:d,tm:'',p:'n',nt:1,r:0};sheet();
+ }
+function doSave(){readIn();var it=F,er=document.getElementById('plerr');if(!it)return;
+ if(it.k==='other'&&!it.tx){if(er)er.textContent=O('Write what you plan to do.','ກະລຸນາຂຽນສິ່ງທີ່ຈະເຮັດ.');return}
+ if(it.nt&&!it.tm){if(er)er.textContent=O('Choose a time for the reminder, or turn the reminder off.','ເລືອກເວລາເພື່ອແຈ້ງເຕືອນ, ຫຼື ປິດການແຈ້ງເຕືອນ.');var b=document.getElementById('pltm');b&&b.focus();return}
+ var a=all();if(it.id){a=a.map(function(x){return x.id===it.id?Object.assign(x,it):x})}else{it.id=Date.now();it.dn={};a.push(it)}
+ /* new time: clear "already reminded" marks for this item so it can ring again */
+ var fz=ld_(FK,{});Object.keys(fz).forEach(function(k){if(k.indexOf(it.id+'|')===0)delete fz[k]});markPast(it,fz);sv_(FK,fz);
+ save(a);var need=it.nt&&it.tm;closeSheet();if(S.view==='plan')S.pld=it.d;render();if(need)askPerm()}
+function markPast(it,fz){var d=today();if(!on(it,d)||!it.tm)return;var m=mins(it.tm),n=nowM();if(m<=n)fz[it.id+'|'+d+'|now']=1;if(m-10<=n)fz[it.id+'|'+d+'|soon']=1}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-pl]');if(!b||!F)return;var k=b.getAttribute('data-pl'),v=b.getAttribute('data-v');readIn();
+ if(k==='k'){F.k=v;sheet();return}
+ if(k==='p'){F.p=v;if(v!=='n'&&F.tm)F.nt=1;sheet();return}
+ if(k==='d'){F.d=v==='t'?today():addD(today(),1);sheet();return}
+ if(k==='notime'){F.tm='';F.nt=0;sheet();return}
+ if(k==='nt'||k==='r'){F[k]=F[k]?0:1;sheet();return}
+ if(k==='cancel'){closeSheet();return}
+ if(k==='del'){var id=F.id;save(all().filter(function(x){return x.id!==id}));closeSheet();render();return}
+ if(k==='ics'){ics(F);return}});
+document.addEventListener('change',function(e){if(!F)return;var i=e.target.id;
+ if(i==='pldt'&&e.target.value){readIn();F.d=e.target.value;sheet()}
+ if(i==='pltm'){readIn();if(F.tm&&!F.nt0){F.nt=1;F.nt0=1}sheet()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&F)closeSheet()});
+document.addEventListener('click',function(e){if(F&&e.target.classList&&e.target.classList.contains('pl-sh'))closeSheet()});
+
+/* ---------- calendar file (works even when the app is closed) ---------- */
+function ics(it){var d=it.d.replace(/-/g,''),t=(it.tm||'09:00').replace(':','')+'00',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IELTS Lao//Plan//EN','BEGIN:VEVENT',
+ 'UID:plan-'+it.id+'@ielts-lao','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+d+'T'+t,'DURATION:PT30M',
+ 'SUMMARY:'+(icon(it)+' '+title(it)).replace(/[,;\\]/g,' '),'DESCRIPTION:'+((sub(it)||'')+' ('+(lo()?PR[it.p||'n'][1]:PR[it.p||'n'][0])+')').replace(/[,;\\\n]/g,' ')];
+ if(it.r)L.push('RRULE:FREQ=DAILY');
+ L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title(it).replace(/[,;\\]/g,' '),'TRIGGER:-PT0M','END:VALARM');
+ if(it.p==='u')L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title(it).replace(/[,;\\]/g,' '),'TRIGGER:-PT10M','END:VALARM');
+ L.push('END:VEVENT','END:VCALENDAR');
+ try{var bl=new Blob([L.join('\r\n')],{type:'text/calendar'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='plan-'+it.d+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000)}catch(e){}}
+
+/* ---------- open the lesson ---------- */
+function startIt(it,d){var g=AK[it.k]&&AK[it.k][4];if(!g)return false;closeSheet();var x=document.querySelector('.pl-tst');if(x)x.remove();
+ S.plAct={i:it.id,d:d||today(),t:Date.now()};S.plFrom=null;
+ try{if(g.tab&&A.tab)A.tab({t:g.tab});A[g.a](Object.assign({},g))}catch(e){}
+ render();try{window.scrollTo(0,0)}catch(e){}return true}
+function find(i){i=+i;return all().filter(function(x){return x.id===i})[0]}
+function setDone(i,d,v){var a=all();a.forEach(function(x){if(x.id===+i){x.dn=x.dn||{};if(v)x.dn[d]=Date.now();else delete x.dn[d]}});save(a);
+ if(v){chime();var L=forDay(d);if(L.length>1&&L.every(function(x){return dn(x,d)})){try{window.charFx&&charFx('done')}catch(e){}}}}
+A.pladd=function(){open(null)};
+A.pledit=function(d){var it=find(d.i);if(it)open(it)};
+A.pltog=function(d){var it=find(d.i);if(it)setDone(it.id,d.d,!dn(it,d.d))};
+A.plgo=function(d){var it=find(d.i);if(it)startIt(it,S.view==='plan'&&S.pld?S.pld:today())};
+A.plopen=function(){S.plFrom={t:S.tab,v:S.view};S.tab='study';S.view='plan';S.pld=today();try{window.scrollTo(0,0)}catch(e){}};
+A.plback=function(){var f=S.plFrom||{t:'home',v:'hub'};S.plFrom=null;S.tab=f.t;S.view=f.v==='plan'?'hub':f.v};
+A.plday=function(d){S.pld=d.d};
+A.plyes=function(){var a=S.plAct;S.plAct=null;if(a)setDone(a.i,a.d,1)};
+A.plno=function(){S.plAct=null};
+A.plperm=function(){askPerm()};
+function askPerm(){try{if('Notification' in window&&Notification.permission==='default'){var r=Notification.requestPermission(function(){render()});if(r&&r.then)r.then(function(){render()})}}catch(e){}}
+
+/* ---------- reminders ---------- */
+function chime(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=chime.c||(chime.c=new C()),t=c.currentTime;
+ [880,1318].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.18,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.5);o.connect(g);g.connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+.55)})}catch(e){}}
+function sysN(ttl,body,it,d){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var op={body:body,tag:'plan-'+it.id,renotify:true,requireInteraction:it.p==='u',data:{plan:it.id}};
+ try{var n=new Notification(ttl,op);n.onclick=function(){try{window.focus()}catch(e){}n.close();var x=find(it.id);if(x)startIt(x,d)}}
+ catch(e){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(g){if(g)g.showNotification(ttl,op)})}}catch(e){}}
+function popup(it,d,kind){var x=document.querySelector('.pl-tst');if(x)x.remove();var p=it.p||'n',go=AK[it.k]&&AK[it.k][4];
+ var ttl=(kind==='soon'?O('In 10 minutes: ','ອີກ 10 ນາທີ: '):'')+title(it),
+  body=(it.tm?it.tm+' · ':'')+(p!=='n'?(lo()?PR[p][1]:PR[p][0])+' · ':'')+(sub(it)||O('Time to learn!','ຮອດເວລາຮຽນແລ້ວ!'));
+ var h='<div class="pl-tst '+p+'" role="alert"><div class="r1"><span class="pl-em" aria-hidden="true">'+icon(it)+'</span><div><small>⏰ '+O('Your plan','ແຜນຂອງເຈົ້າ')+'</small><b>'+E(ttl)+'</b><small>'+E(body)+'</small></div><button class="x" data-plt="x" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
+  +'<div class="r2">'+(go?'<button class="go" data-plt="go">'+O('Start now','ເລີ່ມຮຽນເລີຍ')+'</button>':'<button class="go" data-plt="ok">✓ '+O('Done','ແລ້ວ')+'</button>')+'<button data-plt="snz">'+O('10 min later','ອີກ 10 ນາທີ')+'</button></div></div>';
+ document.body.insertAdjacentHTML('beforeend',h);var el=document.querySelector('.pl-tst');el._it=it.id;el._d=d;
+ chime();try{navigator.vibrate&&navigator.vibrate(p==='u'?[220,90,220,90,220]:[180,80,180])}catch(e){}
+ sysN('⏰ '+ttl,body,it,d);
+ if(p!=='u')setTimeout(function(){if(el.parentNode)el.remove()},60000)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-plt]');if(!b)return;var el=b.closest('.pl-tst'),k=b.getAttribute('data-plt'),it=find(el._it);el.remove();if(!it)return;
+ if(k==='go')startIt(it,el._d);
+ else if(k==='ok'){setDone(it.id,el._d,1);render()}
+ else if(k==='snz'){var a=all();a.forEach(function(x){if(x.id===it.id)x.sn={d:el._d,t:hm(nowM()+10)}});save(a)}});
+function tick(){try{var d=today(),n=nowM(),fz=ld_(FK,{}),ch=0,q=null,a=all(),ach=0;
+ a.forEach(function(it){if(!it.nt||!it.tm||!on(it,d)||dn(it,d))return;var m=mins(it.tm);
+  var chk=function(kind,t){var k=it.id+'|'+d+'|'+kind;if(fz[k]||n<t)return;fz[k]=1;ch=1;if(n<t+180&&!q)q=[it,kind]};
+  chk('now',m);if(it.p==='u'){if(fz[it.id+'|'+d+'|now'])fz[it.id+'|'+d+'|soon']=1;else chk('soon',m-10)}
+  if(it.sn&&it.sn.d===d){var sm=mins(it.sn.t);if(n>=sm){var k2=it.id+'|'+d+'|sn'+it.sn.t;if(!fz[k2]){fz[k2]=1;ch=1;if(!q)q=[it,'now']}delete it.sn;ach=1}}});
+ /* old marks */Object.keys(fz).forEach(function(k){if(k.split('|')[1]<addD(d,-2)){delete fz[k];ch=1}});
+ if(ch)sv_(FK,fz);if(ach)save(a);if(q){popup(q[0],d,q[1]);if(S.view==='plan'||(S.tab==='home'&&S.view==='hub'))render()}}catch(e){}}
+setInterval(tick,15000);setTimeout(tick,2500);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(tick,400)});
+window.PLAN={all:all,tick:tick,today:today,startIt:startIt,popup:popup};
+
+/* ---------- put it on screen ---------- */
+var minute=-1;setInterval(function(){var m=nowM();if(m!==minute){minute=m;if(!F&&(S.view==='plan'||(S.tab==='home'&&S.view==='hub'))&&!document.querySelector('input:focus'))try{render()}catch(e){}}},20000);
+var r0=render;render=function(){
+ if(S.view==='plan'){var sv0=S.view;S.view='hub';try{r0.apply(this,arguments)}finally{S.view=sv0}
+  var app=document.getElementById('app'),nv=app&&app.querySelector('nav'),nh=nv?nv.outerHTML:'';
+  if(app){app.innerHTML=pageV()+nh;document.body.dataset.pg='study/plan';document.documentElement.lang=lo()?'lo':'en'}return}
+ r0.apply(this,arguments);
+ try{var app=document.getElementById('app');if(!app)return;
+  if(S.tab==='home'&&S.view==='hub'&&!app.querySelector('.pl-sec')){var hp=app.querySelector('.hp-l'),sec=hp&&hp.closest('section');
+   if(sec)sec.insertAdjacentHTML('afterend',homeSec());else{var w=app.querySelector('.h2w')||app;var nv=w.querySelector('nav');var h=homeSec();if(nv&&nv.parentNode===w)nv.insertAdjacentHTML('beforebegin',h);else w.insertAdjacentHTML('beforeend',h)}}
+  if(S.tab==='study'&&S.view==='list'&&!app.querySelector('.pl-nbc')){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
+   var c='<button class="pl-w pl-nbc" data-a="plopen"><span class="pl-em" aria-hidden="true">🗓️</span><span><b>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</b><small>'+(L.length?left+' '+O('to do today','ລາຍການຕ້ອງເຮັດມື້ນີ້')+' · '+(L.length-left)+' '+O('done','ສຳເລັດ'):O('Plan what to learn and get reminders','ວາງແຜນການຮຽນ ແລະ ຮັບການແຈ້ງເຕືອນ'))+'</small></span><em aria-hidden="true">›</em></button>';
+   var bk=app.querySelector('.nb-tabs')||app.querySelector('.nb-book');
+   if(bk)bk.insertAdjacentHTML('beforebegin',c);else{var h1=app.querySelector('h1');var hd=h1&&h1.closest('div');if(hd)hd.insertAdjacentHTML('afterend',c)}}
+ }catch(e){}};
+})();
+</script>
