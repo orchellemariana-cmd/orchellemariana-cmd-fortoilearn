@@ -9790,6 +9790,10 @@ body.hs-on nav{display:none!important}
 @media(prefers-color-scheme:dark){.hs .hs-next,.hs .hs-ck{background:#E5174F}.hs .hs-tk.on{background:#E5174F}.hs .hs-chip,.hs .hs-hist .x,.hs .hs-rl .x,.hs .hs-fb .pl{color:#FFD36B}.hs .hs-sw{color:#FFD36B}.hs-score .tx small{color:var(--mu)}}
 @media (prefers-reduced-motion:reduce){.hs *{animation:none!important}}
 @media (max-width:360px){.hs-modes{grid-template-columns:1fr}}
+.hs-live{min-height:1.4em;margin:0;font-size:16px;font-weight:700;color:var(--ok);text-align:center;padding:0 10px}
+.hs-stop{width:30px;height:30px;border-radius:7px;background:#fff}
+.hs-snd{font-size:12px;color:var(--mu);text-align:center}
+.hs-code{font-size:11px;color:var(--mu);opacity:.7}
 </style>
 <script id="hsjs">var HS_PH=[
 ['look forward to','ລໍຖ້າດ້ວຍຄວາມຕື່ນເຕັ້ນ','I look forward to meeting you.'],
@@ -9870,13 +9874,48 @@ function score1(target,heard){var T=toks(target),H=toks(heard);if(!T.length)retu
 function scoreAll(target,alts){var b={p:0,hit:toks(target).map(function(){return false}),heard:''};(alts||[]).forEach(function(a){var r=score1(target,a);if(r.p>b.p||!b.heard){b=r;b.heard=a}});return b}
 function ptsFor(p){return p>=85?10:p>=70?7:p>=50?4:p>0?1:0}
 function stars(p){return p>=85?3:p>=70?2:p>=50?1:0}
-var REC=null;
-function listenMic(target,cb){if(!SRC){cb(null,'nosr');return}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
- try{var r=new SRC(),done=0,alts=[];REC=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
-  var fin=function(err){if(done)return;done=1;REC=null;clearTimeout(to);cb(alts.length?alts:null,err)};
-  r.onresult=function(e){try{var res=e.results[e.results.length-1];for(var i=0;i<res.length;i++)alts.push(res[i].transcript)}catch(x){}fin()};
-  r.onerror=function(e){fin(e&&e.error||'err')};r.onend=function(){fin(alts.length?null:'none')};
-  var to=setTimeout(function(){try{r.stop()}catch(e){}},Math.min(20000,4000+toks(target).length*700));r.start()}catch(e){REC=null;cb(null,'err')}}
+var REC=null,MR=null;
+/* ---------- sound out: works on iPhone ----------
+   iPhone/Chrome drop speech when speak() comes straight after cancel(), forget utterances that are
+   garbage-collected, and need one tap before any sound. So: keep the utterance, wait after cancel,
+   pick an English voice, and unlock on the first tap. */
+var VO=null,UT=[],HA=null;
+function pickV(){try{var v=speechSynthesis.getVoices()||[],en=v.filter(function(x){return/^en[-_]/i.test(x.lang)});
+ VO=en.filter(function(x){return/^en[-_]GB/i.test(x.lang)&&x.localService})[0]||en.filter(function(x){return/^en[-_]US/i.test(x.lang)&&x.localService})[0]||en.filter(function(x){return x.localService})[0]||en[0]||null}catch(e){}}
+try{if(window.speechSynthesis){pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}}catch(e){}
+var UNL=0;function unlock(){if(UNL)return;UNL=1;try{var ss=window.speechSynthesis;if(ss&&!ss.speaking){var u=new SpeechSynthesisUtterance(' ');u.volume=0;UT.push(u);ss.speak(u)}}catch(e){}}
+['touchend','click'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});
+function stopSound(){try{if(HA){HA.onerror=null;HA.pause()}}catch(e){}HA=null;try{if(typeof stopWA==='function')stopWA()}catch(e){}}
+function tts2(list,r){var ss=window.speechSynthesis;if(!ss){S.hsNoSnd=1;return}if(!VO)pickV();
+ var had=ss.speaking||ss.pending;if(had)ss.cancel();
+ var us=list.map(function(t){var u=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:'en-GB';if(VO)u.voice=VO;u.rate=Math.max(.5,(r||1)*.92);u.volume=1;UT.push(u);return u});
+ while(UT.length>20)UT.shift();
+ var go=function(){try{ss.resume()}catch(e){}us.forEach(function(u){ss.speak(u)})};if(had)setTimeout(go,160);else go()}
+function hsSay(t,r){if(REC)return;stopSound();var k=String(t==null?'':t).trim().toLowerCase(),src=window.WAUD&&window.WAUD[k];
+ if(src){try{try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}var a=new Audio(src);HA=a;a.playbackRate=r||1;a.onerror=function(){if(HA===a){HA=null;tts2([t],r)}};
+  var p=a.play();if(p&&p.catch)p.catch(function(){if(HA===a){HA=null;tts2([t],r)}});return}catch(e){HA=null}}
+ tts2(String(t).match(/[^.!?]+[.!?]*/g)||[String(t)],r)}
+
+/* every other screen that speaks English (home word card, flashcards…) uses the same safe speech */
+try{if(typeof tts==='function')tts=function(txt,r){tts2([String(txt==null?'':txt)],r)}}catch(e){}
+
+/* ---------- voice in ----------
+   iPhone Safari often gives only "interim" results and fires "end" before the last result,
+   so we keep every guess, wait a moment after "end", and show what we hear live. */
+function listenMic(target,cb,live){if(!SRC){cb(null,'nosr');return}stopSound();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ try{var r=new SRC(),done=0,fin=[],inter='',err='';REC=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
+  var finish=function(){if(done)return;done=1;REC=null;clearTimeout(to);var alts=fin.length?fin:inter?[inter]:null;cb(alts,alts?'':(err||'none'))};
+  r.onresult=function(e){try{inter='';for(var i=0;i<e.results.length;i++){var res=e.results[i];if(res.isFinal){for(var k=0;k<res.length;k++)if(fin.indexOf(res[k].transcript)<0)fin.push(res[k].transcript)}else inter+=res[0].transcript}
+   var show=(fin[0]||'')+(inter?' '+inter:'');if(live)live(show.trim())}catch(x){}};
+  r.onerror=function(e){err=(e&&e.error)||'err';if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture')finish()};
+  r.onend=function(){setTimeout(finish,450)};
+  var to=setTimeout(function(){try{r.stop()}catch(e){}},Math.min(25000,6000+toks(target).length*800));r.start()}catch(e){REC=null;cb(null,'start-failed')}}
+/* when the browser can't score speech (e.g. iPhone home-screen app, or Siri & Dictation off): record and play it back */
+function recordSelf(cb){var md=navigator.mediaDevices;if(!md||!md.getUserMedia||!window.MediaRecorder){cb(null,'norec');return}stopSound();
+ md.getUserMedia({audio:true}).then(function(stm){var ch=[],m;try{m=new MediaRecorder(stm)}catch(e){stm.getTracks().forEach(function(t){t.stop()});cb(null,'norec');return}
+  MR=m;m.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+  m.onstop=function(){MR=null;stm.getTracks().forEach(function(t){t.stop()});var b=new Blob(ch,{type:m.mimeType||'audio/mp4'});cb(b.size?URL.createObjectURL(b):null,b.size?'':'empty')};
+  m.start();setTimeout(function(){if(MR===m)try{m.stop()}catch(e){}},12000)}).catch(function(e){cb(null,(e&&e.name)==='NotAllowedError'?'not-allowed':'audio-capture')})}
 
 /* ---------- building a session ---------- */
 function pickFrom(c,m,n){var d=D()[c][m],a=shuf(items(c));a.sort(function(x,y){return(d[x.k]||0)-(d[y.k]||0)});
@@ -9905,10 +9944,10 @@ function build(c,m){var n=N[c][m],src=pickFrom(c,m,n),Q=[];
 
 /* ---------- actions ---------- */
 function cur(){return S.hs&&S.hs.Q[S.hs.i]}
-function play(r){var q=cur();if(!q)return;try{say(q.say,r||1)}catch(e){}}
-function playPar(){var q=cur();if(q&&q.par)try{say(q.par.s.join(' '),.95)}catch(e){}}
+function play(r){var q=cur();if(!q)return;hsSay(q.say,r||1)}
+function playPar(){var q=cur();if(q&&q.par){stopSound();tts2(q.par.s.slice(0,5),.95)}}
 A.hsc=function(d){S.hsc=d.c};
-A.hsgo=function(d){var c=d.c||S.hsc||'w';if(!cnt(c))return;S.hs=build(c,d.m);S.hsShow=null;try{window.scrollTo(0,0)}catch(e){}if(S.hs.m==='l'&&!(c==='g'))setTimeout(function(){play(1)},250)};
+A.hsgo=function(d){var c=d.c||S.hsc||'w';if(!cnt(c))return;S.hs=build(c,d.m);S.hsShow=null;try{window.scrollTo(0,0)}catch(e){}if(S.hs.m==='l'&&!(c==='g'))play(1)};
 A.hsquit=function(){stopRec();S.hs=null;S.hsShow=null};
 A.hshome=function(){S.hs=null;S.hsShow=null;try{window.scrollTo(0,0)}catch(e){}};
 A.hsplay=function(d){if(d.p)playPar();else play(+d.r||1)};
@@ -9920,25 +9959,32 @@ A.hsput=function(d){var q=cur();if(!q||S.hs.a)return;var k=+d.k;if(q.ans.indexOf
 A.hsunput=function(d){var q=cur();if(!q||S.hs.a)return;q.ans.splice(+d.p,1)};
 function answer(ok){var s=S.hs,q=cur();s.pts+=s.a.pts;addPts(s.c,s.a.pts);s.res.push({k:q.key||q.it.k,en:q.it.en,lo:q.it.lo,ok:ok,pts:s.a.pts,p:ok?100:0});
  try{(ok?ding:buzz)()}catch(e){}try{navigator.vibrate&&navigator.vibrate(ok?30:[60,40,60])}catch(e){}
- if(!ok)setTimeout(function(){play(.85)},650)}
+ if(!ok)setTimeout(function(){play(.85)},700)}
 A.hsnext=function(){var s=S.hs;if(!s)return;
  if(s.m==='s'){var b=s.best||{p:0};s.pts+=ptsFor(b.p);addPts(s.c,ptsFor(b.p));var q=cur();s.res.push({k:q.key||q.it.k,en:q.it.en,lo:q.it.lo,p:b.p,ok:b.p>=70,pts:ptsFor(b.p),hit:b.hit,heard:b.heard})}
  s.i++;s.a=null;s.best=null;s.tries=0;s.r=null;try{window.scrollTo(0,0)}catch(e){}
  if(s.i>=s.Q.length){finish();return}
- if(s.m==='l'){var q2=cur(),newPar=q2.par&&(s.Q[s.i-1]||{}).key!==q2.key;if(!newPar)setTimeout(function(){play(1)},200)}};
+ if(s.m==='l'){var q2=cur(),newPar=q2.par&&(s.Q[s.i-1]||{}).key!==q2.key;if(!newPar)play(1)}};
 A.hsskip=function(){var s=S.hs;if(!s)return;s.best=s.best||{p:0,hit:[]};A.hsnext()};
-A.hsrec=function(){var s=S.hs,q=cur();if(!q)return;if(REC){stopRec();return}s.r={rec:1};
- listenMic(q.say,function(alts,err){if(!S.hs||cur()!==q)return;s.tries++;
-  if(!alts){s.r={none:1,err:err};if(err==='not-allowed'||err==='service-not-allowed')s.r.denied=1;render();return}
-  var r=scoreAll(q.say,alts);s.r=r;if(!s.best||r.p>=s.best.p)s.best=r;try{(r.p>=70?ding:buzz)()}catch(e){}render()});};
-A.hsself=function(d){var s=S.hs,q=cur();if(!q)return;var p=+d.p;s.tries++;s.r={p:p,hit:toks(q.say).map(function(){return p>=70}),self:1};if(!s.best||p>=s.best.p)s.best=s.r};
+A.hsrec=function(){var s=S.hs,q=cur();if(!q)return;
+ if(REC){try{REC.stop()}catch(e){}return}          /* tap again = I'm done talking */
+ if(MR){try{MR.stop()}catch(e){}return}
+ if(S.hsMR){s.r={rec:1,mr:1};recordSelf(function(url,err){if(!S.hs||cur()!==q)return;if(!url){s.r={none:1,err:err,denied:err==='not-allowed'};render();return}s.r={self:1,url:url,ask:1};render();try{var a=new Audio(url);HA=a;a.play()}catch(e){}});return}
+ s.r={rec:1};
+ listenMic(q.say,function(alts,err){if(!S.hs||cur()!==q)return;s.tries++;S.hsErr=err||'';
+  if(!alts){if(err==='service-not-allowed'||err==='start-failed'||err==='language-not-supported'){S.hsMR=1;s.r={nosvc:1,err:err}}
+   else{s.r={none:1,err:err};if(err==='not-allowed')s.r.denied=1}render();return}
+  var r=scoreAll(q.say,alts);s.r=r;if(!s.best||r.p>=s.best.p)s.best=r;try{(r.p>=70?ding:buzz)()}catch(e){}render()},
+  function(t){var el=document.getElementById('hslive');if(el)el.textContent=t?'“'+t+'”':''});};
+A.hsmyv=function(){var s=S.hs;if(s&&s.r&&s.r.url){stopSound();try{var a=new Audio(s.r.url);HA=a;a.play()}catch(e){}}};
+A.hsself=function(d){var s=S.hs,q=cur();if(!q)return;var p=+d.p,u=s.r&&s.r.url;s.tries++;s.r={p:p,hit:toks(q.say).map(function(){return p>=70}),self:1,url:u};if(!s.best||p>=s.best.p)s.best=s.r};
 A.hsagain=function(){var s=S.hs;if(s)s.r=null};
 A.hsretry=function(){var s=S.hsShow;if(!s)return;var miss=s.res.filter(function(r){return!r.ok}),keys={};miss.forEach(function(r){keys[r.k]=1});
  var c=s.c,m=s.m,src;
  if(c==='g'){src=s.Q.filter(function(q){return keys[q.key]})}
  else{var it=items(c).filter(function(x){return keys[x.k]});src=it.map(function(x,k){return m==='l'?mkQ(c,x,k):{ty:'speak',it:x,say:x.en,key:x.k}})}
- if(!src.length)return;src.forEach(function(q){q.ans=[]});S.hs={c:c,m:m,Q:src,i:0,pts:0,res:[],t0:Date.now(),a:null,tries:0,best:null,retry:1};S.hsShow=null;if(m==='l')setTimeout(function(){play(1)},250)};
-function stopRec(){try{REC&&REC.abort()}catch(e){}REC=null}
+ if(!src.length)return;src.forEach(function(q){q.ans=[]});S.hs={c:c,m:m,Q:src,i:0,pts:0,res:[],t0:Date.now(),a:null,tries:0,best:null,retry:1};S.hsShow=null;if(m==='l')play(1)};
+function stopRec(){try{REC&&REC.abort()}catch(e){}REC=null;try{MR&&MR.stop()}catch(e){}MR=null}
 function finish(){var s=S.hs,d=D(),n=s.res.length,pct;
  if(s.m==='l')pct=n?Math.round(s.res.filter(function(r){return r.ok}).length/n*100):0;else pct=n?Math.round(s.res.reduce(function(a,r){return a+r.p},0)/n):0;
  /* remember the best score for each item */
@@ -9990,7 +10036,7 @@ function itemCard(it,big){return '<div class="hs-card'+(big?' big':'')+'"><b cla
 function listenV(){var s=S.hs,q=cur(),a=s.a,h='<div class="hs hs-play">'+topBar(s);
  var lab={pick:O('Which one did you hear?','ໄດ້ຍິນຄຳໃດ?'),mean:O('What does it mean?','ມີຄວາມໝາຍວ່າແນວໃດ?'),type:O('Type what you hear','ພິມສິ່ງທີ່ໄດ້ຍິນ'),gap:O('Which word is missing?','ຄຳໃດຂາດໄປ?'),order:O('Tap the words in the order you hear','ແຕະຄຳຕາມລຳດັບທີ່ໄດ້ຍິນ')}[q.ty];
  if(q.par)h+='<div class="hs-par"><span>📖 '+E(q.par.t)+'</span><small>'+E(q.par.lo||'')+' · '+O('line','ແຖວ')+' '+(q.si+1)+'/'+Math.min(5,q.par.s.length)+'</small><button class="hs-pp" data-a="hsplay" data-p="1">▶ '+O('Whole paragraph','ຟັງທັງວັກ')+'</button></div>';
- h+='<div class="hs-ear"><button class="hs-big" data-a="hsplay" data-r="1" aria-label="'+O('Play','ຫຼິ້ນ')+'">'+I.play+'<span class="ring"></span></button><button class="hs-slow" data-a="hsplay" data-r=".6" aria-label="'+O('Slow','ຊ້າ')+'">🐢 '+O('Slow','ຊ້າ')+'</button></div><p class="hs-q">'+lab+'</p>';
+ h+='<div class="hs-ear"><button class="hs-big" data-a="hsplay" data-r="1" aria-label="'+O('Play','ຫຼິ້ນ')+'">'+I.play+'<span class="ring"></span></button><button class="hs-slow" data-a="hsplay" data-r=".6" aria-label="'+O('Slow','ຊ້າ')+'">🐢 '+O('Slow','ຊ້າ')+'</button><small class="hs-snd">🔇 '+O('No sound? Turn off silent mode and turn the volume up.','ບໍ່ມີສຽງ? ປິດໂໝດງຽບ ແລະ ເພີ່ມສຽງ.')+'</small></div><p class="hs-q">'+lab+'</p>';
  if(q.ty==='pick'||q.ty==='mean'){h+='<div class="hs-ops'+(q.ty==='mean'?' loo':'')+'">'+q.op.map(function(o,i){var c='';if(a){if(o===q.ok)c=' is-ok';else if(o===a.pick)c=' is-no';else c=' dim'}return '<button class="hs-op'+c+'" data-a="hsopt" data-i="'+i+'"'+(a?' disabled':'')+'>'+E(o)+'</button>'}).join('')+'</div>'}
  else if(q.ty==='gap'){var sh=q.w.map(function(x,i){if(i!==q.g)return E(x);var p=x.match(/^([^A-Za-z']*)([A-Za-z']+)(.*)$/)||['','',x,''];return E(p[1])+'<span class="hs-blank'+(a?(a.ok?' is-ok':' is-no'):'')+'">'+(a?E(p[2]):'_____')+'</span>'+E(p[3])}).join(' ');
   h+='<div class="hs-sent">'+sh+'</div><div class="hs-ops two">'+q.op.map(function(o,i){var c='';if(a){if(o===q.ok)c=' is-ok';else if(o===a.pick)c=' is-no';else c=' dim'}return '<button class="hs-op'+c+'" data-a="hsopt" data-i="'+i+'"'+(a?' disabled':'')+'>'+E(o)+'</button>'}).join('')+'</div>'}
@@ -10009,10 +10055,16 @@ function speakV(){var s=S.hs,q=cur(),r=s.r,h='<div class="hs hs-play">'+topBar(s
  var tw=toks(q.say),words=q.say.split(' ');
  var shown=r&&r.hit&&!r.rec&&tw.length>1?words.map(function(w,i){return '<span class="'+(r.hit[i]?'hw':'mw')+'">'+E(w)+'</span>'}).join(' '):E(q.say);
  h+='<div class="hs-card big sp"><b class="en'+(tw.length>6?' long':'')+'">'+shown+'</b>'+(q.it.ip?'<span class="ip">'+E(q.it.ip)+'</span>':'')+(q.it.lo?'<span class="lo">'+E(q.it.lo)+'</span>':'')+'<div class="hs-cbt"><button class="hs-sm" data-a="hsplay" data-r="1">'+I.play.replace(/30/g,'16')+' '+O('Listen','ຟັງ')+'</button><button class="hs-sm" data-a="hsplay" data-r=".6">🐢 '+O('Slow','ຊ້າ')+'</button></div></div>';
- if(!r||r.rec){h+='<div class="hs-micw"><button class="hs-mic'+(r&&r.rec?' rec':'')+'" data-a="'+(SRC?'hsrec':'hsnoop')+'" aria-label="'+O('Record','ອັດສຽງ')+'">'+I.mic+'</button><p>'+(r&&r.rec?O('Listening… speak now','ກຳລັງຟັງ… ເວົ້າເລີຍ'):SRC?O('Tap the mic, then say it','ແຕະໄມ ແລ້ວເວົ້າ'):O('Say it out loud, then rate yourself','ເວົ້າອອກສຽງ ແລ້ວໃຫ້ຄະແນນຕົນເອງ'))+'</p></div>';
-  if(!SRC)h+='<div class="hs-self"><button data-a="hsself" data-p="40">😕 '+O('Not yet','ຍັງບໍ່ດີ')+'</button><button data-a="hsself" data-p="75">🙂 '+O('Okay','ພໍໃຊ້')+'</button><button data-a="hsself" data-p="95">😃 '+O('Great','ດີຫຼາຍ')+'</button></div>';
+ var canRec=!!(navigator.mediaDevices&&window.MediaRecorder),useMR=!SRC||S.hsMR;
+ if(!r||r.rec){var mic=(SRC&&!S.hsMR)||canRec;
+  h+='<div class="hs-micw"><button class="hs-mic'+(r&&r.rec?' rec':'')+'" data-a="'+(mic?'hsrec':'hsnoop')+'" aria-label="'+(r&&r.rec?O('Stop','ຢຸດ'):O('Record','ອັດສຽງ'))+'">'+(r&&r.rec?'<span class="hs-stop"></span>':I.mic)+'</button>'
+   +'<p>'+(r&&r.rec?(r.mr?O('Recording… tap when you finish','ກຳລັງອັດ… ແຕະເມື່ອເວົ້າແລ້ວ'):O('Listening… speak now, tap to stop','ກຳລັງຟັງ… ເວົ້າເລີຍ, ແຕະເພື່ອຢຸດ')):useMR?(mic?O('Tap the mic, say it, then listen to yourself','ແຕະໄມ, ເວົ້າ, ແລ້ວຟັງສຽງຕົນເອງ'):O('Say it out loud, then rate yourself','ເວົ້າອອກສຽງ ແລ້ວໃຫ້ຄະແນນຕົນເອງ')):O('Tap the mic, then say it','ແຕະໄມ ແລ້ວເວົ້າ'))+'</p>'
+   +(r&&r.rec&&!r.mr?'<p class="hs-live" id="hslive" aria-live="polite"></p>':'')+'</div>';
+  if(useMR&&!mic)h+='<div class="hs-self"><button data-a="hsself" data-p="40">😕 '+O('Not yet','ຍັງບໍ່ດີ')+'</button><button data-a="hsself" data-p="75">🙂 '+O('Okay','ພໍໃຊ້')+'</button><button data-a="hsself" data-p="95">😃 '+O('Great','ດີຫຼາຍ')+'</button></div>';
   if(!(r&&r.rec))h+='<button class="hs-skip" data-a="hsskip">'+O('Skip','ຂ້າມ')+'</button>'}
- else if(r.none){h+='<div class="hs-fb is-no"><div class="t"><b>'+(r.denied?O('Microphone is blocked','ໄມໂຄຣໂຟນຖືກປິດ'):O('We couldn’t hear you','ບໍ່ໄດ້ຍິນສຽງ'))+'</b></div><p class="ans" style="font-weight:400">'+(r.denied?O('Allow the microphone for this app in your browser or phone settings.','ອະນຸຍາດໄມໂຄຣໂຟນໃຫ້ແອັບນີ້ ໃນການຕັ້ງຄ່າ.'):O('Speak a little louder and closer to the phone.','ເວົ້າດັງຂຶ້ນ ແລະ ໃກ້ໂທລະສັບກວ່ານີ້.'))+'</p><div class="hs-two"><button class="hs-ghost" data-a="hsagain">↻ '+O('Try again','ລອງໃໝ່')+'</button><button class="hs-next" data-a="hsskip">'+O('Skip','ຂ້າມ')+' →</button></div></div>'}
+ else if(r.nosvc){h+='<div class="hs-fb is-no"><div class="t"><b>'+O('Voice scoring is off here','ການໃຫ້ຄະແນນສຽງໃຊ້ບໍ່ໄດ້ຢູ່ນີ້')+'</b></div><p class="ans" style="font-weight:400;font-size:15px">'+O('Your phone did not let the app use speech recognition. On iPhone: Settings → Siri → turn on “Siri” or Settings → General → Keyboard → turn on “Enable Dictation”. It also works better in Safari than in a home-screen app. For now, record yourself and listen back.','ໂທລະສັບບໍ່ອະນຸຍາດໃຫ້ແອັບຟັງສຽງ. ໃນ iPhone: ການຕັ້ງຄ່າ → Siri → ເປີດ “Siri” ຫຼື ການຕັ້ງຄ່າ → ທົ່ວໄປ → ແປ້ນພິມ → ເປີດ “Enable Dictation”. ເປີດໃນ Safari ຈະດີກວ່າເປີດຈາກໜ້າຈໍຫຼັກ. ຕອນນີ້ ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນໄດ້.')+'</p><small class="hs-code">'+E(r.err)+'</small><div class="hs-two"><button class="hs-ghost" data-a="hsskip">'+O('Skip','ຂ້າມ')+'</button><button class="hs-next" data-a="hsrec">🎙️ '+O('Record myself','ອັດສຽງຕົນເອງ')+'</button></div></div>'}
+ else if(r.ask){h+='<div class="hs-fb sc"><div class="t"><b>'+O('Listen to yourself','ຟັງສຽງຕົນເອງ')+'</b></div><div class="hs-two"><button class="hs-ghost" data-a="hsmyv">▶ '+O('My voice','ສຽງຂອງຂ້ອຍ')+'</button><button class="hs-ghost" data-a="hsplay" data-r="1">▶ '+O('Teacher','ສຽງຄູ')+'</button></div><p class="hs-keep" style="font-size:14px">'+O('How close was it?','ໃກ້ຄຽງແຄ່ໃດ?')+'</p><div class="hs-self"><button data-a="hsself" data-p="40">😕 '+O('Not yet','ຍັງບໍ່ດີ')+'</button><button data-a="hsself" data-p="75">🙂 '+O('Okay','ພໍໃຊ້')+'</button><button data-a="hsself" data-p="95">😃 '+O('Great','ດີຫຼາຍ')+'</button></div><button class="hs-skip" data-a="hsagain">↻ '+O('Record again','ອັດໃໝ່')+'</button></div>'}
+ else if(r.none){h+='<div class="hs-fb is-no"><div class="t"><b>'+(r.denied?O('Microphone is blocked','ໄມໂຄຣໂຟນຖືກປິດ'):O('We couldn’t hear you','ບໍ່ໄດ້ຍິນສຽງ'))+'</b></div><p class="ans" style="font-weight:400;font-size:15px">'+(r.denied?O('Allow the microphone: on iPhone open Settings → Safari → Microphone → Allow (or Settings → Privacy → Microphone). Then reload the app.','ອະນຸຍາດໄມໂຄຣໂຟນ: ໃນ iPhone ເປີດ ການຕັ້ງຄ່າ → Safari → ໄມໂຄຣໂຟນ → ອະນຸຍາດ. ແລ້ວເປີດແອັບໃໝ່.'):O('Tap the mic, wait for it to turn red, then speak clearly close to the phone. Tap again when you finish.','ແຕະໄມ, ລໍຖ້າໃຫ້ເປັນສີແດງ, ແລ້ວເວົ້າໃຫ້ຊັດໃກ້ໂທລະສັບ. ແຕະອີກເທື່ອເມື່ອເວົ້າແລ້ວ.'))+'</p>'+(r.err?'<small class="hs-code">'+E(r.err)+'</small>':'')+'<div class="hs-two"><button class="hs-ghost" data-a="hsagain">↻ '+O('Try again','ລອງໃໝ່')+'</button><button class="hs-next" data-a="hsskip">'+O('Skip','ຂ້າມ')+' →</button></div></div>'}
  else{var p=r.p,stt=stars(p),pt=ptsFor((s.best||r).p);
   h+='<div class="hs-fb sc"><div class="hs-score"><div class="hs-ring" style="color:'+colr(p)+'">'+ring(p,colr(p),96)+'<b>'+p+'</b></div><div class="tx"><div class="hs-stars">'+[0,1,2].map(function(k){return '<i class="'+(k<stt?'on':'')+'">★</i>'}).join('')+'</div><b>'+(stt===3?O('Excellent!','ດີເລີດ!'):stt===2?O('Good, nearly perfect','ດີ ເກືອບສົມບູນ'):stt===1?O('Okay, try once more','ພໍໃຊ້ ລອງອີກເທື່ອ'):O('Listen again and try','ຟັງອີກເທື່ອ ແລ້ວລອງໃໝ່'))+'</b>'
    +(r.heard?'<small>'+O('We heard','ໄດ້ຍິນວ່າ')+': “'+E(r.heard)+'”</small>':'')+(tw.length>1&&!r.self?'<small class="lg"><span class="hw">'+O('clear','ຊັດ')+'</span> <span class="mw">'+O('missed','ບໍ່ຊັດ')+'</span></small>':'')+'</div><span class="pl">+'+pt+'</span></div>'
@@ -10031,7 +10083,7 @@ function resultV(){var s=S.hsShow,p=s.pct,stt=stars(p),c=s.c,T=CATS[c],ok=s.res.
   +'<button class="hs-next" data-a="hsgo" data-c="'+c+'" data-m="'+s.m+'">'+O('Play again','ຫຼິ້ນອີກ')+'</button>'
   +'<button class="hs-sw" data-a="hsgo" data-c="'+c+'" data-m="'+(s.m==='l'?'s':'l')+'">'+(s.m==='l'?'🎤 '+O('Now try Speak','ລອງ ເວົ້າ ຕໍ່'):'🎧 '+O('Now try Listen','ລອງ ຟັງ ຕໍ່'))+'</button></div>';
  return h+'</div>'}
-A.hssay=function(d){try{say(d.t,1)}catch(e){}};
+A.hssay=function(d){hsSay(d.t,1)};
 A.hsnoop=function(){};
 
 /* ---------- wire in ---------- */
