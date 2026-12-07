@@ -9002,7 +9002,7 @@ function onFrameWB(now,dt){if(S.view!=='wbplay'||!M.t0||M.cd>0)return;var dirty=
  if(dirty&&!window.__noBoard){drawBoard();if(SC)SC.boardDirty([0,BYL-72,BW,100])}
  if(M.pend&&!M.fb&&!M.lock){var f0=waFor(0);if(f0.A.shown>=f0.n){M.pend=0;check()}}}
 function aimAll(){if(!SC||!/^wb(play|lobby|done)$/.test(S.view||''))return;
- function one(a,k,done){if(!a)return;if(done||S.view==='wbdone'){a.pen=null;a.penFn=null;return}
+ function one(a,k,done){if(!a)return;if(S.view==='wbdone'){a.pen=null;a.penFn=null;a.tx=k?DONEX:-DONEX;if(SC)SC.go();return}if(done){a.pen=null;a.penFn=null;return}
   if(M.mode==='lobby'||M.cd>0||!M.t0){a.pen=null;a.penFn=null;var p0=letterW(k,0);a.tx=p0[0]+ROOTOFF;return}
   a.set('write');a.penFn=function(){var t=tipTex(k),p=texToW(t[0],t[1]);return {p:p,tx:p[0]+ROOTOFF}};var t0=a.penFn();a.pen=t0.p;a.tx=t0.tx;go()}
  function go(){if(SC)SC.go()}
@@ -9016,6 +9016,12 @@ function sceneFor(key,build){var h=document.getElementById('wbsc');if(!h)return 
  if(SC){SC.kill();SC=null}
  SC=C3D.scene(h,{cam:{e:[0,1.08,2.8],c:[0,.8,-.15],f:.6},onFrame:onFrameWB});SK=key;window.__wbsc=SC;if(!SC){h.classList.add('wb-nogl');return null}
  SC.cv.setAttribute('aria-hidden','true');build(SC);return SC}
+/* result screen: camera moves in on the whiteboard, players stand apart at the two ends */
+var DONEX=.98,CAMD={e:[0,.98,1.8],c:[0,.8,-.3]},CAMT=0;
+function camDone(){var cv=SC&&SC.cv,a=cv&&cv.clientHeight?cv.clientWidth/cv.clientHeight:2.4,d=1.72/(Math.tan(.3)*a);d=Math.max(1.9,Math.min(3,d));return {e:[0,.9,-.3+d],c:[0,.66,-.3]}}
+function camTo(t){if(!SC||!SC.cam)return;var C=SC.cam,e0=C.e.slice(),c0=C.c.slice(),t0=performance.now();cancelAnimationFrame(CAMT);
+ (function st(){var k=Math.min(1,(performance.now()-t0)/900),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  for(var i=0;i<3;i++){C.e[i]=e0[i]+(t.e[i]-e0[i])*q;C.c[i]=c0[i]+(t.c[i]-c0[i])*q}if(SC)SC.go();if(k<1)CAMT=requestAnimationFrame(st)})()}
 function killScene(){if(SC){SC.kill();SC=null;SK=''}ME=OP=null}
 function buildMatch(sc){drawBoard();sc.setBoard(bc,BX0,BY0,BX1,BY1,BZ);
  var p0=letterW(0,0),p1=letterW(1,0);
@@ -9218,7 +9224,7 @@ var r0=render;render=function(){r0.apply(this,arguments);try{
   var v=S.view,h=v==='wbpick'?vPick():v==='wbfriends'?vFriends():v==='wblobby'?vLobby():v==='wbplay'?vPlay():v==='wbdone'?vDone():'';
   a.innerHTML=h+(v==='wbplay'?'':navH);document.body.dataset.pg='game/'+v;
   if(v==='wbpick'){var who=myCh()==='girl'?'GIRL3':'AGREED';if(window.SK3D&&SK3D.ok(who)){killScene();pickIdle(who)}else{stopIdle();sceneFor('pick:'+myCh(),buildPick)}}
-  else if(v==='wbplay'||v==='wbdone'||v==='wblobby'){sceneFor('m:'+(M.id||M.room)+':'+v.replace('wbdone','wbplay'),buildMatch);if(v!=='wbdone'&&!M.fb&&M.t0)focusIn()}
+  else if(v==='wbplay'||v==='wbdone'||v==='wblobby'){sceneFor('m:'+(M.id||M.room)+':'+v.replace('wbdone','wbplay'),buildMatch);if(v==='wbdone'){camTo(camDone());aimAll()}if(v!=='wbdone'&&!M.fb&&M.t0)focusIn()}
   else killScene();
   boardUp()}
  else if(SC){killScene()}
