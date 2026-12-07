@@ -9950,6 +9950,20 @@ body.hs-on nav{display:none!important}
 #ypmini.v2 .ypm-th{width:82px;height:46px}
 #ypmini.v2.vid .ypm-th:after,#ypmini.v2.vid .ypm-th .ypm-w{opacity:0}
 #ytdock[data-mp]{box-shadow:0 0 0 1.5px rgba(255,255,255,.18);transition:none}
+/* Mini player: YouTube-style floating video only */
+#ypmini.v2{left:auto!important;right:14px!important;width:min(200px,52vw);aspect-ratio:16/9;height:auto;padding:0;gap:0;border-radius:14px;transform:translateY(-22px);background:#1a0610;border:0;box-shadow:0 14px 30px -10px rgba(40,6,20,.6),0 0 0 1.5px rgba(255,255,255,.55)}
+#ypmini.v2.vid{background:transparent}
+#ypmini.v2 .ypm-o{position:absolute;inset:0;min-height:0;padding:0;display:block}
+#ypmini.v2 .ypm-th{position:absolute;inset:0;width:auto;height:auto;border-radius:0}
+#ypmini.v2.vid .ypm-th{background:transparent}#ypmini.v2.vid .ypm-th img{display:none}
+#ypmini.v2 .ypm-tx,#ypmini.v2 .ypm-p{display:none!important}
+#ypmini.v2 .ypm-x{position:absolute;top:5px;right:5px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(20,4,12,.55);color:#fff!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ypmini.v2 .ypm-x svg{width:14px;height:14px}
+#ypmini.v2 .ypm-bar{left:0;right:0;bottom:0;height:3px;border-radius:0;background:rgba(255,255,255,.25);z-index:2}
+#ypmini.v2 .ypm-bar i{background:#E5174F;border-radius:0}
+#ytdock[data-mp]{box-shadow:none}
+#ypmini.v2{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#ypmini.v2.vid,#ypmini.v2.vid .ypm-o,#ypmini.v2.vid .ypm-th{background:transparent!important}
 </style>
 <script id="hsjs">var HS_PH=[
 ['look forward to','ລໍຖ້າດ້ວຍຄວາມຕື່ນເຕັ້ນ','I look forward to meeting you.'],
@@ -10371,7 +10385,7 @@ function place(){var dock=document.getElementById('ytdock');if(!dock)return;
  try{on=!!(th&&YP.bg&&YP.playing&&!document.getElementById('ytslot'))}catch(e){}
  if(on){var r=th.getBoundingClientRect();if(!r.width)return;
   var st=dock.style;dock.dataset.mp='1';st.position='fixed';st.left=r.left+'px';st.top=r.top+'px';st.width=r.width+'px';st.height=r.height+'px';
-  st.opacity='1';st.visibility='visible';st.pointerEvents='none';st.zIndex='61';st.borderRadius='12px';el.classList.add('vid')}
+  st.opacity='1';st.visibility='visible';st.pointerEvents='none';st.zIndex='59';st.borderRadius='14px';el.classList.add('vid')}
  else if(dock.dataset.mp){delete dock.dataset.mp;var s=dock.style;s.position='';s.zIndex='';s.borderRadius='';if(el)el.classList.remove('vid');
   if(!document.getElementById('ytslot')){s.visibility='hidden';s.opacity=''}}}
 window.__ypPlaceMini=place;
