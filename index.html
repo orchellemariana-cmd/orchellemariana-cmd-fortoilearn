@@ -10168,7 +10168,8 @@ var r0=render;render=function(){var on=S.tab==='study'&&VIEW2C[S.view]&&S.hsm!==
   if(same)window.scrollTo(0,y);
   if(S.hs&&cur()&&cur().ty==='type'&&!S.hs.a){var i=document.getElementById('hsin');if(i)setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},60)}
  }catch(e){if(window.console)console.error(e)}};
-window.HS={items:items,score:scoreAll,D:D};
+window.HS={items:items,score:scoreAll,D:D,listen:listenMic,recordSelf:recordSelf,say:hsSay,stopSound:stopSound,SRC:SRC,
+ stop:function(){try{REC&&REC.stop()}catch(e){}try{MR&&MR.stop()}catch(e){}},abort:stopRec,busy:function(){return!!(REC||MR)},ding:function(){ding()},buzz:function(){buzz()}};
 })();
 </script>
 <style id="pf3css">/* ===== Profile v3 ===== */
@@ -10565,5 +10566,219 @@ var pv=A.pview;if(pv)A.pview=function(d){var r=pv.apply(this,arguments);syncFol(
 setInterval(function(){if(!document.hidden)syncFol(false)},15000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)syncFol(true)});
 setTimeout(function(){syncFol(true)},4000);
+})();
+</script>
+<style id="sy2css">/* ===== Say It! v2 ===== */
+.sy{--r:#E5174F;--g:#F2B83B;--m:#5B1530;--ok:#1F9D61;--k:var(--gx-ink,#4A1B2C);--mu:var(--gx-mut,#7B5866);--sf:var(--gx-s,#fff);--ln:color-mix(in srgb,var(--k) 9%,transparent);color:var(--k);display:flex;flex-direction:column;gap:14px;padding-bottom:110px}
+.sy button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.sy-top{display:flex;align-items:center;gap:12px}
+.sy-top h1{margin:0;font-size:26px}
+.sy-rb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px -10px rgba(150,40,80,.55)}
+/* hero */
+.sy-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:30px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,#B8325F 0%,transparent 55%),linear-gradient(155deg,#7A1E3E,#4A1027 75%);box-shadow:0 24px 44px -28px rgba(91,21,48,.95)}
+.sy-hero .k{align-self:flex-start;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:14px;background:rgba(255,255,255,.14)}
+.sy-hero h2{margin:4px 0 0;font:700 28px/1.15 Newsreader,'Noto Serif Lao',serif;max-width:62%}
+.sy-hero p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82);max-width:66%}
+.sy-orb{position:absolute;right:-6px;top:18px;width:120px;height:120px;display:grid;place-items:center}
+.sy-orb .m{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#4A2C00;background:radial-gradient(circle at 30% 25%,#FFE29A,#F2B83B 60%,#D99A12);box-shadow:0 14px 28px -10px rgba(0,0,0,.5)}
+.sy-orb .w,.sy-mic .w{position:absolute;inset:0;margin:auto;border-radius:50%;border:2px solid rgba(255,214,120,.55);animation:syw 2.6s ease-out infinite;width:76px;height:76px}
+.sy-orb .w2,.sy-mic .w2{animation-delay:.85s}.sy-orb .w3,.sy-mic .w3{animation-delay:1.7s}
+@keyframes syw{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+.sy-hs{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px;border-radius:22px;background:rgba(255,255,255,.1)}
+.sy-best{position:relative;width:84px;height:84px;flex:none;color:#fff}
+.sy-best svg{width:100%;height:100%}
+.sy-best b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 26px Newsreader,'Noto Serif Lao',serif}
+.sy-best b small{font-size:12px;opacity:.7;margin:8px 0 0 1px;font-family:inherit}
+.sy-hs>div:last-child{display:flex;flex-direction:column}
+.sy-hs span{font-size:12.5px;color:rgba(255,255,255,.75)}.sy-hs b{font-size:22px;color:var(--g)}.sy-hs small{font-size:12.5px;color:rgba(255,255,255,.7)}
+.sy-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:0;border-radius:30px;cursor:pointer;background:var(--r);color:#fff!important;font-size:18px!important;font-weight:800;box-shadow:0 16px 28px -14px rgba(229,23,79,.9);transition:transform .15s}
+.sy-cta:active{transform:scale(.97)}
+.sy-cta em{font-style:normal;font-size:12.5px;padding:3px 9px;border-radius:11px;background:rgba(255,255,255,.22)}
+.sy-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sy-how li{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--mu);text-align:center}
+.sy-how i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--r);font-weight:800;box-shadow:0 6px 14px -10px rgba(150,40,80,.6)}
+.sy-sec{display:flex;align-items:center;gap:12px;padding:14px;border:0;border-radius:22px;background:var(--sf);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--ln)}
+.sy-sec .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(150deg,#FFCB5C,#E8A317)}
+.sy-sec>span:not(.ic){flex:1}.sy-sec b{display:block;font-size:16px}.sy-sec small{font-size:13px;color:var(--mu)}.sy-sec em{font-style:normal;font-size:22px;color:var(--mu)}
+.sy-bonus{margin:0;text-align:center;font-size:13px;color:var(--mu)}
+.sy-note{margin:0;padding:12px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,var(--g) 16%,var(--sf))}
+/* play */
+body.sy-on nav{display:none!important}
+.sy-play{gap:16px}
+.sy-pt{display:flex;align-items:center;gap:12px}
+.sy-seg{flex:1;display:flex;gap:4px}
+.sy-seg i{flex:1;height:8px;border-radius:4px;background:color-mix(in srgb,var(--k) 10%,transparent)}
+.sy-seg i.s0{background:color-mix(in srgb,var(--r) 45%,transparent)}.sy-seg i.s1{background:#F08A24}.sy-seg i.s2{background:#E8A317}.sy-seg i.s3{background:var(--ok)}
+.sy-seg i.cur{background:var(--m);box-shadow:0 0 0 2px color-mix(in srgb,var(--m) 25%,transparent)}
+.sy-chip{flex:none;padding:6px 12px;border-radius:16px;font-weight:800;font-size:15px;color:#9A6400;background:color-mix(in srgb,var(--g) 24%,var(--sf))}
+.sy-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 18px 18px;border-radius:30px;background:var(--sf);text-align:center;box-shadow:0 20px 40px -30px rgba(91,21,48,.8),inset 0 0 0 1px var(--ln);transition:box-shadow .3s}
+.sy-card.got{box-shadow:0 20px 40px -30px rgba(91,21,48,.8),inset 0 0 0 2px color-mix(in srgb,var(--g) 60%,transparent)}
+.sy-card .n{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mu);text-transform:uppercase}
+.sy-card .w{font:700 52px/1.1 Newsreader,'Noto Serif Lao',serif;margin-top:4px;overflow-wrap:anywhere}
+.sy-card .ip{font-size:16px;color:var(--mu)}
+.sy-card .lo{font-size:19px;font-weight:700;color:var(--r)}
+.sy-lis{display:flex;gap:8px;margin-top:12px}
+.sy-lis button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border:0;border-radius:21px;cursor:pointer;font-weight:700;font-size:14.5px;background:color-mix(in srgb,var(--r) 10%,transparent);color:var(--r)!important}
+.sy-micw{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:6px}
+.sy-mic{position:relative;width:118px;height:118px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff!important;background:radial-gradient(circle at 30% 25%,#FF6E96,#E5174F 60%,#B30F3C);box-shadow:0 20px 36px -14px rgba(229,23,79,.9);transition:transform .15s}
+.sy-mic:active{transform:scale(.95)}
+.sy-mic>svg,.sy-mic .sq{position:relative;z-index:2}
+.sy-mic .w{width:118px;height:118px;border-color:color-mix(in srgb,var(--r) 45%,transparent);opacity:0;animation:none}
+.sy-mic.rec .w{animation:syw 1.6s ease-out infinite}
+.sy-mic .sq{width:34px;height:34px;border-radius:9px;background:#fff}
+.sy-micw .cap{margin:4px 0 0;font-size:16px;font-weight:700}
+.sy-micw .sub{margin:0;font-size:13px;color:var(--mu)}
+.sy-micw .live{margin:0;min-height:1.4em;font-size:18px;font-weight:800;color:var(--ok)}
+.sy-skip{align-self:center;border:0;background:none;min-height:40px;color:var(--mu)!important;font-weight:600;text-decoration:underline;cursor:pointer}
+.sy-res{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:26px;background:var(--sf);box-shadow:0 18px 36px -28px rgba(91,21,48,.8);animation:syu .35s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes syu{from{transform:translateY(18px);opacity:0}}
+.sy-res.bad{background:color-mix(in srgb,var(--r) 7%,var(--sf))}
+.sy-res .t{font-size:19px}.sy-res.bad .t{color:var(--r)}
+.sy-res p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mu)}
+.sy-res .code{font-size:11px;color:var(--mu);opacity:.7}
+.sy-sc{display:flex;align-items:center;gap:16px}
+.sy-ring{position:relative;width:112px;height:112px;flex:none}
+.sy-ring svg{width:100%;height:100%}
+.sy-ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 36px Newsreader,'Noto Serif Lao',serif}
+.sy-sc .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sy-sc .tx>b{font-size:20px}
+.sy-sc .tx small{font-size:13.5px;color:var(--mu);overflow-wrap:anywhere}
+.sy-sc q{font-weight:700;color:var(--k)}
+.sy-sc .tip{color:#9A6400}
+.sy-stars{display:inline-flex;gap:2px}
+.sy-stars i{font-style:normal;font-size:24px;color:color-mix(in srgb,var(--k) 14%,transparent)}
+.sy-stars i.on{color:#F2B83B;text-shadow:0 2px 8px rgba(242,184,59,.45)}
+.sy-stars.pop i.on{animation:sys .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+@keyframes sys{from{transform:scale(0) rotate(-40deg)}}
+.sy-stars.big i{font-size:38px;color:rgba(255,255,255,.2)}.sy-stars.big i.on{color:#F2B83B}
+.sy-stars.sm i{font-size:15px}
+.sy-two{display:flex;gap:10px}
+.sy-two button{flex:1;min-height:54px;border:0;border-radius:27px;cursor:pointer;font-weight:800;font-size:16px}
+.sy-two .gh{background:color-mix(in srgb,var(--k) 7%,transparent)}
+.sy-two .pr{background:var(--m);color:#fff!important;box-shadow:0 12px 24px -14px rgba(91,21,48,.9)}
+.sy-res .keep{text-align:center;font-size:12.5px}
+.sy-self{display:flex;gap:8px}
+.sy-self button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;border:0;border-radius:18px;cursor:pointer;font-size:24px;background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.sy-self span{font-size:13px;font-weight:700}
+/* done */
+.sy-hero.res{align-items:center;text-align:center;padding-top:26px}
+.sy-big{position:relative;width:176px;height:176px;color:#fff}
+.sy-big svg{width:100%;height:100%}
+.sy-big b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font:700 54px/1 Newsreader,'Noto Serif Lao',serif}
+.sy-big b small{font:600 15px Inter,'Noto Sans Lao',sans-serif;opacity:.75;margin-top:4px}
+.sy-hero.res h2{max-width:none;margin:2px 0}
+.sy-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sy-chips span{padding:6px 12px;border-radius:14px;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.14)}
+.sy-chips .g{background:linear-gradient(135deg,#FFD978,#F2B83B);color:#4A2C00}
+.sy-done .sy-two{flex-direction:column}
+.sy-h{margin:8px 4px 0;font-size:18px}
+.sy-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sy-list li{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--sf)}
+.sy-list .pl{flex:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:color-mix(in srgb,var(--r) 10%,transparent);color:var(--r)!important}
+.sy-list .t{flex:1;min-width:0}.sy-list .t b{display:block;font-size:16px}.sy-list .t small{font-size:13px;color:var(--mu)}
+.sy-list em{font-style:normal;font-weight:800;font-size:15px;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.sy-chip,.sy-sc .tip{color:#FFD36B}.sy-two .pr{background:var(--r)}}
+[data-theme="dark"] .sy-chip,[data-theme="dark"] .sy-sc .tip{color:#FFD36B}[data-theme="dark"] .sy-two .pr{background:var(--r)}
+@media(prefers-reduced-motion:reduce){.sy *{animation:none!important}}
+</style>
+<script id="sy2js">/* ===== Say It! v2 — new look + reliable recording (uses the Listen & Speak recorder) ===== */
+(function(){
+var Y=window.SYZ;if(!Y||!window.HS||!window.A)return;
+var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function get(k,d){try{return ld(k,d)}catch(e){return d}}
+function stars(p){return p>=85?3:p>=70?2:p>=50?1:0}
+function col(p){return p>=85?'#1F9D61':p>=70?'#E8A317':p>=50?'#F08A24':'#E5174F'}
+var SRC=HS.SRC,canRec=!!(navigator.mediaDevices&&window.MediaRecorder);
+var IC={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+ mic:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+ map:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/></svg>'};
+function ring(p,c,sz,w){var r=sz/2-w/2-2,C=2*Math.PI*r;return '<svg viewBox="0 0 '+sz+' '+sz+'" aria-hidden="true"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="'+w+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-Math.max(0,Math.min(1,p)))).toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
+function starRow(n,cls){return '<span class="sy-stars '+(cls||'')+'">'+[0,1,2].map(function(k){return '<i class="'+(k<n?'on':'')+'" style="--d:'+(k*.12)+'s">★</i>'}).join('')+'</span>'}
+function total(){return Y.sc.reduce(function(a,b){return a+(b||0)},0)}
+function setRes(p,heard,extra){p=Math.max(0,Math.min(100,Math.round(p)));Y.res=Object.assign({p:p,heard:heard||''},extra||{});Y.sc[Y.i]=Math.max(Y.sc[Y.i]||0,stars(p));
+ Y.best=Y.best||[];Y.best[Y.i]=Math.max(Y.best[Y.i]||0,p)}
+
+/* ---------- screens ---------- */
+function home(){var b=get('sybest',0),n=get('syn',0);
+ return '<div class="sy">'
+  +'<div class="sy-top"><button class="sy-rb" data-a="syback" aria-label="'+O('Back','ກັບຄືນ')+'">'+IC.back+'</button><h1>'+O('Say It!','ເວົ້າຕາມ')+'</h1></div>'
+  +'<section class="sy-hero"><div class="sy-orb" aria-hidden="true"><span class="w w1"></span><span class="w w2"></span><span class="w w3"></span><span class="m">'+IC.mic+'</span></div>'
+  +'<span class="k">🎤 '+O('Pronunciation coach','ຄູຝຶກອອກສຽງ')+'</span><h2>'+O('Say it. Get a score.','ເວົ້າ ແລ້ວໄດ້ຄະແນນ')+'</h2><p>'+O('Hear each word, say it, and get a 0–100 score with up to 3 stars.','ຟັງແຕ່ລະຄຳ, ເວົ້າຕາມ ແລ້ວໄດ້ຄະແນນ 0–100 ແລະ ສູງສຸດ 3 ດາວ.')+'</p>'
+  +'<div class="sy-hs"><div class="sy-best">'+ring(b/30,'#F2B83B',84,8)+'<b>'+b+'<small>/30</small></b></div><div><span>'+O('Best session','ຮອບທີ່ດີສຸດ')+'</span><b>'+b+' ★</b><small>'+n+' '+O('sessions played','ຮອບທີ່ຫຼິ້ນແລ້ວ')+'</small></div></div></section>'
+  +'<button class="sy-cta" data-a="sygo">'+IC.mic.replace(/40/g,'22')+O('Start 10 words','ເລີ່ມ 10 ຄຳ')+'<em>+10 XP</em></button>'
+  +'<ol class="sy-how"><li><i>1</i>'+O('Listen','ຟັງ')+'</li><li><i>2</i>'+O('Tap the mic','ແຕະໄມ')+'</li><li><i>3</i>'+O('Say the word','ເວົ້າຄຳ')+'</li><li><i>4</i>'+O('Get stars','ໄດ້ດາວ')+'</li></ol>'
+  +'<button class="sy-sec" data-a="sylevels"><span class="ic">'+IC.map+'</span><span><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້')+'</small></span><em aria-hidden="true">›</em></button>'
+  +'<p class="sy-bonus">🏆 '+O('Get 25 stars or more in a session for +10 bonus XP','ໄດ້ 25 ດາວຂຶ້ນໄປໃນຮອບດຽວ ຮັບໂບນັດ +10 XP')+'</p>'
+  +(SRC?'':'<p class="sy-note">'+O('This browser can’t score your voice. You will record yourself, listen back and rate yourself.','ບຣາວເຊີນີ້ໃຫ້ຄະແນນສຽງບໍ່ໄດ້. ເຈົ້າຈະອັດສຽງ, ຟັງຄືນ ແລະ ໃຫ້ຄະແນນຕົນເອງ.')+'</p>')+'</div>'}
+
+function play(){var x=Y.w[Y.i]||{},r=Y.res,n=Y.w.length,segs='';
+ for(var i=0;i<n;i++){var s=Y.sc[i];segs+='<i class="'+(i===Y.i?'cur ':'')+(s!=null&&i!==Y.i?'s'+s:'')+'"></i>'}
+ var h='<div class="sy sy-play"><div class="sy-pt"><button class="sy-rb" data-a="syquit" aria-label="'+O('Stop','ຢຸດ')+'">'+IC.back+'</button><div class="sy-seg" aria-label="'+(Y.i+1)+' / '+n+'">'+segs+'</div><span class="sy-chip">★ '+total()+'</span></div>';
+ h+='<section class="sy-card'+(r&&!r.none&&!r.nosvc&&!r.ask?' got':'')+'"><span class="n">'+O('Word','ຄຳທີ')+' '+(Y.i+1)+' / '+n+'</span><b class="w">'+E(x.w)+'</b>'+(x.i?'<span class="ip">'+E(x.i)+'</span>':'')+'<span class="lo">'+E(x.lo)+'</span>'
+  +'<div class="sy-lis"><button data-a="sysay" data-r="1">'+IC.play+O('Listen','ຟັງ')+'</button><button data-a="sysay" data-r=".6">🐢 '+O('Slow','ຊ້າ')+'</button></div></section>';
+ if(!r||Y.rec){var useMR=!SRC||S.syMR;
+  h+='<div class="sy-micw'+(Y.rec?' on':'')+'"><button class="sy-mic'+(Y.rec?' rec':'')+'" data-a="syrec" aria-label="'+(Y.rec?O('Stop','ຢຸດ'):O('Record','ອັດສຽງ'))+'"><span class="w w1"></span><span class="w w2"></span><span class="w w3"></span>'+(Y.rec?'<span class="sq"></span>':IC.mic)+'</button>'
+   +'<p class="cap">'+(Y.rec?(Y.recMR?O('Recording… tap when you finish','ກຳລັງອັດ… ແຕະເມື່ອເວົ້າແລ້ວ'):O('Listening… say it now','ກຳລັງຟັງ… ເວົ້າເລີຍ')):useMR?(canRec?O('Tap, say the word, then listen to yourself','ແຕະ, ເວົ້າ, ແລ້ວຟັງສຽງຕົນເອງ'):O('Say it out loud, then rate yourself','ເວົ້າອອກສຽງ ແລ້ວໃຫ້ຄະແນນຕົນເອງ')):O('Tap the mic and say the word','ແຕະໄມ ແລ້ວເວົ້າຄຳນີ້'))+'</p>'
+   +(Y.rec&&!Y.recMR?'<p class="live" id="sylive" aria-live="polite"></p>':Y.rec?'':'<p class="sub">'+O('Tap again when you finish','ແຕະອີກເທື່ອເມື່ອເວົ້າແລ້ວ')+'</p>')+'</div>';
+  if(!Y.rec&&useMR&&!canRec)h+=self();
+  if(!Y.rec)h+='<button class="sy-skip" data-a="syskip">'+O('Skip this word','ຂ້າມຄຳນີ້')+'</button>'}
+ else if(r.nosvc){h+='<div class="sy-res bad"><b class="t">'+O('Voice scoring is off on this phone','ການໃຫ້ຄະແນນສຽງປິດຢູ່ໃນໂທລະສັບນີ້')+'</b><p>'+O('On iPhone turn on Settings → Siri, or Settings → General → Keyboard → Enable Dictation. Opening the app in Safari also helps. For now, record yourself and compare.','ໃນ iPhone ເປີດ ການຕັ້ງຄ່າ → Siri ຫຼື ການຕັ້ງຄ່າ → ທົ່ວໄປ → ແປ້ນພິມ → Enable Dictation. ເປີດແອັບໃນ Safari ກໍຊ່ວຍໄດ້. ຕອນນີ້ ອັດສຽງຕົນເອງ ແລ້ວປຽບທຽບ.')+'</p><small class="code">'+E(r.err||'')+'</small><div class="sy-two"><button class="gh" data-a="syskip">'+O('Skip','ຂ້າມ')+'</button><button class="pr" data-a="syrec">🎙️ '+O('Record myself','ອັດສຽງຕົນເອງ')+'</button></div></div>'}
+ else if(r.ask){h+='<div class="sy-res"><b class="t">'+O('Compare your voice','ປຽບທຽບສຽງຂອງເຈົ້າ')+'</b><div class="sy-two"><button class="gh" data-a="symyv">▶ '+O('My voice','ສຽງຂອງຂ້ອຍ')+'</button><button class="gh" data-a="sysay" data-r="1">▶ '+O('Teacher','ສຽງຄູ')+'</button></div><p>'+O('How close was it?','ໃກ້ຄຽງແຄ່ໃດ?')+'</p>'+self()+'<button class="sy-skip" data-a="syagain">↻ '+O('Record again','ອັດໃໝ່')+'</button></div>'}
+ else if(r.none){h+='<div class="sy-res bad"><b class="t">'+(r.denied?O('Microphone is blocked','ໄມໂຄຣໂຟນຖືກປິດ'):O('We couldn’t hear you','ບໍ່ໄດ້ຍິນສຽງ'))+'</b><p>'+(r.denied?O('Allow the microphone: on iPhone open Settings → Safari → Microphone → Allow, then reload the app.','ອະນຸຍາດໄມໂຄຣໂຟນ: ໃນ iPhone ເປີດ ການຕັ້ງຄ່າ → Safari → ໄມໂຄຣໂຟນ → ອະນຸຍາດ, ແລ້ວເປີດແອັບໃໝ່.'):O('Tap the mic, wait until it turns red, say the word clearly, then tap again.','ແຕະໄມ, ລໍໃຫ້ເປັນສີແດງ, ເວົ້າຄຳໃຫ້ຊັດ, ແລ້ວແຕະອີກເທື່ອ.'))+'</p>'+(r.err?'<small class="code">'+E(r.err)+'</small>':'')+'<div class="sy-two"><button class="gh" data-a="syagain">↻ '+O('Try again','ລອງໃໝ່')+'</button><button class="pr" data-a="syskip">'+O('Skip','ຂ້າມ')+' ›</button></div></div>'}
+ else{var p=r.p,st=stars(p),bst=(Y.best&&Y.best[Y.i])||p;
+  h+='<div class="sy-res"><div class="sy-sc"><div class="sy-ring" style="color:'+col(p)+'">'+ring(p/100,col(p),112,10)+'<b>'+p+'</b></div><div class="tx">'+starRow(st,'pop')+'<b>'+(st===3?O('Excellent!','ດີເລີດ!'):st===2?O('Very good!','ດີຫຼາຍ!'):st===1?O('Okay, once more','ພໍໃຊ້ ລອງອີກເທື່ອ'):O('Listen and try again','ຟັງ ແລ້ວລອງໃໝ່'))+'</b>'
+   +(r.heard?'<small>'+O('We heard','ໄດ້ຍິນວ່າ')+' <q>'+E(r.heard)+'</q></small>':'')+(st<2&&!r.self?'<small class="tip">💡 '+O('Tap 🐢 Slow and copy each sound','ກົດ 🐢 ຊ້າ ແລ້ວອອກສຽງຕາມທີລະສຽງ')+'</small>':'')+'</div></div>'
+   +'<div class="sy-two"><button class="gh" data-a="syagain">↻ '+O('Try again','ລອງໃໝ່')+'</button><button class="pr" data-a="synext">'+(Y.i<Y.w.length-1?O('Next word','ຄຳຕໍ່ໄປ'):O('See results','ເບິ່ງຜົນ'))+' ›</button></div>'
+   +(Y.tries>1?'<p class="keep">'+O('Your best try counts','ນັບຄັ້ງທີ່ດີທີ່ສຸດ')+': '+bst+'</p>':'')+'</div>'}
+ return h+'</div>'}
+function self(){return '<div class="sy-self"><button data-a="syself" data-p="40">😕<span>'+O('Not yet','ຍັງບໍ່ດີ')+'</span></button><button data-a="syself" data-p="75">🙂<span>'+O('Okay','ພໍໃຊ້')+'</span></button><button data-a="syself" data-p="95">😃<span>'+O('Great','ດີຫຼາຍ')+'</span></button></div>'}
+
+function done(){var tot=total(),n=Y.w.length,max=n*3,b=get('sybest',0),weak=Y.w.filter(function(_,i){return(Y.sc[i]||0)<2}).length;
+ var msg=tot>=max*.85?O('Superstar speaker!','ນັກເວົ້າດາວເດັ່ນ!'):tot>=max*.6?O('Great speaking!','ເວົ້າໄດ້ດີຫຼາຍ!'):tot>=max*.35?O('Good effort!','ພະຍາຍາມດີ!'):O('Keep practising!','ຝຶກຕໍ່ໄປ!');
+ var h='<div class="sy sy-done"><div class="sy-top"><button class="sy-rb" data-a="syhome" aria-label="'+O('Close','ປິດ')+'">'+IC.back+'</button><h1>'+O('Session done','ຝຶກສຳເລັດ')+'</h1></div>'
+  +'<section class="sy-hero res"><div class="sy-big">'+ring(tot/max,'#F2B83B',176,12)+'<b>'+tot+'<small>/'+max+' ★</small></b></div>'+starRow(tot>=max*.85?3:tot>=max*.6?2:tot>=max*.35?1:0,'big pop')+'<h2>'+msg+'</h2>'
+  +'<div class="sy-chips">'+(Y.newBest?'<span>🏅 '+O('New best!','ສະຖິຕິໃໝ່!')+'</span>':'<span>'+O('Best','ດີສຸດ')+' '+b+' ★</span>')+(Y.xp?'<span class="g">+'+Y.xp+' XP</span>':'')+'</div></section>'
+  +'<div class="sy-two"><button class="pr" data-a="sygo">'+O('10 new words','10 ຄຳໃໝ່')+'</button>'+(weak?'<button class="gh" data-a="syweak">↻ '+O('Practise weak words','ຝຶກຄຳທີ່ຍັງອ່ອນ')+' ('+weak+')</button>':'')+'</div>'
+  +'<h3 class="sy-h">'+O('Your words','ຄຳຂອງເຈົ້າ')+'</h3><ul class="sy-list">'+Y.w.map(function(x,i){var s=Y.sc[i]||0,p=(Y.best&&Y.best[i])||0;
+   return '<li><button class="pl" data-a="sywsay" data-t="'+E(x.w)+'" aria-label="'+O('Listen','ຟັງ')+'">'+IC.play+'</button><span class="t"><b>'+E(x.w)+'</b><small>'+E(x.lo)+'</small></span>'+starRow(s,'sm')+'<em style="color:'+col(p)+'">'+(p||'–')+'</em></li>'}).join('')+'</ul></div>';
+ return h}
+
+/* ---------- actions ---------- */
+function words(){var a=(window.W||[]).filter(function(x){return x&&x.w&&x.lo&&!/ /.test(x.w)});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,10)}
+A.sygo=function(){HS.abort();Y.w=words();Y.i=0;Y.sc=[];Y.res=null;Y.rec=0;Y.xp=0;Y.newBest=0;Y.id='sy'+Date.now();S.tab='game';S.gm='say';S.view='syplay';Y.best=[];Y.tries=0;Y.recMR=0;Y.weak=0;try{var n=get('syn',0);sv('syn',n+1)}catch(e){}
+ /* speak inside the tap (iPhone blocks sound started later) */
+ try{HS.say(Y.w[0].w,1)}catch(e){}};
+var says=0;A.sysay=function(d){HS.say(Y.w[Y.i].w,+d.r||1)};
+A.sywsay=function(d){HS.say(d.t,1)};
+A.syrec=function(){var x=Y.w[Y.i];if(!x)return;
+ if(Y.rec){HS.stop();return}                         /* tap again = finished */
+ Y.res=null;Y.rec=1;
+ if(!SRC||S.syMR){if(!canRec){Y.rec=0;return}Y.recMR=1;
+  HS.recordSelf(function(url,err){Y.rec=0;Y.recMR=0;if(!url){Y.res={p:0,none:1,err:err,denied:err==='not-allowed'};render();return}Y.res={p:0,ask:1,url:url};render();try{new Audio(url).play()}catch(e){}});return}
+ HS.listen(x.w,function(alts,err){Y.rec=0;Y.tries=(Y.tries||0)+1;
+  if(!alts){if(err==='service-not-allowed'||err==='start-failed'||err==='language-not-supported'){S.syMR=1;Y.res={p:0,nosvc:1,err:err}}
+   else Y.res={p:0,none:1,err:err,denied:err==='not-allowed'};render();return}
+  var r=HS.score(x.w,alts);setRes(r.p,r.heard);try{(r.p>=70?HS.ding:HS.buzz)()}catch(e){}render()},
+  function(t){var el=document.getElementById('sylive');if(el)el.textContent=t?'“'+t+'”':''})};
+A.symyv=function(){if(Y.res&&Y.res.url)try{new Audio(Y.res.url).play()}catch(e){}};
+A.syself=function(d){setRes(+d.p||0,'',{self:1})};
+A.syagain=function(){HS.abort();Y.rec=0;Y.res=null};
+A.syskip=function(){HS.abort();Y.rec=0;Y.res=null;Y.sc[Y.i]=Y.sc[Y.i]||0;A.synext()};
+A.synext=function(){HS.abort();Y.rec=0;Y.tries=0;var last=Y.i>=Y.w.length-1;
+ if(!last){Y.res=null;Y.i++;HS.say(Y.w[Y.i].w,1);return}
+ var tot=total(),b=get('sybest',0);Y.newBest=0;Y.xp=0;
+ if(!Y.weak){if(tot>b){try{sv('sybest',tot)}catch(e){}Y.newBest=b>0}Y.xp=award(Y.id,1,'say')+(tot>=25?award(Y.id+':25',1,'say'):0)}
+ S.view='sydone';try{if(tot>=Y.w.length*3*.85&&typeof confetti==='function')setTimeout(confetti,250)}catch(e){}
+ setTimeout(function(){try{if(window.charFx)charFx(tot>=Y.w.length*3*.6?'ok':'bad')}catch(e){}},600)};
+function award(key,n,tag){var g=get('bzxp',{});if(g[key])return 0;g[key]=n;try{sv('bzxp',g)}catch(e){}for(var i=0;i<n;i++){try{bump(tag||'game')}catch(e){}}return n*10}
+A.syweak=function(){var w=Y.w.filter(function(_,i){return(Y.sc[i]||0)<2});if(!w.length)return;Y.w=w;Y.i=0;Y.sc=[];Y.res=null;Y.rec=0;Y.xp=0;Y.newBest=0;Y.best=[];Y.weak=1;Y.id='sy'+Date.now();S.view='syplay';HS.say(Y.w[0].w,1)};
+var q0=A.syquit;A.syquit=function(){HS.abort();Y.rec=0;return q0.apply(this,arguments)};
+
+/* ---------- draw ---------- */
+var r0=render;render=function(){r0.apply(this,arguments);
+ try{if(S.tab==='game'&&/^sy/.test(S.view||'')){var a=document.getElementById('app'),nv=a.querySelector('nav'),nh=nv?nv.outerHTML:'';
+  a.innerHTML=(S.view==='syhome'?home():S.view==='syplay'?play():done())+(S.view==='syplay'?'':nh);document.body.classList.toggle('sy-on',S.view==='syplay')}else document.body.classList.remove('sy-on')}catch(e){if(window.console)console.error(e)}};
 })();
 </script>
