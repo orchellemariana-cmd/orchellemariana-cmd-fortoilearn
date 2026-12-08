@@ -12634,6 +12634,10 @@ function parse(x){var o={say:'',lo:'',fix:'',why:'',tr:[],note:'',feel:'happy'},
  if(!o.say)o.say=other.join(' ');return o}
 function same(a,b){var n=function(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'')};return n(a)===n(b)}
 function aiErr(e){var c=e&&e.code;return c==='not_granted'||c==='auth'?O('Please sign in to talk with '+NAME+'. Your AI tutor works with your account.','ກະລຸນາເຂົ້າສູ່ລະບົບ ເພື່ອລົມກັບ '+NAME+'.'):c==='rate_limited'?O('You have talked a lot today! '+NAME+' needs a rest — come back tomorrow.','ມື້ນີ້ລົມຫຼາຍແລ້ວ! ກັບມາມື້ອື່ນ.'):c==='not_setup'?O('The AI tutor is not switched on yet on the server.','ຄູ AI ຍັງບໍ່ໄດ້ເປີດໃຊ້ໃນເຊີບເວີ.'):O('I couldn’t reach '+NAME+'. Check your internet and try again.','ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.')}
+function gemini(system,messages){if(typeof sbSes!=='function'){var e0=new Error('x');e0.code='not_setup';return Promise.reject(e0)}
+ return sbSes().then(function(ses){if(!ses){var e=new Error('auth');e.code='not_granted';throw e}
+  return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/tutor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify({system:system,messages:messages})})
+  .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(x.ok&&j.text)return{text:j.text};var e=new Error((j&&j.error)||'fail');e.code=x.status===429?'rate_limited':x.status===401?'not_granted':x.status===503||x.status===404?'not_setup':'fail';throw e})})})}
 function ask(t){t=String(t).trim();if(!t||J.busy)return;unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
  var fail=function(e){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){J.msgs.pop();J.v=t}J.err=aiErr(e);setSt('idle');if(J.call){J.callErr=J.err;J.mute=1}render();scroll()};
  var fin=function(o){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){if(o.fix&&!same(o.fix,u.t)){u.fix=o.fix;u.why=o.why}else u.ok=1}
@@ -12643,9 +12647,10 @@ function ask(t){t=String(t).trim();if(!t||J.busy)return;unlock();stopTalk();J.ch
   J.cheerNext=o.feel==='cheer';J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;render();scroll();talk(a.t,afterTalk)};
  var hist=[];J.msgs.slice(-24).forEach(function(m){var r=m.r==='u'?'user':'assistant';var c=m.r==='u'?m.t:('SAY: '+m.t+(m.note?'\nNOTE: '+m.note:''));if(hist.length&&hist[hist.length-1].role===r)hist[hist.length-1].content+='\n'+c;else hist.push({role:r,content:c})});
  while(hist.length&&hist[0].role!=='user')hist.shift();var opener=msn(J.mi).open[0];
- if(hist.length)hist[0].content=instr()+'\n\nYou started the lesson by saying: "'+opener+'"\n\nConversation so far (reply to the last learner message):\n'+hist[0].content;
+ var sys=instr()+'\n\nYou started the lesson by saying: "'+opener+'"';var plain=hist.map(function(h){return{role:h.role,content:h.content}});
+ if(hist.length)hist[0].content=sys+'\n\nConversation so far (reply to the last learner message):\n'+hist[0].content;
  var done=0,to=setTimeout(function(){if(J.busy&&!done){done=1;fail({code:'timeout'})}},30000),p=typeof getSm==='function'?getSm():Promise.resolve(null);
- p.then(function(sm){if(!sm){var e=new Error('auth');e.code='not_granted';throw e}return sm(hist,{cache:false,modelTier:'quick'})}).then(function(r){if(done)return;done=1;clearTimeout(to);if(!r||!r.text){fail({code:'fail'});return}fin(parse(r.text))})
+ gemini(sys,plain).catch(function(e){if(e&&e.code!=='not_setup')throw e;return p.then(function(sm){if(!sm){var e2=new Error('auth');e2.code='not_granted';throw e2}return sm(hist,{cache:false,modelTier:'quick'})})}).then(function(r){if(done)return;done=1;clearTimeout(to);if(!r||!r.text){fail({code:'fail'});return}fin(parse(r.text))})
   .catch(function(e){if(done)return;done=1;clearTimeout(to);fail(e)})}
 function afterTalk(){if(J.cheerNext){J.cheerNext=0;setSt('cheer');setTimeout(function(){if(J.st==='cheer')setSt('idle')},2200)}if(J.call&&!J.mute)setTimeout(callListen,J.st==='cheer'?900:350)}
 /* ---------- live call: hands-free turn taking ---------- */
