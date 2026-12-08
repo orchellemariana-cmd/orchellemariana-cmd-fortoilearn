@@ -13290,6 +13290,140 @@ window.JF=J;
 :root[data-theme="dark"] .bk-tabs button.f.on{background:linear-gradient(#5262B8,#3A4796)}
 .bk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .bk-chips span{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+/* ===== Library tabs ===== */
+.bk-lib{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:22px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.bk-lib button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px 12px;border:0;border-radius:17px;background:transparent;font:inherit;color:var(--mu);cursor:pointer;transition:background .2s,box-shadow .2s}
+.bk-lib button span{grid-row:1/3;font-size:24px}
+.bk-lib button b{font-size:14.5px;font-weight:800;color:var(--k)}
+.bk-lib button small{font-size:11.5px;line-height:1.25}
+.bk-lib button.on{background:var(--sf);box-shadow:0 8px 18px -12px rgba(91,21,48,.6)}
+.bk-lib button.on b{color:#C2185B}
+/* ===== IELTS shelf ===== */
+.ib-hero{position:relative;overflow:hidden;padding:16px;border-radius:24px;color:#fff;background:radial-gradient(70% 120% at 100% 0%,rgba(242,184,59,.55),transparent 60%),linear-gradient(140deg,#1F2A5A,#0E1533);box-shadow:0 18px 34px -24px rgba(14,21,51,.9)}
+.ib-hero:after{content:"🎓";position:absolute;right:12px;top:6px;font-size:44px;transform:rotate(10deg)}
+.ib-hero>div:first-child{padding-right:54px}
+.ib-hero b{display:block;font-size:18px;font-weight:800}.ib-hero>div>span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;opacity:.9}
+.ib-subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ib-subs span{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--c) 30%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ib-cont{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;text-align:left;font:inherit;color:var(--k);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,var(--sf)),var(--sf));box-shadow:0 10px 22px -16px rgba(0,0,0,.5),inset 0 0 0 1px var(--ln);cursor:pointer}
+.ib-cont .em{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--sf)}
+.ib-cont .tx{flex:1;min-width:0}.ib-cont small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c2)}
+.ib-cont b{display:block;font-size:15.5px;font-weight:800}.ib-cont .tx>i{display:block;margin-top:6px;height:6px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}.ib-cont u{display:block;height:100%;background:var(--c2);border-radius:999px}
+.ib-cont .go{flex:none;font-size:28px;color:var(--c2)}
+.ib-bk{position:relative;flex:none;width:116px;height:166px;border:0;padding:0;background:none;cursor:pointer;scroll-snap-align:start;transition:transform .2s}
+.ib-bk:active{transform:translateY(-6px) rotate(-2deg)}
+.ib-bk .sp{position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;border-radius:5px 0 0 5px;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 70%,#000),var(--c2) 70%,color-mix(in srgb,var(--c2) 85%,#fff));box-shadow:inset -1px 0 0 rgba(255,255,255,.25)}
+.ib-bk .sp i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-style:normal;font-size:8px;font-weight:900;letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.ib-bk .cv{position:absolute;inset:0;border-radius:5px 12px 12px 5px;padding:12px 10px 10px 22px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow:hidden;background:linear-gradient(165deg,var(--c2),color-mix(in srgb,var(--c2) 60%,#000));box-shadow:0 12px 20px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12)}
+.ib-bk .cv:before{content:"";position:absolute;inset:6px 6px 6px 18px;border:1px solid rgba(255,230,160,.45);border-radius:4px 8px 8px 4px;pointer-events:none}
+.ib-bk .tg{font-size:9px;font-weight:900;letter-spacing:.18em;color:#FFE08A}
+.ib-bk .em{font-size:28px;margin:6px 0 4px}
+.ib-bk .cv b{font-size:12.5px;font-weight:800;line-height:1.25;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ib-bk .cv small{margin-top:2px;font-size:10px;line-height:1.3;color:rgba(255,255,255,.75);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib-bk .bd{position:absolute;left:22px;bottom:16px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:900;color:var(--ink);background:#FFE08A}
+.ib-bk .pg{position:absolute;left:22px;right:10px;bottom:8px;height:4px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}.ib-bk .pg i{display:block;height:100%;background:#FFE08A}
+.ib-bk .ok{position:absolute;right:-4px;top:-4px;z-index:3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;color:#fff;background:#22C55E;box-shadow:0 0 0 3px #FFF6F8}
+.ib-sh .row{padding-top:10px}
+/* ===== Reader ===== */
+html.ib-lock,html.ib-lock body{overflow:hidden}
+.ib-ov{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;color:#2B1A12;background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%),linear-gradient(180deg,#5A3A2A,#3A2418);animation:ibin .35s ease}
+@keyframes ibin{from{opacity:0}}
+.ib-bar{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 8px;color:#FFF3E2}
+.ib-bar .tt{flex:1;min-width:0;text-align:center}.ib-bar .tt b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ib-bar .tt small{display:block;font-size:11.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-ic{flex:none;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;font:inherit;font-size:15px;font-weight:800;color:#FFF3E2;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+.ib-desk{flex:1;min-height:0;display:flex;padding:6px 14px 8px 18px}
+.ib-book{position:relative;flex:1;display:flex;max-width:560px;margin:0 auto}
+.ib-book .stack{position:absolute;inset:4px -8px 4px 0;border-radius:4px 16px 16px 4px;background:#EFE4CC;box-shadow:3px 0 0 #E6D8BB,6px 0 0 #DCCCAA,0 20px 40px -18px rgba(0,0,0,.7)}
+.ib-book .bm{position:absolute;right:28px;top:-6px;width:18px;height:54px;z-index:3;background:var(--c2);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.ib-page{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:4px 14px 14px 4px;background:#FBF6EA;background-image:radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.6),transparent 70%),linear-gradient(90deg,rgba(90,60,30,.22),rgba(90,60,30,0) 22px);box-shadow:inset 0 0 0 1px rgba(120,90,50,.15),inset -6px 0 12px -10px rgba(120,90,50,.5);transform-origin:left center}
+.ib-page.turn-n{animation:ibn .5s cubic-bezier(.2,.75,.25,1)}
+.ib-page.turn-p{animation:ibp .5s cubic-bezier(.2,.75,.25,1);transform-origin:right center}
+@keyframes ibn{0%{transform:perspective(1600px) rotateY(-70deg);filter:brightness(.8);opacity:.4}100%{transform:none;filter:none;opacity:1}}
+@keyframes ibp{0%{transform:perspective(1600px) rotateY(55deg);filter:brightness(.8);opacity:.4}100%{transform:none;filter:none;opacity:1}}
+.ib-run{display:flex;justify-content:space-between;gap:10px;padding:12px 18px 0 30px;font-family:Georgia,serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#A08566}
+.ib-run span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 20px 8px 30px}
+.ib-foot{padding:6px 0 10px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:12px;color:#A08566}
+.ib-nav{display:flex;align-items:center;gap:12px;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 14px);color:#FFF3E2}
+.jf-iostab .ib-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
+.ib-ar{flex:none;width:52px;height:52px;border:0;border-radius:50%;font-size:30px;line-height:1;color:#3A2418;background:#FBF6EA;box-shadow:0 8px 18px -10px rgba(0,0,0,.6);cursor:pointer}
+.ib-ar.nx{background:#FFE08A}
+.ib-ar[disabled]{opacity:.35}
+.ib-nav .pr{flex:1;min-width:0}.ib-nav .pr>b{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.ib-nav .pr>b>i{display:block;height:100%;border-radius:999px;background:#FFE08A;transition:width .3s}
+.ib-nav .pr small{display:block;margin-top:5px;text-align:center;font-size:12px;opacity:.85}
+/* typography */
+.ib-ov .ib-body{font-family:'Iowan Old Style','Palatino Linotype',Georgia,'Noto Serif','Noto Sans Lao','Phetsarath OT',serif}
+.ib-ov.fs0 .ib-body{font-size:15px}.ib-ov.fs1 .ib-body{font-size:16.5px}.ib-ov.fs2 .ib-body{font-size:18.5px}
+.ib-h{margin:4px 0 10px;font-size:1.3em;line-height:1.25;color:var(--ink)}
+.ib-h small{display:block;margin-top:2px;font-family:system-ui,sans-serif;font-size:.62em;font-weight:600;color:#8A6A55}
+.ib-p{margin:0 0 12px;line-height:1.65;text-align:left;hyphens:auto}
+.ib-p:first-of-type:first-letter{float:left;margin:4px 6px 0 0;font-size:2.9em;line-height:.85;font-weight:700;color:var(--c2)}
+.ib-p .lo,.ib-li small{display:block;margin-top:4px;font-family:system-ui,sans-serif;font-size:.82em;line-height:1.55;color:#8A5A6E}
+.ib-tip{margin:12px 0;padding:10px 12px;border-radius:2px 14px 14px 14px;background:#FFF2A8;box-shadow:0 6px 12px -10px rgba(120,90,0,.7);transform:rotate(-.5deg);font-family:system-ui,sans-serif}
+.ib-tip b{display:block;font-size:.8em;color:#7A5A00}.ib-tip span{display:block;font-size:.92em;line-height:1.5;color:#4A3500}.ib-tip small{display:block;margin-top:4px;font-size:.78em;line-height:1.45;color:#7A6020}
+.ib-ex{position:relative;margin:12px 0;padding:10px 44px 10px 14px;border-left:4px solid var(--c2);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--c) 22%,#FFFDF6)}
+.ib-ex figcaption{font-family:system-ui,sans-serif;font-size:.72em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c2)}
+.ib-ex blockquote{margin:3px 0 0;font-style:italic;line-height:1.6}
+.ib-say{position:absolute;right:8px;top:10px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px -2px rgba(0,0,0,.3);cursor:pointer;font-size:13px}
+.ib-li{margin:6px 0 12px;padding:0;list-style:none}
+.ib-li li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed rgba(120,90,50,.25);line-height:1.5}
+.ib-li li:before{content:"✦";position:absolute;left:2px;top:8px;font-size:.8em;color:var(--c2)}
+.ib-voc{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.ib-voc .v{position:relative;padding:9px 44px 9px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.15)}
+.ib-voc .v b{font-size:1em;color:var(--ink)}.ib-voc .v span{display:block;font-family:system-ui,sans-serif;font-size:.8em;color:#8A5A6E}.ib-voc .v em{display:block;margin-top:2px;font-size:.88em;color:#5A4636}
+.ib-voc .ib-say{top:50%;transform:translateY(-50%)}
+.ib-au{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,#fff),#fff);box-shadow:inset 0 0 0 1px rgba(120,90,50,.15);font-family:system-ui,sans-serif}
+.ib-au .pl{width:52px;height:52px;border:0;border-radius:50%;color:#fff;background:var(--c2);font-size:20px;cursor:pointer;box-shadow:0 8px 16px -8px var(--c2)}
+.ib-au .tx b{display:block;font-size:.9em;color:var(--ink)}.ib-au .tx small{display:block;font-size:.75em;color:#8A6A55}
+.ib-au .sh{margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:.78em;font-weight:800;color:var(--c2);text-decoration:underline;cursor:pointer}
+.ib-au .t{grid-column:1/3;margin:2px 0 0;padding-top:8px;border-top:1px dashed rgba(120,90,50,.3);font-family:Georgia,serif;font-style:italic;font-size:.92em;line-height:1.6}
+.ib-q{margin:12px 0;padding:12px;border-radius:14px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c2) 35%,transparent);font-family:system-ui,sans-serif}
+.ib-q .qq{display:block;margin-bottom:8px;font-size:.92em;line-height:1.45;color:var(--ink)}
+.ib-q .oo{display:flex;flex-direction:column;gap:6px}
+.ib-q .o{display:flex;align-items:center;gap:8px;padding:9px 10px;border:0;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.2);font:inherit;font-size:.88em;text-align:left;color:#2B1A12;cursor:pointer}
+.ib-q .o i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85em;color:var(--c2);box-shadow:inset 0 0 0 1.5px currentColor}
+.ib-q .o.ok{background:#ECFDF3;box-shadow:inset 0 0 0 2px #22C55E}.ib-q .o.ok i{color:#fff;background:#22C55E;box-shadow:none}
+.ib-q .o.no{background:#FEF3F2;box-shadow:inset 0 0 0 2px #F04438}.ib-q .o.no i{color:#fff;background:#F04438;box-shadow:none}
+.ib-q .o.dim{opacity:.55}
+.ib-q .why{margin:8px 0 0;padding:8px 10px;border-radius:10px;font-size:.84em;line-height:1.5}.ib-q .why.ok{background:#DCFCE7;color:#14532D}.ib-q .why.no{background:#FEE4E2;color:#7A271A}
+/* special pages */
+.ib-page.k-cover{background:none;box-shadow:none}
+.ib-cover{position:relative;height:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:30px 24px 30px 34px;border-radius:4px 14px 14px 4px;color:#fff;background:radial-gradient(90% 60% at 70% 20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(160deg,var(--c2),color-mix(in srgb,var(--c2) 55%,#000));box-shadow:inset 14px 0 18px -12px rgba(0,0,0,.6),0 20px 40px -18px rgba(0,0,0,.7)}
+.ib-cover:before{content:"";position:absolute;inset:12px 12px 12px 24px;border:2px solid rgba(255,224,138,.55);border-radius:6px 10px 10px 6px;pointer-events:none}
+.ib-cover .band{font-size:11px;font-weight:900;letter-spacing:.22em;color:#FFE08A}
+.ib-cover .em{font-size:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.ib-cover h2{margin:4px 0 0;font-family:Georgia,serif;font-size:30px;line-height:1.15;color:#FFF7E0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ib-cover p{margin:0;font-family:Georgia,serif;font-style:italic;font-size:15px;opacity:.9}
+.ib-cover .lo{margin-top:6px;font-size:14px;font-weight:700;opacity:.92}.ib-cover .lo small{font-weight:500;opacity:.85}
+.ib-cover .lvl{margin-top:10px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;color:var(--ink);background:#FFE08A}
+.ib-cover .au{margin-top:auto;font-size:12.5px;opacity:.85}
+.ib-cover .tap{font-size:11px;opacity:.65}
+.ib-t{margin:6px 0 14px;font-family:Georgia,serif;font-size:1.55em;text-align:center;color:var(--ink)}
+.ib-t:after{content:"❦";display:block;font-size:.6em;color:var(--c2);margin-top:4px}
+.ib-toc{margin:0;padding:0;list-style:none}
+.ib-toc button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border:0;border-bottom:1px dashed rgba(120,90,50,.3);background:none;font:inherit;text-align:left;color:#2B1A12;cursor:pointer}
+.ib-toc .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c2)}
+.ib-toc .tt{min-width:0}.ib-toc .tt b{display:block;font-size:1em}.ib-toc .tt small{display:block;font-family:system-ui,sans-serif;font-size:.78em;color:#8A5A6E}
+.ib-toc .dots{flex:1;border-bottom:2px dotted rgba(120,90,50,.35);transform:translateY(4px)}
+.ib-toc .pn{font-style:italic;color:#A08566}
+.ib-how{margin-top:16px;font-family:system-ui,sans-serif;font-size:.82em;line-height:1.5;text-align:center;color:#8A6A55}
+.ib-chap{height:100%;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.ib-chap .no{font-size:.8em;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--c2)}
+.ib-chap .orn{font-style:normal;font-size:1.6em;color:var(--c2)}
+.ib-chap h2{margin:4px 0 0;font-family:Georgia,serif;font-size:1.8em;line-height:1.2;color:var(--ink)}
+.ib-chap p{margin:0;font-family:system-ui,sans-serif;color:#8A5A6E}
+.ib-chap .cnt{margin-top:14px;font-style:italic;font-size:.85em;color:#A08566}
+.ib-end{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.ib-end .orn{font-style:normal;font-size:2em;color:var(--c2)}.ib-end h2{margin:0;font-family:Georgia,serif;font-size:2em;color:var(--ink)}
+.ib-end p{margin:0 0 6px}
+.ib-end .sc{display:flex;flex-direction:column;padding:12px 22px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.15)}.ib-end .sc b{font-size:1.8em;color:var(--c2)}.ib-end .sc span{font-family:system-ui,sans-serif;font-size:.8em;color:#8A6A55}
+.ib-btn{margin-top:6px;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-family:system-ui,sans-serif;font-size:.92em;font-weight:800;color:#fff;background:var(--c2);cursor:pointer;box-shadow:0 10px 18px -10px var(--c2)}
+.ib-btn.ghost{background:transparent;color:#5A3A2A;box-shadow:inset 0 0 0 1.5px rgba(90,58,42,.3)}
+/* dark theme keeps a warm reading page; just deepen the desk */
+:root[data-theme="dark"] .ib-ov{background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),linear-gradient(180deg,#24160F,#140C08)}
+:root[data-theme="dark"] .ib-page{background-color:#F2E9D6}
+:root[data-theme="dark"] .bk-lib button.on{background:#3A2632}:root[data-theme="dark"] .bk-lib button.on b{color:#FF8FB3}
+.ib-run{padding-right:56px}
 </style>
 <script id="bkjs">/* Curated 3-style conversation books. Each line: [speaker, en, lo] ; styles: n (normal), f (formal), i (friends) */
 window.BK3=[
@@ -13334,6 +13468,146 @@ window.BK3=[
  i:[['A','Hey! I booked a room for two nights.','ເຮີ້! ຈອງຫ້ອງໄວ້ສອງຄືນເດີ້.'],['B','Awesome. Passport?','ດີເລີຍ. ຂໍໜັງສືຜ່ານແດນ?'],['A','Here! When’s breakfast?','ນີ້! ອາຫານເຊົ້າຈັກໂມງ?'],['B','Six to ten.','ຫົກຫາສິບ.'],['A','Got Wi-Fi?','ມີ Wi-Fi ບໍ່?'],['B','Yep, password’s on your card.','ມີ, ລະຫັດຢູ່ບັດເດີ້.']],
  tip:{n:['“I have a booking…”, “Can I…?” — perfect for most hotels.','“I have a booking…”, “Can I…?” — ເໝາະກັບໂຮງແຮມສ່ວນຫຼາຍ.'],f:['“Reservation under the name…”, “Could you tell me…” — for nice hotels and business trips.','“Reservation under the name…”, “Could you tell me…” — ສຳລັບໂຮງແຮມຫຼູຫຼາ ແລະ ການເດີນທາງເຮັດວຽກ.'],i:['Very short questions like “Got Wi-Fi?” sound casual — use with friendly hostel staff.','ຄຳຖາມສັ້ນໆ ເຊັ່ນ “Got Wi-Fi?” ຟັງກັນເອງ — ໃຊ້ກັບພະນັກງານໂຮສເທວທີ່ເປັນກັນເອງ.']}}
 ];
+/* IELTS prep library: 4 subjects × 2 books. Page blocks:
+   h:[en,lo]  p:[en,lo]  tip:[en,lo]  ex:[label,text]  voc:[[w,lo,ex],...]  li:[[en,lo],...]
+   q:{q,o:[..],c,why:[en,lo]}  au:{t:transcript,lb:[en,lo]}  gap:{t:'text with ___',a:[answers],why} */
+window.IBK=[
+/* ======================= SPEAKING ======================= */
+{id:'sp1',sub:'sp',band:'5.0 → 6.5',en:'Speaking Part 1',sub_en:'Talk about yourself with confidence',lo:'ເວົ້າພາກທີ 1',sub_lo:'ເວົ້າກ່ຽວກັບຕົວເອງຢ່າງໝັ້ນໃຈ',ch:[
+ {t:['What happens in Part 1','ພາກທີ 1 ເປັນແນວໃດ'],pg:[
+  [{h:['4–5 minutes of easy questions','4–5 ນາທີ ຂອງຄຳຖາມງ່າຍໆ']},
+   {p:['The examiner asks about familiar topics: your home, work or study, hobbies, food, weather and daily life. There are about 10–12 short questions.','ຜູ້ສອບເສັງຈະຖາມກ່ຽວກັບເລື່ອງທີ່ຄຸ້ນເຄີຍ: ບ້ານ, ວຽກ ຫຼື ການຮຽນ, ງານອະດິເລກ, ອາຫານ, ອາກາດ ແລະ ຊີວິດປະຈຳວັນ. ມີປະມານ 10–12 ຄຳຖາມສັ້ນໆ.']},
+   {p:['This part is a warm-up, but it still counts. The examiner listens for fluency, vocabulary, grammar and pronunciation from the very first answer.','ພາກນີ້ເປັນການອຸ່ນເຄື່ອງ ແຕ່ກໍນັບຄະແນນ. ຜູ້ສອບເສັງຟັງຄວາມຄ່ອງ, ຄຳສັບ, ໄວຍາກອນ ແລະ ການອອກສຽງ ຕັ້ງແຕ່ຄຳຕອບທຳອິດ.']},
+   {tip:['Aim for 2–3 sentences per answer: answer + reason + example.','ຕອບ 2–3 ປະໂຫຍກຕໍ່ຄຳຖາມ: ຄຳຕອບ + ເຫດຜົນ + ຕົວຢ່າງ.']}],
+  [{h:['The 4 things you are marked on','4 ຢ່າງທີ່ຖືກໃຫ້ຄະແນນ']},
+   {li:[['Fluency & coherence — speak smoothly, link your ideas','ຄວາມຄ່ອງ ແລະ ຄວາມເຊື່ອມໂຍງ — ເວົ້າລື່ນ, ເຊື່ອມແນວຄິດ'],['Lexical resource — use a range of words','ຄຳສັບ — ໃຊ້ຄຳສັບຫຼາກຫຼາຍ'],['Grammar — mix simple and complex sentences','ໄວຍາກອນ — ປະສົມປະໂຫຍກງ່າຍ ແລະ ຊັບຊ້ອນ'],['Pronunciation — be clear and easy to understand','ການອອກສຽງ — ຊັດເຈນ ແລະ ເຂົ້າໃຈງ່າຍ']]},
+   {tip:['Each part is 25% of your speaking score. Clear and natural beats “fancy”.','ແຕ່ລະຢ່າງແມ່ນ 25% ຂອງຄະແນນ. ຊັດເຈນ ແລະ ເປັນທຳມະຊາດ ດີກວ່າ “ໃຊ້ຄຳຫຼູຫຼາ”.']}]]},
+ {t:['The A-R-E answer','ວິທີຕອບແບບ A-R-E'],pg:[
+  [{h:['Answer → Reason → Example','ຄຳຕອບ → ເຫດຜົນ → ຕົວຢ່າງ']},
+   {p:['A short “Yes, I do.” is too little. A long speech is too much. The A-R-E method gives the perfect length.','“Yes, I do.” ສັ້ນເກີນໄປ. ເວົ້າຍາວໆ ກໍຫຼາຍເກີນໄປ. ວິທີ A-R-E ໃຫ້ຄວາມຍາວທີ່ພໍດີ.']},
+   {ex:['Q: Do you like cooking?','A: Yes, I really enjoy it. R: It helps me relax after a long day. E: For example, last weekend I made laap for my family and they loved it.']},
+   {tip:['Use “because”, “so”, “for example” to link your ideas.','ໃຊ້ “because”, “so”, “for example” ເພື່ອເຊື່ອມແນວຄິດ.']}],
+  [{h:['Band 5 vs Band 7','ຄະແນນ 5 ທຽບກັບ 7']},
+   {ex:['Band 5','I live in Vientiane. It is good. I like it.']},
+   {ex:['Band 7','I live in Vientiane, the capital. It’s quite a relaxed city, so I love walking along the Mekong in the evening, especially when the sunset is beautiful.']},
+   {p:['The Band 7 answer gives detail, uses linking words (so, especially) and more precise vocabulary (relaxed, capital).','ຄຳຕອບຄະແນນ 7 ໃຫ້ລາຍລະອຽດ, ໃຊ້ຄຳເຊື່ອມ (so, especially) ແລະ ຄຳສັບທີ່ຊັດເຈນກວ່າ (relaxed, capital).']}]]},
+ {t:['Useful words & practice','ຄຳສັບທີ່ມີປະໂຫຍດ ແລະ ຝຶກ'],pg:[
+  [{h:['Phrases to sound natural','ວະລີໃຫ້ຟັງເປັນທຳມະຊາດ']},
+   {voc:[['To be honest, …','ເວົ້າຕາມກົງ, …','To be honest, I don’t cook very often.'],['I’d say …','ຂ້ອຍຄິດວ່າ …','I’d say my favourite season is the cool season.'],['It depends on …','ມັນຂຶ້ນກັບ …','It depends on how busy I am.'],['I’m really into …','ຂ້ອຍມັກ … ຫຼາຍ','I’m really into badminton these days.'],['Not really, because …','ບໍ່ປານໃດ, ເພາະວ່າ …','Not really, because it’s too hot.']]}],
+  [{h:['Try it','ລອງເບິ່ງ']},
+   {q:{q:'Which answer is the best for: “Do you like your hometown?”',o:['Yes.','Yes, I do. It’s peaceful and friendly, so I always feel relaxed there, especially at the night market.','Yes, I like, it is very very good town and I like.'],c:1,why:['It answers, gives a reason and an example, with good linking.','ມັນຕອບ, ໃຫ້ເຫດຜົນ ແລະ ຕົວຢ່າງ, ພ້ອມເຊື່ອມປະໂຫຍກໄດ້ດີ.']}},
+   {q:{q:'What is a good length for a Part 1 answer?',o:['One word','2–3 sentences','Two minutes'],c:1,why:['2–3 sentences shows fluency without going too long.','2–3 ປະໂຫຍກ ສະແດງຄວາມຄ່ອງ ໂດຍບໍ່ຍາວເກີນໄປ.']}}]]}]},
+{id:'sp2',sub:'sp',band:'5.5 → 7.0',en:'Speaking Parts 2 & 3',sub_en:'The long turn and discussion',lo:'ເວົ້າພາກທີ 2 ແລະ 3',sub_lo:'ການເວົ້າຍາວ ແລະ ການສົນທະນາ',ch:[
+ {t:['The cue card','ບັດຫົວຂໍ້'],pg:[
+  [{h:['1 minute to plan, 2 minutes to talk','1 ນາທີວາງແຜນ, 2 ນາທີເວົ້າ']},
+   {p:['In Part 2 you get a card with a topic and 3–4 prompts. You have one minute to make notes, then you speak for up to two minutes without stopping.','ໃນພາກທີ 2 ເຈົ້າຈະໄດ້ບັດທີ່ມີຫົວຂໍ້ ແລະ ຄຳແນະນຳ 3–4 ຂໍ້. ມີເວລາໜຶ່ງນາທີຂຽນບັນທຶກ, ແລ້ວເວົ້າໄດ້ເຖິງສອງນາທີໂດຍບໍ່ຢຸດ.']},
+   {ex:['Cue card','Describe a place you like to visit. You should say: where it is · how often you go there · what you do there · and explain why you like it.']},
+   {tip:['Answer every prompt in order — it is your map for two minutes.','ຕອບທຸກຂໍ້ຕາມລຳດັບ — ມັນແມ່ນແຜນທີ່ສຳລັບສອງນາທີຂອງເຈົ້າ.']}],
+  [{h:['Make smart notes','ຂຽນບັນທຶກແບບສະຫຼາດ']},
+   {p:['Do not write sentences. Write 2–3 key words for each prompt, plus one feeling and one story.','ຢ່າຂຽນເປັນປະໂຫຍກ. ຂຽນຄຳສຳຄັນ 2–3 ຄຳຕໍ່ຂໍ້, ບວກຄວາມຮູ້ສຶກໜຶ່ງ ແລະ ເລື່ອງໜຶ່ງ.']},
+   {ex:['Notes','Where: Kuang Si Falls, Luang Prabang · How often: once a year · Do: swim, picnic, photos · Why: turquoise water, calm, family time · Story: first trip with dad']},
+   {tip:['A short personal story makes your talk longer and more natural.','ເລື່ອງສ່ວນຕົວສັ້ນໆ ເຮັດໃຫ້ເວົ້າໄດ້ຍາວ ແລະ ເປັນທຳມະຊາດ.']}]]},
+ {t:['A model talk','ຕົວຢ່າງການເວົ້າ'],pg:[
+  [{h:['Band 7 sample (start)','ຕົວຢ່າງຄະແນນ 7 (ຕອນຕົ້ນ)']},
+   {ex:['Model','I’d like to talk about Kuang Si Falls, which is about thirty kilometres from Luang Prabang. I try to go there at least once a year, usually during the cool season when the weather is perfect. What I love most is the colour of the water — it’s an amazing turquoise blue…']},
+   {li:[['“I’d like to talk about…” — a clear start','“I’d like to talk about…” — ເລີ່ມຕົ້ນຊັດເຈນ'],['“which is…” — a relative clause (complex grammar)','“which is…” — ອະນຸປະໂຫຍກ (ໄວຍາກອນຊັບຊ້ອນ)'],['“What I love most is…” — a great Band 7 structure','“What I love most is…” — ໂຄງສ້າງຄະແນນ 7 ທີ່ດີ']]}]]},
+ {t:['Part 3: discussion','ພາກທີ 3: ການສົນທະນາ'],pg:[
+  [{h:['Bigger questions, deeper answers','ຄຳຖາມໃຫຍ່ຂຶ້ນ, ຄຳຕອບເລິກຂຶ້ນ']},
+   {p:['Part 3 asks general questions about society, for example “Why do people travel more today?” Give an opinion, explain it, and compare or predict.','ພາກທີ 3 ຖາມຄຳຖາມທົ່ວໄປກ່ຽວກັບສັງຄົມ ເຊັ່ນ “ເປັນຫຍັງທຸກມື້ນີ້ຄົນເດີນທາງຫຼາຍຂຶ້ນ?” ໃຫ້ຄວາມຄິດເຫັນ, ອະທິບາຍ ແລະ ປຽບທຽບ ຫຼື ຄາດຄະເນ.']},
+   {voc:[['On the one hand… on the other hand…','ດ້ານໜຶ່ງ… ອີກດ້ານໜຶ່ງ…','On the one hand, flights are cheaper; on the other hand, people are busier.'],['Compared to the past, …','ເມື່ອທຽບກັບອະດີດ, …','Compared to the past, travelling is much easier.'],['In the future, I expect …','ໃນອະນາຄົດ, ຂ້ອຍຄາດວ່າ …','In the future, I expect more people to travel alone.']]}],
+  [{h:['Try it','ລອງເບິ່ງ']},
+   {q:{q:'In Part 2, what should you write during the 1-minute preparation?',o:['Full sentences','Key words for each prompt','Nothing'],c:1,why:['Key words are fast to write and easy to read while speaking.','ຄຳສຳຄັນຂຽນໄວ ແລະ ອ່ານງ່າຍຂະນະເວົ້າ.']}},
+   {q:{q:'Which phrase is best to compare in Part 3?',o:['Compared to the past, …','I like it.','Yes, maybe.'],c:0,why:['It shows you can compare time periods — a key Part 3 skill.','ມັນສະແດງວ່າເຈົ້າປຽບທຽບຊ່ວງເວລາໄດ້ — ທັກສະສຳຄັນຂອງພາກທີ 3.']}}]]}]},
+/* ======================= READING ======================= */
+{id:'rd1',sub:'rd',band:'5.0 → 6.5',en:'Skim & Scan',sub_en:'Read faster, find answers quicker',lo:'ອ່ານໄວ ແລະ ຊອກຫາ',sub_lo:'ອ່ານໄວຂຶ້ນ, ຊອກຄຳຕອບໄວຂຶ້ນ',ch:[
+ {t:['The Reading test','ການສອບເສັງການອ່ານ'],pg:[
+  [{h:['60 minutes · 3 passages · 40 questions','60 ນາທີ · 3 ບົດ · 40 ຄຳຖາມ']},
+   {p:['Each passage is long (700–900 words), so you cannot read every word slowly. You need two fast reading skills: skimming and scanning.','ແຕ່ລະບົດຍາວ (700–900 ຄຳ), ເຈົ້າຈຶ່ງອ່ານທຸກຄຳຊ້າໆບໍ່ໄດ້. ເຈົ້າຕ້ອງການສອງທັກສະອ່ານໄວ: ການອ່ານຂ້າມ ແລະ ການອ່ານຊອກ.']},
+   {tip:['Spend about 20 minutes per passage. There is no extra time to copy answers.','ໃຊ້ເວລາປະມານ 20 ນາທີຕໍ່ບົດ. ບໍ່ມີເວລາເພີ່ມສຳລັບຄັດລອກຄຳຕອບ.']}]]},
+ {t:['Skimming','ການອ່ານຂ້າມ'],pg:[
+  [{h:['Read for the main idea','ອ່ານເພື່ອຈັບໃຈຄວາມຫຼັກ']},
+   {p:['Skimming means reading quickly to understand the general idea. Read the title, the first sentence of each paragraph and the last paragraph.','ການອ່ານຂ້າມ ໝາຍເຖິງການອ່ານໄວເພື່ອເຂົ້າໃຈແນວຄິດລວມ. ອ່ານຫົວຂໍ້, ປະໂຫຍກທຳອິດຂອງແຕ່ລະວັກ ແລະ ວັກສຸດທ້າຍ.']},
+   {ex:['Passage','The Mekong River flows through six countries and feeds more than 60 million people. Its fish provide protein for many families. However, new dams are changing the river. They block fish from swimming upstream and hold back the rich soil that farmers need.']},
+   {q:{q:'What is the main idea of the passage?',o:['Fish are delicious','Dams are changing an important river','Farmers live in six countries'],c:1,why:['The key sentence starts with “However” — this is where the main point is.','ປະໂຫຍກສຳຄັນເລີ່ມດ້ວຍ “However” — ນີ້ແມ່ນໃຈຄວາມຫຼັກ.']}}]]},
+ {t:['Scanning','ການອ່ານຊອກ'],pg:[
+  [{h:['Find a detail fast','ຊອກຫາລາຍລະອຽດໄວໆ']},
+   {p:['Scanning means moving your eyes quickly to find a specific word, number or name. Decide what you are looking for first — a date? a number? a name?','ການອ່ານຊອກ ໝາຍເຖິງການກວາດຕາໄວໆ ເພື່ອຊອກຄຳ, ຕົວເລກ ຫຼື ຊື່ສະເພາະ. ຕັດສິນໃຈກ່ອນວ່າຊອກຫາຫຍັງ — ວັນທີ? ຕົວເລກ? ຊື່?']},
+   {q:{q:'Scan the passage on the last page: how many countries does the Mekong flow through?',o:['Four','Six','Sixty'],c:1,why:['Look for a number: “six countries”. 60 is the number of people (in millions).','ຊອກຫາຕົວເລກ: “six countries”. 60 ແມ່ນຈຳນວນຄົນ (ລ້ານຄົນ).']}},
+   {tip:['Questions usually follow the order of the passage. Use this to save time.','ຄຳຖາມມັກລຽງຕາມລຳດັບຂອງບົດອ່ານ. ໃຊ້ຂໍ້ນີ້ເພື່ອປະຫຍັດເວລາ.']}]]}]},
+{id:'rd2',sub:'rd',band:'5.5 → 7.0',en:'True · False · Not Given',sub_en:'Master the trickiest question type',lo:'ຖືກ · ຜິດ · ບໍ່ໄດ້ກ່າວ',sub_lo:'ເກັ່ງຄຳຖາມທີ່ຍາກທີ່ສຸດ',ch:[
+ {t:['What the answers mean','ຄວາມໝາຍຂອງຄຳຕອບ'],pg:[
+  [{h:['Three choices, three meanings','ສາມຕົວເລືອກ, ສາມຄວາມໝາຍ']},
+   {li:[['TRUE — the passage says the same thing','TRUE — ບົດອ່ານເວົ້າຄືກັນ'],['FALSE — the passage says the opposite','FALSE — ບົດອ່ານເວົ້າກົງກັນຂ້າມ'],['NOT GIVEN — the passage does not say','NOT GIVEN — ບົດອ່ານບໍ່ໄດ້ເວົ້າເລີຍ']]},
+   {tip:['Never use your own knowledge. Only the passage matters.','ຢ່າໃຊ້ຄວາມຮູ້ຂອງຕົວເອງ. ສຳຄັນແຕ່ບົດອ່ານເທົ່ານັ້ນ.']}],
+  [{h:['Watch for small words','ລະວັງຄຳນ້ອຍໆ']},
+   {p:['Words like all, some, only, always, never and most can change the answer completely.','ຄຳເຊັ່ນ all, some, only, always, never ແລະ most ສາມາດປ່ຽນຄຳຕອບໄດ້ທັງໝົດ.']},
+   {ex:['Passage','Some students in Laos study English online.']},
+   {ex:['Statement','All students in Laos study English online. → FALSE (some ≠ all)']}]]},
+ {t:['Practice','ຝຶກ'],pg:[
+  [{ex:['Passage','Sticky rice is eaten in almost every Lao home. It is usually served in a small bamboo basket called a tip khao. Many families steam it every morning.']},
+   {q:{q:'Sticky rice is usually served in a bamboo basket.',o:['TRUE','FALSE','NOT GIVEN'],c:0,why:['The passage says “usually served in a small bamboo basket”.','ບົດອ່ານບອກວ່າ “usually served in a small bamboo basket”.']}},
+   {q:{q:'Sticky rice is more popular than noodles in Laos.',o:['TRUE','FALSE','NOT GIVEN'],c:2,why:['Noodles are not mentioned, so we cannot know.','ບໍ່ມີການກ່າວເຖິງເຝີ, ຈຶ່ງບໍ່ສາມາດຮູ້ໄດ້.']}},
+   {q:{q:'Families never steam rice in the morning.',o:['TRUE','FALSE','NOT GIVEN'],c:1,why:['The passage says many families steam it every morning — the opposite.','ບົດອ່ານບອກວ່າຫຼາຍຄອບຄົວໜຶ້ງທຸກເຊົ້າ — ກົງກັນຂ້າມ.']}}]]}]},
+/* ======================= WRITING ======================= */
+{id:'wr1',sub:'wr',band:'5.0 → 6.5',en:'Writing Task 1',sub_en:'Describe charts and graphs',lo:'ການຂຽນ ພາກທີ 1',sub_lo:'ອະທິບາຍແຜນພູມ ແລະ ກຣາຟ',ch:[
+ {t:['The task','ໜ້າວຽກ'],pg:[
+  [{h:['20 minutes · at least 150 words','20 ນາທີ · ຢ່າງໜ້ອຍ 150 ຄຳ']},
+   {p:['You describe a chart, graph, table, map or process. You report the main features and make comparisons. You do not give your opinion.','ເຈົ້າອະທິບາຍແຜນພູມ, ກຣາຟ, ຕາຕະລາງ, ແຜນທີ່ ຫຼື ຂະບວນການ. ລາຍງານລັກສະນະຫຼັກ ແລະ ປຽບທຽບ. ບໍ່ໃຫ້ຄວາມຄິດເຫັນ.']},
+   {tip:['The most important paragraph is the overview — without it you cannot get above Band 5 for Task Achievement.','ວັກທີ່ສຳຄັນທີ່ສຸດແມ່ນພາບລວມ — ຖ້າບໍ່ມີ ຈະໄດ້ບໍ່ເກີນຄະແນນ 5.']}]]},
+ {t:['A 4-paragraph plan','ແຜນ 4 ວັກ'],pg:[
+  [{li:[['1. Introduction — paraphrase the question','1. ບົດນຳ — ຂຽນຄຳຖາມຄືນດ້ວຍຄຳຂອງຕົວເອງ'],['2. Overview — 2 main trends, no numbers','2. ພາບລວມ — ແນວໂນ້ມຫຼັກ 2 ຢ່າງ, ບໍ່ມີຕົວເລກ'],['3. Details 1 — numbers for the first group','3. ລາຍລະອຽດ 1 — ຕົວເລກຂອງກຸ່ມທຳອິດ'],['4. Details 2 — numbers and comparisons','4. ລາຍລະອຽດ 2 — ຕົວເລກ ແລະ ການປຽບທຽບ']]},
+   {ex:['Overview model','Overall, internet use rose sharply in all three countries, and Thailand had the highest figures throughout the period.']}],
+  [{h:['Trend words','ຄຳສັບບອກແນວໂນ້ມ']},
+   {voc:[['rise / increase','ເພີ່ມຂຶ້ນ','Sales rose to 40%.'],['fall / decrease','ຫຼຸດລົງ','The number fell by half.'],['remain stable','ຄົງທີ່','Prices remained stable in May.'],['peak at','ສູງສຸດທີ່','Visitors peaked at 2 million.'],['sharply / gradually','ຢ່າງໄວ / ຄ່ອຍໆ','It increased gradually.']]}]]},
+ {t:['Practice','ຝຶກ'],pg:[
+  [{q:{q:'Which sentence is a good overview?',o:['In 2010, 15% of people used the internet.','Overall, internet use grew steadily in every country.','I think the internet is very useful.'],c:1,why:['An overview gives the big picture without exact numbers or opinions.','ພາບລວມໃຫ້ພາບໃຫຍ່ ໂດຍບໍ່ມີຕົວເລກລະອຽດ ຫຼື ຄວາມຄິດເຫັນ.']}},
+   {q:{q:'“The number of tourists ___ from 2 to 5 million.”',o:['rised','rose','raised'],c:1,why:['rise → rose (past). “Raise” needs an object.','rise → rose (ອະດີດ). “Raise” ຕ້ອງມີກຳມະ.']}}]]}]},
+{id:'wr2',sub:'wr',band:'5.5 → 7.0',en:'Writing Task 2',sub_en:'Write a clear opinion essay',lo:'ການຂຽນ ພາກທີ 2',sub_lo:'ຂຽນບົດຄວາມສະແດງຄວາມຄິດເຫັນ',ch:[
+ {t:['The essay','ບົດຄວາມ'],pg:[
+  [{h:['40 minutes · at least 250 words','40 ນາທີ · ຢ່າງໜ້ອຍ 250 ຄຳ']},
+   {p:['Task 2 is worth twice as many marks as Task 1. You answer a question about a social topic and support your ideas with reasons and examples.','ພາກທີ 2 ມີຄະແນນສອງເທົ່າຂອງພາກທີ 1. ເຈົ້າຕອບຄຳຖາມກ່ຽວກັບເລື່ອງສັງຄົມ ແລະ ສະໜັບສະໜູນດ້ວຍເຫດຜົນ ແລະ ຕົວຢ່າງ.']},
+   {ex:['Question','Some people think students should learn online at home. To what extent do you agree or disagree?']},
+   {tip:['Plan for 5 minutes. A clear plan saves time and gives better ideas.','ວາງແຜນ 5 ນາທີ. ແຜນທີ່ຊັດເຈນຊ່ວຍປະຫຍັດເວລາ ແລະ ໃຫ້ແນວຄິດທີ່ດີກວ່າ.']}]]},
+ {t:['Structure that works','ໂຄງສ້າງທີ່ໄດ້ຜົນ'],pg:[
+  [{li:[['Introduction: paraphrase + your clear opinion','ບົດນຳ: ຂຽນຄືນ + ຄວາມຄິດເຫັນທີ່ຊັດເຈນ'],['Body 1: main reason + explanation + example','ເນື້ອໃນ 1: ເຫດຜົນຫຼັກ + ອະທິບາຍ + ຕົວຢ່າງ'],['Body 2: second reason (or the other view)','ເນື້ອໃນ 2: ເຫດຜົນທີສອງ (ຫຼື ອີກແນວຄິດ)'],['Conclusion: repeat your opinion in new words','ສະຫຼຸບ: ຢືນຢັນຄວາມຄິດເຫັນດ້ວຍຄຳໃໝ່']]},
+   {ex:['Intro model','It is sometimes argued that pupils should study online from home rather than at school. While online learning has some benefits, I strongly believe that classrooms remain essential for young learners.']}],
+  [{h:['Linking words','ຄຳເຊື່ອມ']},
+   {voc:[['Firstly, …','ທຳອິດ, …','Firstly, schools teach social skills.'],['Moreover, …','ນອກຈາກນີ້, …','Moreover, teachers can help immediately.'],['However, …','ເຖິງຢ່າງໃດກໍຕາມ, …','However, online classes are cheaper.'],['For instance, …','ຕົວຢ່າງເຊັ່ນ, …','For instance, group projects build teamwork.'],['In conclusion, …','ສະຫຼຸບແລ້ວ, …','In conclusion, schools are still vital.']]}]]},
+ {t:['Practice','ຝຶກ'],pg:[
+  [{q:{q:'What must your introduction include?',o:['A story about your life','Your clear opinion','Many statistics'],c:1,why:['The examiner needs to know your position from the start.','ຜູ້ກວດຕ້ອງຮູ້ຈຸດຢືນຂອງເຈົ້າຕັ້ງແຕ່ຕົ້ນ.']}},
+   {q:{q:'Choose the best linking word: “Online study is flexible. ___, it can be lonely.”',o:['Moreover','However','For instance'],c:1,why:['“However” shows contrast between two ideas.','“However” ສະແດງຄວາມກົງກັນຂ້າມຂອງສອງແນວຄິດ.']}},
+   {tip:['Count your words in practice so you learn what 250 words looks like.','ນັບຄຳຕອນຝຶກ ເພື່ອຮູ້ວ່າ 250 ຄຳຍາວປະມານໃດ.']}]]}]},
+/* ======================= LISTENING ======================= */
+{id:'ls1',sub:'ls',band:'5.0 → 6.5',en:'Listening Section 1',sub_en:'Forms, names and numbers',lo:'ການຟັງ ພາກທີ 1',sub_lo:'ແບບຟອມ, ຊື່ ແລະ ຕົວເລກ',ch:[
+ {t:['The Listening test','ການສອບເສັງການຟັງ'],pg:[
+  [{h:['30 minutes · 4 sections · 40 questions','30 ນາທີ · 4 ພາກ · 40 ຄຳຖາມ']},
+   {p:['You hear each recording only once. Section 1 is an everyday conversation, often someone booking or registering for something.','ເຈົ້າໄດ້ຍິນແຕ່ລະສຽງພຽງຄັ້ງດຽວ. ພາກທີ 1 ເປັນການສົນທະນາປະຈຳວັນ, ມັກແມ່ນການຈອງ ຫຼື ລົງທະບຽນ.']},
+   {tip:['Read the questions before the audio starts and guess the type of answer: a number? a name? a date?','ອ່ານຄຳຖາມກ່ອນສຽງເລີ່ມ ແລະ ເດົາປະເພດຄຳຕອບ: ຕົວເລກ? ຊື່? ວັນທີ?']}]]},
+ {t:['Spelling & numbers','ການສະກົດ ແລະ ຕົວເລກ'],pg:[
+  [{h:['Traps you must know','ກັບດັກທີ່ຕ້ອງຮູ້']},
+   {li:[['Speakers often correct themselves: “It’s 15… sorry, 50.”','ຜູ້ເວົ້າມັກແກ້ຕົວເອງ: “It’s 15… sorry, 50.”'],['“Double S” = SS, “double O” = OO','“Double S” = SS, “double O” = OO'],['13 (thir-TEEN) vs 30 (THIR-ty): listen for the stress','13 vs 30: ຟັງການເນັ້ນສຽງ'],['Phone numbers: “oh” often means zero','ເບີໂທ: “oh” ມັກໝາຍເຖິງເລກສູນ']]},
+   {au:{t:'My name is Anna Bounmy. That’s B-O-U-N-M-Y. My phone number is oh-two-oh, five-five-six, double seven, four-one.',lb:['Listen: a name and a phone number','ຟັງ: ຊື່ ແລະ ເບີໂທ']}},
+   {q:{q:'What is Anna’s phone number?',o:['020 556 7741','020 556 7714','020 565 7741'],c:0,why:['“double seven” = 77, then “four-one” = 41.','“double seven” = 77, ແລ້ວ “four-one” = 41.']}}]]},
+ {t:['Practice','ຝຶກ'],pg:[
+  [{au:{t:'Receptionist: Sports centre, how can I help? Caller: I’d like to join the swimming class. Receptionist: Sure. The class is on Tuesdays at six thirty. It costs fifteen dollars… sorry, I mean fifty dollars a month.',lb:['Listen: booking a class','ຟັງ: ການຈອງຫ້ອງຮຽນ']}},
+   {q:{q:'Which day is the class?',o:['Thursday','Tuesday','Saturday'],c:1,why:['The receptionist says “on Tuesdays”.','ພະນັກງານເວົ້າວ່າ “on Tuesdays”.']}},
+   {q:{q:'How much does it cost per month?',o:['$15','$50','$65'],c:1,why:['She corrects herself: “sorry, I mean fifty”. The last number is the answer.','ລາວແກ້ຕົວເອງ: “sorry, I mean fifty”. ຕົວເລກສຸດທ້າຍແມ່ນຄຳຕອບ.']}}]]}]},
+{id:'ls2',sub:'ls',band:'5.5 → 7.0',en:'Maps & Signposts',sub_en:'Follow directions and lectures',lo:'ແຜນທີ່ ແລະ ຄຳບອກທາງ',sub_lo:'ຕິດຕາມທິດທາງ ແລະ ການບັນຍາຍ',ch:[
+ {t:['Map questions','ຄຳຖາມແຜນທີ່'],pg:[
+  [{h:['Know your direction words','ຮູ້ຄຳບອກທິດທາງ']},
+   {voc:[['opposite','ກົງກັນຂ້າມ','The café is opposite the library.'],['next to','ຢູ່ຂ້າງ','The shop is next to the bank.'],['in the corner','ຢູ່ແຈ','The toilets are in the corner.'],['go past','ຍ່າງຜ່ານ','Go past the fountain.'],['on your left','ທາງຊ້າຍມື','The gym is on your left.']]},
+   {tip:['Find the “You are here” point first and follow with your finger.','ຊອກຫາຈຸດ “You are here” ກ່ອນ ແລ້ວໃຊ້ນິ້ວຕິດຕາມ.']}],
+  [{au:{t:'Welcome to the park. We are now at the main gate. Walk straight ahead and go past the fountain. The café is on your right, opposite the playground. The toilets are in the corner, next to the car park.',lb:['Listen: a park tour','ຟັງ: ການນຳທ່ຽວສວນສາທາລະນະ']}},
+   {q:{q:'Where is the café?',o:['Next to the car park','Opposite the playground','At the main gate'],c:1,why:['“The café is on your right, opposite the playground.”','“The café is on your right, opposite the playground.”']}}]]},
+ {t:['Signpost words','ຄຳບອກທິດທາງການເວົ້າ'],pg:[
+  [{h:['They tell you what comes next','ພວກມັນບອກວ່າຈະມີຫຍັງຕໍ່ໄປ']},
+   {p:['In Sections 3 and 4, speakers use signposts to organise their talk. When you hear one, get ready: the next answer is often close.','ໃນພາກທີ 3 ແລະ 4 ຜູ້ເວົ້າໃຊ້ຄຳບອກທິດທາງເພື່ອຈັດລຽງການເວົ້າ. ເມື່ອໄດ້ຍິນ ໃຫ້ກຽມພ້ອມ: ຄຳຕອບຕໍ່ໄປມັກຢູ່ໃກ້ໆ.']},
+   {li:[['First of all / To begin with — the first point','First of all / To begin with — ຈຸດທຳອິດ'],['Another important point is… — a new idea','Another important point is… — ແນວຄິດໃໝ່'],['However / On the other hand — a contrast','However / On the other hand — ຄວາມກົງກັນຂ້າມ'],['To sum up / In conclusion — the ending','To sum up / In conclusion — ການສະຫຼຸບ']]}],
+  [{au:{t:'Today I will talk about rice farming. First of all, let us look at water. Rice needs a lot of water, especially in the first month. Another important point is the soil. Farmers in Laos often use soil from the river banks. To sum up, water and good soil are the keys to a big harvest.',lb:['Listen: a short lecture','ຟັງ: ການບັນຍາຍສັ້ນ']}},
+   {q:{q:'What is the speaker’s second point?',o:['Water','Soil','Weather'],c:1,why:['“Another important point is the soil.” signals the second point.','“Another important point is the soil.” ບອກຈຸດທີສອງ.']}},
+   {q:{q:'Which signpost tells you the talk is ending?',o:['First of all','Another important point','To sum up'],c:2,why:['“To sum up” introduces the conclusion.','“To sum up” ນຳສະເໜີການສະຫຼຸບ.']}}]]}]}
+];
+window.IBSUB={sp:{e:'🗣️',en:'Speaking',lo:'ການເວົ້າ',c:'#F7A8C4',c2:'#C2185B',ink:'#5B0F33'},rd:{e:'📖',en:'Reading',lo:'ການອ່ານ',c:'#A7D8C8',c2:'#1F7A5C',ink:'#0F3D2E'},wr:{e:'✍️',en:'Writing',lo:'ການຂຽນ',c:'#C9B6FF',c2:'#5B3BC4',ink:'#2A1466'},ls:{e:'🎧',en:'Listening',lo:'ການຟັງ',c:'#9FD3F5',c2:'#1565A8',ink:'#0B2F52'}};
 /* ===== Conversation books: a cute bookshelf, real-book reader, 3 speaking styles ===== */
 (function(){
 if(!window.S||typeof render!=='function')return;
@@ -13341,7 +13615,7 @@ var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function get(k,d){try{return ld(k,d)}catch(e){return d}}function put(k,v){try{sv(k,v)}catch(e){}}
 var STY={n:{e:'🙂',en:'Normal',lo:'ທຳມະດາ',d:['Everyday & polite','ທົ່ວໄປ ແລະ ສຸພາບ']},f:{e:'🎩',en:'Formal',lo:'ທາງການ',d:['Work, teachers, officials','ວຽກ, ຄູ, ເຈົ້າໜ້າທີ່']},i:{e:'😎',en:'Friends',lo:'ກັບໝູ່',d:['Casual, close friends','ກັນເອງ, ໝູ່ສະໜິດ']}};
-var B=window.BKS={v:'shelf',k:'',id:'',st:'n',pg:'read',lo:get('bk_lo',1),q:null,cmp:-1,busy:0,err:'',flip:0};
+var B=window.BKS={lib:get('bk_lib','talk'),v:'shelf',k:'',id:'',st:'n',pg:'read',lo:get('bk_lo',1),q:null,cmp:-1,busy:0,err:'',flip:0};
 var COL=[['#F7A8C4','#E5477A'],['#A7D8C8','#2E8B6E'],['#C9B6FF','#7C3AED'],['#FFD38A','#C98A12'],['#9FD3F5','#1E78B4'],['#F6B5A8','#D0473A'],['#B7E4A8','#3E8E2F'],['#E8C39E','#A0622D']];
 var EMO={gen:'✈️',persona:'🙋',family:'👨‍👩‍👧',food:'🍜',travel:'🧳',work:'💼',study:'📚',health:'🩺',shop:'🛍️',tech:'📱',env:'🌿',hobby:'🎨',home:'🏠',weather:'⛅',city:'🏙️',sport:'⚽',money:'💰',culture:'🎎',time:'⏰',transport:'🚌'};
 function topics(){try{return (window.TOP||[]).filter(function(t){return t.d&&t.d.length})}catch(e){return[]}}
@@ -13374,7 +13648,9 @@ function aiWrite(style){var c=cur();if(!c)return;var base=c.base||c.lines;B.busy
 
 /* ---------- views ---------- */
 function cover(o){return '<button class="bk-book'+(o.done?' done':'')+'" data-a="bkopen" data-k="'+o.k+'" data-id="'+E(o.id)+'" style="--c:'+o.c+';--c2:'+o.c2+'" aria-label="'+E(o.t)+'"><span class="sp"></span><span class="cv"><span class="em">'+o.e+'</span><b>'+E(o.t)+'</b><small>'+E(o.s)+'</small>'+(o.tag?'<em>'+o.tag+'</em>':'')+'</span>'+(o.done?'<i class="ok">✓</i>':'')+'</button>'}
-function shelfV(){var d=done(),h='<div class="bk"><header class="bk-top"><button class="bk-ic" data-a="back" aria-label="'+O('Back','ກັບຄືນ')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>'+O('Conversation books','ປຶ້ມບົດສົນທະນາ')+'</h1><p>'+O('Pick a book, read it, then practise','ເລືອກປຶ້ມ, ອ່ານ, ແລ້ວຝຶກ')+'</p></div></header>';
+function shelfV(){var d=done(),ie=B.lib==='ielts'&&window.ibShelf,h='<div class="bk"><header class="bk-top"><button class="bk-ic" data-a="back" aria-label="'+O('Back','ກັບຄືນ')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>'+O('My library','ຫ້ອງສະໝຸດຂອງຂ້ອຍ')+'</h1><p>'+O('Pick a book and start reading','ເລືອກປຶ້ມ ແລ້ວເລີ່ມອ່ານ')+'</p></div></header>';
+ h+='<div class="bk-lib" role="tablist"><button role="tab" aria-selected="'+!ie+'" class="'+(ie?'':'on')+'" data-a="bklib" data-l="talk"><span>💬</span><b>'+O('Talk books','ປຶ້ມສົນທະນາ')+'</b><small>'+O('Speak in daily life','ເວົ້າໃນຊີວິດປະຈຳວັນ')+'</small></button><button role="tab" aria-selected="'+!!ie+'" class="'+(ie?'on':'')+'" data-a="bklib" data-l="ielts"><span>🎓</span><b>'+O('IELTS prep','ກຽມສອບ IELTS')+'</b><small>'+O('4 skills for the test','4 ທັກສະສຳລັບການສອບ')+'</small></button></div>';
+ if(ie)return h+ibShelf()+'</div>';
  h+='<section class="bk-hero"><div class="tx"><b>'+O('One message, three ways','ຂໍ້ຄວາມດຽວ, ເວົ້າໄດ້ 3 ແບບ')+'</b><span>'+O('Learn when to sound normal, formal, or relaxed with friends.','ຮຽນຮູ້ວ່າເວລາໃດຄວນເວົ້າແບບທຳມະດາ, ທາງການ ຫຼື ກັນເອງກັບໝູ່.')+'</span></div><div class="bk-chips">'+['n','f','i'].map(function(k){return '<span class="'+k+'">'+STY[k].e+' '+O(STY[k].en,STY[k].lo)+'</span>'}).join('')+'</div></section>';
  var b3=(window.BK3||[]).map(function(b){return cover({k:'3',id:b.id,e:b.e,c:b.c,c2:b.c2,t:lo()?b.lo:b.en,s:lo()?b.en:b.lo,tag:'3 '+O('styles','ແບບ'),done:d['3:'+b.id]})});
  h+='<h2 class="bk-h">✨ '+O('Speak in 3 styles','ເວົ້າໄດ້ 3 ແບບ')+'<small>'+b3.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+b3.join('')+'</div><i class="plank"></i></div>';
@@ -13416,6 +13692,7 @@ function quizV(c){if(!B.q||B.q.key!==B.k+':'+B.id+':'+B.st)B.q=mkQuiz(c);var q=B
 
 /* ---------- actions ---------- */
 A.bkopen=function(d){B.v='book';B.k=d.k;B.id=d.id;B.st='n';B.pg='read';B.q=null;B.cmp=-1;B.err='';B.flip=1;try{scrollTo(0,0)}catch(e){}};
+A.bklib=function(d){B.lib=d.l==='ielts'?'ielts':'talk';put('bk_lib',B.lib);try{scrollTo(0,0)}catch(e){}};
 A.bkshelf=function(){B.v='shelf';B.cmp=-1;try{speechSynthesis.cancel()}catch(e){}};
 A.bkst=function(d){if(B.st!==d.s){B.st=d.s;B.flip=1;B.err='';B.q=null}};
 A.bkpg=function(d){B.pg=d.p;B.flip=1};
@@ -13433,5 +13710,78 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.cmp>=0){B
 
 /* ---------- mount: take over the Conversations page ---------- */
 var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='study'&&S.view==='talk'){var app=document.getElementById('app');if(!app)return;var nav=app.querySelector('nav');var w=document.createElement('div');w.innerHTML=B.v==='book'?bookV():shelfV();app.innerHTML='';app.appendChild(w.firstChild);if(nav)app.appendChild(nav);document.body.dataset.pg='study/books';B.flip=0}else if(B.v==='book'&&S.view!=='talk'){B.v='shelf'}}catch(e){if(window.console)console.error(e)}};
+})();
+/* ===== IELTS prep library: real-book reader ===== */
+(function(){
+if(!window.S||typeof render!=='function'||!window.IBK)return;
+var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function get(k,d){try{return ld(k,d)}catch(e){return d}}function put(k,v){try{sv(k,v)}catch(e){}}
+var R=window.IBR={id:'',pg:0,dir:0,ans:{},tr:{},fs:get('ib_fs',1)};
+function book(id){return IBK.filter(function(b){return b.id===id})[0]}
+function sub(b){return IBSUB[b.sub]}
+/* flatten a book into pages: cover, contents, [chapter opener, pages…]…, the end */
+function pages(b){var P=[{k:'cover'},{k:'toc'}];b.ch.forEach(function(c,ci){P.push({k:'chap',ci:ci});c.pg.forEach(function(blocks,pi){P.push({k:'page',ci:ci,pi:pi,b:blocks})})});P.push({k:'end'});return P}
+function pos(){return get('ib_pos',{})}
+function savePos(){var p=pos();p[R.id]=R.pg;p._last=R.id;put('ib_pos',p)}
+function progress(b){var n=pages(b).length,p=pos()[b.id]||0;return Math.min(1,p/(n-1))}
+function say(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||.92;speechSynthesis.speak(u)}catch(e){try{window.HS&&HS.say(t,r||.92)}catch(x){}}}
+window.ibSay=say;
+
+/* ---------- blocks ---------- */
+function blk(o,key){
+ if(o.h)return '<h3 class="ib-h">'+E(o.h[0])+(o.h[1]?'<small>'+E(o.h[1])+'</small>':'')+'</h3>';
+ if(o.p)return '<p class="ib-p">'+E(o.p[0])+((window.BKS?BKS.lo:1)&&o.p[1]?'<span class="lo">'+E(o.p[1])+'</span>':'')+'</p>';
+ if(o.tip)return '<aside class="ib-tip"><b>💡 '+O('Tip','ເຄັດລັບ')+'</b><span>'+E(lo()?o.tip[1]:o.tip[0])+'</span>'+(lo()?'<small>'+E(o.tip[0])+'</small>':'<small>'+E(o.tip[1])+'</small>')+'</aside>';
+ if(o.ex)return '<figure class="ib-ex"><figcaption>'+E(o.ex[0])+'</figcaption><blockquote>'+E(o.ex[1])+'</blockquote><button class="ib-say" data-a="ibsay" data-t="'+E(o.ex[1])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></figure>';
+ if(o.li)return '<ul class="ib-li">'+o.li.map(function(x){return '<li><span>'+E(x[0])+'</span><small>'+E(x[1])+'</small></li>'}).join('')+'</ul>';
+ if(o.voc)return '<div class="ib-voc">'+o.voc.map(function(v){return '<div class="v"><div><b>'+E(v[0])+'</b><span>'+E(v[1])+'</span><em>'+E(v[2])+'</em></div><button class="ib-say" data-a="ibsay" data-t="'+E(v[0]+'. '+v[2])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'</div>';
+ if(o.au){var open=R.tr[key];return '<div class="ib-au"><button class="pl" data-a="ibsay" data-t="'+E(o.au.t)+'" data-r=".86"><span>▶</span></button><div class="tx"><b>🎧 '+E(lo()?o.au.lb[1]:o.au.lb[0])+'</b><small>'+O('Listen once — like the real test','ຟັງຄັ້ງດຽວ — ຄືການສອບແທ້')+'</small><button class="sh" data-a="ibtr" data-k="'+key+'">'+(open?O('Hide transcript','ເຊື່ອງບົດຖອດຄວາມ'):O('Show transcript','ເບິ່ງບົດຖອດຄວາມ'))+'</button></div>'+(open?'<p class="t">'+E(o.au.t)+'</p>':'')+'</div>'}
+ if(o.q){var a=R.ans[key],q=o.q,done=a!=null;return '<div class="ib-q"><b class="qq">✎ '+E(q.q)+'</b><div class="oo">'+q.o.map(function(t,j){var c=done?(j===q.c?' ok':j===a?' no':' dim'):'';return '<button class="o'+c+'" data-a="ibans" data-k="'+key+'" data-j="'+j+'"'+(done?' disabled':'')+'><i>'+'abc'[j]+'</i>'+E(t)+'</button>'}).join('')+'</div>'+(done?'<p class="why '+(a===q.c?'ok':'no')+'"><b>'+(a===q.c?O('Correct!','ຖືກຕ້ອງ!'):O('Not quite.','ຍັງບໍ່ຖືກ.'))+'</b> '+E(lo()?q.why[1]:q.why[0])+'</p>':'')+'</div>'}
+ return ''}
+
+/* ---------- pages ---------- */
+function pageHTML(b,P,i){var p=P[i],s=sub(b),title=lo()?b.lo:b.en;
+ if(p.k==='cover')return '<div class="ib-cover" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">IELTS · '+E(lo()?s.lo:s.en)+'</span><span class="em">'+s.e+'</span><h2>'+E(b.en)+'</h2><p>'+E(b.sub_en)+'</p><div class="lo">'+E(b.lo)+'<br><small>'+E(b.sub_lo)+'</small></div><span class="lvl">'+O('Band','ຄະແນນ')+' '+E(b.band)+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
+ if(p.k==='toc'){var n=0,map=[];P.forEach(function(x,j){if(x.k==='chap')map[x.ci]=j});return '<div class="ib-in"><h2 class="ib-t">'+O('Contents','ສາລະບານ')+'</h2><ol class="ib-toc">'+b.ch.map(function(c,ci){return '<li><button data-a="ibgo" data-p="'+map[ci]+'"><span class="n">'+(ci+1)+'</span><span class="tt"><b>'+E(c.t[0])+'</b><small>'+E(c.t[1])+'</small></span><span class="dots"></span><span class="pn">'+(map[ci]+1)+'</span></button></li>'}).join('')+'</ol><p class="ib-how">'+O('📖 Read each page, listen with 🔊, and answer the ✎ questions in the margin.','📖 ອ່ານແຕ່ລະໜ້າ, ຟັງດ້ວຍ 🔊, ແລະ ຕອບຄຳຖາມ ✎.')+'</p></div>'}
+ if(p.k==='chap'){var c=b.ch[p.ci];return '<div class="ib-chap"><span class="no">'+O('Chapter','ບົດທີ')+' '+(p.ci+1)+'</span><i class="orn">❦</i><h2>'+E(c.t[0])+'</h2><p>'+E(c.t[1])+'</p><span class="cnt">'+c.pg.length+' '+O(c.pg.length>1?'pages':'page','ໜ້າ')+'</span></div>'}
+ if(p.k==='end'){var tot=0,ok=0;P.forEach(function(x,j){if(x.k==='page')x.b.forEach(function(o,bi){if(o.q){tot++;if(R.ans[b.id+':'+j+':'+bi]===o.q.c)ok++}})});
+  var nx=IBK.filter(function(x){return x.sub===b.sub&&x.id!==b.id})[0];
+  return '<div class="ib-end"><i class="orn">✿</i><h2>'+O('The End','ຈົບແລ້ວ')+'</h2><p>'+O('You finished','ເຈົ້າອ່ານຈົບ')+' <b>'+E(title)+'</b></p>'+(tot?'<div class="sc"><b>'+ok+' / '+tot+'</b><span>'+O('questions correct','ຄຳຖາມທີ່ຖືກ')+'</span></div>':'')+(nx?'<button class="ib-btn" data-a="ibopen" data-id="'+nx.id+'">📘 '+O('Next book','ປຶ້ມຕໍ່ໄປ')+': '+E(lo()?nx.lo:nx.en)+'</button>':'')+'<button class="ib-btn ghost" data-a="ibclose">📚 '+O('Back to the library','ກັບໄປຫ້ອງສະໝຸດ')+'</button></div>'}
+ var c2=b.ch[p.ci];return '<div class="ib-in">'+p.b.map(function(o,bi){return blk(o,b.id+':'+i+':'+bi)}).join('')+'</div>'}
+function readerV(){var b=book(R.id);if(!b)return'';var P=pages(b),i=Math.max(0,Math.min(P.length-1,R.pg)),p=P[i],s=sub(b),ch=p.ci!=null?b.ch[p.ci]:null;
+ var run=p.k==='page'?'<div class="ib-run"><span>'+E(ch.t[0])+'</span><span>'+E(b.en)+'</span></div>':'';
+ return '<div class="ib-ov fs'+R.fs+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" role="dialog" aria-modal="true" aria-label="'+E(b.en)+'">'
+  +'<header class="ib-bar"><button class="ib-ic" data-a="ibclose" aria-label="'+O('Close book','ປິດປຶ້ມ')+'">✕</button><div class="tt"><b>'+E(lo()?b.lo:b.en)+'</b><small>'+s.e+' '+E(lo()?s.lo:s.en)+(ch?' · '+E(lo()?ch.t[1]:ch.t[0]):'')+'</small></div><button class="ib-ic" data-a="ibfs" aria-label="'+O('Text size','ຂະໜາດຕົວອັກສອນ')+'">Aa</button><button class="ib-ic" data-a="ibgo" data-p="1" aria-label="'+O('Contents','ສາລະບານ')+'">☰</button></header>'
+  +'<div class="ib-desk"><div class="ib-book"><span class="stack" aria-hidden="true"></span><article class="ib-page k-'+p.k+(R.dir>0?' turn-n':R.dir<0?' turn-p':'')+'" id="ib-page">'+run+'<div class="ib-body" id="ib-body">'+pageHTML(b,P,i)+'</div>'+(p.k!=='cover'?'<div class="ib-foot">— '+(i+1)+' —</div>':'')+'</article><span class="bm" aria-hidden="true"></span></div></div>'
+  +'<footer class="ib-nav"><button class="ib-ar" data-a="ibprev"'+(i===0?' disabled':'')+' aria-label="'+O('Previous page','ໜ້າກ່ອນ')+'">‹</button><div class="pr"><b><i style="width:'+Math.round(i/(P.length-1)*100)+'%"></i></b><small>'+O('Page','ໜ້າ')+' '+(i+1)+' '+O('of','ຈາກ')+' '+P.length+'</small></div><button class="ib-ar nx" data-a="ibnext"'+(i===P.length-1?' disabled':'')+' aria-label="'+O('Next page','ໜ້າຕໍ່ໄປ')+'">›</button></footer></div>'}
+
+/* ---------- library shelf (used by the books page) ---------- */
+function cover(b){var s=sub(b),pr=progress(b);return '<button class="ib-bk" data-a="ibopen" data-id="'+b.id+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" aria-label="'+E(b.en)+'"><span class="sp"><i>IELTS</i></span><span class="cv"><span class="tg">IELTS</span><span class="em">'+s.e+'</span><b>'+E(lo()?b.lo:b.en)+'</b><small>'+E(lo()?b.en:b.sub_en)+'</small><span class="bd">'+E(b.band)+'</span>'+(pr>0?'<span class="pg"><i style="width:'+Math.round(pr*100)+'%"></i></span>':'')+'</span>'+(pr>=1?'<i class="ok">✓</i>':'')+'</button>'}
+window.ibShelf=function(){var h='<section class="ib-hero"><div><b>'+O('IELTS prep library','ຫ້ອງສະໝຸດກຽມສອບ IELTS')+'</b><span>'+O('Real books for the 4 skills — read page by page, listen, and answer as you go.','ປຶ້ມແທ້ສຳລັບ 4 ທັກສະ — ອ່ານເທື່ອລະໜ້າ, ຟັງ ແລະ ຕອບຄຳຖາມໄປພ້ອມ.')+'</span></div><div class="ib-subs">'+Object.keys(IBSUB).map(function(k){var s=IBSUB[k];return '<span style="--c:'+s.c+'">'+s.e+' '+E(lo()?s.lo:s.en)+'</span>'}).join('')+'</div></section>';
+ var p=pos(),last=p._last&&book(p._last);
+ if(last&&progress(last)<1){var s=sub(last);h+='<button class="ib-cont" data-a="ibopen" data-id="'+last.id+'" style="--c:'+s.c+';--c2:'+s.c2+'"><span class="em">'+s.e+'</span><span class="tx"><small>'+O('Continue reading','ອ່ານຕໍ່')+'</small><b>'+E(lo()?last.lo:last.en)+'</b><i><u style="width:'+Math.round(progress(last)*100)+'%"></u></i></span><span class="go">›</span></button>'}
+ Object.keys(IBSUB).forEach(function(k){var s=IBSUB[k],bs=IBK.filter(function(b){return b.sub===k});
+  h+='<h2 class="bk-h">'+s.e+' '+E(lo()?s.lo:s.en)+'<small>'+bs.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+bs.map(cover).join('')+'</div><i class="plank"></i></div>'});
+ return h};
+
+/* ---------- actions ---------- */
+function show(){var o=document.getElementById('ib-root');if(!R.id){if(o)o.remove();document.documentElement.classList.remove('ib-lock');return}
+ if(!o){o=document.createElement('div');o.id='ib-root';document.body.appendChild(o)}o.innerHTML=readerV();document.documentElement.classList.add('ib-lock');R.dir=0;var bd=document.getElementById('ib-body');if(bd)bd.scrollTop=0}
+A.ibopen=function(d){var b=book(d.id);if(!b)return;R.id=b.id;var p=pos()[b.id]||0;R.pg=p>=pages(b).length-1?0:p;R.dir=1;savePos();show()};
+A.ibclose=function(){try{speechSynthesis.cancel()}catch(e){}R.id='';show()};
+A.ibnext=function(){var b=book(R.id);if(!b)return;if(R.pg<pages(b).length-1){R.pg++;R.dir=1;savePos();show()}};
+A.ibprev=function(){if(R.pg>0){R.pg--;R.dir=-1;savePos();show()}};
+A.ibgo=function(d){R.dir=+d.p>R.pg?1:-1;R.pg=+d.p;savePos();show()};
+A.ibans=function(d){if(R.ans[d.k]!=null)return;R.ans[d.k]=+d.j;var p=d.k.split(':'),b=book(p[0]),P=pages(b),o=P[+p[1]].b[+p[2]];try{if(+d.j===o.q.c)window.HS&&HS.ding&&HS.ding();else window.HS&&HS.buzz&&HS.buzz()}catch(e){}var y=(document.getElementById('ib-body')||{}).scrollTop||0;show();var bd=document.getElementById('ib-body');if(bd)bd.scrollTop=y};
+A.ibtr=function(d){R.tr[d.k]=!R.tr[d.k];var y=(document.getElementById('ib-body')||{}).scrollTop||0;show();var bd=document.getElementById('ib-body');if(bd)bd.scrollTop=y};
+A.ibsay=function(d){say(d.t,+d.r||.92)};
+A.ibfs=function(){R.fs=R.fs>=2?0:R.fs+1;put('ib_fs',R.fs);show()};
+/* the app re-renders after every action; keep the open book on top */
+var r0=render;render=function(){r0.apply(this,arguments);try{if(R.id&&!document.getElementById('ib-root'))show()}catch(e){}};
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ib-root [data-a]');if(!t)return;e.stopPropagation();e.preventDefault();var f=A[t.getAttribute('data-a')];if(f)f(Object.assign({},t.dataset))},true);
+var sx=0,sy=0;document.addEventListener('touchstart',function(e){if(!R.id||!e.touches[0])return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){if(!R.id||!e.changedTouches[0])return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)A.ibnext();else A.ibprev()}},{passive:true});
+document.addEventListener('keydown',function(e){if(!R.id)return;if(e.key==='ArrowRight')A.ibnext();else if(e.key==='ArrowLeft')A.ibprev();else if(e.key==='Escape')A.ibclose()});
 })();
 </script>
