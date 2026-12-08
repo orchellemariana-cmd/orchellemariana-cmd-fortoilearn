@@ -10653,6 +10653,87 @@ body.pf3-on #app .gx-top{display:none}
 .pf3-av img{object-position:center 20%}
 /* public profile sheet: show more of the background */
 .pvtop{height:168px!important}.pvcov{background-position:center 40%!important}
+/* ===================== Profile v4 ===================== */
+.pf4-cv{position:relative;height:150px;margin:0 -2px;border-radius:28px;overflow:hidden;background:radial-gradient(90% 120% at 100% 0%,#B8325F 0%,transparent 55%),radial-gradient(70% 90% at 0% 100%,#E5174F55 0%,transparent 60%),linear-gradient(155deg,#7A1E3E,#4A1027 70%);box-shadow:0 20px 36px -28px rgba(91,21,48,.9)}
+.pf4-cv.img{background-position:center 40%!important}
+.pf4-cv.img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,22,.5),rgba(40,8,22,0) 55%)}
+.pf4-tb{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0 20px;color:#fff}
+.pf4-tb h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.pf4-tb .r{display:flex;align-items:center;gap:8px}
+.pf4-plan{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.pf4-plan.pro{background:linear-gradient(135deg,#FFD46B,#F2B83B);color:#4A1027;box-shadow:none}
+.pf4-ib{width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);cursor:pointer}
+.pf4-id{position:relative;z-index:3;margin:-62px 6px 0;padding:18px 18px 16px;border-radius:26px;background:var(--sf);box-shadow:0 22px 44px -30px rgba(91,21,48,.75),inset 0 0 0 1px var(--ln);display:flex;flex-direction:column;gap:14px}
+.pf4-me{display:flex;align-items:center;gap:14px}
+.pf4-av{position:relative;flex:none;width:84px;height:84px;padding:0;border:0;border-radius:50%;background:conic-gradient(var(--r) calc(var(--p)*1%),color-mix(in srgb,var(--k) 10%,transparent) 0);cursor:pointer}
+.pf4-av .rg{position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:var(--sf);box-shadow:0 0 0 3px var(--sf)}
+.pf4-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pf4-av .cm{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;box-shadow:0 0 0 3px var(--sf)}
+.pf4-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pf4-nm{display:flex;align-items:center;gap:6px}
+.pf4-nm input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:22px;font-weight:800;color:var(--k);padding:2px 0;outline:none;letter-spacing:-.01em}
+.pf4-nm input::placeholder{color:var(--r);opacity:.85}
+.pf4-nm i{font-style:normal;font-size:14px;color:var(--mu);opacity:.7}
+.pf4-bio input{width:100%;border:0;background:transparent;font:inherit;font-size:14px;color:var(--mu);padding:2px 0;outline:none}
+.pf4-bio input::placeholder{color:var(--mu);opacity:.7}
+.pf4-nm input:focus,.pf4-bio input:focus{box-shadow:0 2px 0 var(--r)}
+.pf4-fw{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--mu)}
+.pf4-fw button{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer}
+.pf4-fw b{color:var(--k);font-weight:800}
+.pf4-fw i{font-style:normal;opacity:.5}
+.pf4-lv{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--g) 14%,transparent)}
+.pf4-lv .bd{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:#A16207}
+.pf4-lv i{flex:1;height:8px;border-radius:999px;background:color-mix(in srgb,var(--k) 10%,transparent);overflow:hidden}
+.pf4-lv u{display:block;height:100%;min-width:6px;border-radius:999px;background:linear-gradient(90deg,#F2B83B,#E5174F)}
+.pf4-lv small{flex:none;font-size:12px;color:var(--mu)}.pf4-lv small b{color:var(--k)}
+.pf4-st{display:grid;grid-template-columns:repeat(3,1fr)}
+.pf4-st>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 4px;text-align:center}
+.pf4-st>div+div{border-left:1px solid var(--ln)}
+.pf4-st .i{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;margin-bottom:4px}
+.pf4-st .i.f{background:#FFEDE3;color:#EA580C}.pf4-st .i.c{background:#FDE7EE;color:#E5174F}.pf4-st .i.n{background:#EFE7FF;color:#7C3AED}
+.pf4-st b{font-size:20px;font-weight:800;line-height:1.1}
+.pf4-st small{font-size:12px;color:var(--mu);line-height:1.25}
+.pf4-goal{padding:16px;border-radius:24px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);display:flex;flex-direction:column;gap:14px}
+.pf4-gt{display:flex;gap:10px}
+.pf4-gt>div{flex:1;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.pf4-gt .big{background:linear-gradient(150deg,#7A1E3E,#4A1027);color:#fff}
+.pf4-gt .big small{font-size:12px;opacity:.8;font-weight:700}
+.pf4-gt .big b{font-size:38px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.pf4-gt .cd{background:color-mix(in srgb,var(--r) 9%,transparent);color:var(--r);align-items:flex-start}
+.pf4-gt .cd b{font-size:30px;font-weight:800;line-height:1.1}
+.pf4-gt .cd small{font-size:12.5px;font-weight:700;color:var(--k);opacity:.8}
+.pf4-gt .cd.off{color:var(--mu);background:color-mix(in srgb,var(--k) 5%,transparent)}
+.pf4-seg5,.pf4-seg4{display:grid;gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--k) 6%,transparent)}
+.pf4-seg5{grid-template-columns:repeat(5,1fr)}.pf4-seg4{grid-template-columns:repeat(4,1fr)}
+.pf4-seg5 button,.pf4-seg4 button{border:0;background:transparent;border-radius:12px;padding:9px 0;font:inherit;font-size:15px;font-weight:800;color:var(--mu);cursor:pointer;transition:background .15s,color .15s}
+.pf4-seg4 button small{font-size:11px;font-weight:700;margin-left:2px}
+.pf4-seg5 button[aria-pressed="true"],.pf4-seg4 button[aria-pressed="true"]{background:var(--sf);color:var(--r);box-shadow:0 4px 12px -6px rgba(91,21,48,.5)}
+.pf4-rows{border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln)}
+.pf4-row{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:transparent;font:inherit;color:var(--k);text-align:left;cursor:pointer}
+.pf4-row+.pf4-row{border-top:1px solid var(--ln)}
+.pf4-row .ti,.pf4-bgs .ti{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.pf4-row .lb{flex:1;min-width:0;display:flex;flex-direction:column}
+.pf4-row .lb b{font-size:15px;font-weight:700}.pf4-row .lb small{font-size:12.5px;color:var(--mu)}
+.pf4-row .vl{font-size:13px;font-weight:800;color:var(--r)}
+.pf4-row input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pf4-daily{display:flex;flex-direction:column;gap:8px}
+.pf4-daily>span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.pf4-bgs{padding:14px 0 14px 14px;border-radius:22px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.pf4-bgs .hd{display:flex;align-items:center;gap:12px;padding-right:14px;margin-bottom:12px}
+.pf4-bgs .hd b{font-size:15px;font-weight:700}
+.pf4-bgs .sc{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 2px 2px;scrollbar-width:none}
+.pf4-bgs .sc::-webkit-scrollbar{display:none}
+.pf4-bgs button{flex:none;width:104px;border:0;background:transparent;padding:0;font:inherit;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pf4-bgs button span{display:block;width:104px;height:64px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln)}
+.pf4-bgs button small{font-size:12px;font-weight:700}
+.pf4-bgs button[aria-pressed="true"] span{box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--r)}
+.pf4-bgs button[aria-pressed="true"] small{color:var(--r)}
+:root[data-theme="dark"] .pf4-st .i.f{background:rgba(234,88,12,.18)}:root[data-theme="dark"] .pf4-st .i.c{background:rgba(229,23,79,.18)}:root[data-theme="dark"] .pf4-st .i.n{background:rgba(124,58,237,.2)}
+:root[data-theme="dark"] .pf4-lv .bd{color:#F7C948}
+.pf4-gt .big small{color:rgba(255,255,255,.82)!important}
+.pf4-gt .big b{color:#fff!important}
+.pf4-nm input::placeholder{color:color-mix(in srgb,var(--r) 70%,var(--k))!important;opacity:.9!important}
+.pf4-nm input{font-size:21px!important}
 </style>
 <script id="pf3js">/* ===== Profile v3: redesigned page. Every control keeps its original action (data-a / id),
    so all existing logic (sync, avatar, backup, Pro, reminders…) keeps working. ===== */
@@ -10715,30 +10796,32 @@ function build(app){
  /* --- countdown --- */
  var dl='';if(td){var d=new Date(td+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);var k=Math.round((d-n)/864e5);dl=k>0?k:k===0?0:null;var ds=lo()?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear():d.getDate()+' '+MOE[d.getMonth()]+' '+d.getFullYear()}
  var h='';
- /* ===== cover + identity ===== */
- h+='<section class="pf3-cv'+(curBg&&curBg.i!=='0'?' img':'')+'"'+(curBg&&curBg.i!=='0'&&curBg.bg?' style="background:'+E(curBg.bg).replace(/&quot;/g,"'")+';background-size:cover;background-position:center"':'')+'>'
-  +'<div class="pf3-ct"><h1>'+O('Profile','ໂປຣໄຟລ໌')+'</h1><span class="pf3-plan'+(pro?' pro':'')+'">'+ic('crown',14)+(pro?'Pro':O('Free','ຟຣີ'))+'</span></div>'
-  +'<i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></section>';
- h+='<section class="pf3-id"><button class="pf3-av" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'"><span class="rg"><img src="'+E(avSrc)+'" alt=""></span><span class="cm">'+ic('cam',15)+'</span><span class="lv">'+L+'</span></button>'
-  +'<label class="pf3-nm"><input id="pn" value="'+E(nm)+'" placeholder="'+O('Your name','ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'"></label>'
-  +'<label class="pf3-bio"><input id="pbio" value="'+E(bio)+'" placeholder="'+O('Write something about you ✎','ຂຽນກ່ຽວກັບຕົວເຈົ້າ ✎')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'"></label>'
-  +'<div class="pf3-fw"><button data-fl="open" data-t="f"><b id="pf3-nf">'+fc('f')+'</b><span>'+O('Followers','ຜູ້ຕິດຕາມ')+'</span></button><i></i><button data-fl="open" data-t="g"><b id="pf3-ng">'+fc('g')+'</b><span>'+O('Following','ກຳລັງຕິດຕາມ')+'</span></button></div>'
-  +'<div class="pf3-lv"><div class="t"><b>'+O('Level','ເລເວວ')+' '+L+'</b><span>'+x+' XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(L+1)+'</small></div>'
-  +'<div class="pf3-st">'
-   +'<div class="f">'+ic('fire',20)+'<b>'+E(tv(0))+'</b><span>'+O('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div>'
-   +'<div class="x">'+ic('star',20)+'<b>'+x+'</b><span>XP</span></div>'
-   +'<div class="c">'+ic('film',20)+'<b>'+E(tv(1))+'</b><span>'+O('Clips','ຄລິບ')+'</span></div>'
-   +'<div class="n">'+ic('note',20)+'<b>'+E(tv(2))+'</b><span>'+O('Notes','ບັນທຶກ')+'</span></div></div></section>';
+ /* ===== v4: compact cover + identity card ===== */
+ var bgStyle=curBg&&curBg.i!=='0'&&curBg.bg?' style="background:'+E(curBg.bg).replace(/&quot;/g,"'")+';background-size:cover;background-position:center"':'';
+ var nf=fc('f'),ng=fc('g');if(nf==='–')nf=0;if(ng==='–')ng=0;
+ h+='<section class="pf4-cv'+(bgStyle?' img':'')+'"'+bgStyle+'><div class="pf4-tb"><h1>'+O('Profile','ໂປຣໄຟລ໌')+'</h1><div class="r">'
+  +'<span class="pf4-plan'+(pro?' pro':'')+'">'+ic('crown',13)+(pro?'Pro':O('Free','ຟຣີ'))+'</span>'
+  +(bgs.length?'<button class="pf4-ib" data-pf4="bg" aria-label="'+O('Change background','ປ່ຽນພື້ນຫຼັງ')+'">'+ic('pal',17)+'</button>':'')+'</div></div></section>';
+ h+='<section class="pf4-id">'
+  +'<div class="pf4-me"><button class="pf4-av" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'" style="--p:'+pc+'"><span class="rg"><img src="'+E(avSrc)+'" alt=""></span><span class="cm">'+ic('cam',13)+'</span></button>'
+  +'<div class="pf4-who"><label class="pf4-nm"><input id="pn" value="'+E(nm)+'" placeholder="'+O('Add your name','ໃສ່ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'"><i>✎</i></label>'
+  +'<label class="pf4-bio"><input id="pbio" value="'+E(bio)+'" placeholder="'+O('Say something about you','ຂຽນກ່ຽວກັບຕົວເຈົ້າ')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'"></label>'
+  +'<div class="pf4-fw"><button data-fl="open" data-t="f"><b id="pf3-nf">'+nf+'</b> '+O('followers','ຜູ້ຕິດຕາມ')+'</button><i>·</i><button data-fl="open" data-t="g"><b id="pf3-ng">'+ng+'</b> '+O('following','ກຳລັງຕິດຕາມ')+'</button></div></div></div>'
+  +'<div class="pf4-lv"><span class="bd">'+ic('star',14)+O('Level','ເລເວວ')+' '+L+'</span><i><u style="width:'+pc+'%"></u></i><small><b>'+x+'</b> / '+hi+' XP</small></div>'
+  +'<div class="pf4-st">'
+   +'<div><span class="i f">'+ic('fire',18)+'</span><b>'+E(tv(0))+'</b><small>'+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</small></div>'
+   +'<div><span class="i c">'+ic('film',18)+'</span><b>'+E(tv(1))+'</b><small>'+O('clips watched','ຄລິບທີ່ເບິ່ງ')+'</small></div>'
+   +'<div><span class="i n">'+ic('note',18)+'</span><b>'+E(tv(2))+'</b><small>'+O('notes saved','ບັນທຶກ')+'</small></div></div></section>';
  h+='<div class="pf3-slot" data-k="pick"></div>';
+ if(!pro)h+='<div class="pf3-slot" data-k="pay"></div>';
  /* ===== goals ===== */
- h+='<h2 class="pf3-h">'+O('My IELTS goal','ເປົ້າໝາຍ IELTS ຂອງຂ້ອຍ')+'</h2><section class="pf3-goal">'
-  +'<div class="pf3-band"><div class="bn"><span>'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'</span><b>'+(band?(+band).toFixed(1):'–')+'</b></div><div class="pf3-pills" role="group" aria-label="'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'">'
-  +['5.5','6','6.5','7','7.5'].map(function(b){return '<button data-a="tgt" data-b="'+b+'" aria-pressed="'+(band===b)+'">'+(+b).toFixed(1)+'</button>'}).join('')+'</div></div>'
-  +'<div class="pf3-two"><label class="pf3-exam">'+ic('cal',18)+'<span><small>'+O('Exam date','ວັນສອບ')+'</small><b>'+(td?ds:O('Choose a date','ເລືອກວັນ'))+'</b>'+(td&&dl!==null?'<em>'+(dl===0?O('Today! Good luck','ມື້ນີ້! ໂຊກດີ'):dl+' '+O('days to go','ມື້ ກ່ອນສອບ'))+'</em>':'')+'</span><input type="date" id="pd" value="'+E(td)+'" aria-label="'+O('Exam date','ວັນສອບ')+'"></label>'
-  +'<button class="pf3-test" data-a="retake">'+ic('test',18)+'<span><small>'+O('Level test','ທົດສອບລະດັບ')+'</small><b>'+E(lvlTxt)+'</b><em>'+O('Take it again','ເຮັດອີກຄັ້ງ')+' ›</em></span></button></div>'
-  +'<div class="pf3-daily"><span>'+ic('clock',16)+O('Daily study goal','ເປົ້າໝາຍປະຈຳວັນ')+'</span><div class="pf3-pills sm">'+[10,20,30,45].map(function(m){return '<button data-a="goal" data-m="'+m+'" aria-pressed="'+(goal===m)+'">'+m+' '+O('min','ນາທີ')+'</button>'}).join('')+'</div></div></section>';
- /* ===== look ===== */
- if(bgs.length)h+='<h2 class="pf3-h">'+O('Profile background','ພື້ນຫຼັງໂປຣໄຟລ໌')+'</h2><div class="pf3-bgs">'+bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'" aria-label="'+E(b.nm)+'"><span style="background:'+(b.i==='0'?'linear-gradient(150deg,#7A1E3E,#4A1027)':E(b.bg).replace(/&quot;/g,"'"))+';background-size:cover;background-position:center"></span><small>'+E(b.nm)+'</small></button>'}).join('')+'</div>';
+ h+='<h2 class="pf3-h">'+O('My IELTS goal','ເປົ້າໝາຍ IELTS ຂອງຂ້ອຍ')+'</h2><section class="pf4-goal">'
+  +'<div class="pf4-gt"><div class="big"><small>'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'</small><b>'+(band?(+band).toFixed(1):'–')+'</b></div>'
+  +(td&&dl!==null?'<div class="cd"><b>'+(dl===0?'🎯':dl)+'</b><small>'+(dl===0?O('Exam today!','ສອບມື້ນີ້!'):O('days to exam','ມື້ ກ່ອນສອບ'))+'</small></div>':'<div class="cd off"><b>?</b><small>'+O('Set exam date','ຕັ້ງວັນສອບ')+'</small></div>')+'</div>'
+  +'<div class="pf4-seg5" role="group" aria-label="'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'">'+['5.5','6','6.5','7','7.5'].map(function(b){return '<button data-a="tgt" data-b="'+b+'" aria-pressed="'+(band===b)+'">'+(+b).toFixed(1)+'</button>'}).join('')+'</div>'
+  +'<div class="pf4-rows"><label class="pf4-row">'+'<span class="ti" style="--c:#E5174F">'+ic('cal',17)+'</span><span class="lb"><b>'+O('Exam date','ວັນສອບ')+'</b><small>'+(td?ds:O('Not set yet','ຍັງບໍ່ໄດ້ຕັ້ງ'))+'</small></span>'+chev()+'<input type="date" id="pd" value="'+E(td)+'" aria-label="'+O('Exam date','ວັນສອບ')+'"></label>'
+  +'<button class="pf4-row" data-a="retake"><span class="ti" style="--c:#7C3AED">'+ic('test',17)+'</span><span class="lb"><b>'+O('Level test','ທົດສອບລະດັບ')+'</b><small>'+(lvlTxt&&lvlTxt!=='–'?E(lvlTxt):O('Find your level in 10 minutes','ຮູ້ລະດັບຂອງເຈົ້າໃນ 10 ນາທີ'))+'</small></span><span class="vl">'+O('Take it','ເຮັດ')+'</span>'+chev()+'</button></div>'
+  +'<div class="pf4-daily"><span>'+ic('clock',15)+O('Daily study goal','ເປົ້າໝາຍປະຈຳວັນ')+'</span><div class="pf4-seg4">'+[10,20,30,45].map(function(m){return '<button data-a="goal" data-m="'+m+'" aria-pressed="'+(goal===m)+'">'+m+'<small>'+O('min','ນາທີ')+'</small></button>'}).join('')+'</div></div></section>';
  /* ===== settings ===== */
  var row=function(ico,col,label,sub,ctl,a,extra){return '<'+(a?'button data-a="'+a+'"'+(extra||''):'div')+' class="pf3-r"><span class="ti" style="--c:'+col+'">'+ic(ico,18)+'</span><span class="lb"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+ctl+'</'+(a?'button':'div')+'>'};
  h+='<h2 class="pf3-h">'+O('Settings','ການຕັ້ງຄ່າ')+'</h2><section class="pf3-list">'
@@ -10748,12 +10831,13 @@ function build(app){
   +row('bell','#E5174F',O('Reminders','ການແຈ້ງເຕືອນ'),O('Daily word and study times','ຄຳສັບປະຈຳວັນ ແລະ ເວລາຮຽນ'),'<span class="vl">'+E(rmTxt)+'</span>'+chev(),'rmopen')
   +row('down','#E8A317',O('Downloads','ດາວໂຫຼດ'),O('Clips saved for offline','ຄລິບທີ່ບັນທຶກໄວ້ໃຊ້ອອບລາຍ'),'<span class="vl">'+E(offN)+'</span>'+chev(),'poff')
   +'</section>';
+ if(bgs.length)h+='<section class="pf4-bgs" id="pf4-bgs"><div class="hd"><span class="ti" style="--c:#EC4899">'+ic('pal',17)+'</span><b>'+O('Profile background','ພື້ນຫຼັງໂປຣໄຟລ໌')+'</b></div><div class="sc">'+bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'" aria-label="'+E(b.nm)+'"><span style="background:'+(b.i==='0'?'linear-gradient(150deg,#7A1E3E,#4A1027)':E(b.bg).replace(/&quot;/g,"'"))+';background-size:cover;background-position:center"></span><small>'+E(b.nm)+'</small></button>'}).join('')+'</div></section>';
  /* ===== account ===== */
  h+='<h2 class="pf3-h">'+O('Account & data','ບັນຊີ ແລະ ຂໍ້ມູນ')+'</h2><section class="pf3-acc"><p>'+O('Your notes, stats and progress are kept on this phone. Save a backup so you never lose them.','ບັນທຶກ, ສະຖິຕິ ແລະ ຄວາມຄືບໜ້າ ເກັບໄວ້ໃນໂທລະສັບນີ້. ສຳຮອງໄວ້ ເພື່ອບໍ່ໃຫ້ເສຍ.')+'</p>'
   +'<div class="pf3-two"><button class="pf3-bk" data-a="bkp">'+ic('save',20)+'<b>'+O('Back up','ສຳຮອງຂໍ້ມູນ')+'</b><small>'+O('Save a file','ບັນທຶກເປັນໄຟລ໌')+'</small></button>'
   +'<label class="pf3-bk">'+ic('up',20)+'<b>'+O('Restore','ກູ້ຄືນ')+'</b><small>'+O('From a backup file','ຈາກໄຟລ໌ສຳຮອງ')+'</small><input id="rfile" type="file" accept="application/json" aria-label="'+O('Restore','ກູ້ຄືນ')+'"></label></div>'
   +'<div class="pf3-slot" data-k="keep"></div></section>';
- h+='<div class="pf3-slot" data-k="pay"></div>';
+ if(pro)h+='<div class="pf3-slot" data-k="pay"></div>';
  h+='<div class="pf3-ft"><button data-a="phelp">'+ic('help',18)+O('Help & feedback','ຄວາມຊ່ວຍເຫຼືອ')+'</button><button data-a="pout" class="out">'+ic('out',18)+O('Sign out','ອອກຈາກລະບົບ')+'</button></div>';
  var nav=app.querySelector('nav');
  var w=document.createElement('div');w.className='pf3';w.innerHTML=h;
@@ -10762,6 +10846,7 @@ function build(app){
  if(payCard){payCard.classList.add('pf3-pay');if(!payCard.querySelector('.pf3-pic'))payCard.insertAdjacentHTML('afterbegin','<span class="pf3-pic">'+ic('crown',22)+'</span>');put('pay',payCard)}else put('pay');
  var ks=w.querySelector('.pf3-slot[data-k="keep"]');keep.forEach(function(el){el.classList.add('pf3-kp');ks.parentNode.insertBefore(el,ks)});ks.remove();
  app.innerHTML='';app.appendChild(w);if(nav)app.appendChild(nav);
+ var bgb=w.querySelector('[data-pf4="bg"]');if(bgb)bgb.addEventListener('click',function(){var t=document.getElementById('pf4-bgs');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
  app.setAttribute('data-pf3','1');document.body.dataset.pg='profile/me'}
 
 var r0=render;render=function(){r0.apply(this,arguments);
