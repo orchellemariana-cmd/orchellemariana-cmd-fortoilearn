@@ -1285,7 +1285,7 @@ var CAL={
 "Describe a friend you have known for a long time.":"I’d like to talk about my friend Noy, whom I’ve known for ten years. We met in primary school and sat next to each other. She’s funny, honest and always ready to help. Even though we study at different universities now, we message every day and meet on weekends. We’ve shared many secrets and laughed at silly things together. I think our friendship lasts because we respect each other and can speak openly, and I’m really thankful to have her.",
 "Describe a quiet place where you like to relax.":"A quiet place where I like to relax is a small café near the Mekong River in my town. It has wooden tables, plants and soft music. I go there on Sunday afternoons to read or study. Few people visit, so it’s calm, and the owner knows me and always brings my favourite iced tea. I enjoy watching the river through the window. It helps me forget stress and gives me energy for the next week.",
 "Describe an important decision you made.":"An important decision I made was to study English at university instead of business. My parents wanted me to choose business because it seemed safer. However, I’ve always loved languages, so after thinking carefully I talked to them and explained my reasons. At first they were worried, but they agreed. I’m glad I decided that way, because I enjoy my classes every day and can see good opportunities in tourism and teaching."};
-Object.keys(CAL).forEach(function(k){CA[k]=CAL[k]});
+Object.keys(CAL).forEach(function(k){CA[k]=CAL[k]});window.SPKD={SP1:SP1,SP3:SP3,SA:SA,CA:CA,sq:function(){return SQ}};
 /* UI: sample answer card + Part 1/2/3 switch */
 var pSeg=function(cur,part1){var L=S.lang==='lo';return '<div class="g seg">'+[1,2,3].map(function(x){return '<button data-a="'+(part1&&x===2?'sqp':(x===cur?'noop':'sqf'))+'" data-p="'+x+'" class="'+(cur===x?'on':'')+'">'+(L?'ພາກ ':'Part ')+x+'</button>'}).join('')+'</div>'};
 var saCard=function(on,txt,act,sy){var L=S.lang==='lo';return '<div class="g" style="padding:14px 18px"><div class="row sp"><span class="s">'+(L?'ຄຳຕອບຕົວຢ່າງ':'Sample answer')+'</span><div class="row" style="gap:8px">'+(on?'<button class="round" style="width:34px;height:34px" data-a="'+sy+'" aria-label="Listen">'+ic('play',14)+'</button>':'')+'<button class="chip" style="min-height:32px;font-size:12px" data-a="'+act+'">'+(on?(L?'ເຊື່ອງ':'Hide'):(L?'ເບິ່ງຄຳຕອບຕົວຢ່າງ':'Show sample answer'))+'</button></div></div>'+(on?'<div style="margin-top:10px;line-height:1.6;font-size:15px">'+esc(txt)+'</div><div class="s" style="margin-top:8px">'+(L?'ໃຊ້ເປັນແນວທາງ — ເວົ້າດ້ວຍຄຳເວົ້າຂອງເຈົ້າເອງ.':'Use it as a guide — answer in your own words.')+'</div>':'')+'</div>'};
@@ -11393,5 +11393,425 @@ var r0=render;render=function(){var v=S.view||'';
  try{if(S.tab==='game'&&/^ps2/.test(v)){var a=document.getElementById('app'),nv=a.querySelector('nav'),nh=nv?nv.outerHTML:'';
   a.innerHTML=(v==='ps2home'?home():v==='ps2play'?stage():result())+(v==='ps2play'?'':nh);document.body.dataset.pg='game/'+v;document.body.classList.toggle('ps2-on',v==='ps2play')}else document.body.classList.remove('ps2-on')}catch(e){if(window.console)console.error(e)}};
 window.PS2={state:function(){return P},pop:function(id){var it=P.live.filter(function(x){return x.id===id})[0];if(it)pop(it)}};
+})();
+</script>
+<style id="spkcss">/* ===== Speaking v2 ===== */
+.spk{--sm:#3E0D21;--sm2:#7A1238;--sr:#E5174F;--sg:#F2B83B;--sgr:#1F9D63;display:flex;flex-direction:column;gap:14px;padding-bottom:120px;color:var(--ink)}
+.spk button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spk-top{display:flex;align-items:center;gap:12px}
+.spk-top h1{margin:0;font-size:26px;line-height:1.15}
+.spk-top small{display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.spk-rb{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--ink);box-shadow:0 4px 14px -6px rgba(62,13,33,.35)}
+.spk-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:20px;background:color-mix(in srgb,var(--sr) 10%,transparent)}
+.spk-seg button{border:0;border-radius:16px;padding:9px 4px 8px;background:transparent;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:1px}
+.spk-seg b{font-size:15px}.spk-seg small{font-size:11px;font-weight:600;opacity:.85}
+.spk-seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 4px 12px -6px rgba(62,13,33,.4)}
+.spk-seg button.on small{color:var(--sr)}
+.spk-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.spk-chips::-webkit-scrollbar{display:none}
+.spk-chips button{flex:none;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.spk-chips button.on{background:var(--sm);color:#FFE9B8;box-shadow:none}
+/* question card */
+.spk-qc{position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 16px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(242,184,59,.32),transparent 55%),linear-gradient(155deg,#8C1A45,#3E0D21);box-shadow:0 18px 34px -18px rgba(62,13,33,.8)}
+.spk-qh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:rgba(255,236,240,.78)}
+.spk-dots{display:flex;gap:4px}.spk-dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.28);transition:width .2s}
+.spk-dots i.on{width:18px;background:var(--sg)}
+.spk-qc h2{margin:10px 0 12px;font-size:23px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.spk-cue{margin:-2px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1)}
+.spk-cue small{font-size:12px;font-weight:700;color:var(--sg)}
+.spk-cue ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.spk-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.spk-st span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.13);font-size:12.5px;font-weight:700}
+.spk-st span i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--sg);color:var(--sm)}
+.spk-st em{font-style:normal;font-size:12px;color:rgba(255,236,240,.7);margin-left:2px}
+.spk-qa{display:flex;gap:8px;margin-top:14px}
+.spk-qa button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;border-radius:14px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.14)}
+.spk-qa button:first-child{background:var(--sg);color:var(--sm)}
+/* answer panel */
+.spk-rec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px 18px;border-radius:26px;background:var(--sf);box-shadow:0 10px 26px -18px rgba(62,13,33,.5)}
+.spk-mic{position:relative;width:124px;height:124px;display:grid;place-items:center}
+.spk-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.spk-ring circle{fill:none;stroke-width:6}
+.spk-ring circle:first-child{stroke:color-mix(in srgb,var(--sr) 14%,transparent)}
+.spk-ring #spk-arc{stroke:var(--sr);stroke-linecap:round;stroke-dasharray:339.3;transition:stroke-dashoffset .25s linear}
+.spk-mic button{position:relative;width:92px;height:92px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#F0436F,#C2123F);box-shadow:0 12px 26px -10px rgba(229,23,79,.75)}
+.spk-rec:not(.on) .spk-mic button{animation:spkp 2.4s ease-in-out infinite}
+@keyframes spkp{0%,100%{box-shadow:0 12px 26px -10px rgba(229,23,79,.75),0 0 0 0 rgba(229,23,79,.35)}50%{box-shadow:0 12px 26px -10px rgba(229,23,79,.75),0 0 0 12px rgba(229,23,79,0)}}
+.spk-rec.on .spk-mic button{background:var(--sm)}
+.spk-mic button:disabled{opacity:.6}
+.spk-h{margin:0;text-align:center;font-size:13.5px;line-height:1.45;color:var(--mu)}
+.spk-h b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+.spk-msg{margin:0;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;background:color-mix(in srgb,var(--sg) 22%,transparent);color:var(--ink)}
+.spk-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.spk-alt button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.spk-live{width:100%;min-height:74px;max-height:150px;overflow:auto;padding:12px 14px;border-radius:16px;font-size:16px;line-height:1.5;color:var(--mu);background:color-mix(in srgb,var(--sr) 7%,transparent);font-style:italic}
+.spk-live.on{color:var(--ink);font-style:normal}
+.spk-tm{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.spk-tm b{font-size:22px;color:var(--ink)}
+.spk-bars{display:flex;align-items:center;gap:4px;height:26px}
+.spk-bars i{width:4px;height:8px;border-radius:2px;background:var(--sr);animation:spkb 1s ease-in-out infinite}
+.spk-bars i:nth-child(3n){animation-delay:.2s}.spk-bars i:nth-child(3n+1){animation-delay:.45s}.spk-bars i:nth-child(4n){animation-delay:.7s}
+@keyframes spkb{0%,100%{height:6px}50%{height:24px}}
+.spk-type{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;background:var(--sf)}
+.spk-type label{font-size:14px;font-weight:800}
+.spk-type textarea{width:100%;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.5;background:transparent;color:var(--ink);resize:vertical}
+.spk-tb{display:flex;gap:8px}
+.spk-tb button{flex:1;height:46px;border:0;border-radius:14px;font-size:15px;font-weight:800;color:#fff;background:var(--sr);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.spk-tb button.ghost{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.spk-prep{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;background:color-mix(in srgb,var(--sg) 26%,var(--sf))}
+.spk-prep div{flex:1;display:flex;flex-direction:column}
+.spk-prep small{font-size:12px;font-weight:700;color:var(--mu)}.spk-prep b{font-size:30px;font-variant-numeric:tabular-nums}.spk-prep span{font-size:12.5px;color:var(--mu)}
+.spk-prep button{border:0;border-radius:14px;padding:12px 14px;font-weight:800;color:#fff;background:var(--sr)}
+.spk-last{display:flex;align-items:center;justify-content:space-between;border:0;border-radius:20px;padding:12px 16px;background:var(--sf);color:var(--ink);text-align:left;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sg) 60%,transparent)}
+.spk-last small{display:block;font-size:12px;color:var(--mu)}.spk-last b{font-size:17px}.spk-last em{font-style:normal;font-weight:800;font-size:13.5px;color:var(--sr)}
+.spk-sa{border-radius:20px;background:var(--sf);overflow:hidden}
+.spk-sah{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;padding:14px 16px;color:var(--ink);font-weight:800;font-size:15px}
+.spk-sa.on .spk-sah svg{transform:rotate(180deg)}
+.spk-sa p{margin:0;padding:0 16px;font-size:15px;line-height:1.6}
+.spk-sab{display:flex;align-items:center;gap:10px;padding:10px 16px 14px}
+.spk-sab button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;color:var(--sm);background:var(--sg)}
+.spk-sab small{font-size:12px;color:var(--mu)}
+/* results */
+.spk-hero{border-radius:28px;padding:16px 16px 12px;color:#fff;background:radial-gradient(110% 90% at 0% 0%,rgba(242,184,59,.3),transparent 55%),linear-gradient(160deg,#8C1A45,#3E0D21);box-shadow:0 20px 36px -20px rgba(62,13,33,.85)}
+.spk-hq{font-size:13.5px;line-height:1.4;color:rgba(255,236,240,.8);font-weight:600}
+.spk-hr{display:flex;align-items:center;gap:16px;margin-top:10px}
+.spk-band{position:relative;flex:none;width:118px;height:118px}
+.spk-band svg{width:100%;height:100%;transform:rotate(-90deg)}
+.spk-band circle{fill:none;stroke-width:9}.spk-band .bg{stroke:rgba(255,255,255,.14)}.spk-band .fg{stroke:var(--sg);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.spk-band div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spk-band b{font-size:38px;line-height:1;font-weight:900;letter-spacing:-.02em}
+.spk-band small{font-size:12px;font-weight:700;color:rgba(255,236,240,.7);margin-top:2px}
+.spk-hc{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.spk-bn{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800}
+.spk-bn span{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:800}
+.spk-bn .up{background:rgba(31,157,99,.25);color:#7BE7B2}.spk-bn .dn{background:rgba(255,255,255,.14);color:#FFD1DC}
+.spk-cb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.spk-cb span{width:76px;color:rgba(255,236,240,.85)}
+.spk-cb i{height:7px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+.spk-cb i b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#F7D27A,#F2B83B)}
+.spk-cb em{font-style:normal;font-variant-numeric:tabular-nums}
+.spk-src{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,236,240,.75)}
+.spk-spin{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--sg);animation:spks .8s linear infinite}
+@keyframes spks{to{transform:rotate(360deg)}}
+.spk-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.spk-stats div{display:flex;flex-direction:column;align-items:center;padding:10px 2px 9px;border-radius:16px;background:var(--sf)}
+.spk-stats span{font-size:16px}.spk-stats b{font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}.spk-stats small{font-size:10.5px;color:var(--mu);text-align:center;line-height:1.2}
+.spk-card{padding:16px;border-radius:24px;background:var(--sf);box-shadow:0 10px 24px -20px rgba(62,13,33,.5)}
+.spk-card h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:17px}
+.spk-card h3 .n{margin-left:auto;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;font-size:12.5px;background:color-mix(in srgb,var(--sr) 14%,transparent);color:var(--sr)}
+.spk-mt{margin-bottom:14px}
+.spk-mt .tr{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.spk-mt .z{position:absolute;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--sgr) 30%,transparent)}
+.spk-mt .tr>b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--sr);box-shadow:0 0 0 3px var(--sf),0 2px 6px rgba(0,0,0,.25)}
+.spk-mt .lb{display:flex;gap:8px;margin-top:7px;font-size:13px;line-height:1.4}
+.spk-mt .lb span{flex:none;font-weight:800;width:58px}.spk-mt .lb em{font-style:normal;color:var(--mu)}
+.spk-chk{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.spk-chk li{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:12px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.spk-chk i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.spk-chk li.y i{background:var(--sgr);color:#fff}.spk-chk li.n{color:var(--mu)}.spk-chk li.n i{background:color-mix(in srgb,var(--sg) 40%,transparent);color:var(--sm)}
+.spk-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;background:color-mix(in srgb,var(--sg) 18%,transparent)}
+.spk-tx{margin:0;font-size:16px;line-height:1.75}
+.spk-tx mark{border-radius:5px;padding:1px 3px;color:inherit;position:relative}
+.spk-tx mark.er{background:color-mix(in srgb,var(--sr) 16%,transparent);text-decoration:underline wavy var(--sr);text-underline-offset:4px}
+.spk-tx mark.wk{background:color-mix(in srgb,var(--sg) 32%,transparent)}
+.spk-tx mark.fi{background:transparent;color:var(--mu);text-decoration:line-through}
+.spk-tx mark.ok{background:color-mix(in srgb,var(--sgr) 18%,transparent)}
+.spk-tx mark[data-tip]:after{content:attr(data-tip);font-size:11px;font-weight:800;margin-left:4px;color:var(--sr);white-space:nowrap}
+.spk-tx mark.wk[data-tip]:after{color:#A16207}
+.spk-lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--mu)}
+.spk-lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.spk-lg .er:before{background:color-mix(in srgb,var(--sr) 45%,transparent)}.spk-lg .wk:before{background:color-mix(in srgb,var(--sg) 70%,transparent)}.spk-lg .fi:before{background:color-mix(in srgb,var(--ink) 20%,transparent)}.spk-lg .ok:before{background:color-mix(in srgb,var(--sgr) 45%,transparent)}
+.spk-sm{display:block;margin-top:8px;font-size:11.5px;color:var(--mu)}
+.spk-fx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.spk-fx li{padding:11px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.spk-fx div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15.5px}
+.spk-fx s{color:var(--sr);text-decoration-thickness:2px}.spk-fx div>span{color:var(--mu)}.spk-fx b{color:var(--sgr)}
+.spk-fx button{margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sgr) 15%,transparent);color:var(--sgr)}
+.spk-fx small{display:block;margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--mu)}
+.spk-good{margin:0;font-size:14px;font-weight:700;color:var(--sgr)}.spk-good.small{margin-top:12px;font-size:13px;font-weight:600;color:var(--mu)}.spk-good.small b{color:var(--ink)}
+.spk-up{display:flex;flex-wrap:wrap;gap:8px}
+.spk-up button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:14px;padding:9px 12px;font-size:14px;background:color-mix(in srgb,var(--sg) 20%,transparent);color:var(--ink)}
+.spk-up s{color:var(--mu)}.spk-up span{color:var(--mu)}.spk-up b{color:var(--sm2)}
+.spk-bt{background:linear-gradient(170deg,color-mix(in srgb,var(--sg) 16%,var(--sf)),var(--sf) 60%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sg) 55%,transparent)}
+.spk-bt p{margin:0;font-size:16px;line-height:1.7}
+.spk-bt p b{color:var(--sgr);font-weight:800}
+.spk-btb{display:flex;gap:8px;margin-top:14px}
+.spk-btb button{flex:1;height:44px;border:0;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.spk-btb button.pri{background:var(--sr);color:#fff}
+.spk-bt>small{display:block;margin-top:10px;font-size:12px;color:var(--mu)}
+.spk-bt details{margin-top:10px;font-size:14px}.spk-bt summary{cursor:pointer;font-weight:800;color:var(--sr)}.spk-bt details p{font-size:14.5px;margin-top:8px}
+.spk-sd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.spk-sd small{display:block;font-size:13px;line-height:1.4;margin-bottom:6px}
+.spk-sd div{display:flex;flex-wrap:wrap;gap:6px}
+.spk-sd button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 12px 6px 9px;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--sr) 10%,transparent);color:var(--sm2)}
+.spk-tips ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55}.spk-tips li+li{margin-top:6px}
+.spk-end{display:flex;gap:10px}
+.spk-end button{flex:1;height:54px;border:0;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800}
+.spk-end .ghost{background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 12%,transparent)}
+.spk-end .pri{background:linear-gradient(160deg,#F0436F,#C2123F);color:#fff;box-shadow:0 12px 22px -12px rgba(229,23,79,.8)}
+@media (prefers-reduced-motion:reduce){.spk-rec:not(.on) .spk-mic button,.spk-bars i,.spk-spin{animation:none}}
+.spk-fx li{position:relative;padding-right:52px}
+.spk-fx button{position:absolute;top:10px;right:10px;margin:0}
+</style>
+<script id="spkjs">/* ===== Speaking v2: question → answer out loud → detailed feedback (Parts 1, 2, 3) ===== */
+(function(){
+if(typeof render!=='function')return;
+var lo=function(){return S.lang==='lo'},O=function(en,l){return lo()?l:en};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k,d){try{var v=ld(k,d);return v==null?d:v}catch(e){return d}}
+function put(k,v){try{sv(k,v)}catch(e){}}
+function D(){return window.SPKD||{SP1:[],SP3:[],SA:{},CA:{},sq:function(){return{p:1,k:0,i:0}}}}
+function sayT(t,r){try{if(window.HS)HS.say(t,r||1);else say(t,r||1)}catch(e){}}
+
+var I={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+ spk:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ mic:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>',
+ kb:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>',
+ redo:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+ chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'};
+
+/* ---------- state ---------- */
+var SK={p:1,k:0,i:0,ph:'q',v:'',ref:null,live:'',parts:[],t0:0,el:0,res:null,sa:0,type:0,msg:'',prep:0,pt:60};
+var LIM={1:60,2:120,3:90},TGT={1:[25,70,15,40],2:[110,260,60,120],3:[40,110,25,60]};
+function bank(p){var d=D();if(p===2)return (window.CUES||[]).map(function(c){var n=c[0].replace(/^Describe\s+/i,'').replace(/\.$/,'');var tw=n.match(/^a time when (?:you |someone )?(.*)$/i);n=tw?'A time: '+tw[1].split(' ').slice(0,3).join(' '):n.split(/\s+(?:in|you|that|which|who|where|from|at)\s+/)[0];n=n.charAt(0).toUpperCase()+n.slice(1);return [n,n,[c[0]],c[1]]});return p===3?d.SP3:d.SP1}
+function cur(){var P=bank(SK.p),T=P[SK.k%Math.max(1,P.length)]||['','',['']],n=T[2].length,q=T[2][SK.i%n],d=D();
+ return {topic:lo()?T[1]:T[0],n:n,ix:SK.i%n,q:q,cue:T[3]||'',sample:SK.p===2?(d.CA[q]||''):(d.SA[q]||'')}}
+var PN={1:['Interview','ສຳພາດ'],2:['Long turn','ເວົ້າຍາວ'],3:['Discussion','ສົນທະນາ']};
+
+/* ---------- listening (restarts by itself when iPhone stops early) ---------- */
+var IV=0,FT=0;
+function srOK(){return !!(window.HS&&HS.SRC)}
+function startRec(){if(!srOK()){SK.type=1;SK.msg=O('Voice typing is not available here. On iPhone turn on Siri & Dictation, or open the app in Safari. You can type your answer instead.','ບໍ່ສາມາດຟັງສຽງຢູ່ນີ້. ໃນ iPhone ເປີດ Siri & Dictation ຫຼື ເປີດໃນ Safari. ພິມຄຳຕອບແທນໄດ້.');render();return}
+ SK.ph='rec';SK.parts=[];SK.live='';SK.msg='';SK.t0=Date.now();SK.el=0;SK.stopReq=0;SK.fails=0;SK.prep=0;clearInterval(SK.piv);
+ render();listen();clearInterval(IV);IV=setInterval(tick,250)}
+function listen(){var dummy=new Array(150).join('word ');SK.cur='';
+ HS.listen(dummy,function(alts,err){if(SK.ph!=='rec')return;var got=(alts&&alts[0])||SK.cur||'';if(got)SK.parts.push(got.trim());SK.cur='';
+  if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){if(!SK.parts.length){abortRec();SK.type=1;SK.msg=err==='not-allowed'?O('Please allow the microphone, or type your answer.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ຫຼື ພິມຄຳຕອບ.'):O('The microphone could not start. You can type your answer instead.','ໄມໂຄຣໂຟນເລີ່ມບໍ່ໄດ້. ພິມຄຳຕອບແທນໄດ້.');render();return}}
+  if(!got)SK.fails++;else SK.fails=0;
+  if(SK.stopReq||elapsed()>=LIM[SK.p]||SK.fails>6){done();return}
+  setTimeout(function(){if(SK.ph==='rec'&&!SK.stopReq)listen()},120)},
+ function(live){SK.cur=live||'';var t=SK.parts.concat(live?[live]:[]).join(' ');SK.live=t;var e=document.getElementById('spk-live');if(e){e.textContent=t||O('Listening… start speaking','ກຳລັງຟັງ… ເລີ່ມເວົ້າໄດ້');e.classList.toggle('on',!!t);e.scrollTop=e.scrollHeight}},true)}
+function elapsed(){return (Date.now()-SK.t0)/1000}
+function tick(){if(SK.ph!=='rec'){clearInterval(IV);return}var s=elapsed(),L=LIM[SK.p];
+ var e=document.getElementById('spk-tm');if(e)e.textContent=mmss(s);var r=document.getElementById('spk-arc');if(r)r.style.strokeDashoffset=String(339.3*(1-Math.min(1,s/L)));
+ if(s>=L&&!SK.stopReq)stopRec()}
+function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function stopRec(){if(SK.ph!=='rec')return;SK.stopReq=1;SK.el=elapsed();try{HS.stop()}catch(e){}clearTimeout(FT);FT=setTimeout(function(){if(SK.ph==='rec')done()},1800)}
+function abortRec(){clearInterval(IV);clearTimeout(FT);if(SK.ph==='rec'){SK.ph='q';try{HS.abort()}catch(e){}}}
+function done(){if(SK.ph!=='rec')return;clearInterval(IV);clearTimeout(FT);var secs=SK.el||elapsed();
+ var tx=SK.parts.join(' ').replace(/\s+/g,' ').trim();if(!tx&&SK.live)tx=SK.live.trim();
+ if(!tx){SK.ph='q';SK.msg=O('I couldn’t hear you. Speak a little louder and closer to the phone, or type your answer.','ບໍ່ໄດ້ຍິນສຽງ. ເວົ້າດັງຂຶ້ນ ແລະ ໃກ້ໂທລະສັບ, ຫຼື ພິມຄຳຕອບ.');render();return}
+ analyse(tx,secs,0)}
+
+/* ---------- analysis (instant, on the phone) ---------- */
+var FILL=['um','umm','uh','uhh','er','erm','ah','hmm','eh','you know','i mean'];
+var LINK=['because','so','but','however','also','although','though','for example','for instance','such as','especially','actually','firstly','first of all','secondly','finally','moreover','in addition','on the other hand','as a result','while','which','when','if','that is why','in my opinion','i think','i believe','personally'];
+var WEAK={'very good':['excellent','outstanding'],'very bad':['terrible','awful'],'very big':['huge','enormous'],'very small':['tiny'],'very happy':['delighted','thrilled'],'very tired':['exhausted'],'very important':['essential','crucial'],'very interesting':['fascinating'],'very beautiful':['stunning','gorgeous'],'very hard':['really challenging'],
+ good:['great','enjoyable','beneficial'],bad:['unpleasant','harmful'],nice:['pleasant','lovely'],big:['large','significant'],thing:['aspect','item','activity'],things:['aspects','activities'],'a lot of':['plenty of','many'],happy:['glad','cheerful'],beautiful:['picturesque','charming'],interesting:['fascinating','engaging'],hard:['challenging','demanding'],get:['receive','obtain'],help:['support','assist']};
+var ADV=['opportunity','opportunities','experience','environment','particularly','especially','definitely','convenient','traditional','culture','delicious','comfortable','relaxing','challenging','improve','develop','responsible','benefit','beneficial','essential','several','various','although','however','moreover','therefore','actually','honestly','prefer','recommend','atmosphere','memorable','fascinating','independent','knowledge','career','skills','community','popular','famous','peaceful','crowded','affordable','healthy','balance','focus','achieve','motivated','creative'];
+var V3=['go','like','want','have','do','live','work','study','play','eat','need','make','say','think','know','come','take','watch','enjoy','love','help','get','use','read','teach','cook','visit','try','buy','speak','prefer','feel','look','leave','stay','spend','travel'];
+function v3(v){if(v==='have')return 'has';if(v==='do')return 'does';if(v==='go')return 'goes';if(/(s|sh|ch|x|o)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s'}
+var PL={thing:'things',friend:'friends',book:'books',place:'places',country:'countries',student:'students',person:'people',child:'children',subject:'subjects',game:'games',movie:'movies',song:'songs',year:'years',day:'days',hour:'hours',class:'classes',teacher:'teachers',job:'jobs',city:'cities',hobby:'hobbies',tourist:'tourists',sport:'sports',food:'foods',animal:'animals',language:'languages',skill:'skills',problem:'problems',reason:'reasons'};
+var PAST={went:'go',ate:'eat',saw:'see',came:'come',had:'have',did:'do',took:'take',made:'make',bought:'buy',got:'get',was:'be',told:'tell',said:'say',wrote:'write',gave:'give'};
+var MOD=['does','did','do','can','will','would','should','could','may','might','must','let','make','help','to','i','you','we','they'];
+/* rules: each returns [{wrong,right,en,lo}] found in lower-case text */
+var RULES=[
+ [/\bi am agree\b/g,function(){return 'I agree'},'“Agree” is already a verb, so don’t use “am”.','agree ເປັນກະລິຍາ ບໍ່ຕ້ອງໃຊ້ am.'],
+ [/\b(i am|i'm|he is|she is|they are|we are|you are) (like|want|need|love|know|have|agree|enjoy|prefer)\b/g,function(m,a,b){return a.split(' ')[0].replace(/^i$|^i'm$/,'I')+' '+(a==="i'm"||a==='i am'?b:(/^(he|she)/.test(a)?v3(b):b))},'Don’t put am/is/are before verbs like like, want, need.','ບໍ່ໃຊ້ am/is/are ກ່ອນກະລິຍາ like, want, need.'],
+ [/\b(more) (better|worse|bigger|easier|happier|cheaper|faster|smaller)\b/g,function(m,a,b){return b},'“Better” already means “more good” — don’t add “more”.','better ແປວ່າ ດີກວ່າ ແລ້ວ ບໍ່ຕ້ອງໃສ່ more.'],
+ [/\b(people|children) (is|was|has)\b/g,function(m,a,b){return a+' '+({is:'are',was:'were',has:'have'})[b]},'“People” and “children” are plural: people are / have.','people ແລະ children ເປັນພະຫຸພົດ: people are.'],
+ [/\bdiscuss about\b/g,function(){return 'discuss'},'Say “discuss something”, without “about”.','ເວົ້າ discuss ໂດຍບໍ່ມີ about.'],
+ [/\bexplain me\b/g,function(){return 'explain to me'},'Say “explain to me”.','ເວົ້າ explain to me.'],
+ [/\b(can|could|should|must|will|would|may|might) to (\w+)/g,function(m,a,b){return a+' '+b},'After can/should/must use the verb without “to”.','ຫຼັງ can/should/must ບໍ່ຕ້ອງມີ to.'],
+ [/\b(didn't|did not|don't|doesn't) (went|ate|saw|came|had|took|made|bought|got|told|wrote|gave|goes|likes|wants|has)\b/g,function(m,a,b){var base=PAST[b]||({goes:'go',has:'have',does:'do'})[b]||b.replace(/s$/,'');return a+' '+base},'After did/didn’t/don’t use the base verb (go, eat, see).','ຫຼັງ didn’t ໃຊ້ກະລິຍາຮູບເດີມ.'],
+ [/\b(make|makes|making|made) (my |the |our )?homework\b/g,function(m,a,b){return ({make:'do',makes:'does',making:'doing',made:'did'})[a]+' '+(b||'')+'homework'},'We “do” homework, not “make” it.','ເຮົາໃຊ້ do homework.'],
+ [/\bsince (\d+|two|three|four|five|six|many|a few|several) (years|months|weeks|days)\b/g,function(m,a,b){return 'for '+a+' '+b},'Use “for” with a length of time: for two years.','ໃຊ້ for ກັບໄລຍະເວລາ: for two years.'],
+ [/\bi very (like|love|enjoy|want)\b/g,function(m,a){return 'I really '+a},'Say “I really like…”, not “I very like”.','ເວົ້າ I really like ບໍ່ແມ່ນ I very like.'],
+ [/\bvery like\b/g,function(){return 'really like'},'Say “really like”.','ເວົ້າ really like.'],
+ [/\bi born\b/g,function(){return 'I was born'},'Say “I was born”.','ເວົ້າ I was born.'],
+ [/\bsame like\b/g,function(){return 'similar to'},'Say “similar to” or “the same as”.','ເວົ້າ similar to ຫຼື the same as.'],
+ [/\b(open|close) the (light|tv|fan|air)\b/g,function(m,a,b){return 'turn '+(a==='open'?'on':'off')+' the '+b},'We “turn on / turn off” lights and machines.','ໃຊ້ turn on / turn off ກັບໄຟ ແລະ ເຄື່ອງ.'],
+ [/\bthe nature\b/g,function(){return 'nature'},'Say “nature” without “the”.','ເວົ້າ nature ບໍ່ມີ the.'],
+ [/\b(many|some|two|three|four|five|several|lots of|a lot of|a few) (thing|friend|book|place|country|student|person|child|subject|game|movie|song|year|day|hour|class|teacher|job|city|hobby|tourist|sport|animal|language|skill|problem|reason)\b/g,function(m,a,b){return a+' '+PL[b]},'After many / two / a lot of, make the noun plural (add -s).','ຫຼັງ many / two / a lot of ໃຊ້ພະຫຸພົດ (ເຕີມ -s).'],
+ [/\b(i|you|we|they) (goes|likes|wants|has|does|lives|works|studies|plays|eats|needs|makes|enjoys|loves)\b/g,function(m,a,b){var base=b==='has'?'have':b==='does'?'do':b==='goes'?'go':b==='studies'?'study':b.replace(/s$/,'');return (a==='i'?'I':a)+' '+base},'With I / you / we / they, don’t add -s to the verb.','ກັບ I / you / we / they ບໍ່ເຕີມ -s.'],
+ [/\bfor (go|study|work|see|buy|visit|learn|play|meet|relax)\b/g,function(m,a){return 'to '+a},'To say why, use “to + verb”: I came here to study.','ບອກເຫດຜົນໃຊ້ to + ກະລິຍາ.']
+];
+function he3(low,out){var re=/\b(he|she|it|my (?:mother|father|sister|brother|friend|teacher|family|mom|dad)) (\w+)\b/g,m;
+ while((m=re.exec(low))){var v=m[2];if(V3.indexOf(v)<0)continue;var before=low.slice(0,m.index).trim().split(' ').pop();if(MOD.indexOf(before)>=0)continue;
+  out.push({wrong:m[0],right:m[1]+' '+v3(v),en:'With he / she / it, add -s to the verb: she likes, he goes.',lo:'ກັບ he / she / it ເຕີມ -s ໃສ່ກະລິຍາ: she likes.'})}}
+function grammar(low){var out=[];RULES.forEach(function(r){low.replace(r[0],function(){var m=arguments[0],args=Array.prototype.slice.call(arguments,0,-2);out.push({wrong:m,right:r[1].apply(null,args),en:r[2],lo:r[3]});return m})});he3(low,out);
+ var seen={};out=out.filter(function(e){if(seen[e.wrong])return 0;seen[e.wrong]=1;return e.wrong.toLowerCase()!==e.right.toLowerCase()});return out.filter(function(e){return !out.some(function(o){return o!==e&&o.wrong.length>e.wrong.length&&o.wrong.indexOf(e.wrong)>=0})})}
+function words(t){return (t.toLowerCase().match(/[a-z']+/g)||[])}
+function count(low,list){var n=0,f=[];list.forEach(function(x){var re=new RegExp('\\b'+x.replace(/ /g,'\\s+')+'\\b','g'),m=low.match(re);if(m){n+=m.length;f.push(x)}});return {n:n,f:f}}
+var HARD=[
+ {k:'th',t:function(w){return /th/.test(w)},en:'“th”: put your tongue lightly between your teeth (think, this).',lo:'“th”: ວາງປາຍລີ້ນລະຫວ່າງແຂ້ວ (think, this).'},
+ {k:'s',t:function(w){return w.length>3&&/[^s']s$/.test(w)&&!/(ous|ss|is|us)$/.test(w)},en:'Say the final “s” clearly — it changes the meaning (book → books).',lo:'ອອກສຽງ “s” ທ້າຍຄຳໃຫ້ຊັດ (book → books).'},
+ {k:'ed',t:function(w){return w.length>4&&/ed$/.test(w)},en:'Say the “-ed” ending: /t/ in worked, /d/ in played, /ɪd/ in wanted.',lo:'ອອກສຽງ -ed: worked /t/, played /d/, wanted /ɪd/.'},
+ {k:'end',t:function(w){return w.length>3&&/[tkpd]$/.test(w)&&!/ed$/.test(w)},en:'Don’t drop the last sound: wan-t, wor-k, hel-p.',lo:'ຢ່າລືມສຽງສຸດທ້າຍ: wan-t, wor-k.'},
+ {k:'cl',t:function(w){return /^(str|spr|spl|scr|pl|pr|cl|cr|bl|br|fl|fr|gl|gr|tr|dr|st|sp|sk|sm|sn)/.test(w)},en:'Say both first sounds together, no extra vowel: s-t-udy, not sa-tudy.',lo:'ອອກສຽງພະຍັນຊະນະຄູ່ນຳກັນ: study ບໍ່ແມ່ນ sa-tudy.'},
+ {k:'v',t:function(w){return /v/.test(w)},en:'For “v”, touch your top teeth to your bottom lip (very, visit).',lo:'“v”: ແຂ້ວເທິງແຕະສົບລຸ່ມ (very, visit).'},
+ {k:'r',t:function(w){return /^r/.test(w)},en:'Keep “r” different from “l”: right / light, rice / lice.',lo:'ແຍກ “r” ກັບ “l”: right / light.'}];
+function sounds(ws){var out=[],used={};HARD.forEach(function(h){var ex=[];ws.forEach(function(w){if(w.length>3&&h.t(w)&&ex.indexOf(w)<0&&!used[w])ex.push(w)});if(ex.length){ex=ex.slice(0,3);ex.forEach(function(w){used[w]=1});out.push({k:h.k,en:h.en,lo:h.lo,w:ex})}});return out.slice(0,4)}
+function r5(x){return Math.round(x*2)/2}
+function cl(x){return Math.max(3.5,Math.min(8,x))}
+function bandName(b){return b>=7.5?O('Very good','ດີຫຼາຍ'):b>=6.5?O('Good','ດີ'):b>=5.5?O('Competent','ພໍໃຊ້ໄດ້ດີ'):b>=4.5?O('Modest','ພໍໃຊ້'):O('Keep practising','ຝຶກຕໍ່ໄປ')}
+
+function analyse(tx,secs,typed){var low=' '+tx.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ')+' ';low=low.trim();
+ var ws=words(tx),n=ws.length,mins=Math.max(secs,1)/60,wpm=typed?0:Math.round(n/mins);if(wpm>260)wpm=0;
+ var fill=count(low,FILL),link=count(low,LINK),rep=0;for(var i=1;i<ws.length;i++)if(ws[i]===ws[i-1]&&FILL.indexOf(ws[i])<0)rep++;
+ var weak=[];Object.keys(WEAK).forEach(function(k){var re=new RegExp('\\b'+k+'\\b');if(re.test(low)){if(k.indexOf(' ')<0&&weak.some(function(x){return x.from.indexOf(k)>=0}))return;weak.push({from:k,to:WEAK[k]})}});weak=weak.slice(0,6);
+ var errs=grammar(low).slice(0,6);
+ var uniq={};ws.slice(0,120).forEach(function(w){uniq[w]=1});var ttr=Object.keys(uniq).length/Math.max(1,Math.min(120,n));
+ var adv=ws.filter(function(w){return ADV.indexOf(w)>=0||w.length>=9}).filter(function(w,i,a){return a.indexOf(w)===i});
+ var T=TGT[SK.p],q=cur().q;
+ var st={answer:n>=5,reason:/\b(because|since|so that|the reason|that's why|that is why|as a result|so)\b/.test(low),example:/\b(for example|for instance|such as|like when|once|last (week|year|month|time)|when i was|yesterday)\b/.test(low),extra:/\b(also|another|in addition|moreover|but|however|although|on the other hand)\b/.test(low)};
+ var qk=words(q).filter(function(w){return w.length>3&&['what','which','your','you','would','like','about','does','that','with','have','there','more','most','some','they','this','prefer','think','other'].indexOf(w)<0}),rel=qk.some(function(w){return low.indexOf(w.replace(/s$/,''))>=0});
+ /* estimate */
+ var per=n?100/n:0,f=5;if(!typed&&wpm){if(wpm>=100&&wpm<=170)f+=1;else if((wpm>=80&&wpm<100)||(wpm>170&&wpm<=190))f+=.5;else if(wpm<70)f-=1}else f+=.5;
+ if(n>=T[0])f+=.5;if(n<T[0]/2)f-=1;var fr=fill.n*per;if(fr<2)f+=.5;else if(fr>6)f-=.5;if(link.n>=3)f+=.5;else if(link.n===0)f-=.5;if(rep>2)f-=.5;
+ var lx=5;if(ttr>.7)lx+=1;else if(ttr>.6)lx+=.5;if(adv.length>=6)lx+=1;else if(adv.length>=3)lx+=.5;if(weak.length>3)lx-=.5;if(n<12)lx-=.5;
+ var ep=errs.length*per,g=5.5;if(n>30&&!errs.length)g+=1;else if(ep<=2)g+=.5;else if(ep>8)g-=1.5;else if(ep>5)g-=1;if(/\b(because|which|although|if|when|who|while)\b/.test(low))g+=.5;if(n<12)g-=.5;
+ var sc={fc:r5(cl(f)),lr:r5(cl(lx)),gr:r5(cl(g))};sc.o=r5((sc.fc+sc.lr+sc.gr)/3);
+ var res={tx:tx,secs:Math.round(secs),typed:typed,n:n,wpm:wpm,fill:fill,link:link,rep:rep,weak:weak,errs:errs,adv:adv,st:st,rel:rel,sc:sc,snd:sounds(ws),better:fixText(tx,errs,weak),q:q,p:SK.p,at:Date.now(),ai:null,aiSt:''};
+ var key='spkh',h=get(key,{}),prev=h[q];res.prev=prev&&prev.o||0;h[q]={o:sc.o,at:res.at,r:slim(res)};put(key,h);
+ try{var x=get('spkxp',{}),day=new Date().toDateString();if(!x[q+day]){x[q+day]=1;put('spkxp',x);bump('spe')}}catch(e){}
+ SK.res=res;SK.ph='res';SK.type=0;SK.msg='';render();try{window.scrollTo(0,0)}catch(e){}
+ askAI(res)}
+function slim(r){var o={};['tx','secs','typed','n','wpm','fill','link','rep','weak','errs','adv','st','rel','sc','snd','better','q','p','at','ai'].forEach(function(k){o[k]=r[k]});return o}
+function cap(s){return s.replace(/(^\s*|[.!?]\s+)([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bi\b/g,'I').replace(/\bi'm\b/gi,"I'm").replace(/\b(english|lao|laos|thai|vientiane|luang prabang|vang vieng|france|china|japan|korea|vietnam|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/g,function(m){return m.replace(/\b[a-z]/g,function(c){return c.toUpperCase()})})}
+function fixText(tx,errs,weak){var t=' '+tx.toLowerCase().replace(/[^a-z0-9',.?! ]+/g,' ').replace(/\s+/g,' ')+' ';
+ t=t.replace(/\b(um+|uh+|er|erm|ah|hmm|eh)\b/g,'').replace(/\b(you know|i mean)\b/g,'');
+ t=t.replace(/\b(\w+) \1\b/g,'$1');
+ errs.forEach(function(e){t=t.split(e.wrong.toLowerCase()).join(e.right)});
+ weak.forEach(function(w){if(w.from.indexOf(' ')>0||['good','nice','bad','big','interesting','beautiful','hard','a lot of'].indexOf(w.from)>=0){t=t.replace(new RegExp('\\b'+w.from+'\\b'),w.to[0])}});
+ t=t.replace(/\s+/g,' ').trim();if(!/[.!?]$/.test(t))t+='.';return cap(t)}
+
+/* ---------- AI coach (when signed in) ---------- */
+function prompt(r){var pd={1:'Part 1 (short answer, 2–3 sentences)',2:'Part 2 (long turn, 1–2 minutes)',3:'Part 3 (discussion, opinion with reasons)'}[r.p];
+ return 'You are a friendly IELTS Speaking examiner helping a learner whose first language is Lao. '+pd+' question: "'+r.q+'"\nThe learner spoke for '+r.secs+' seconds. This transcript comes from speech recognition, so it has no punctuation and may contain a few recognition mistakes; do not punish recognition errors.\nTranscript:\n"""\n'+r.tx+'\n"""\nGive honest band estimates in steps of 0.5 from 0 to 9: fc (Fluency and Coherence), lr (Lexical Resource), gra (Grammatical Range and Accuracy), and o (overall, average of the three rounded to 0.5). Write "punct": the same transcript with correct punctuation and capital letters only (do not change any words). List up to 6 errors; each "wrong" must be an exact substring copied from the transcript (1 to 5 words), "right" is the correction, "why_en" is a short reason in simple English (max 14 words) and "why_lo" the same reason in Lao. Give up to 5 "upgrades": simple words the learner used and a stronger word or phrase to use instead. Write "better": an improved version of the learner\'s answer at about band 7 that keeps the learner\'s own ideas and is a similar length or a little longer. Give 2 short tips (max 20 words each) about how to improve speaking next time, in English as tips_en and in Lao as tips_lo. Reply with JSON only: {"o":0,"fc":0,"lr":0,"gra":0,"punct":"","errors":[{"wrong":"","right":"","why_en":"","why_lo":""}],"upgrades":[{"from":"","to":""}],"better":"","tips_en":["",""],"tips_lo":["",""]}'}
+function q5(x){x=+x;return isFinite(x)&&x>=0&&x<=9?Math.round(x*2)/2:null}
+function askAI(r){if(typeof getFb!=='function'||r.n<4)return;r.aiSt='load';render();
+ var t0=r.at;getFb(prompt(r)).then(function(j){if(!SK.res||SK.res.at!==t0)return;if(!j||typeof j!=='object'){r.aiSt='none';render();return}
+  var low=r.tx.toLowerCase(),a={o:q5(j.o),fc:q5(j.fc),lr:q5(j.lr),gr:q5(j.gra)};
+  if(a.fc==null||a.lr==null||a.gr==null){r.aiSt='none';render();return}if(a.o==null)a.o=r5((a.fc+a.lr+a.gr)/3);
+  var pu=String(j.punct||'');if(words(pu).join(' ')!==words(r.tx).join(' '))pu='';
+  a.punct=pu;a.errs=(Array.isArray(j.errors)?j.errors:[]).filter(function(e){return e&&e.wrong&&e.right&&low.indexOf(String(e.wrong).toLowerCase())>=0}).slice(0,6).map(function(e){return{wrong:String(e.wrong),right:String(e.right),en:String(e.why_en||''),lo:String(e.why_lo||'')}});
+  a.up=(Array.isArray(j.upgrades)?j.upgrades:[]).filter(function(u){return u&&u.from&&u.to}).slice(0,5).map(function(u){return{from:String(u.from),to:[String(u.to)]}});
+  a.better=String(j.better||'').trim();a.tips_en=(j.tips_en||[]).slice(0,2).map(String);a.tips_lo=(j.tips_lo||[]).slice(0,2).map(String);
+  r.ai=a;r.aiSt='ok';var h=get('spkh',{});if(h[r.q]&&h[r.q].at===r.at){h[r.q].o=a.o;h[r.q].r=slim(r);put('spkh',h)}render()}).catch(function(){if(SK.res&&SK.res.at===t0){r.aiSt='none';render()}})}
+
+/* ---------- views ---------- */
+function seg(){return '<div class="spk-seg" role="tablist">'+[1,2,3].map(function(p){return '<button role="tab" aria-selected="'+(SK.p===p)+'" class="'+(SK.p===p?'on':'')+'" data-a="spkp" data-p="'+p+'"><b>'+O('Part ','ພາກ ')+p+'</b><small>'+O(PN[p][0],PN[p][1])+'</small></button>'}).join('')+'</div>'}
+function top(sub){return '<div class="spk-top"><button class="spk-rb" data-a="spkback" aria-label="'+O('Back','ກັບຄືນ')+'">'+I.back+'</button><div><h1>'+O('Speaking','ການເວົ້າ')+'</h1><small>'+sub+'</small></div></div>'}
+function vQ(){var c=cur(),P=bank(SK.p),rec=SK.ph==='rec',h=get('spkh',{})[c.q];
+ var dots='';for(var i=0;i<c.n;i++)dots+='<i class="'+(i===c.ix?'on':'')+'"></i>';
+ var struct=SK.p===1?[O('Answer','ຕອບ'),O('Reason','ເຫດຜົນ'),O('Example','ຕົວຢ່າງ')]:SK.p===3?[O('Opinion','ຄວາມຄິດເຫັນ'),O('Reason','ເຫດຜົນ'),O('Example','ຕົວຢ່າງ'),O('Other view','ອີກມຸມ')]:[O('What','ແມ່ນຫຍັງ'),O('Details','ລາຍລະອຽດ'),O('Story','ເລື່ອງ'),O('Feeling','ຄວາມຮູ້ສຶກ')];
+ var aim=SK.p===1?O('aim 20–30 sec','ປະມານ 20–30 ວິ'):SK.p===3?O('aim 30–60 sec','ປະມານ 30–60 ວິ'):O('aim 1–2 min','ປະມານ 1–2 ນາທີ');
+ var cue=SK.p===2&&c.cue?'<div class="spk-cue"><small>'+O('You should say:','ເຈົ້າຄວນເວົ້າ:')+'</small><ul>'+c.cue.split(/,\s*(?:and\s+)?|\s+and\s+(?=why|how|what|who|where|when)/).filter(Boolean).map(function(x){return '<li>'+esc(x.trim())+'</li>'}).join('')+'</ul></div>':'';
+ var out=top(O('Part ','ພາກ ')+SK.p+' · '+O(PN[SK.p][0],PN[SK.p][1]))+(rec?'':seg())
+ +(rec?'':'<div class="spk-chips">'+P.map(function(x,j){return '<button class="'+(SK.k%P.length===j?'on':'')+'" data-a="spkk" data-k="'+j+'">'+esc(lo()?x[1]:x[0])+'</button>'}).join('')+'</div>')
+ +'<div class="spk-qc"><div class="spk-qh"><span>'+esc(c.topic)+(c.n>1?' · '+O('Question','ຄຳຖາມ')+' '+(c.ix+1)+'/'+c.n:'')+'</span>'+(c.n>1?'<span class="spk-dots">'+dots+'</span>':'')+'</div>'
+ +'<h2>'+esc(c.q)+'</h2>'+cue
+ +'<div class="spk-st">'+struct.map(function(s,i){return '<span><i>'+(i+1)+'</i>'+s+'</span>'}).join('')+'<em>'+aim+'</em></div>'
+ +(rec?'':'<div class="spk-qa"><button data-a="spksay">'+I.spk+O('Hear question','ຟັງຄຳຖາມ')+'</button><button data-a="spknext">'+O(SK.p===2?'New topic':'Next question',SK.p===2?'ຫົວຂໍ້ໃໝ່':'ຄຳຖາມຕໍ່ໄປ')+I.next+'</button></div>')+'</div>';
+ if(SK.p===2&&SK.prep&&!rec)out+='<div class="spk-prep"><div><small>'+O('Preparation','ກະກຽມ')+'</small><b id="spk-pt">'+mmss(SK.pt)+'</b><span>'+O('Make short notes in your head: who, what, why.','ຄິດບັນທຶກສັ້ນໆ: ໃຜ, ແມ່ນຫຍັງ, ເປັນຫຍັງ.')+'</span></div><button data-a="spkrec">'+O('Start speaking','ເລີ່ມເວົ້າ')+'</button></div>';
+ /* answer panel */
+ if(SK.type&&!rec){out+='<div class="spk-type">'+(SK.msg?'<p class="spk-msg">'+esc(SK.msg)+'</p>':'')+'<label for="spk-ta">'+O('Type what you would say','ພິມສິ່ງທີ່ເຈົ້າຈະເວົ້າ')+'</label><textarea id="spk-ta" rows="5" placeholder="'+O('I’m a student at…','I’m a student at…')+'">'+esc(SK.draft||'')+'</textarea><div class="spk-tb"><button class="ghost" data-a="spkvoice">'+I.mic.replace('34','18').replace('34','18')+O('Use my voice','ໃຊ້ສຽງ')+'</button><button data-a="spktyped">'+O('Get feedback','ຮັບຄຳແນະນຳ')+'</button></div></div>'}
+ else{out+='<div class="spk-rec'+(rec?' on':'')+'">'
+  +(rec?'<div class="spk-live" id="spk-live" aria-live="polite">'+esc(SK.live||O('Listening… start speaking','ກຳລັງຟັງ… ເລີ່ມເວົ້າໄດ້'))+'</div>':'')
+  +'<div class="spk-mic"><svg class="spk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="spk-arc" cx="60" cy="60" r="54" style="stroke-dashoffset:339.3"/></svg><button data-a="'+(rec?'spkstop':'spkrec')+'" aria-label="'+(rec?O('Finish answer','ຈົບຄຳຕອບ'):O('Start answering','ເລີ່ມຕອບ'))+'">'+(rec?I.stop:I.mic)+'</button></div>'
+  +(rec?'<div class="spk-tm"><b id="spk-tm">0:00</b> / '+mmss(LIM[SK.p])+'</div><div class="spk-bars" aria-hidden="true">'+new Array(16).join('<i></i>')+'</div><p class="spk-h">'+O('Tap the square when you finish','ກົດສີ່ຫຼ່ຽມເມື່ອເວົ້າຈົບ')+'</p>'
+   :'<p class="spk-h"><b>'+O('Tap and answer out loud','ກົດ ແລ້ວຕອບອອກສຽງ')+'</b>'+O('You get your score, mistakes and a better answer.','ຈະໄດ້ຄະແນນ, ຂໍ້ຜິດ ແລະ ຄຳຕອບທີ່ດີກວ່າ.')+'</p>'+(SK.msg?'<p class="spk-msg">'+esc(SK.msg)+'</p>':'')
+   +'<div class="spk-alt">'+(SK.p===2&&!SK.prep?'<button data-a="spkprep">⏳ '+O('1-min prep first','ກະກຽມ 1 ນາທີກ່ອນ')+'</button>':'')+'<button data-a="spktype">'+I.kb+O('Type instead','ພິມແທນ')+'</button></div>')
+  +'</div>'}
+ if(!rec){if(h&&h.r)out+='<button class="spk-last" data-a="spklast"><span><small>'+O('Your last try','ຄັ້ງກ່ອນ')+'</small><b>'+O('Band ','ແບນ ')+h.o.toFixed(1)+'</b></span><em>'+O('See feedback','ເບິ່ງຄຳແນະນຳ')+' ›</em></button>';
+  if(c.sample)out+='<div class="spk-sa'+(SK.sa?' on':'')+'"><button class="spk-sah" data-a="spksa" aria-expanded="'+!!SK.sa+'"><span>💡 '+O('Sample answer','ຄຳຕອບຕົວຢ່າງ')+'</span>'+I.chev+'</button>'+(SK.sa?'<p>'+esc(c.sample)+'</p><div class="spk-sab"><button data-a="spksasay">'+I.spk+O('Listen','ຟັງ')+'</button><small>'+O('Use it as a guide — answer in your own words.','ໃຊ້ເປັນແນວທາງ — ຕອບດ້ວຍຄຳຂອງເຈົ້າເອງ.')+'</small></div>':'')+'</div>'}
+ return '<div class="spk">'+out+'</div>'}
+
+function ring(v){var p=Math.max(0,Math.min(1,v/9)),C=2*Math.PI*46;return '<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="bg"/><circle cx="55" cy="55" r="46" class="fg" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-p)).toFixed(1)+'"/></svg>'}
+function hl(text,r){/* mark mistakes, weak words, fillers and good linking words in what they said */
+ var low=text.toLowerCase(),M=[];function add(s,e,c,tip){for(var i=0;i<M.length;i++)if(s<M[i].e&&e>M[i].s)return;M.push({s:s,e:e,c:c,tip:tip})}
+ function find(ph,c,tip,all){var re=new RegExp('\\b'+ph.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[\\s,.]+')+'\\b','g'),m;while((m=re.exec(low))){add(m.index,m.index+m[0].length,c,tip);if(!all)break}}
+ errsOf(r).forEach(function(e){find(e.wrong,'er','→ '+e.right,0)});
+ FILL.forEach(function(f){find(f,'fi','',1)});
+ upsOf(r).forEach(function(w){find(w.from,'wk','→ '+w.to[0],0)});
+ ['because','however','for example','for instance','such as','although','especially','actually','also','in addition','on the other hand','as a result','firstly','finally','moreover'].forEach(function(f){find(f,'ok','',1)});
+ M.sort(function(a,b){return a.s-b.s});var out='',p=0;M.forEach(function(m){out+=esc(text.slice(p,m.s))+'<mark class="'+m.c+'"'+(m.tip?' data-tip="'+esc(m.tip)+'"':'')+'>'+esc(text.slice(m.s,m.e))+'</mark>';p=m.e});return out+esc(text.slice(p))}
+function errsOf(r){return r.ai&&r.ai.errs&&r.ai.errs.length?r.ai.errs:r.errs}
+function upsOf(r){return r.ai&&r.ai.up&&r.ai.up.length?r.ai.up:r.weak}
+function sc(r){return r.ai?{o:r.ai.o,fc:r.ai.fc,lr:r.ai.lr,gr:r.ai.gr}:r.sc}
+function diff(a,b){var ow={};words(a).forEach(function(w){ow[w]=1});return b.split(/(\s+)/).map(function(t){var w=(t.toLowerCase().match(/[a-z']+/)||[''])[0];return w&&!ow[w]?'<b>'+esc(t)+'</b>':esc(t)}).join('')}
+function meter(v,lo1,hi1,max,lbl){var p=function(x){return Math.max(0,Math.min(100,x/max*100))};return '<div class="spk-mt"><div class="tr"><i class="z" style="left:'+p(lo1)+'%;width:'+(p(hi1)-p(lo1))+'%"></i><b style="left:'+p(v)+'%"></b></div><div class="lb">'+lbl+'</div></div>'}
+function vRes(){var r=SK.res,s=sc(r),c=cur(),T=TGT[r.p],ai=r.aiSt;
+ var d=r.prev?Math.round((s.o-r.prev)*2)/2:0;
+ var crit=[[O('Fluency','ຄວາມຄ່ອງ'),s.fc,'fc'],[O('Vocabulary','ຄຳສັບ'),s.lr,'lr'],[O('Grammar','ໄວຍາກອນ'),s.gr,'gr']];
+ var out=top(O('Your feedback','ຜົນຂອງເຈົ້າ'))
+ +'<div class="spk-hero"><div class="spk-hq">'+esc(r.q)+'</div><div class="spk-hr"><div class="spk-band">'+ring(s.o)+'<div><b>'+s.o.toFixed(1)+'</b><small>'+O('Band','ແບນ')+'</small></div></div>'
+ +'<div class="spk-hc"><div class="spk-bn">'+bandName(s.o)+(d?'<span class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ +':'▼ ')+d.toFixed(1)+'</span>':'')+'</div>'
+ +crit.map(function(x){return '<div class="spk-cb"><span>'+x[0]+'</span><i><b style="width:'+(x[1]/9*100).toFixed(0)+'%"></b></i><em>'+x[1].toFixed(1)+'</em></div>'}).join('')+'</div></div>'
+ +'<div class="spk-src">'+(ai==='ok'?'✨ '+O('Checked by your AI coach · estimate, not an official score','ກວດໂດຍຄູ AI · ຄະແນນປະມານ'):ai==='load'?'<span class="spk-spin"></span>'+O('Quick check done · AI coach is reading your answer…','ກວດໄວແລ້ວ · ຄູ AI ກຳລັງອ່ານ…'):O('Quick check on your phone · estimate, not an official score','ກວດໄວໃນໂທລະສັບ · ຄະແນນປະມານ'))+'</div></div>';
+ /* stats */
+ out+='<div class="spk-stats">'+[['⏱',r.typed?'—':mmss(r.secs),O('time','ເວລາ')],['💬',r.n,O('words','ຄຳ')],['⚡',r.typed||!r.wpm?'—':r.wpm,O('words/min','ຄຳ/ນາທີ')],['🔗',r.link.n,O('linking','ຄຳເຊື່ອມ')],['🫧',r.fill.n,O('fillers','ຄຳເຕີມ')]].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div>';
+ /* how you speak */
+ var pace=r.typed?'':(r.wpm<90?O('A little slow — try to keep going without long stops.','ຊ້າໜ້ອຍໜຶ່ງ — ພະຍາຍາມເວົ້າຕໍ່ເນື່ອງ.'):r.wpm>180?O('Quite fast — slow down a little so every word is clear.','ໄວໄປ — ຊ້າລົງໜ້ອຍໜຶ່ງໃຫ້ທຸກຄຳຊັດເຈນ.'):O('Natural speed — well done.','ຄວາມໄວພໍດີ — ດີຫຼາຍ.'));
+ var len=r.n<T[0]?O('Too short — add a reason and an example.','ສັ້ນໄປ — ເພີ່ມເຫດຜົນ ແລະ ຕົວຢ່າງ.'):r.n>T[1]*1.4?O('Long — in Part 1 keep it to 2–3 sentences.','ຍາວໄປ — ພາກ 1 ໃຫ້ 2–3 ປະໂຫຍກ.'):O('Good length.','ຄວາມຍາວພໍດີ.');
+ var stl=[[r.st.answer,O('Direct answer','ຕອບກົງ')],[r.st.reason,O('Reason (because…)','ເຫດຜົນ (because…)')],[r.st.example,O('Example (for example…)','ຕົວຢ່າງ (for example…)')],[r.st.extra,O('Extra idea (also / but…)','ແນວຄິດເພີ່ມ (also / but…)')]];
+ out+='<section class="spk-card"><h3>🎙️ '+O('How you speak','ວິທີເວົ້າຂອງເຈົ້າ')+'</h3>'
+ +(r.typed||!r.wpm?'':meter(Math.min(220,r.wpm),100,170,220,'<span>'+O('Pace','ຄວາມໄວ')+'</span><em>'+pace+'</em>'))
+ +meter(Math.min(T[1]*1.6,r.n),T[0],T[1],T[1]*1.6,'<span>'+O('Length','ຄວາມຍາວ')+'</span><em>'+len+'</em>')
+ +'<ul class="spk-chk">'+stl.map(function(x){return '<li class="'+(x[0]?'y':'n')+'"><i>'+(x[0]?'✓':'+')+'</i>'+x[1]+'</li>'}).join('')+'</ul>'
+ +(!r.rel&&r.n>8?'<p class="spk-note">'+O('Make sure you answer the question directly. Start with words from the question.','ໃຫ້ແນ່ໃຈວ່າຕອບຄຳຖາມກົງໆ. ເລີ່ມດ້ວຍຄຳຈາກຄຳຖາມ.')+'</p>':'')
+ +(r.fill.n>1?'<p class="spk-note">'+O('You used fillers ('+r.fill.f.join(', ')+') '+r.fill.n+' times. Pause silently instead, or say “Well, …” / “Let me think…”.','ໃຊ້ຄຳເຕີມ '+r.fill.n+' ຄັ້ງ. ໃຫ້ຢຸດງຽບແທນ ຫຼື ເວົ້າ “Well, …”.')+'</p>':'')+'</section>';
+ /* what you said */
+ var shown=r.ai&&r.ai.punct?r.ai.punct:cap(r.tx);
+ out+='<section class="spk-card"><h3>🗣️ '+O('What you said','ສິ່ງທີ່ເຈົ້າເວົ້າ')+'</h3><p class="spk-tx">'+hl(shown,r)+'</p><div class="spk-lg"><span class="er">'+O('mistake','ຜິດ')+'</span><span class="wk">'+O('simple word','ຄຳງ່າຍ')+'</span><span class="fi">'+O('filler','ຄຳເຕີມ')+'</span><span class="ok">'+O('good linking','ເຊື່ອມດີ')+'</span></div>'+(r.typed?'':'<small class="spk-sm">'+O('Written by voice typing, so a few words may be heard wrongly.','ຂຽນຈາກສຽງ ອາດມີບາງຄຳຜິດ.')+'</small>')+'</section>';
+ /* fixes */
+ var E=errsOf(r);out+='<section class="spk-card"><h3>✏️ '+O('Fix these','ແກ້ໄຂສິ່ງເຫຼົ່ານີ້')+'<span class="n">'+E.length+'</span></h3>'+(E.length?'<ul class="spk-fx">'+E.map(function(e,i){return '<li><div><s>'+esc(e.wrong)+'</s><span>→</span><b>'+esc(e.right)+'</b><button data-a="spkhear" data-t="'+esc(e.right)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>'+((lo()?e.lo:e.en)||e.en?'<small>'+esc((lo()?e.lo:e.en)||e.en)+'</small>':'')+'</li>'}).join('')+'</ul>':'<p class="spk-good">🎉 '+(ai==='load'?O('No common mistakes found so far.','ຍັງບໍ່ພົບຂໍ້ຜິດທົ່ວໄປ.'):O('No common grammar mistakes found. Great job!','ບໍ່ພົບຂໍ້ຜິດໄວຍາກອນທົ່ວໄປ. ດີຫຼາຍ!'))+'</p>')+'</section>';
+ /* words */
+ var U=upsOf(r);out+='<section class="spk-card"><h3>💎 '+O('Use stronger words','ໃຊ້ຄຳທີ່ດີກວ່າ')+'</h3>'+(U.length?'<div class="spk-up">'+U.map(function(u){return '<button data-a="spkhear" data-t="'+esc(u.to[0])+'"><s>'+esc(u.from)+'</s><span>→</span><b>'+esc(u.to.join(' / '))+'</b></button>'}).join('')+'</div>':'')
+ +(r.adv.length?'<p class="spk-good small">👍 '+O('Good words you used: ','ຄຳດີທີ່ໃຊ້: ')+'<b>'+r.adv.slice(0,6).map(esc).join(', ')+'</b></p>':'')
+ +(!U.length&&!r.adv.length?'<p class="spk-note">'+O('Try words like “especially”, “definitely”, “I’d say”, “in my experience”.','ລອງໃຊ້ “especially”, “definitely”, “in my experience”.')+'</p>':'')+'</section>';
+ /* better answer */
+ var bt=r.ai&&r.ai.better?r.ai.better:r.better;
+ out+='<section class="spk-card spk-bt"><h3>🌟 '+O('A better answer','ຄຳຕອບທີ່ດີກວ່າ')+'</h3><p>'+diff(r.tx,bt)+'</p><div class="spk-btb"><button data-a="spkhear" data-t="'+esc(bt)+'">'+I.spk+O('Listen','ຟັງ')+'</button><button class="pri" data-a="spkagain">'+I.redo+O('Say it again','ເວົ້າອີກຄັ້ງ')+'</button></div><small>'+(r.ai&&r.ai.better?O('Your ideas, said at about band 7. New words are in bold.','ແນວຄິດຂອງເຈົ້າ ໃນລະດັບແບນ 7. ຄຳໃໝ່ເປັນຕົວໜາ.'):O('Your answer with the mistakes fixed. New words are in bold.','ຄຳຕອບຂອງເຈົ້າທີ່ແກ້ຂໍ້ຜິດແລ້ວ. ຄຳໃໝ່ເປັນຕົວໜາ.'))+'</small>'
+ +(c.sample&&c.q===r.q&&!(r.ai&&r.ai.better)?'<details><summary>'+O('Compare with a model answer','ທຽບກັບຄຳຕອບຕົວຢ່າງ')+'</summary><p>'+esc(c.sample)+'</p></details>':'')+'</section>';
+ /* sounds */
+ if(!r.typed&&r.snd.length)out+='<section class="spk-card"><h3>👄 '+O('Sounds to practise','ສຽງທີ່ຄວນຝຶກ')+'</h3><ul class="spk-sd">'+r.snd.map(function(x){return '<li><small>'+esc(lo()?x.lo:x.en)+'</small><div>'+x.w.map(function(w){return '<button data-a="spkhear" data-t="'+esc(w)+'">'+I.spk+esc(w)+'</button>'}).join('')+'</div></li>'}).join('')+'</ul><small class="spk-sm">'+O('Tap a word, listen, then say it 3 times.','ກົດຄຳ ຟັງ ແລ້ວເວົ້າຕາມ 3 ເທື່ອ.')+'</small></section>';
+ /* tips */
+ var tips=r.ai&&(lo()?r.ai.tips_lo:r.ai.tips_en)||[];if(!tips.length){tips=[];if(!r.st.reason)tips.push(O('Always add a reason with “because…”.','ເພີ່ມເຫດຜົນດ້ວຍ “because…” ທຸກຄັ້ງ.'));if(!r.st.example)tips.push(O('Give a short example: “For example, last weekend I…”.','ໃຫ້ຕົວຢ່າງສັ້ນ: “For example, last weekend I…”.'));if(E.length)tips.push(O('Read the “better answer” out loud twice, then answer again.','ອ່ານ “ຄຳຕອບທີ່ດີກວ່າ” ອອກສຽງ 2 ເທື່ອ ແລ້ວຕອບໃໝ່.'));if(!tips.length)tips.push(O('Great answer! Try the next question to keep improving.','ຄຳຕອບດີຫຼາຍ! ລອງຄຳຖາມຕໍ່ໄປ.'))}
+ out+='<section class="spk-card spk-tips"><h3>🎯 '+O('Next time','ຄັ້ງຕໍ່ໄປ')+'</h3><ol>'+tips.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol></section>';
+ out+='<div class="spk-end"><button class="ghost" data-a="spkagain">'+I.redo+O('Try again','ລອງໃໝ່')+'</button><button class="pri" data-a="spknext2">'+O('Next question','ຄຳຖາມຕໍ່ໄປ')+I.next+'</button></div>';
+ return '<div class="spk spk-r">'+out+'</div>'}
+
+/* ---------- actions ---------- */
+A.spkp=function(d){abortRec();SK.p=+d.p||1;SK.k=0;SK.i=0;SK.ph='q';SK.sa=0;SK.msg='';SK.prep=0;clearInterval(SK.piv);try{var q=D().sq();if(SK.p!==2)q.p=SK.p}catch(e){}};
+A.spkk=function(d){abortRec();SK.k=+d.k||0;SK.i=0;SK.sa=0;SK.msg='';SK.prep=0};
+A.spknext=function(){abortRec();var c=cur();if(SK.p===2)SK.k=(SK.k+1)%Math.max(1,bank(2).length);else if(c.ix+1>=c.n){SK.k=(SK.k+1)%Math.max(1,bank(SK.p).length);SK.i=0}else SK.i++;SK.sa=0;SK.msg='';SK.prep=0};
+A.spknext2=function(){if(SK.res){var c=cur();if(c.q!==SK.res.q){}}A.spknext();SK.ph='q';SK.res=null;try{window.scrollTo(0,0)}catch(e){}};
+A.spksay=function(){sayT(cur().q,.95)};
+A.spksa=function(){SK.sa=!SK.sa};A.spksasay=function(){sayT(cur().sample,1)};
+A.spkrec=function(){clearInterval(SK.piv);startRec()};
+A.spkstop=function(){stopRec();var b=document.querySelector('.spk-mic button');if(b)b.disabled=true;return false};
+A.spktype=function(){SK.type=1;SK.msg=''};A.spkvoice=function(){var t=document.getElementById('spk-ta');SK.draft=t?t.value:'';SK.type=0;SK.msg=''};
+A.spktyped=function(){var t=document.getElementById('spk-ta'),v=t?t.value.trim():'';SK.draft=v;if(words(v).length<4){SK.msg=O('Write at least one full sentence.','ຂຽນຢ່າງໜ້ອຍໜຶ່ງປະໂຫຍກ.');return}analyse(v,0,1)};
+A.spkagain=function(){SK.ph='q';SK.msg='';try{window.scrollTo(0,0)}catch(e){}};
+A.spklast=function(){var h=get('spkh',{})[cur().q];if(h&&h.r){SK.res=Object.assign({},h.r,{prev:0,aiSt:h.r.ai?'ok':''});SK.ph='res';try{window.scrollTo(0,0)}catch(e){}}};
+A.spkhear=function(d){sayT(d.t,.95)};
+A.spkprep=function(){SK.prep=1;SK.pt=60;clearInterval(SK.piv);SK.piv=setInterval(function(){if(!SK.prep||SK.ph!=='q'){clearInterval(SK.piv);return}SK.pt--;var e=document.getElementById('spk-pt');if(e)e.textContent=mmss(SK.pt);if(SK.pt<=0){clearInterval(SK.piv);SK.prep=0;startRec()}},1000)};
+A.spkback=function(){if(SK.ph==='rec'){abortRec();render();return}if(SK.ph==='res'){SK.ph='q';return}SK.prep=0;clearInterval(SK.piv);try{A.back()}catch(e){}};
+
+/* ---------- render hook ---------- */
+function mine(){return S.tab==='practice'&&(S.view==='spq'||S.view==='speak')}
+var r0=render;render=function(){r0.apply(this,arguments);try{
+ if(!mine()){if(SK.ph==='rec')abortRec();SK.v='';return}
+ var q=null;try{q=D().sq()}catch(e){}
+ if(SK.v!==S.view||SK.ref!==q){SK.v=S.view;SK.ref=q;if(S.view==='speak'){SK.p=2;SK.k=0}else{SK.p=q&&q.p||1;SK.k=q&&q.k||0}SK.i=q&&q.i||0;SK.ph='q';SK.res=null;SK.type=0;SK.msg='';SK.sa=0;SK.prep=0}
+ var a=document.getElementById('app');if(!a)return;var nv=a.querySelector('nav'),nh=nv?nv.outerHTML:'';
+ a.innerHTML=(SK.ph==='res'&&SK.res?vRes():vQ())+(SK.ph==='rec'?'':nh);document.body.dataset.pg='practice/speak';
+ if(SK.ph==='rec'){tick();var e=document.getElementById('spk-live');if(e)e.classList.toggle('on',!!SK.live)}
+}catch(e){if(window.console)console.error(e)}};
+window.SPK={state:SK,analyse:analyse,grammar:grammar};
 })();
 </script>
