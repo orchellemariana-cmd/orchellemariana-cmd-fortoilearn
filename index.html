@@ -12555,11 +12555,17 @@ function b64(s){var bin=atob(s),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n
 function geo(){if(GEO)return GEO;var D=window.JFD;if(!D)return null;var m=D.m,u=b64(D.g),nv=m.nv,o=0;
  var P=new Uint16Array(u.buffer,o,nv*3);o+=nv*6;var UV=new Uint16Array(u.buffer,o,nv*2);o+=nv*4;var N=new Int8Array(u.buffer,o,nv*3);o+=nv*3;o+=o%2;var I=new Uint16Array(u.buffer,o,m.nt*3);
  GEO={P:P,UV:UV,N:N,I:I,m:m};return GEO}
-var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 VP;uniform vec3 mn,sc;uniform vec4 bd;uniform vec4 hd;uniform vec2 sq;uniform vec2 ar;varying vec2 vt;varying vec3 vn,vw;'+
+var EYE=[.081,.716,.053,.08];window.JF3D_EYE=EYE;
+var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 VP;uniform vec3 mn,sc;uniform vec4 bd;uniform vec4 hd;uniform vec2 sq;uniform vec2 ar;uniform vec2 el;uniform vec4 lg;uniform mediump vec4 em;varying vec2 vt;varying vec3 vn,vw;varying mediump vec3 vo;'+
 'mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}'+
-'void main(){vec3 q=mn+p*sc;vec3 nn=n/127.;'+
+'void main(){vec3 q=mn+p*sc;vec3 nn=n/127.;vo=q;'+
+/* legs stay straight: lg.x = soft dip (bounce), lg.y = forward lean, lg.z = hips sway sideways, lg.w = feet turn-out */
+' float ls=q.x<0.?-1.:1.;float shoe=1.-smoothstep(.13,.16,q.y);float fo=ls*lg.w*shoe;vec2 fc=vec2(ls*.1,.02);vec2 fq=q.xz-fc;float cf=cos(fo),sf=sin(fo);q.xz=fc+vec2(cf*fq.x-sf*fq.y,sf*fq.x+cf*fq.y);nn.xz=vec2(cf*nn.x-sf*nn.z,sf*nn.x+cf*nn.z);'+
+' float lz=clamp((q.y-.15)/.16,0.,1.);q.x+=lg.z*lz;q.z+=lg.y*lz;q.y-=lg.x*.022*lz;'+
+/* lower beak opens while talking */
+' float bw=(1.-smoothstep(.03,.045,abs(q.x)))*smoothstep(.12,.15,q.z)*smoothstep(.605,.62,q.y)*(1.-smoothstep(.648,.66,q.y));float ob=em.w*bw;vec2 bh=vec2(.655,.15);vec2 bq=vec2(q.y,q.z)-bh;float co=cos(ob),so=sin(ob);q.yz=bh+vec2(co*bq.x-so*bq.y,so*bq.x+co*bq.y);'+
 /* arms: swing up/down around the shoulders */
-' float sd=q.x<0.?-1.:1.;float wa=smoothstep(.1,.14,abs(q.x))*smoothstep(.43,.47,q.y)*(1.-smoothstep(.588,.612,q.y));float ag=(sd>0.?ar.y:-ar.x)*wa;vec2 sp=vec2(sd*.115,.555);vec2 dq=q.xy-sp;float ca=cos(ag),sa=sin(ag);q.xy=sp+vec2(ca*dq.x-sa*dq.y,sa*dq.x+ca*dq.y);nn.xy=vec2(ca*nn.x-sa*nn.y,sa*nn.x+ca*nn.y);'+
+' float sd=q.x<0.?-1.:1.;float wa=smoothstep(.1,.14,abs(q.x))*smoothstep(.43,.47,q.y)*(1.-smoothstep(.588,.612,q.y));float ew=smoothstep(.235,.29,abs(q.x))*wa;float eb=sd*(sd>0.?el.y:el.x)*ew;vec2 ep=vec2(sd*.265,-.035);vec2 dz=q.xz-ep;float ce=cos(eb),se=sin(eb);q.xz=ep+vec2(ce*dz.x-se*dz.y,se*dz.x+ce*dz.y);nn.xz=vec2(ce*nn.x-se*nn.z,se*nn.x+ce*nn.z);float ag=(sd>0.?ar.y:-ar.x)*wa;vec2 sp=vec2(sd*.115,.555);vec2 dq=q.xy-sp;float ca=cos(ag),sa=sin(ag);q.xy=sp+vec2(ca*dq.x-sa*dq.y,sa*dq.x+ca*dq.y);nn.xy=vec2(ca*nn.x-sa*nn.y,sa*nn.x+ca*nn.y);'+
 /* head: everything above the neck turns around the neck */
 ' float w=smoothstep(hd.w-.06,hd.w+.05,q.y);vec3 pv=vec3(0.,hd.w,0.);mat3 H=ry(hd.y*w)*rx(hd.x*w)*rz(hd.z*w);q=pv+H*(q-pv);nn=H*nn;'+
 /* squash & stretch from the feet */
@@ -12567,9 +12573,12 @@ var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;uniform mat4 VP;unifo
 /* whole body: lean (x), turn (y), tilt (z), hop (w) */
 ' mat3 B=ry(bd.y)*rx(bd.x)*rz(bd.z);q=B*q;nn=B*nn;q.y+=bd.w;'+
 ' vw=q;vn=nn;vt=t;gl_Position=VP*vec4(q,1.);}';
-var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;varying vec2 vt;varying vec3 vn,vw;'+
+var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;uniform vec4 em;uniform vec4 ey;varying vec2 vt;varying vec3 vn,vw,vo;'+
 'void main(){vec3 N=normalize(vn);vec3 V=normalize(cam-vw);if(dot(N,V)<0.)N=-N;vec3 c=texture2D(tx,vt).rgb;'+
+/* eyelids: em.x = 0 open … 1 closed (closed eyes curve into a happy smile) */
+' if(vo.z>ey.w&&em.x>.01){vec2 e=vec2((abs(vo.x)-ey.x)/ey.z,(vo.y-ey.y)/(ey.z*.98));float r=dot(e,e);if(r<1.12){float bk=em.x;float edge=mix(1.08,-.32-.38*(1.-e.x*e.x),bk);float cov=max(smoothstep(-.05,.05,e.y-edge),smoothstep(.86,1.,bk));float rim=1.-smoothstep(.72,1.12,r);vec3 fur=mix(vec3(1.,.95,.98),vec3(.98,.9,.95),clamp(.5-.5*e.y,0.,1.))*(.96+.04*e.y);c=mix(c,fur,cov*rim);float ln=(1.-smoothstep(.035,.085,abs(e.y-edge)))*smoothstep(.12,.3,bk)*(1.-smoothstep(.82,1.,r));c=mix(c,vec3(.32,.17,.22),ln);}}'+
 ' vec3 L1=normalize(vec3(-.45,.75,.85)),L2=normalize(vec3(.8,.3,-.4));float d=max(dot(N,L1),0.),d2=max(dot(N,L2),0.);'+
+' if(vo.z>ey.w){vec2 ck=vec2((abs(vo.x)-.112)/.034,(vo.y-.668)/.026);float cr=dot(ck,ck);if(cr<1.)c=mix(c,vec3(1.,.55,.72),(1.-cr)*.38*em.y);}'+
 ' float rim=pow(1.-max(dot(N,V),0.),2.6);vec3 col=c*(.5+.62*d)+c*vec3(1.,.82,.88)*.18*d2+vec3(1.,.78,.86)*rim*.32;'+
 ' float sp=pow(max(dot(N,normalize(L1+V)),0.),40.)*.12;gl_FragColor=vec4(col+sp,1.);}';
 function persp(f,a,n,fa){var t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]}
@@ -12580,7 +12589,7 @@ function mount(host,opt){opt=opt||{};var g=geo();if(!g)return null;var cv=docume
  var gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){cv.remove();return null}
  function sh(tp,src){var s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
- var U={};['VP','mn','sc','bd','hd','sq','ar','tx','cam'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+ var U={};['VP','mn','sc','bd','hd','sq','ar','el','lg','em','ey','tx','cam'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
  function buf(d,tp){var b=gl.createBuffer();gl.bindBuffer(tp||gl.ARRAY_BUFFER,b);gl.bufferData(tp||gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b}
  var bp=buf(g.P),bt=buf(g.UV),bn=buf(g.N),bi=buf(g.I,gl.ELEMENT_ARRAY_BUFFER);
  var ap=gl.getAttribLocation(pr,'p'),at=gl.getAttribLocation(pr,'t'),an=gl.getAttribLocation(pr,'n');
@@ -12592,23 +12601,43 @@ function mount(host,opt){opt=opt||{};var g=geo();if(!g)return null;var cv=docume
  var img=new Image();img.onload=function(){if(dead)return;gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);ready=1};img.src=window.JFD.t;
  gl.enable(gl.DEPTH_TEST);
  var st={s:'idle',t0:performance.now(),amp:0,lv:0,yaw:opt.yaw||0},cam=opt.cam||{e:[0,.62,1.55],c:[0,.5,0],f:.62},neck=opt.neck||.58,dead=0,raf=0,last=0;
- var cur={bd:[0,0,0,0],hd:[0,0,0],sq:[1,1],ar:[-.62,-.62]};
- function target(t){var s=st.s,k=(t-st.t0)/1000,T=t/1000,bd=[0,st.yaw+Math.sin(T*.6)*.06,Math.sin(T*.9)*.02,0],hd=[Math.sin(T*1.1)*.03,Math.sin(T*.45)*.08,Math.sin(T*.8)*.03],br=Math.sin(T*2.2)*.012,sq=[1+br,1-br*.5],ar=[-.62+Math.sin(T*2.2)*.04,-.62+Math.sin(T*2.2+.4)*.04];
-  if(s==='listen'){bd[0]=.07;hd[2]=.14+Math.sin(T*1.6)*.03;hd[0]=.05;hd[1]=-.08}
-  else if(s==='think'){ar=[-.8,-.45];hd[0]=-.12;hd[2]=-.16+Math.sin(T*1.2)*.04;hd[1]=.22*Math.sin(T*.7);bd[2]=-.03}
-  else if(s==='talk'){var e=st.lv;ar=[-.62+Math.sin(T*3.1)*.2*e,-.55+Math.sin(T*2.6+1)*.25*e];hd[0]=Math.sin(T*7.3)*.07*e+Math.sin(T*2.1)*.04;hd[2]=Math.sin(T*1.7)*.05;hd[1]+=Math.sin(T*1.3)*.08;sq[0]+=Math.abs(Math.sin(T*8.5))*.02*e;bd[0]=.03}
-  else if(s==='cheer'){var h=Math.abs(Math.sin(k*6.5))*.07*Math.max(0,1-k/2.2);bd[3]=h;sq=[1+h*.6,1-h*.3];bd[1]+=Math.sin(k*4)*.25*Math.max(0,1-k/2);hd[0]=-.1;ar=[.55+Math.sin(k*12)*.3,.55+Math.sin(k*12+1)*.3];if(k>2.4)st.s='idle'}
-  else if(s==='wave'){ar=[-.78,.6+Math.sin(k*10)*.35*Math.max(0,1-k/2.4)];bd[1]+=Math.sin(k*5)*.18*Math.max(0,1-k/2);bd[3]=Math.abs(Math.sin(k*5))*.03*Math.max(0,1-k/2);hd[2]=Math.sin(k*5)*.12*Math.max(0,1-k/2);if(k>2.6)st.s='idle'}
-  return{bd:bd,hd:hd,sq:sq,ar:ar}}
+ var cur={bd:[0,0,0,0],hd:[0,0,0],sq:[1,1],ar:[-1.3,-1.3],el:[.5,.5],lg:[0,0,0,.12],sm:.35,wd:0},bl={next:performance.now()+900,t0:0,dbl:0};st.mood='happy';
+ function target(t){var s=st.s,k=(t-st.t0)/1000,T=t/1000,bd=[0,st.yaw+Math.sin(T*.6)*.05,Math.sin(T*.9)*.018,0],hd=[Math.sin(T*1.1)*.03,Math.sin(T*.45)*.08,Math.sin(T*.8)*.03],br=Math.sin(T*2.2)*.012,sq=[1+br,1-br*.5];
+  /* calm stance: arms always folded down by the sides, legs straight and even */
+  var ar=[-1.3+Math.sin(T*2.2)*.015,-1.3+Math.sin(T*2.2+.4)*.015],el=[.5,.5];
+  /* legs: gentle living sway — knees relax one after the other, hips follow a little */
+  var sw=Math.sin(T*.9),lg=[.15+Math.sin(T*1.8)*.15,0,sw*.012,.12];bd[2]+=sw*.01;
+  if(s==='listen'){bd[0]=.05;hd[2]=.14+Math.sin(T*1.6)*.03;hd[0]=.05;hd[1]=-.08}
+  else if(s==='think'){hd[0]=-.12;hd[2]=-.16+Math.sin(T*1.2)*.04;hd[1]=.2*Math.sin(T*.7);bd[2]=-.03}
+  else if(s==='talk'){var e=st.lv;hd[0]=Math.sin(T*7.3)*.06*e+Math.sin(T*2.1)*.04;hd[2]=Math.sin(T*1.7)*.05;hd[1]+=Math.sin(T*1.3)*.08;sq[0]+=Math.abs(Math.sin(T*8.5))*.012*e;bd[0]=.03}
+  else if(s==='cheer'){var h=Math.abs(Math.sin(k*6.5))*.05*Math.max(0,1-k/2.2);bd[3]=h;sq=[1+h*.5,1-h*.25];bd[1]+=Math.sin(k*4)*.15*Math.max(0,1-k/2);hd[0]=-.1;if(k>2.4)st.s='idle'}
+  else if(s==='wave'){var fd=Math.max(0,1-k/2.6);hd[2]=Math.sin(k*5)*.12*fd;hd[0]=Math.sin(k*6)*.06*fd;if(k>2.6)st.s='idle'}
+  if(s==='talk'){var b2=Math.abs(Math.sin(T*2.4));lg=[.2+b2*.5*(.4+st.lv),Math.sin(T*1.2)*.004,Math.sin(T*1.1)*.012,.12]}
+  else if(s==='listen'){lg=[.45+Math.sin(T*1.6)*.15,.01,Math.sin(T*.8)*.008,.12]}
+  else if(s==='think'){lg=[.2,0,-.014+Math.sin(T*1.1)*.003,.12]}
+  else if(s==='cheer'){var ph=(k*6.5)%Math.PI,up=Math.max(0,1-k/2.2);lg=[(ph<.7?1.2:.1)*up,0,0,.14]}
+  else if(s==='wave'){lg=[.2,0,Math.sin(k*5)*.012,.12]}
+  var M=st.mood,sm=.35,wd=0;
+  if(M==='happy'){sm=.75}
+  else if(M==='excited'||M==='cheer'||M==='proud'){sm=1;if(s!=='cheer'&&s!=='wave'&&s!=='talk'){bd[3]+=Math.abs(Math.sin(T*5))*.01}if(M==='proud'){bd[0]-=.05;hd[0]-=.06}}
+  else if(M==='think'){sm=.1;if(s!=='talk'){hd[2]-=.08;hd[0]-=.05}}
+  else if(M==='concerned'){sm=0;hd[2]+=.15;hd[0]+=.08;bd[0]+=.04}
+  else if(M==='surprised'){sm=0;wd=1;hd[0]-=.08;}
+  else if(M==='encourage'){sm=.6;hd[2]+=.1;}
+  if(s==='cheer'){sm=1}if(s==='listen'){sm=Math.max(sm,.45)}
+  return{bd:bd,hd:hd,sq:sq,ar:ar,el:el,lg:lg,sm:sm,wd:wd}}
  function frame(t){if(dead)return;raf=requestAnimationFrame(frame);var dtm=Math.min(.05,(t-(last||t))/1000);last=t;if(!cv.isConnected)return;
   var w=cv.clientWidth|0,h=cv.clientHeight|0,dpr=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   st.lv+=((st.s==='talk'?st.amp:0)-st.lv)*Math.min(1,dtm*8);
-  var T=target(t),a=Math.min(1,dtm*6);['bd','hd','sq','ar'].forEach(function(k){for(var i=0;i<T[k].length;i++)cur[k][i]+=(T[k][i]-cur[k][i])*a});
+  var T=target(t),a=Math.min(1,dtm*6);['bd','hd','sq','ar','el','lg'].forEach(function(k){for(var i=0;i<T[k].length;i++)cur[k][i]+=(T[k][i]-cur[k][i])*a});cur.sm+=(T.sm-cur.sm)*Math.min(1,dtm*5);cur.wd+=(T.wd-cur.wd)*Math.min(1,dtm*6);
+  /* natural blinking: every 2–5 s, sometimes a double blink */
+  if(t>bl.next&&!bl.t0){bl.t0=t}var bk=0;if(bl.t0){var u=(t-bl.t0)/105;bk=u<1?u:u<2?2-u:0;if(u>=2){bl.t0=0;if(!bl.dbl&&Math.random()<.22){bl.dbl=1;bl.next=t+120}else{bl.dbl=0;bl.next=t+2500+Math.random()*1500}}}
+  var happy=0;cur.hc=(cur.hc||0)+(happy-(cur.hc||0))*Math.min(1,dtm*9);var squint=0,beak=st.s==='talk'?Math.min(.32,st.lv*.34):(st.mood==='surprised'?.12:0);
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   var VP=mul(persp(cam.f,cv.width/cv.height,.05,20),look(cam.e,cam.c,[0,1,0]));gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.cam,cam.e);
-  gl.uniform4fv(U.bd,cur.bd);gl.uniform4fv(U.hd,[cur.hd[0],cur.hd[1],cur.hd[2],neck]);gl.uniform2fv(U.sq,cur.sq);gl.uniform2fv(U.ar,cur.ar);
+  gl.uniform4fv(U.bd,cur.bd);gl.uniform4fv(U.hd,[cur.hd[0],cur.hd[1],cur.hd[2],neck]);gl.uniform2fv(U.sq,cur.sq);gl.uniform2fv(U.ar,st.fa||cur.ar);gl.uniform2fv(U.el,st.fe||cur.el);gl.uniform4fv(U.lg,st.fl||cur.lg);gl.uniform4fv(U.em,[st.fx!=null?st.fx:Math.max(Math.max(bk,0),cur.hc),cur.sm,cur.wd,beak]);gl.uniform4fv(U.ey,EYE);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.tx,0);gl.drawElements(gl.TRIANGLES,g.I.length,gl.UNSIGNED_SHORT,0)}
- var api={cv:cv,set:function(s){if(s!==st.s){st.s=s;st.t0=performance.now()}},level:function(v){st.amp=Math.max(0,Math.min(1,v))},state:function(){return st.s},
+ var api={cv:cv,_pose:function(a,e,l){st.fa=a;st.fe=e;st.fl=l},_eyes:function(v){st.fx=v},mood:function(m){st.mood=m||'happy'},blink:function(){bl.next=0},set:function(s){if(s!==st.s){st.s=s;st.t0=performance.now()}},level:function(v){st.amp=Math.max(0,Math.min(1,v))},state:function(){return st.s},
   cam:cam,kill:function(){dead=1;cancelAnimationFrame(raf);try{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}cv.remove()}};
  raf=requestAnimationFrame(frame);return api}
 window.JF3D={mount:mount};
@@ -12700,7 +12729,7 @@ function learner(){var o=[];try{o.push('target IELTS band '+(+tgt).toFixed(1))}c
  var mist=[];J.msgs.slice(-30).forEach(function(m){if(m.fix)mist.push('"'+m.t+'" → "'+m.fix+'"')});if(mist.length)o.push('recent mistakes: '+mist.slice(-4).join('; '));
  var nt=get('jf_notes',[]);if(nt.length)o.push('already learned: '+nt.slice(-10).map(function(x){return x.t}).join(', '));return o.join('; ')}
 function instr(){var m=msn(J.mi),lv=LV.filter(function(x){return x[0]===J.lv})[0]||LV[1];
- return 'You are '+NAME+', a cheerful owl and a real English tutor (warm, patient, encouraging) for a Lao learner, talking out loud by voice. Their speech reaches you through speech recognition, so ignore small recognition errors and missing punctuation.\nLesson type: '+m.role+'\nLearner level: '+lv[2]+' Learner info: '+(learner()||'none')+'.\nTeach for real: adapt to their answers, explain when they are confused, use Lao when they ask or when a short explanation helps, remember what you taught earlier in the conversation, and give one small task at a time. Spoken replies must be short (1–3 sentences, max 45 words) and end with a question or task.\nReply ONLY in this exact format, one item per line:\nSAY: what you say out loud (English; you may add a few Lao words in brackets when teaching meaning)\nLAO: Lao translation of SAY\nFIX: the learner\'s last message as natural, correct English, or OK if it was correct\nWHY: very short reason for the fix in Lao, or OK\nNOTE: if you just taught something worth saving (a word with its Lao meaning, a phrase, or a grammar rule), write it short like "word – meaning – example"; otherwise NONE\nTRY: three short replies the learner could say next, separated by |\nFEEL: happy, think or cheer (cheer when the learner did well)\nNo markdown and no emojis.'}
+ return 'You are '+NAME+', a cheerful owl and a real English tutor (warm, patient, encouraging) for a Lao learner, talking out loud by voice. Their speech reaches you through speech recognition, so ignore small recognition errors and missing punctuation.\nLesson type: '+m.role+'\nLearner level: '+lv[2]+' Learner info: '+(learner()||'none')+'.\nTeach for real: adapt to their answers, explain when they are confused, use Lao when they ask or when a short explanation helps, remember what you taught earlier in the conversation, and give one small task at a time. Spoken replies must be short (1–3 sentences, max 45 words) and end with a question or task.\nReply ONLY in this exact format, one item per line:\nSAY: what you say out loud (English; you may add a few Lao words in brackets when teaching meaning)\nLAO: Lao translation of SAY\nFIX: the learner\'s last message as natural, correct English, or OK if it was correct\nWHY: very short reason for the fix in Lao, or OK\nNOTE: if you just taught something worth saving (a word with its Lao meaning, a phrase, or a grammar rule), write it short like "word – meaning – example"; otherwise NONE\nTRY: three short replies the learner could say next, separated by |\nFEEL: how you feel, matching the learner\'s feelings — one of: happy, excited (they did great), proud (they improved or fixed a mistake), encourage (they are nervous, shy or made mistakes), concerned (they say they are sad, tired, confused or it is hard), surprised (they said something surprising or funny), think (you are explaining something tricky)\nNo markdown and no emojis.'}
 function parse(x){var o={say:'',lo:'',fix:'',why:'',tr:[],note:'',feel:'happy'},other=[];String(x||'').split('\n').forEach(function(l){l=l.trim();var m=l.match(/^(SAY|LAO|FIX|WHY|TRY|NOTE|FEEL)\s*:\s*(.*)$/i);if(!m){if(l)other.push(l);return}var k=m[1].toUpperCase(),v=m[2].trim();
   if(k==='SAY')o.say=v;else if(k==='LAO')o.lo=v;else if(k==='FIX')o.fix=/^ok\.?$/i.test(v)?'':v;else if(k==='WHY')o.why=/^ok\.?$/i.test(v)?'':v;else if(k==='TRY')o.tr=v.split('|').map(function(s){return s.trim()}).filter(Boolean).slice(0,3);else if(k==='NOTE')o.note=/^none\.?$/i.test(v)?'':v;else if(k==='FEEL')o.feel=v.toLowerCase()});
  if(!o.say)o.say=other.join(' ');return o}
@@ -12710,13 +12739,14 @@ function gemini(system,messages){if(typeof sbSes!=='function'){var e0=new Error(
  return sbSes().then(function(ses){if(!ses){var e=new Error('auth');e.code='not_granted';throw e}
   return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/tutor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify({system:system,messages:messages})})
   .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(x.ok&&j.text)return{text:j.text};var e=new Error((j&&j.error)||'fail');e.code=x.status===429?'rate_limited':x.status===401?'not_granted':x.status===503||x.status===404?'not_setup':'fail';throw e})})})}
-function ask(t){t=String(t).trim();if(!t||J.busy)return;unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
+function feelOf(t){var l=t.toLowerCase();if(/\b(sad|tired|sick|bored|difficult|hard|confus|don'?t (know|understand)|not sure|sorry|nervous|scared|worried|stress)/.test(l))return 'concerned';if(/\b(yes|great|happy|love|fun|cool|awesome|thank|excited|good)\b/.test(l))return 'happy';if(/\b(wow|really|what)\b/.test(l))return 'surprised';return ''}
+function ask(t){t=String(t).trim();if(!t||J.busy)return;var qf=feelOf(t);if(qf&&V3){V3.mood(qf);J.mood=qf}unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
  var fail=function(e){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){J.msgs.pop();J.v=t}J.err=aiErr(e);setSt('idle');if(J.call){J.callErr=J.err;J.mute=1}render();scroll()};
  var fin=function(o){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){if(o.fix&&!same(o.fix,u.t)){u.fix=o.fix;u.why=o.why}else u.ok=1}
   var a={r:'a',t:o.say||O('Sorry, can you say that again?','ຂໍໂທດ ເວົ້າອີກຄັ້ງໄດ້ບໍ?'),lo:o.lo,tr:o.tr};if(o.note){a.note=o.note;var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===o.note})){nt.push({t:o.note,at:Date.now()});put('jf_notes',nt.slice(-200))}}
   J.msgs.push(a);save();
   try{var x=get('jfxp',{}),d=new Date().toDateString();x[d]=(x[d]||0)+1;put('jfxp',x);if(x[d]<=20)bump('talk')}catch(e){}
-  J.cheerNext=o.feel==='cheer';J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;render();scroll();talk(a.t,afterTalk)};
+  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=fe==='cheer'||fe==='excited'||fe==='proud';J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;render();scroll();talk(a.t,afterTalk)};
  var hist=[];J.msgs.slice(-24).forEach(function(m){var r=m.r==='u'?'user':'assistant';var c=m.r==='u'?m.t:('SAY: '+m.t+(m.note?'\nNOTE: '+m.note:''));if(hist.length&&hist[hist.length-1].role===r)hist[hist.length-1].content+='\n'+c;else hist.push({role:r,content:c})});
  while(hist.length&&hist[0].role!=='user')hist.shift();var opener=msn(J.mi).open[0];
  var sys=instr()+'\n\nYou started the lesson by saying: "'+opener+'"';var plain=hist.map(function(h){return{role:h.role,content:h.content}});
@@ -12748,7 +12778,7 @@ function scroll(){setTimeout(function(){var c=document.getElementById('jf-scroll
 /* ---------- 3D ---------- */
 var V3=null;
 function mount3d(){var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);return}
- V3=JF3D.mount(h,{cam:{e:[0,.66,1.6],c:[0,.64,0],f:.6},neck:.6});if(V3){V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
+ V3=JF3D.mount(h,{cam:{e:[0,.66,1.6],c:[0,.64,0],f:.6},neck:.6});if(V3){V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null;
 function mountMini(){var h=document.getElementById('jf-mini');if(!h||!window.JF3D)return;if(MINI){if(MINI.cv.parentNode!==h)h.appendChild(MINI.cv);return}
  MINI=JF3D.mount(h,{cam:{e:[0,.7,1.05],c:[0,.62,0],f:.62},neck:.6,yaw:-.25});clearInterval(J.mw);J.mw=setInterval(function(){if(MINI&&document.getElementById('jf-mini'))MINI.set('wave');else clearInterval(J.mw)},7000);setTimeout(function(){if(MINI)MINI.set('wave')},600)}
