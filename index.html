@@ -2175,7 +2175,7 @@ function pvSheet(){var id=S.pvw,me=id===LB.id,row=null,rk=0,i;for(i=0;i<(LB.rows
  if(!row&&window.__pvx&&__pvx[id])row=__pvx[id];
  if(me){var mx=LBX.xp();row=Object.assign({},row||{},{id:id,name:LBX.nm(),xp:mx,lvl:LBX.lv(mx),streak:(typeof streak==='function'?streak():0),bio:ld('bio',''),bg:(+ld('pbg',0)||0)})}
  if(!row)return '';
- var bgi=+row.bg||0,bgu='';if(bgi===9){bgu=me?ld('pbgu',''):((window.__bgu||{})[id]||'');if(!bgu&&!me&&window.pbgFetch)pbgFetch(id)}if(bgi===9?!bgu:(bgi<0||bgi>6||!BGS[bgi]))bgi=0;
+ var bgi=+row.bg||0,bgu='';if(bgi===9){bgu=me?ld('pbgu',''):((window.__bgu||{})[id]||'');if(!bgu&&!me&&window.pbgFetch)pbgFetch(id)}if(bgi===9?!bgu:(bgi<0||bgi>8||!BGS[bgi]))bgi=0;
  var img=bgi>0,L=S.lang==='lo',c=pvC[id]||{},fl=function(v){return v==null?'\u2013':v},on=(ld('fol',[])||[]).indexOf(id)>=0,bio=String(row.bio||'').trim(),
  tile=function(v,l){return '<div class="pvt"><div class="w pvtv">'+v+'</div><div class="pvtl">'+l+'</div></div>'},
  bd=pvBadges(row.xp||0,row.lvl||1,row.streak||0),
@@ -10786,6 +10786,55 @@ body.pf3-on #app .gx-top{display:none}
 .pf5-nm input::placeholder{color:#E5477A!important;opacity:1!important}
 :root[data-theme="dark"] .pf5-nm input::placeholder{color:#FF8FB3!important}
 .pf5-av .rg{inset:6px!important}
+/* ===== Public profile sheet v3 ===== */
+#pvsh.pv3 .pvtop{height:150px!important}
+#pvsh.pv3 .pvcov{border-radius:28px 28px 0 0}
+#pvsh.pv3 .pvcov:after{display:block!important;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 70%,color-mix(in srgb,#FDEFF3 55%,transparent))!important}
+#pvsh.pv3 .pvav{width:112px!important;height:112px!important;padding:5px;box-sizing:border-box;border-radius:50%;background:conic-gradient(from 200deg,#F2B83B,#FF7AA8,#E5174F,#B8325F,#F2B83B)!important;box-shadow:0 14px 28px -12px rgba(91,21,48,.7)!important;bottom:-56px!important}
+#pvsh.pv3 .pvav img{border:4px solid #FDEFF3!important;box-sizing:border-box;width:100%!important;height:100%!important;border-radius:50%}
+#pvsh.pv3 .pv2-rk{width:34px!important;height:34px!important;font-size:15px!important;right:-2px!important;bottom:0!important}
+#pvsh.pv3 .pvbody{padding-top:66px!important}
+#pvsh.pv3 .pvnm{font-size:28px!important;letter-spacing:-.01em}
+.pv3-rank{display:inline-flex;align-items:center;gap:5px;margin:6px auto 0;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:#7A4A00;background:linear-gradient(135deg,#FFF1C2,#FFE08A)}
+.pv3-rank.r2{color:#4B5563;background:linear-gradient(135deg,#F3F4F6,#D1D5DB)}.pv3-rank.r3{color:#7C2D12;background:linear-gradient(135deg,#FFE4D2,#F5B48A)}.pv3-rank.rx{color:#6A1B9A;background:#F3E8FA}
+#pvsh.pv3 .pvid{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pv3-bio{position:relative;margin:12px auto 0!important;max-width:300px;padding:10px 16px!important;border-radius:16px;background:#fff;font-style:italic;box-shadow:0 6px 16px -12px rgba(91,21,48,.45)}
+.pv3-bio:before{content:"“";position:absolute;left:8px;top:-8px;font:700 34px/1 Georgia,serif;color:#E5174F;opacity:.5}
+.pv3-lv{width:100%;max-width:340px;margin:12px auto 0;padding:12px 14px;border-radius:18px;text-align:left;background:linear-gradient(135deg,#FFF5D6,#FDE7EE)}
+.pv3-lv .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:#7B5866}
+.pv3-lv .t .b{padding:3px 10px;border-radius:999px;font-weight:900;color:#4A1027;background:linear-gradient(135deg,#FFE08A,#F2B83B)}
+.pv3-lv .t b{color:#4A1B2C;font-weight:900}
+.pv3-lv i{display:block;height:9px;border-radius:999px;background:rgba(74,27,44,.1);overflow:hidden}.pv3-lv u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F2B83B,#E5174F)}
+.pv3-lv small{display:block;margin-top:6px;font-size:12px;color:#7B5866}
+#pvsh.pv3 .pvst{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important;padding:0!important;margin-top:14px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#pvsh.pv3 .pvt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 10px!important;border:0!important;border-radius:18px;background:#fff;box-shadow:0 6px 16px -12px rgba(91,21,48,.45)}
+#pvsh.pv3 .pvt:before,#pvsh.pv3 .pvt:after{display:none!important}
+#pvsh.pv3 .pvt .ic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:16px;margin-bottom:4px}
+#pvsh.pv3 .pvt.k0 .ic{background:#F2ECFF}#pvsh.pv3 .pvt.k1 .ic{background:#FDEBF1}#pvsh.pv3 .pvt.k2 .ic{background:#FFF1E8}
+#pvsh.pv3 .pvtv{font-size:22px!important;font-weight:900!important;line-height:1.1}
+#pvsh.pv3 .pvtl{font-size:12px!important}
+#pvsh.pv3 .pvbh{display:flex;align-items:center;justify-content:space-between;margin-top:18px!important}
+.pv3-bp{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7B5866}
+.pv3-bp i{display:block;width:70px;height:7px;border-radius:999px;background:rgba(74,27,44,.1);overflow:hidden}.pv3-bp u{display:block;height:100%;background:linear-gradient(90deg,#F2B83B,#E5174F)}
+#pvsh.pv3 .pvbd{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px!important;padding:12px 8px!important;border-radius:20px;background:#fff;box-shadow:0 6px 16px -12px rgba(91,21,48,.45)}
+#pvsh.pv3 .pv2-m{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+#pvsh.pv3 .pv2-m i{width:50px!important;height:50px!important;border:0!important;display:grid!important;place-items:center;font-style:normal;font-size:24px!important;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4C8,#F2B83B 60%,#D98E1C)!important;box-shadow:0 6px 12px -6px rgba(161,98,7,.8),inset 0 -3px 0 rgba(0,0,0,.08)!important}
+#pvsh.pv3 .pv2-m:not(.on) i{background:#F1E9EE!important;box-shadow:none!important;filter:grayscale(1);opacity:.55}
+#pvsh.pv3 .pv2-m em{position:absolute;top:30px;left:50%;margin-left:10px;font-style:normal;font-size:13px}
+#pvsh.pv3 .pv2-m span{font-size:10.5px!important;line-height:1.2;text-align:center;font-weight:700!important}
+#pvsh.pv3 .pvact{position:sticky;bottom:0;padding-top:12px!important;background:linear-gradient(180deg,rgba(253,239,243,0),#FDEFF3 30%)}
+#pvsh.pv3 .pvf{border-radius:999px!important;height:52px;font-size:16px!important;background:linear-gradient(135deg,#EC407A,#C2185B)!important;box-shadow:0 12px 22px -12px rgba(194,24,91,.9)!important}
+#pvsh.pv3 .pvic{width:52px!important;height:52px!important;border-radius:50%!important}
+html[data-theme="dark"] #pvsh.pv3 .pvt,html[data-theme="dark"] #pvsh.pv3 .pvbd,html[data-theme="dark"] .pv3-bio{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .pv3-lv{background:linear-gradient(135deg,rgba(242,184,59,.14),rgba(229,23,79,.1))}
+html[data-theme="dark"] .pv3-lv .t b{color:#FFE9F4}
+html[data-theme="dark"] #pvsh.pv3 .pvav img{border-color:var(--bg)!important}
+html[data-theme="dark"] #pvsh.pv3 .pvact{background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+#pvsh.pv3{overflow-y:auto!important;overscroll-behavior:contain}
+#pvsh.pv3 #pvsc,#pvsh.pv3 .pvbody{overflow:visible!important;flex:none!important;max-height:none!important;height:auto!important}
+#pvsh.pv3 .pvtop{position:relative;flex:none}
+#pvsh.pv3 .pvact{z-index:5;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;background:linear-gradient(180deg,rgba(253,239,243,0),#FDEFF3 38%)!important}
+html[data-theme="dark"] #pvsh.pv3 .pvact{background:linear-gradient(180deg,transparent,var(--bg) 38%)!important}
 </style>
 <script id="pf3js">/* ===== Profile v3: redesigned page. Every control keeps its original action (data-a / id),
    so all existing logic (sync, avatar, backup, Pro, reminders…) keeps working. ===== */
@@ -11027,6 +11076,23 @@ document.addEventListener('change',function(e){if(!e.target||e.target.id!=='pbgf
  var u=URL.createObjectURL(f),im=new Image();im.onload=function(){try{var d=shrink(im,720,400,.72);if(d.length>88000)d=shrink(im,640,356,.62);if(d.length>88000)d=shrink(im,560,312,.55);
   if(d.length<=88000){sv('pbgu',d);sv('pbg',9);if(window.lbPush)lbPush();try{FXS.toast(O('Background updated ✿','ປ່ຽນພື້ນຫຼັງແລ້ວ ✿'))}catch(x){}}}catch(x){}URL.revokeObjectURL(u);try{render()}catch(x){}};
  im.onerror=function(){URL.revokeObjectURL(u);try{FXS.toast(O('Could not open that picture','ເປີດຮູບນີ້ບໍ່ໄດ້'))}catch(x){}};im.src=u});
+})();
+
+/* ===== Public profile sheet v3 (designer pass): richer cover, level progress, icon stats, medal badges ===== */
+(function(){
+if(!window.S||typeof render!=='function')return;
+var L=function(){return S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var ICO={'100':'⭐','500':'🏆','Lv5':'🚀','3':'🔥','7':'💎'};
+function fix(){var sh=document.getElementById('pvsh');if(!sh||!sh.classList.contains('pv2')||sh.classList.contains('pv3'))return;sh.classList.add('pv3');
+ var sub=sh.querySelector('.pv2-sub'),bs=sub?sub.querySelectorAll('b'):[],lv=bs[0]?+bs[0].textContent||1:1,xp=bs[1]?+String(bs[1].textContent).replace(/[^\d]/g,'')||0:0;
+ var lo=60*(lv-1)*(lv-1),hi=60*lv*lv,pc=Math.max(3,Math.min(100,Math.round((xp-lo)/Math.max(1,hi-lo)*100)));
+ if(sub)sub.outerHTML='<div class="pv3-lv"><div class="t"><span class="b">'+O('Level','ເລເວວ')+' '+lv+'</span><span><b>'+xp.toLocaleString()+'</b> XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-xp).toLocaleString()+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(lv+1)+'</small></div>';
+ var rk=sh.querySelector('.pv2-rk'),nm=sh.querySelector('.pvnm');if(rk&&nm){var r=String(rk.textContent).replace('#','');nm.insertAdjacentHTML('afterend','<div class="pv3-rank r'+(+r<4?r:'x')+'">'+(+r===1?'👑':+r===2?'🥈':+r===3?'🥉':'🏅')+' #'+r+' '+O('on the leaderboard','ໃນກະດານຄະແນນ')+'</div>')}
+ var bio=sh.querySelector('.pvbio');if(bio)bio.classList.add('pv3-bio');
+ var st=sh.querySelector('.pvst');if(st)[].slice.call(st.querySelectorAll('.pvt')).forEach(function(t,i){t.classList.add('k'+i);t.insertAdjacentHTML('afterbegin','<span class="ic">'+['👥','💌','🔥'][i]+'</span>')});
+ [].slice.call(sh.querySelectorAll('.pv2-m')).forEach(function(m){var i=m.querySelector('i');if(i&&ICO[i.textContent])i.textContent=ICO[i.textContent];if(!m.classList.contains('on'))m.insertAdjacentHTML('beforeend','<em>🔒</em>')});
+ var bh=sh.querySelector('.pvbh');if(bh){var on=sh.querySelectorAll('.pv2-m.on').length,all=sh.querySelectorAll('.pv2-m').length;bh.innerHTML=O('Badges','ຫຼຽນ')+'<span class="pv3-bp"><i><u style="width:'+Math.round(on/Math.max(1,all)*100)+'%"></u></i>'+on+' / '+all+'</span>'}}
+var r0=render;render=function(){r0.apply(this,arguments);try{fix()}catch(e){}};
 })();
 </script>
 <style id="sy2css">/* ===== Say It! v2 ===== */
