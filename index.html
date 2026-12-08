@@ -11552,6 +11552,29 @@ window.PS2={state:function(){return P},pop:function(id){var it=P.live.filter(fun
 @media (prefers-reduced-motion:reduce){.spk-rec:not(.on) .spk-mic button,.spk-bars i,.spk-spin{animation:none}}
 .spk-fx li{position:relative;padding-right:52px}
 .spk-fx button{position:absolute;top:10px;right:10px;margin:0}
+/* light mode: softer question card */
+.spk-qc{color:#3E0D21;background:radial-gradient(110% 80% at 100% 0%,rgba(242,184,59,.22),transparent 55%),linear-gradient(160deg,#FFFFFF,#FFEFF3);box-shadow:0 14px 30px -20px rgba(122,18,56,.45),inset 0 0 0 1.5px rgba(229,23,79,.10)}
+.spk-qh{color:#9A5A6E}
+.spk-dots i{background:rgba(62,13,33,.14)}.spk-dots i.on{background:#E5174F}
+.spk-cue{background:rgba(229,23,79,.06)}.spk-cue small{color:#C2123F}
+.spk-st span{background:#fff;box-shadow:inset 0 0 0 1px rgba(62,13,33,.08)}
+.spk-st span i{background:#F2B83B;color:#3E0D21}
+.spk-st em{color:#9A5A6E}
+.spk-qa button{color:#3E0D21;background:rgba(62,13,33,.06)}
+.spk-qa button:first-child{background:#F2B83B;color:#3E0D21;box-shadow:0 6px 14px -8px rgba(217,142,28,.8)}
+:root[data-theme="dark"] .spk-qc{color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(242,184,59,.32),transparent 55%),linear-gradient(155deg,#8C1A45,#3E0D21);box-shadow:0 18px 34px -18px rgba(0,0,0,.8)}
+:root[data-theme="dark"] .spk-qh,:root[data-theme="dark"] .spk-st em{color:rgba(255,236,240,.75)}
+:root[data-theme="dark"] .spk-dots i{background:rgba(255,255,255,.28)}:root[data-theme="dark"] .spk-dots i.on{background:#F2B83B}
+:root[data-theme="dark"] .spk-cue{background:rgba(255,255,255,.1)}:root[data-theme="dark"] .spk-cue small{color:#F2B83B}
+:root[data-theme="dark"] .spk-st span{background:rgba(255,255,255,.13);box-shadow:none}
+:root[data-theme="dark"] .spk-qa button{color:#fff;background:rgba(255,255,255,.14)}:root[data-theme="dark"] .spk-qa button:first-child{background:#F2B83B;color:#3E0D21}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .spk-qc{color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(242,184,59,.32),transparent 55%),linear-gradient(155deg,#8C1A45,#3E0D21);box-shadow:0 18px 34px -18px rgba(0,0,0,.8)}
+:root:not([data-theme="light"]) .spk-qh,:root:not([data-theme="light"]) .spk-st em{color:rgba(255,236,240,.75)}
+:root:not([data-theme="light"]) .spk-dots i{background:rgba(255,255,255,.28)}:root:not([data-theme="light"]) .spk-dots i.on{background:#F2B83B}
+:root:not([data-theme="light"]) .spk-cue{background:rgba(255,255,255,.1)}:root:not([data-theme="light"]) .spk-cue small{color:#F2B83B}
+:root:not([data-theme="light"]) .spk-st span{background:rgba(255,255,255,.13);box-shadow:none}
+:root:not([data-theme="light"]) .spk-qa button{color:#fff;background:rgba(255,255,255,.14)}:root:not([data-theme="light"]) .spk-qa button:first-child{background:#F2B83B;color:#3E0D21}}
 </style>
 <script id="spkjs">/* ===== Speaking v2: question → answer out loud → detailed feedback (Parts 1, 2, 3) ===== */
 (function(){
