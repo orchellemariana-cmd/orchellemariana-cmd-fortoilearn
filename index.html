@@ -12629,7 +12629,7 @@ var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;attribute float kb;va
 ' float ls=q.x<0.?-1.:1.;float shoe=1.-smoothstep(.13,.16,q.y);float fo=ls*lg.w*shoe;vec2 fc=vec2(ls*.1,.02);vec2 fq=q.xz-fc;float cf=cos(fo),sf=sin(fo);q.xz=fc+vec2(cf*fq.x-sf*fq.y,sf*fq.x+cf*fq.y);nn.xz=vec2(cf*nn.x-sf*nn.z,sf*nn.x+cf*nn.z);'+
 ' float lz=clamp((q.y-.15)/.16,0.,1.);float lift=ls<0.?max(0.,lg.y):max(0.,-lg.y);float fl=step(q.y,.33)*step(.03,abs(q.x));q.y+=lift*.028*(1.-lz)*fl;q.z+=lift*.012*(1.-lz)*fl;q.x+=lg.z*lz;q.y-=lg.x*.022*lz;'+
 /* lower beak drops open while talking (em.w 0..1) */
-' float bw=(1.-smoothstep(.032,.042,abs(q.x)))*smoothstep(.115,.13,q.z)*smoothstep(.6,.61,q.y);float low=kb*(1.-smoothstep(.647,.657,q.y));q.y-=em.w*.026*low;q.z-=em.w*.005*low;vb=kb;'+
+' float bw=(1.-smoothstep(.032,.042,abs(q.x)))*smoothstep(.115,.13,q.z)*smoothstep(.6,.61,q.y);float low=kb*(1.-smoothstep(.647,.657,q.y));float ja=em.w*.36*low;vec2 jp=vec2(.654,.128);vec2 jv=vec2(q.y,q.z)-jp;float jc=cos(ja),js=sin(ja);q.y=jp.x+jv.x*jc-jv.y*js-em.w*.004*low;q.z=jp.y+jv.x*js+jv.y*jc;vb=kb;'+
 /* arms: swing up/down around the shoulders */
 ' float sd=q.x<0.?-1.:1.;float wa=smoothstep(.1,.14,abs(q.x))*smoothstep(.43,.47,q.y)*(1.-smoothstep(.588,.612,q.y));float ew=smoothstep(.235,.29,abs(q.x))*wa;float eb=sd*(sd>0.?el.y:el.x)*ew;vec2 ep=vec2(sd*.265,-.035);vec2 dz=q.xz-ep;float ce=cos(eb),se=sin(eb);q.xz=ep+vec2(ce*dz.x-se*dz.y,se*dz.x+ce*dz.y);nn.xz=vec2(ce*nn.x-se*nn.z,se*nn.x+ce*nn.z);float ag=(sd>0.?ar.y:-ar.x)*wa;vec2 sp=vec2(sd*.115,.555);vec2 dq=q.xy-sp;float ca=cos(ag),sa=sin(ag);q.xy=sp+vec2(ca*dq.x-sa*dq.y,sa*dq.x+ca*dq.y);nn.xy=vec2(ca*nn.x-sa*nn.y,sa*nn.x+ca*nn.y);'+
 /* head: everything above the neck turns around the neck */
@@ -12643,7 +12643,7 @@ var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;uniform ve
 'void main(){vec3 N=normalize(vn);vec3 V=normalize(cam-vw);if(dot(N,V)<0.)N=-N;vec3 c=texture2D(tx,vt).rgb;'+
 /* eyelids: em.x = 0 open … 1 closed (closed eyes curve into a happy smile) */
 ' if(vo.z>ey.w&&em.x>.01){vec2 e=vec2((abs(vo.x)-ey.x)/ey.z,(vo.y-ey.y)/(ey.z*.98));float r=dot(e,e);if(r<1.12){float bk=em.x;float edge=mix(1.08,-.32-.38*(1.-e.x*e.x),bk);float cov=max(smoothstep(-.05,.05,e.y-edge),smoothstep(.86,1.,bk));float rim=1.-smoothstep(.72,1.12,r);vec3 fur=mix(vec3(1.,.95,.98),vec3(.98,.9,.95),clamp(.5-.5*e.y,0.,1.))*(.96+.04*e.y);c=mix(c,fur,cov*rim);float ln=(1.-smoothstep(.035,.085,abs(e.y-edge)))*smoothstep(.12,.3,bk)*(1.-smoothstep(.82,1.,r));c=mix(c,vec3(.32,.17,.22),ln);}}'+
-' if(em.w>.02&&vb>.05&&vo.y>.6&&vo.y<.662){float mb=1.-smoothstep(.0035,.0065,abs(vo.y-.652));vec3 mc=mix(vec3(.36,.07,.12),vec3(.92,.42,.5),smoothstep(.651,.6485,vo.y)*.0+step(vo.y,.6505)*.7);c=mix(c,mc,mb*smoothstep(.02,.15,em.w)*smoothstep(.3,.9,vb));}'+
+' if(em.w>.02&&vb>.05&&vo.y>.6&&vo.y<.662){float mb=1.-smoothstep(.003,.006,abs(vo.y-.652));vec3 mc=mix(vec3(.30,.05,.09),vec3(.95,.45,.55),smoothstep(.6525,.649,vo.y)*.75);c=mix(c,mc,mb*smoothstep(.02,.15,em.w)*smoothstep(.3,.9,vb)*(1.-smoothstep(.02,.03,abs(vo.x))));}'+
 ' vec3 L1=normalize(vec3(-.45,.75,.85)),L2=normalize(vec3(.8,.3,-.4));float d=max(dot(N,L1),0.),d2=max(dot(N,L2),0.);'+
 ' if(vo.z>ey.w){vec2 ck=vec2((abs(vo.x)-.112)/.034,(vo.y-.668)/.026);float cr=dot(ck,ck);if(cr<1.)c=mix(c,vec3(1.,.55,.72),(1.-cr)*.38*em.y);}'+
 ' float rim=pow(1.-max(dot(N,V),0.),2.6);vec3 col=c*(.5+.62*d)+c*vec3(1.,.82,.88)*.18*d2+vec3(1.,.78,.86)*rim*.32;'+
@@ -12681,15 +12681,15 @@ function mount(host,opt){opt=opt||{};var g=geo();if(!g)return null;var cv=docume
  function target(t){var s=st.s,k=(t-st.t0)/1000,T=t/1000,bd=[0,st.yaw+Math.sin(T*.6)*.05,Math.sin(T*.9)*.018,0],hd=[Math.sin(T*1.1)*.03,Math.sin(T*.45)*.08,Math.sin(T*.8)*.03],br=Math.sin(T*2.2)*.012,sq=[1+br,1-br*.5];
   /* natural stance: arms hang down and swing a little, feet take small turns stepping like a person */
   var stp=Math.sin(T*1.15),lift=Math.max(0,Math.abs(stp)-.55)/.45*(stp>0?1:-1);
-  var ar=[-1.3-lift*.06+Math.sin(T*2.2)*.02,-1.3+lift*.06+Math.sin(T*2.2+.4)*.02],el=[.5+Math.sin(T*1.3)*.05,.5+Math.sin(T*1.3+1.2)*.05];
+  var ar=[-1.3-lift*.035+Math.sin(T*2.2)*.012,-1.3+lift*.035+Math.sin(T*2.2+.4)*.012],el=[.5+Math.sin(T*1.3)*.03,.5+Math.sin(T*1.3+1.2)*.03];
   var lg=[.12+Math.sin(T*2.3)*.1,lift*.8,lift*.011,.12];bd[2]-=lift*.02;
-  if(s==='listen'){bd[0]=.05;hd[2]=.14+Math.sin(T*1.6)*.03;hd[0]=.05;hd[1]=-.08;lg[0]=.4;lg[1]*=.5;el=[.75,.75]}
-  else if(s==='think'){hd[0]=-.12;hd[2]=-.16+Math.sin(T*1.2)*.04;hd[1]=.2*Math.sin(T*.7);bd[2]=-.03;lg[1]*=.4;el=[.9,.6]}
-  else if(s==='talk'){var e=st.lv,gR=Math.max(0,Math.sin(k*1.3)),gL=Math.max(0,Math.sin(k*1.3+2.6));gR*=gR;gL*=gL;
-    ar=[-1.3+gR*.38+Math.sin(T*3.1)*.04*e,-1.3+gL*.3+Math.sin(T*2.7)*.04*e];el=[.5+gR*.85,.5+gL*.75];
-    hd[0]=Math.sin(T*7.3)*.05*e+Math.sin(T*2.1)*.04;hd[2]=Math.sin(T*1.7)*.05;hd[1]+=Math.sin(T*1.3)*.08;sq[0]+=Math.abs(Math.sin(T*8.5))*.01*e;bd[0]=.03;lg[0]=.2+Math.abs(Math.sin(T*2.4))*.3*(.4+e)}
-  else if(s==='cheer'){var h=Math.abs(Math.sin(k*6.5))*.05*Math.max(0,1-k/2.2);bd[3]=h;sq=[1+h*.5,1-h*.25];bd[1]+=Math.sin(k*4)*.15*Math.max(0,1-k/2);hd[0]=-.1;var ph=(k*6.5)%Math.PI,up=Math.max(0,1-k/2.2);lg=[(ph<.7?1.2:.1)*up,0,0,.14];ar=[-1.1,-1.1];el=[.9,.9];if(k>2.4)st.s='idle'}
-  else if(s==='wave'){var fd=Math.max(0,1-k/2.6);hd[2]=Math.sin(k*5)*.12*fd;hd[0]=Math.sin(k*6)*.06*fd;ar[0]=-1.3+.45*fd;el[0]=.5+1.1*fd+Math.sin(k*9)*.25*fd;if(k>2.6)st.s='idle'}
+  if(s==='listen'){bd[0]=.05;hd[2]=.14+Math.sin(T*1.6)*.03;hd[0]=.05;hd[1]=-.08;lg[0]=.4;lg[1]*=.5;el=[.62,.62]}
+  else if(s==='think'){hd[0]=-.12;hd[2]=-.16+Math.sin(T*1.2)*.04;hd[1]=.2*Math.sin(T*.7);bd[2]=-.03;lg[1]*=.4;el=[.66,.6]}
+  else if(s==='talk'){var e=st.lv,bt=Math.sin(T*2.6)*.5+Math.sin(T*1.7+.6)*.5;
+    ar=[-1.3+.05*e+bt*.035,-1.3+.05*e-bt*.03];el=[.55+.06*e+Math.sin(T*1.9)*.04,.55+.06*e+Math.sin(T*1.9+1.1)*.04];
+    hd[0]=Math.sin(T*7.3)*.05*e+Math.sin(T*2.1)*.04;hd[2]=Math.sin(T*1.7)*.05;hd[1]+=Math.sin(T*1.3)*.08;sq[0]+=Math.abs(Math.sin(T*8.5))*.01*e;bd[0]=.03;bd[2]+=Math.sin(T*1.1)*.012;lg[0]=.2+Math.abs(Math.sin(T*2.4))*.3*(.4+e)}
+  else if(s==='cheer'){var h=Math.abs(Math.sin(k*6.5))*.05*Math.max(0,1-k/2.2);bd[3]=h;sq=[1+h*.5,1-h*.25];bd[1]+=Math.sin(k*4)*.15*Math.max(0,1-k/2);hd[0]=-.1;var ph=(k*6.5)%Math.PI,up=Math.max(0,1-k/2.2);lg=[(ph<.7?1.2:.1)*up,0,0,.14];ar=[-1.15,-1.15];el=[.6,.6];if(k>2.4)st.s='idle'}
+  else if(s==='wave'){var fd=Math.max(0,1-k/2.6);hd[2]=Math.sin(k*5)*.12*fd;hd[0]=Math.sin(k*6)*.06*fd;ar[0]=-1.3+.2*fd;el[0]=.5+.15*fd;if(k>2.6)st.s='idle'}
   var M=st.mood,sm=.35,wd=0;
   if(M==='happy'){sm=.75}
   else if(M==='excited'||M==='cheer'||M==='proud'){sm=1;if(s!=='cheer'&&s!=='wave'&&s!=='talk'){bd[3]+=Math.abs(Math.sin(T*5))*.01}if(M==='proud'){bd[0]-=.05;hd[0]-=.06}}
