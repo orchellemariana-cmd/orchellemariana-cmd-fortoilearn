@@ -14291,6 +14291,36 @@ html:not([data-theme="dark"]) #app .wm-ql,html:not([data-theme="dark"]) #app .wm
 html:not([data-theme="dark"]) body .soft-pk.soft-pk.soft-pk.soft-pk,html:not([data-theme="dark"]) #app#app#app .soft-pk.soft-pk.soft-pk{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 20px -12px rgba(216,27,96,.75)!important}
 html:not([data-theme="dark"]) body .soft-pk.soft-pk svg{color:#fff}
 html:not([data-theme="dark"]) #app .lt{background:radial-gradient(circle at 35% 25%,#F48FB1,#D81B60 75%)!important}
+
+/* ===================== English for Kids (ABC) page v3 ===================== */
+#app.kxpg>.round[data-a="back"]{position:absolute!important;top:max(14px,calc(env(safe-area-inset-top) + 6px))!important;left:18px!important;background:#fff!important;box-shadow:0 8px 18px -10px rgba(122,18,56,.5)!important;z-index:5}
+#app.kxpg .chip[data-kx="lt"],#app.kxpg .chip[data-kn="lt"]{background:#fff!important;color:#5B1530!important;font-family:'Newsreader','Noto Serif Lao',Georgia,serif!important;font-size:19px!important;font-weight:700!important;box-shadow:0 6px 14px -10px rgba(122,18,56,.55),inset 0 0 0 1px rgba(91,21,48,.06)!important}
+#app.kxpg .chip.on[data-kx="lt"],#app.kxpg .chip.on[data-kn="lt"]{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;box-shadow:0 10px 18px -10px rgba(216,27,96,.8)!important}
+#app.kxpg .g.hero{background:radial-gradient(90% 70% at 50% 35%,#FFFBEA,#FFE7A6)!important;box-shadow:0 18px 32px -22px rgba(217,142,28,.75),inset 0 0 0 1px rgba(255,255,255,.7)!important}
+#app.kxpg .g.hero .round{background:rgba(255,255,255,.85)!important;color:#5B1530!important;box-shadow:0 6px 12px -8px rgba(160,100,10,.6)!important}
+#app.kxpg .kxaa{color:#5B1530!important;text-shadow:0 3px 0 rgba(255,255,255,.85)}
+#app.kxpg .kxaa span:first-child{color:#E5174F!important}
+#app.kxpg .kxaa .l{color:#5B1530!important}
+#app.kxpg .g.hero .bar{background:rgba(255,255,255,.75)!important;height:10px!important;border-radius:10px!important}
+#app.kxpg .g.hero .bar i{background:linear-gradient(90deg,#F48FB1,#E5174F)!important;border-radius:10px;min-width:10px}
+#app.kxpg .g.hero .s{color:#8A5A00!important}
+#app.kxpg .kxw{background:#fff!important;box-shadow:0 12px 24px -18px rgba(122,18,56,.55),inset 0 0 0 1px rgba(91,21,48,.05)!important}
+#app.kxpg .kxe{background:#FFF3D6!important}
+#app.kxpg .kxw .w{color:#5B1530;font-family:'Newsreader','Noto Serif Lao',Georgia,serif}
+#app.kxpg .kxw .s{color:#9A7484!important;letter-spacing:.06em}
+#app.kxpg .kxw .round{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;opacity:1!important;box-shadow:0 8px 16px -8px rgba(216,27,96,.8)!important}
+#app.kxpg .kxw .round svg{color:#fff;fill:#fff}
+/* Spelling Bee A–Z banner: soft featured card */
+#app .wbk-row{color:#5B1530!important;background:radial-gradient(100% 120% at 100% 0%,rgba(255,224,138,.55),transparent 55%),linear-gradient(160deg,#FFF6F9,#FFE6EE)!important;box-shadow:0 16px 30px -22px rgba(216,27,96,.55),inset 0 0 0 1.5px rgba(236,64,122,.22)!important}
+#app .wbk-bee{background:linear-gradient(150deg,#FFF6D9,#FFE29A)!important;box-shadow:0 8px 16px -10px rgba(217,142,28,.8)!important}
+#app .wbk-t small{color:#C2185B!important}
+#app .wbk-t b{color:#5B1530;font-family:'Newsreader','Noto Serif Lao',Georgia,serif;font-size:21px}
+#app .wbk-t span{color:#7B5866!important}
+#app .wbk-go{background:#D81B60!important;color:#fff!important}
+html[data-theme="dark"] #app .wbk-row{background:linear-gradient(160deg,#3A1F2C,#2C1722)!important;color:#FFE9F2!important}
+html[data-theme="dark"] #app .wbk-t b{color:#FFE9F2}html[data-theme="dark"] #app .wbk-t span{color:#D6AFC2!important}
+html[data-theme="dark"] #app.kxpg .chip[data-kx="lt"],html[data-theme="dark"] #app.kxpg .chip[data-kn="lt"],html[data-theme="dark"] #app.kxpg .kxw{background:#2A1821!important;color:#FFE9F2!important}
+html[data-theme="dark"] #app.kxpg .kxw .w{color:#FFE9F2}
 </style>
 <script id="gmjs">/* hide a subtitle that only repeats the title (English mode) + show Lao, never Thai */
 (function(){
@@ -14310,7 +14340,7 @@ var r0=render;render=function(){fixW();r0.apply(this,arguments);try{
 function cols(s){var a=[],m;var re=/rgba?\(([^)]+)\)/g,t=s.backgroundColor+' '+(s.backgroundImage&&s.backgroundImage.indexOf('url(')<0?s.backgroundImage:'');while((m=re.exec(t))){var p=m[1].split(',').map(Number);if(p[3]===undefined||p[3]>.6)a.push(p)}return a}
 function isMaroon(e){var s=getComputedStyle(e);if(s.display==='none')return false;var c=cols(s);if(!c.length)return false;
  return c.every(function(p){var l=(0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;return Math.max(p[0],p[1],p[2])<185&&l<0.3&&p[0]>=p[1]&&p[0]>=p[2]*0.75&&p[0]>40})}
-function run(){busy=0;var h=document.documentElement;if(h.getAttribute('data-theme')==='dark')return;var a=document.body;if(!a)return;
+function run(){busy=0;try{var ap=document.getElementById('app');if(ap)ap.classList.toggle('kxpg',!!ap.querySelector('.kxaa'))}catch(e){}var h=document.documentElement;if(h.getAttribute('data-theme')==='dark')return;var a=document.body;if(!a)return;
  a.querySelectorAll('button,a,span,label,em,b,i,div').forEach(function(e){if(e.classList.contains('soft-pk')||e.closest('nav.g,.jf-card,.jfx,.jfc,#ypmini,.yt,iframe,.soft-pk'))return;var r=e.getBoundingClientRect(),A=r.width*r.height;if(A<900||A>26000)return;if(isMaroon(e))e.classList.add('soft-pk')})}
 function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
 var r0=render;render=function(){r0.apply(this,arguments);q()};
