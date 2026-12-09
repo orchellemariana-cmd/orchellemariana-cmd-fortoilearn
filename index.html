@@ -10169,8 +10169,9 @@ function pickV(){try{var v=speechSynthesis.getVoices()||[],en=v.filter(function(
 try{if(window.speechSynthesis){pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}}catch(e){}
 var UNL=0;function unlock(){if(UNL)return;UNL=1;try{var ss=window.speechSynthesis;if(ss&&!ss.speaking){var u=new SpeechSynthesisUtterance(' ');u.volume=0;UT.push(u);ss.speak(u)}}catch(e){}}
 ['touchend','click'].forEach(function(ev){document.addEventListener(ev,unlock,{capture:true,passive:true})});
-function stopSound(){try{if(HA){HA.onerror=null;HA.pause()}}catch(e){}HA=null;try{if(typeof stopWA==='function')stopWA()}catch(e){}}
-function tts2(list,r){var ss=window.speechSynthesis;if(!ss){S.hsNoSnd=1;return}if(!VO)pickV();
+function stopSound(){try{if(window.CLOUD_STOP)CLOUD_STOP()}catch(e){}try{if(HA){HA.onerror=null;HA.pause()}}catch(e){}HA=null;try{if(typeof stopWA==='function')stopWA()}catch(e){}}
+function tts2(list,r){if(window.CLOUD_TTS){var tx=(list||[]).join(' ');return window.CLOUD_TTS(tx,r,function(){tts2dev(list,r)})}tts2dev(list,r)}
+function tts2dev(list,r){var ss=window.speechSynthesis;if(!ss){S.hsNoSnd=1;return}if(!VO)pickV();
  var had=ss.speaking||ss.pending;if(had)ss.cancel();
  var us=list.map(function(t){var u=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:'en-GB';if(VO)u.voice=VO;u.rate=Math.max(.5,(r||1)*.92);u.volume=1;UT.push(u);return u});
  while(UT.length>20)UT.shift();
@@ -14346,6 +14347,25 @@ function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
 var r0=render;render=function(){r0.apply(this,arguments);q()};
 try{new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','data-on']})}catch(e){}
 window.addEventListener('load',q)})();
+/* iPhone: the phone's built-in voice is muted by the silent switch, so English words are played
+   as audio from the app's "tts" voice service (audio plays in silent mode); device voice is the backup */
+(function(){var ua=navigator.userAgent||'',IOS=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!IOS||!window.fetch)return;try{document.documentElement.classList.add('ios-cloud')}catch(e){}
+ var AE=null,C={},ks=[],unl=0,seq=0,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+ function el(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!AE){AE=new Audio();AE.setAttribute('playsinline','');AE.preload='auto'}return AE}
+ function unlock(){if(unl)return;unl=1;try{var a=el();a.src=SIL;var p=a.play();if(p&&p.catch)p.catch(function(){unl=0})}catch(e){unl=0}}
+ document.addEventListener('touchend',unlock,{capture:true,passive:true});document.addEventListener('click',unlock,{capture:true,passive:true});
+ function url(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
+ function get(t,slow){var k=(slow?'s|':'n|')+t.toLowerCase();if(C[k])return Promise.resolve(C[k]);var u=url();if(!u)return Promise.reject(0);
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){}},4000);
+  return fetch(u,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:'en-US',slow:!!slow})})
+   .then(function(r){clearTimeout(tm);if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;var x=URL.createObjectURL(b);C[k]=x;ks.push(k);if(ks.length>80){var o=ks.shift();try{URL.revokeObjectURL(C[o])}catch(e){}delete C[o]}return x})}
+ window.CLOUD_STOP=function(){seq++;try{if(AE&&!AE.paused)AE.pause()}catch(e){}};
+ window.CLOUD_TTS=function(t,r,fallback){t=String(t==null?'':t).replace(/\s+/g,' ').trim();if(!t)return;var my=++seq;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  if(t.length>600){fallback();return}
+  get(t,r&&r<.8).then(function(src){if(my!==seq)return;var a=el();a.src=src;try{a.playbackRate=1}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){if(my===seq)fallback()})})
+   .catch(function(){if(my===seq)fallback()})};
+})();
 </script>
 <style id="deskcss">/* ===================== Computer layout (≥1024px): sidebar + wide content ===================== */
 @media (min-width:1024px){
