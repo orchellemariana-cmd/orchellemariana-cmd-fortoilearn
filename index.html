@@ -13852,6 +13852,75 @@ html.ib-lock,html.ib-lock body{overflow:hidden}
 .tb-ln .bb small,.tb-phr p,.tb-cmp p{overflow-wrap:anywhere}
 .ib-book{min-width:0}.ib-page{min-width:0;max-width:100%}.ib-body{min-width:0}
 .tb-phr .ph *,.tb-turn *,.tb-ln .bb *{text-align:left}
+/* ===== Learn Lao library ===== */
+.lao{font-family:'Noto Sans Lao','Noto Serif Lao','Phetsarath OT',system-ui,sans-serif}
+.lb-hero{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:26px;background:radial-gradient(90% 90% at 100% 0%,rgba(255,224,138,.55),transparent 60%),linear-gradient(165deg,#fff,#FFF0F5);box-shadow:0 16px 32px -26px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)}
+.lb-hero b{display:block;font:700 21px/1.25 'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530}
+.lb-hero span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#7B5866}
+.lb-path{display:flex;align-items:center}
+.lb-path span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:var(--c2);box-shadow:0 6px 12px -8px rgba(0,0,0,.5)}
+.lb-path i{flex:1;height:3px;margin:0 3px;border-radius:3px;background:repeating-linear-gradient(90deg,#E8C9D4 0 6px,transparent 6px 10px)}
+.lb-bk .cv .em{font-size:44px;line-height:1.1;font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+/* letter cards */
+.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:4px 0 14px}
+.lb-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:12px 6px 10px;border:0;border-radius:16px;background:#fff;cursor:pointer;font:inherit;box-shadow:0 6px 14px -10px rgba(80,40,20,.5),inset 0 0 0 1px rgba(120,90,50,.12);transition:transform .12s}
+.lb-card:active{transform:scale(.96)}
+.lb-card .cl{position:absolute;top:7px;left:8px;font-family:system-ui,sans-serif;font-size:9.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
+.lb-card.c-mid .cl{background:#FFF1CC;color:#8A5A00}.lb-card.c-high .cl{background:#FDE7EC;color:#C2185B}.lb-card.c-low .cl{background:#E3F2FD;color:#1565A8}
+.lb-card.c-mid{box-shadow:0 6px 14px -10px rgba(80,40,20,.5),inset 0 -3px 0 #F2B83B,inset 0 0 0 1px rgba(120,90,50,.12)}
+.lb-card.c-high{box-shadow:0 6px 14px -10px rgba(80,40,20,.5),inset 0 -3px 0 #EC407A,inset 0 0 0 1px rgba(120,90,50,.12)}
+.lb-card.c-low{box-shadow:0 6px 14px -10px rgba(80,40,20,.5),inset 0 -3px 0 #42A5F5,inset 0 0 0 1px rgba(120,90,50,.12)}
+.lb-card>b{margin-top:8px;font-size:46px;line-height:1.15;color:var(--ink,#3A2418)}
+.lb-card .nm{font-size:14px;font-weight:700;color:var(--c2)}
+.lb-card .snd{font-family:system-ui,sans-serif;font-size:12px;font-weight:800;color:#7A6455}
+.lb-card .wd{display:flex;align-items:center;gap:4px;margin-top:3px;font-family:system-ui,sans-serif;font-size:11.5px;color:#9A8676}
+.lb-card .wd i{font-style:normal;font-size:16px}
+.lb-big{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 14px;padding:12px 16px;border:0;border-radius:18px;background:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
+.lb-big b{font-size:64px;line-height:1;color:var(--c2)}
+.lb-big span{flex:1;font-size:.95em;color:var(--ink)}
+.lb-big i{font-style:normal}
+/* reading rows */
+.lb-rd{display:flex;flex-direction:column;gap:7px;margin:4px 0 14px}
+.lb-rd .rw{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l l i" "r e i";align-items:center;gap:1px 10px;padding:9px 12px;border:0;border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
+.lb-rd .rw:active{background:color-mix(in srgb,var(--c) 20%,#fff)}
+.lb-rd b{grid-area:l;font-size:1.35em;line-height:1.35;color:var(--ink)}
+.lb-rd .rm{grid-area:r;font-family:system-ui,sans-serif;font-size:.8em;font-weight:800;color:var(--c2)}
+.lb-rd .en{grid-area:e;font-size:.85em;color:#7A6455;min-width:0}
+.lb-rd i{grid-area:i;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,#fff)}
+/* tables */
+.lb-tbl{margin:4px 0 14px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12);background:#fff}
+.lb-tbl table{width:100%;border-collapse:collapse;font-size:.88em}
+.lb-tbl th{padding:8px 10px;text-align:left;font-family:system-ui,sans-serif;font-size:.78em;letter-spacing:.04em;color:#fff;background:var(--c2)}
+.lb-tbl td{padding:8px 10px;border-top:1px solid rgba(120,90,50,.1);color:#5A4A40;vertical-align:top}
+.lb-tbl td.lao{font-size:1.2em;color:var(--ink)}
+/* tracing */
+.lb-trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 6px}
+.lb-trace .tc{display:flex;flex-direction:column;gap:5px}
+.lb-trace .pad{position:relative;aspect-ratio:1/1;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.14);overflow:hidden;
+ background-image:linear-gradient(rgba(236,64,122,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(236,64,122,.10) 1px,transparent 1px);background-size:50% 50%;background-position:center}
+.lb-trace .pad.wide{grid-column:1/-1;aspect-ratio:2.4/1}
+.lb-trace .tc:has(.wide){grid-column:1/-1}
+.lb-trace .ghost{position:absolute;inset:0;display:grid;place-items:center;font-size:min(30vw,130px);line-height:1;color:rgba(91,21,48,.13);-webkit-text-stroke:1.5px rgba(194,24,91,.35);pointer-events:none;user-select:none}
+.lb-trace .pad.wide .ghost{font-size:min(16vw,66px)}
+.lb-trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.lb-trace .pad.done{box-shadow:inset 0 0 0 2px #66BB6A}
+.lb-trace .ac{display:flex;justify-content:center;gap:8px}
+.lb-trace .ac button{width:34px;height:30px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.14);cursor:pointer;font-size:14px}
+.lb-tnote{margin:2px 0 14px;font-size:.82em;color:#9A8676;text-align:center}
+.lb-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:99999;padding:10px 16px;border-radius:999px;background:#3A2418;color:#fff;font:600 13px/1.3 system-ui,'Noto Sans Lao',sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+@media (min-width:768px){.lb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lb-trace{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 3 library tabs side by side */
+.bk .bk-lib{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px}
+.bk .bk-lib button{grid-template-columns:1fr!important;justify-items:center;text-align:center;row-gap:2px;padding:10px 6px!important}
+.bk .bk-lib button span{grid-row:auto!important;font-size:22px}
+.bk .bk-lib button b{font-size:13px!important;line-height:1.2}
+.bk .bk-lib button small{font-size:10.5px!important;line-height:1.2}
+/* reading rows: stacked so long sentences fit */
+.lb-rd .rw{display:block!important;position:relative;padding:10px 48px 10px 12px}
+.lb-rd .rw b,.lb-rd .rw .rm,.lb-rd .rw .en{display:block}
+.lb-rd .rw .rm{margin-top:2px}
+.lb-rd .rw .en{margin-top:1px}
+.lb-rd .rw i{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
 </style>
 <script id="bkjs">/* Curated 3-style conversation books. Each line: [speaker, en, lo] ; styles: n (normal), f (formal), i (friends) */
 window.BK3=[
@@ -14076,9 +14145,10 @@ function aiWrite(style){var c=cur();if(!c)return;var base=c.base||c.lines;B.busy
 
 /* ---------- views ---------- */
 function cover(o){return '<button class="bk-book'+(o.done?' done':'')+'" data-a="bkopen" data-k="'+o.k+'" data-id="'+E(o.id)+'" style="--c:'+o.c+';--c2:'+o.c2+'" aria-label="'+E(o.t)+'"><span class="sp"></span><span class="cv"><span class="em">'+o.e+'</span><b>'+E(o.t)+'</b><small>'+E(o.s)+'</small>'+(o.tag?'<em>'+o.tag+'</em>':'')+'</span>'+(o.done?'<i class="ok">✓</i>':'')+'</button>'}
-function shelfV(){var d=done(),ie=B.lib==='ielts'&&window.ibShelf,h='<div class="bk"><header class="bk-top"><button class="bk-ic" data-a="back" aria-label="'+O('Back','ກັບຄືນ')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>'+O('My library','ຫ້ອງສະໝຸດຂອງຂ້ອຍ')+'</h1><p>'+O('Pick a book and start reading','ເລືອກປຶ້ມ ແລ້ວເລີ່ມອ່ານ')+'</p></div></header>';
- h+='<div class="bk-lib" role="tablist"><button role="tab" aria-selected="'+!ie+'" class="'+(ie?'':'on')+'" data-a="bklib" data-l="talk"><span>💬</span><b>'+O('Talk books','ປຶ້ມສົນທະນາ')+'</b><small>'+O('Speak in daily life','ເວົ້າໃນຊີວິດປະຈຳວັນ')+'</small></button><button role="tab" aria-selected="'+!!ie+'" class="'+(ie?'on':'')+'" data-a="bklib" data-l="ielts"><span>🎓</span><b>'+O('IELTS prep','ກຽມສອບ IELTS')+'</b><small>'+O('4 skills for the test','4 ທັກສະສຳລັບການສອບ')+'</small></button></div>';
+function shelfV(){var d=done(),ie=B.lib==='ielts'&&window.ibShelf,la=B.lib==='lao'&&window.lbShelf,h='<div class="bk"><header class="bk-top"><button class="bk-ic" data-a="back" aria-label="'+O('Back','ກັບຄືນ')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>'+O('My library','ຫ້ອງສະໝຸດຂອງຂ້ອຍ')+'</h1><p>'+O('Pick a book and start reading','ເລືອກປຶ້ມ ແລ້ວເລີ່ມອ່ານ')+'</p></div></header>';
+ h+='<div class="bk-lib" role="tablist"><button role="tab" aria-selected="'+!(ie||la)+'" class="'+(ie||la?'':'on')+'" data-a="bklib" data-l="talk"><span>💬</span><b>'+O('Talk books','ປຶ້ມສົນທະນາ')+'</b><small>'+O('Speak in daily life','ເວົ້າໃນຊີວິດປະຈຳວັນ')+'</small></button><button role="tab" aria-selected="'+!!ie+'" class="'+(ie?'on':'')+'" data-a="bklib" data-l="ielts"><span>🎓</span><b>'+O('IELTS prep','ກຽມສອບ IELTS')+'</b><small>'+O('4 skills for the test','4 ທັກສະສຳລັບການສອບ')+'</small></button><button role="tab" aria-selected="'+!!la+'" class="'+(la?'on':'')+'" data-a="bklib" data-l="lao"><span>🇱🇦</span><b>'+O('Learn Lao','ຮຽນພາສາລາວ')+'</b><small>'+O('Read & write Lao from zero','ອ່ານ ແລະ ຂຽນລາວແຕ່ເລີ່ມຕົ້ນ')+'</small></button></div>';
  if(ie)return h+ibShelf()+'</div>';
+ if(la)return h+lbShelf()+'</div>';
  h+='<section class="bk-hero"><div class="tx"><b>'+O('One message, three ways','ຂໍ້ຄວາມດຽວ, ເວົ້າໄດ້ 3 ແບບ')+'</b><span>'+O('Learn when to sound normal, formal, or relaxed with friends.','ຮຽນຮູ້ວ່າເວລາໃດຄວນເວົ້າແບບທຳມະດາ, ທາງການ ຫຼື ກັນເອງກັບໝູ່.')+'</span></div><div class="bk-chips">'+['n','f','i'].map(function(k){return '<span class="'+k+'">'+STY[k].e+' '+O(STY[k].en,STY[k].lo)+'</span>'}).join('')+'</div></section>';
  var b3=(window.BK3||[]).map(function(b){return cover({k:'3',id:b.id,e:b.e,c:b.c,c2:b.c2,t:lo()?b.lo:b.en,s:lo()?b.en:b.lo,tag:'3 '+O('styles','ແບບ'),done:d['3:'+b.id]})});
  h+='<h2 class="bk-h">✨ '+O('Speak in 3 styles','ເວົ້າໄດ້ 3 ແບບ')+'<small>'+b3.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+b3.join('')+'</div><i class="plank"></i></div>';
@@ -14120,7 +14190,7 @@ function quizV(c){if(!B.q||B.q.key!==B.k+':'+B.id+':'+B.st)B.q=mkQuiz(c);var q=B
 
 /* ---------- actions ---------- */
 A.bkopen=function(d){B.v='book';B.k=d.k;B.id=d.id;B.st='n';B.pg='read';B.q=null;B.cmp=-1;B.err='';B.flip=1;try{scrollTo(0,0)}catch(e){}};
-A.bklib=function(d){B.lib=d.l==='ielts'?'ielts':'talk';put('bk_lib',B.lib);try{scrollTo(0,0)}catch(e){}};
+A.bklib=function(d){B.lib=d.l==='ielts'||d.l==='lao'?d.l:'talk';put('bk_lib',B.lib);try{scrollTo(0,0)}catch(e){}};
 A.bkshelf=function(){B.v='shelf';B.cmp=-1;try{speechSynthesis.cancel()}catch(e){}};
 A.bkst=function(d){if(B.st!==d.s){B.st=d.s;B.flip=1;B.err='';B.q=null}};
 A.bkpg=function(d){B.pg=d.p;B.flip=1};
@@ -14306,6 +14376,178 @@ window.TBK=BK3.map(function(b){var X=TBX[b.id];if(!X)return null;var tip=b.tip||
    {t:['With friends — relaxed','ກັບໝູ່ — ສະບາຍໆ'],pg:[dlgPage('i'),phrPage('i','n')]},
    {t:['Practice','ຝຶກຝົນ'],pg:[[{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']}].concat(X.q.map(function(q){return {q:q}})),[{h:['Your turn to speak','ເຖິງຕາເຈົ້າເວົ້າແລ້ວ']},{turn:X.turn},{prac:b.id}]]}]}}).filter(Boolean);
 })();
+/* ===== Learn Lao library: 5 books from zero to reading & writing =====
+   New page blocks (rendered by IBX_BLK below):
+   lt:[[letter, name, sound, word, word-sound, meaning, emoji, class]]   letter cards (tap = hear)
+   rd:[[lao, romanisation, english]]   reading lines with Lao audio
+   tbl:{h:[..], r:[[..]]}              simple table (cells may be Lao)
+   trace:['ກ','ຂ']                     tracing pad for writing practice
+   big:['ກ','ko']                      one big letter with sound                                   */
+(function(){
+var M='mid',H='high',L='low';
+var CONS=[
+ ['ກ','ກໍ ໄກ່','k','ໄກ່','kai','chicken','🐔',M],['ຂ','ຂໍ ໄຂ່','kh','ໄຂ່','khai','egg','🥚',H],['ຄ','ຄໍ ຄວາຍ','kh','ຄວາຍ','khuai','buffalo','🐃',L],['ງ','ງໍ ງົວ','ng','ງົວ','ngua','cow','🐄',L],
+ ['ຈ','ຈໍ ຈອກ','j','ຈອກ','jok','glass','🥛',M],['ສ','ສໍ ເສືອ','s','ເສືອ','suea','tiger','🐯',H],['ຊ','ຊໍ ຊ້າງ','s','ຊ້າງ','sang','elephant','🐘',L],['ຍ','ຍໍ ຍຸງ','ny','ຍຸງ','nyung','mosquito','🦟',L],
+ ['ດ','ດໍ ເດັກ','d','ເດັກ','dek','child','🧒',M],['ຕ','ຕໍ ຕາ','t','ຕາ','ta','eye','👁️',M],['ຖ','ຖໍ ຖົງ','th','ຖົງ','thong','bag','👜',H],['ທ','ທໍ ທຸງ','th','ທຸງ','thung','flag','🚩',L],
+ ['ນ','ນໍ ນົກ','n','ນົກ','nok','bird','🐦',L],['ບ','ບໍ ແບ້','b','ແບ້','bae','goat','🐐',M],['ປ','ປໍ ປາ','p','ປາ','pa','fish','🐟',M],['ຜ','ຜໍ ເຜິ້ງ','ph','ເຜິ້ງ','phueng','bee','🐝',H],
+ ['ຝ','ຝໍ ຝົນ','f','ຝົນ','fon','rain','🌧️',H],['ພ','ພໍ ພູ','ph','ພູ','phu','mountain','⛰️',L],['ຟ','ຟໍ ໄຟ','f','ໄຟ','fai','fire','🔥',L],['ມ','ມໍ ແມວ','m','ແມວ','maeo','cat','🐱',L],
+ ['ຢ','ຢໍ ຢາ','y','ຢາ','ya','medicine','💊',M],['ຣ','ຣໍ ຣົດ','r','ຣົດ','rot','car','🚗',L],['ລ','ລໍ ລີງ','l','ລີງ','ling','monkey','🐒',L],['ວ','ວໍ ວີ','w','ວີ','wi','hand fan','🪭',L],
+ ['ຫ','ຫໍ ໄຫ','h','ໄຫ','hai','jar','🏺',H],['ອ','ອໍ ໂອ','o / silent','ໂອ','o','bowl','🥣',M],['ຮ','ຮໍ ເຮືອນ','h','ເຮືອນ','huean','house','🏠',L]];
+function cls(c){return CONS.filter(function(x){return x[7]===c})}
+var VOW=[['ອະ','a','short a'],['ອາ','aa','long a'],['ອິ','i','short i'],['ອີ','ii','long i'],['ອຶ','ue','short ue'],['ອື','uee','long ue'],['ອຸ','u','short u'],['ອູ','uu','long u'],
+ ['ເອະ','e','short e'],['ເອ','ee','long e'],['ແອະ','ae','short ae'],['ແອ','aae','long ae'],['ໂອະ','o','short o'],['ໂອ','oo','long o'],['ເອາະ','or','short or'],['ອໍ','or','long or'],
+ ['ເອິ','oe','short oe'],['ເອີ','oee','long oe'],['ເອັຍ','ia','short ia'],['ເອຍ','iia','long ia'],['ເອຶອ','uea','short uea'],['ເອືອ','ueaa','long uea'],['ອົວະ','ua','short ua'],['ອົວ','uua','long ua']];
+function pair(i){return VOW.slice(i,i+2)}
+function C(t){return {lt:t}}
+var B=window.LBK=[
+/* ======== BOOK 1 ======== */
+{id:'lao1',en:'Lao Letters 1: Consonants',lo:'ພະຍັນຊະນະ',sub_en:'Meet all 27 consonants',sub_lo:'ຮູ້ຈັກພະຍັນຊະນະທັງ 27 ຕົວ',lvl:['Start here · Book 1','ເລີ່ມທີ່ນີ້ · ເຫຼັ້ມ 1'],big:'ກ',ch:[
+ {t:['Welcome to Lao script','ຍິນດີຕ້ອນຮັບສູ່ອັກສອນລາວ'],pg:[
+  [{h:['A script made of sounds','ອັກສອນທີ່ເປັນສຽງ']},
+   {p:['Lao is written from left to right, like English, but with its own alphabet. There are 27 consonants, many vowel shapes and 4 tone marks. Spaces usually go between sentences, not between words.','ພາສາລາວຂຽນຈາກຊ້າຍຫາຂວາ ຄືພາສາອັງກິດ ແຕ່ມີຕົວອັກສອນຂອງຕົນເອງ.']},
+   {p:['Every consonant has a name: its sound + a word that starts with it. ກ is “ກໍ ໄກ່” (kor kai) — “k as in chicken”. Learning the names helps you remember the letters.','ພະຍັນຊະນະທຸກຕົວມີຊື່: ສຽງ + ຄຳທີ່ຂຶ້ນຕົ້ນດ້ວຍມັນ.']},
+   {big:['ກ','ກໍ ໄກ່ · k · chicken 🐔']},
+   {tip:['Tap any letter card to hear it. Say it out loud three times.','ແຕະບັດຕົວອັກສອນເພື່ອຟັງ ແລ້ວອອກສຽງຕາມ 3 ເທື່ອ.']}],
+  [{h:['Three families of consonants','ພະຍັນຊະນະ 3 ໝວດ']},
+   {p:['Lao consonants belong to three classes: MID, HIGH and LOW. The class does not change the first sound, but it changes the tone of the syllable — you will need this in Book 3. For now, just notice the colour of each family.','ພະຍັນຊະນະແບ່ງເປັນ 3 ໝວດ: ກາງ, ສູງ ແລະ ຕ່ຳ. ໝວດມີຜົນຕໍ່ສຽງວັນນະຍຸດ.']},
+   {tbl:{h:['Class','How many','Letters'],r:[['Mid 🟡','8','ກ ຈ ດ ຕ ບ ປ ຢ ອ'],['High 🔴','6','ຂ ສ ຖ ຜ ຝ ຫ'],['Low 🔵','13','ຄ ງ ຊ ຍ ທ ນ ພ ຟ ມ ຣ ລ ວ ຮ']]}},
+   {tip:['Memory trick: learn the 8 mid letters (ກ ຈ ດ ຕ ບ ປ ຢ ອ) and the 6 high letters (ຂ ສ ຖ ຜ ຝ ຫ) by heart. Every other letter is low class.','ຈື່ໝວດກາງ 8 ຕົວ ແລະ ໝວດສູງ 6 ຕົວ — ຕົວທີ່ເຫຼືອແມ່ນໝວດຕ່ຳ.']}]]},
+ {t:['Mid-class letters','ອັກສອນໝວດກາງ'],pg:[[{h:['8 mid-class letters','ອັກສອນໝວດກາງ 8 ຕົວ']},C(cls(M)),{tip:['ອ is special: alone it sounds “o”, but it also carries vowels when a word starts with a vowel sound (ອາ = “aa”).','ອ ພິເສດ: ໃຊ້ເປັນຕົວນຳສະຫຼະໄດ້ (ອາ).']}],[{h:['Write them','ຝຶກຂຽນ']},{p:['Start at the little circle (the “head”) and follow the line. Most Lao letters begin with a small loop.','ເລີ່ມຂຽນຈາກຫົວວົງນ້ອຍ ແລ້ວລາກຕາມເສັ້ນ.']},{trace:['ກ','ຈ','ດ','ຕ','ບ','ປ','ຢ','ອ']}]]},
+ {t:['High-class letters','ອັກສອນໝວດສູງ'],pg:[[{h:['6 high-class letters','ອັກສອນໝວດສູງ 6 ຕົວ']},C(cls(H)),{tip:['Pairs that sound the same but belong to different classes: ຂ/ຄ (kh), ສ/ຊ (s), ຖ/ທ (th), ຜ/ພ (ph), ຝ/ຟ (f), ຫ/ຮ (h). The class tells you the tone.','ຄູ່ທີ່ສຽງຄືກັນ ແຕ່ຢູ່ຕ່າງໝວດ: ຂ/ຄ, ສ/ຊ, ຖ/ທ, ຜ/ພ, ຝ/ຟ, ຫ/ຮ.']}],[{h:['Write them','ຝຶກຂຽນ']},{trace:['ຂ','ສ','ຖ','ຜ','ຝ','ຫ']}]]},
+ {t:['Low-class letters','ອັກສອນໝວດຕ່ຳ'],pg:[[{h:['13 low-class letters','ອັກສອນໝວດຕ່ຳ 13 ຕົວ']},C(cls(L))],[{h:['Write them','ຝຶກຂຽນ']},{tip:['Look closely: ບ / ປ, ຜ / ຝ, ພ / ຟ differ only by a small tail. ດ / ຕ differ by the head.','ສັງເກດ: ບ/ປ, ຜ/ຝ, ພ/ຟ ຕ່າງກັນແຕ່ຫາງນ້ອຍໆ.']},{trace:['ຄ','ງ','ຊ','ຍ','ທ','ນ','ພ','ຟ','ມ','ລ','ວ','ຮ']}]]},
+ {t:['Practice','ຝຶກຝົນ'],pg:[[{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']},
+   {q:{q:'Which letter is “kor kai” (chicken)?',o:['ກ','ຄ','ຂ'],c:0,why:['ກ = ກໍ ໄກ່ (k, chicken).','ກ = ກໍ ໄກ່.']}},
+   {q:{q:'ປ makes which sound?',o:['b','p','ph'],c:1,why:['ປ = ປໍ ປາ (p, fish). ບ is “b”.','ປ = ປໍ ປາ.']}},
+   {q:{q:'Which letter is HIGH class?',o:['ມ','ສ','ກ'],c:1,why:['ສ is high class. ມ is low, ກ is mid.','ສ ຢູ່ໝວດສູງ.']}},
+   {q:{q:'ແມວ (maeo) means…',o:['dog','cat','cow'],c:1,why:['ແມວ = cat 🐱.','ແມວ = cat.']}}]]}]},
+/* ======== BOOK 2 ======== */
+{id:'lao2',en:'Lao Letters 2: Vowels',lo:'ສະຫຼະ',sub_en:'Short, long and special vowels',sub_lo:'ສະຫຼະສັ້ນ, ຍາວ ແລະ ພິເສດ',lvl:['Book 2','ເຫຼັ້ມ 2'],big:'າ',ch:[
+ {t:['How Lao vowels work','ສະຫຼະລາວເຮັດວຽກແນວໃດ'],pg:[
+  [{h:['Vowels go around the consonant','ສະຫຼະຢູ່ອ້ອມພະຍັນຊະນະ']},
+   {p:['A Lao vowel can sit after, before, above or below the consonant — or on several sides at once. But you always SAY the consonant first. ເ in ເກ is written first, yet you read “k-ee”.','ສະຫຼະອາດຢູ່ຫຼັງ, ໜ້າ, ເທິງ ຫຼື ລຸ່ມ ພະຍັນຊະນະ ແຕ່ອ່ານພະຍັນຊະນະກ່ອນສະເໝີ.']},
+   {tbl:{h:['Position','Example','Say'],r:[['after','ກາ','kaa'],['before','ເກ','kee'],['above','ກີ','kii'],['below','ກູ','kuu'],['around','ເກືອ','kuea']]}},
+   {tip:['In books, vowels are shown on ອ (a silent carrier): ອາ, ອີ, ເອ. Replace ອ with any consonant.','ສະຫຼະມັກສະແດງກັບ ອ: ອາ, ອີ, ເອ.']}],
+  [{h:['Short or long?','ສັ້ນ ຫຼື ຍາວ?']},{p:['Most vowels come in pairs. The long one is held about twice as long — and it can change the meaning.','ສະຫຼະສ່ວນຫຼາຍມີຄູ່ສັ້ນ-ຍາວ ແລະ ອາດປ່ຽນຄວາມໝາຍ.']},{rd:[['ກະ','ka','(short)'],['ກາ','kaa','crow'],['ຕິ','ti','criticise'],['ຕີ','tii','hit']]}]]},
+ {t:['The 12 vowel pairs','ສະຫຼະ 12 ຄູ່'],pg:[
+  [{h:['Pairs 1–6','ຄູ່ທີ 1–6']},{tbl:{h:['Short','Long','Sound'],r:[0,2,4,6,8,10].map(function(i){var a=VOW[i],b=VOW[i+1];return [a[0],b[0],a[1]+' / '+b[1]]})}},{rd:VOW.slice(0,12).map(function(v){return [v[0],v[1],v[2]]})}],
+  [{h:['Pairs 7–12','ຄູ່ທີ 7–12']},{tbl:{h:['Short','Long','Sound'],r:[12,14,16,18,20,22].map(function(i){var a=VOW[i],b=VOW[i+1];return [a[0],b[0],a[1]+' / '+b[1]]})}},{rd:VOW.slice(12).map(function(v){return [v[0],v[1],v[2]]})}]]},
+ {t:['Special vowels','ສະຫຼະພິເສດ'],pg:[[{h:['Four short-cuts','ສະຫຼະພິເສດ 4 ຕົວ']},{p:['These vowels already include a final sound.','ສະຫຼະເຫຼົ່ານີ້ມີສຽງສະກົດຢູ່ໃນຕົວ.']},
+   {rd:[['ໄອ','ai','ai (most words)'],['ໃອ','ai','ai (only in about 20 words)'],['ເອົາ','ao','ao'],['ອຳ','am','am']]},
+   {rd:[['ໄປ','pai','go'],['ໃຈ','jai','heart / mind'],['ເຂົາ','khao','he / she'],['ຄຳ','kham','gold / word']]},
+   {tip:['Learn the ໃ words as a group: ໃຈ heart, ໃຊ້ use, ໃຫຍ່ big, ໃໝ່ new, ໃຫ້ give, ໃສ່ put on, ໃກ້ near…','ຈື່ຄຳທີ່ໃຊ້ ໃ: ໃຈ, ໃຊ້, ໃຫຍ່, ໃໝ່, ໃຫ້, ໃສ່, ໃກ້…']}]]},
+ {t:['Read your first syllables','ອ່ານພະຍາງທຳອິດ'],pg:[[{h:['Consonant + vowel','ພະຍັນຊະນະ + ສະຫຼະ']},
+   {rd:[['ມາ','maa','come'],['ປາ','paa','fish'],['ຕາ','taa','eye / grandpa'],['ພູ','phuu','mountain'],['ລີ','lii','(syllable)'],['ໂລ','loo','kilo'],['ແມ່','mae','mother'],['ເມ','mee','(syllable)'],['ໄຟ','fai','fire'],['ຂໍ','khor','ask for']]},
+   {trace:['າ','ີ','ູ','ເ','ແ','ໂ','ໄ','ໃ']}],
+  [{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']},
+   {q:{q:'In ເກ, which sound do you say first?',o:['e','k','both together'],c:1,why:['Always say the consonant first: “k-ee”.','ອ່ານພະຍັນຊະນະກ່ອນ: k-ee.']}},
+   {q:{q:'Which vowel is LONG?',o:['ອະ','ອາ','ອິ'],c:1,why:['າ (aa) is long; ະ and ິ are short.','າ ແມ່ນສະຫຼະຍາວ.']}},
+   {q:{q:'How do you read ໄປ?',o:['pai','pao','pii'],c:0,why:['ໄ = ai, so ໄປ = pai (go).','ໄປ = pai.']}}]]}]},
+/* ======== BOOK 3 ======== */
+{id:'lao3',en:'Lao Letters 3: Tones',lo:'ວັນນະຍຸດ',sub_en:'Tone marks and why they matter',sub_lo:'ໄມ້ວັນນະຍຸດ ແລະ ຄວາມສຳຄັນ',lvl:['Book 3','ເຫຼັ້ມ 3'],big:'້',ch:[
+ {t:['Lao is a tonal language','ພາສາລາວມີວັນນະຍຸດ'],pg:[[{h:['Same letters, different tunes','ຕົວອັກສອນຄືກັນ ສຽງຕ່າງກັນ']},
+   {p:['In Lao the pitch of your voice changes the meaning. Listen to these three words — they use the same sounds “m-aa” but mean completely different things.','ໃນພາສາລາວ ລະດັບສຽງປ່ຽນຄວາມໝາຍ.']},
+   {rd:[['ມາ','maa','come'],['ມ້າ','mâa','horse'],['ໝາ','mǎa','dog']]},
+   {tip:['Don’t try to learn tones from a chart only. Tap 🔊, copy the melody, and record yourself.','ຢ່າຮຽນວັນນະຍຸດຈາກຕາຕະລາງຢ່າງດຽວ — ຟັງ ແລະ ເຮັດຕາມ.']}]]},
+ {t:['The tone marks','ໄມ້ວັນນະຍຸດ'],pg:[[{h:['4 tone marks','ໄມ້ວັນນະຍຸດ 4 ຕົວ']},
+   {tbl:{h:['Mark','Name','Example'],r:[['່','ໄມ້ເອກ (mai ek)','ແມ່ mother'],['້','ໄມ້ໂທ (mai tho)','ນ້ຳ water'],['໊','ໄມ້ຕີ (mai ti)','rare'],['໋','ໄມ້ຈັດຕະວາ (mai jattawa)','rare']]}},
+   {p:['The mark sits above the consonant (or above the vowel if the vowel is on top). ່ and ້ are used every day; ໊ and ໋ appear mostly in loan words and sounds.','ໄມ້ວັນນະຍຸດຢູ່ເທິງພະຍັນຊະນະ. ່ ແລະ ້ ໃຊ້ທຸກມື້.']},
+   {rd:[['ແມ່','mae','mother'],['ນ້ຳ','nam','water'],['ບໍ່','bor','no / not'],['ເຂົ້າ','khao','rice']]},
+   {trace:['່','້']}]]},
+ {t:['What decides the tone?','ອັນໃດກຳນົດວັນນະຍຸດ?'],pg:[[{h:['Three things work together','3 ຢ່າງເຮັດວຽກຮ່ວມກັນ']},
+   {li:[['1. The consonant class: mid, high or low (Book 1)','1. ໝວດພະຍັນຊະນະ: ກາງ, ສູງ, ຕ່ຳ'],['2. Live or dead syllable: long vowel / ends in ງ ນ ມ ຍ ວ = live; short vowel or ends in ກ ດ ບ = dead','2. ຄຳເປັນ ຫຼື ຄຳຕາຍ'],['3. The tone mark, if there is one','3. ໄມ້ວັນນະຍຸດ (ຖ້າມີ)']]},
+   {p:['Lao speakers in different provinces use slightly different tones. This app uses the Vientiane voice. Learn the pattern by listening to many words from the same class.','ແຕ່ລະແຂວງອອກສຽງວັນນະຍຸດຕ່າງກັນເລັກນ້ອຍ. ແອັບນີ້ໃຊ້ສຽງວຽງຈັນ.']},
+   {rd:[['ຂາ','khǎa','leg (high class)'],['ຄາ','khaa','stuck (low class)'],['ຂ້າ','khâa','kill'],['ຄ້າ','kháa','trade']]}],
+  [{h:['Making low letters high: ຫ','ການໃຊ້ ຫ ນຳໜ້າ']},
+   {p:['Some low letters have no high-class partner. Lao puts a silent ຫ in front to make them behave like high class. Some have special joined shapes.','ອັກສອນຕ່ຳບາງຕົວບໍ່ມີຄູ່ໝວດສູງ ຈຶ່ງໃຊ້ ຫ ນຳໜ້າ.']},
+   {tbl:{h:['Low','With ຫ','Example'],r:[['ນ','ໜ (ຫນ)','ໜ້າ face'],['ມ','ໝ (ຫມ)','ໝາ dog'],['ລ','ຫຼ (ຫລ)','ຫຼາຍ many'],['ງ','ຫງ','ຫງາຍ face up'],['ຍ','ຫຍ','ຫຍ້າ grass'],['ວ','ຫວ','ຫວານ sweet']]}}]]},
+ {t:['Practice','ຝຶກຝົນ'],pg:[[{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']},
+   {q:{q:'ມາ, ມ້າ and ໝາ are different because of…',o:['the vowel','the tone','the final letter'],c:1,why:['Same sounds, different tones → come, horse, dog.','ສຽງຄືກັນ ວັນນະຍຸດຕ່າງກັນ.']}},
+   {q:{q:'Which mark is ໄມ້ເອກ?',o:['່','້','໋'],c:0,why:['່ = mai ek, ້ = mai tho.','່ = ໄມ້ເອກ.']}},
+   {q:{q:'ໝ is…',o:['ຫ + ມ joined','a vowel','a tone mark'],c:0,why:['ໝ = ຫ + ມ written as one letter.','ໝ = ຫ + ມ.']}}]]}]},
+/* ======== BOOK 4 ======== */
+{id:'lao4',en:'Reading Lao Words',lo:'ອ່ານຄຳສັບ',sub_en:'Final letters, numbers and real words',sub_lo:'ຕົວສະກົດ, ຕົວເລກ ແລະ ຄຳສັບ',lvl:['Book 4','ເຫຼັ້ມ 4'],big:'໕',ch:[
+ {t:['Final consonants','ຕົວສະກົດ'],pg:[[{h:['8 letters can end a syllable','ຕົວສະກົດ 8 ຕົວ']},
+   {tbl:{h:['Final','Sound','Example'],r:[['ກ','-k','ນົກ bird'],['ງ','-ng','ເມືອງ city'],['ດ','-t','ປິດ close'],['ນ','-n','ກິນ eat'],['ບ','-p','ຕອບ answer'],['ມ','-m','ນົມ milk'],['ຍ','-i','ສວຍ beautiful'],['ວ','-o / -w','ແມວ cat']]}},
+   {tip:['ກ ດ ບ at the end are not fully pronounced — your mouth closes but no air comes out.','ກ ດ ບ ເປັນຕົວສະກົດ ອອກສຽງບໍ່ເຕັມ.']},
+   {p:['Watch for vowel changes before a final: the vowel ົ (o) only appears when there is a final letter, like ນົກ (nok) or ຝົນ (fon).','ສະຫຼະ ົ ໃຊ້ເມື່ອມີຕົວສະກົດ: ນົກ, ຝົນ.']}]]},
+ {t:['Lao numbers','ຕົວເລກລາວ'],pg:[[{h:['0 to 10','0 ຫາ 10']},
+   {rd:[['໐ ສູນ','suun','0'],['໑ ໜຶ່ງ','nueng','1'],['໒ ສອງ','song','2'],['໓ ສາມ','saam','3'],['໔ ສີ່','sii','4'],['໕ ຫ້າ','haa','5'],['໖ ຫົກ','hok','6'],['໗ ເຈັດ','jet','7'],['໘ ແປດ','paet','8'],['໙ ເກົ້າ','kao','9'],['໑໐ ສິບ','sip','10']]},
+   {tip:['In daily life most Lao people write numbers with Arabic digits (1, 2, 3), but you will see Lao digits on money, signs and in official papers.','ໃນຊີວິດປະຈຳວັນ ຄົນລາວໃຊ້ເລກອາຣັບຫຼາຍ.']},{trace:['໑','໒','໓','໔','໕']}]]},
+ {t:['Your first 20 words','20 ຄຳທຳອິດ'],pg:[
+  [{h:['Family & people','ຄອບຄົວ ແລະ ຄົນ']},{rd:[['ພໍ່','phor','father'],['ແມ່','mae','mother'],['ອ້າຍ','ai','older brother'],['ເອື້ອຍ','euai','older sister'],['ນ້ອງ','nong','younger sibling'],['ໝູ່','mu','friend'],['ຄູ','khu','teacher'],['ເດັກນ້ອຍ','dek noi','child'],['ຄົນ','khon','person'],['ຊື່','sue','name']]}],
+  [{h:['Food & daily life','ອາຫານ ແລະ ຊີວິດປະຈຳວັນ']},{rd:[['ເຂົ້າ','khao','rice'],['ນ້ຳ','nam','water'],['ກິນ','kin','eat'],['ດື່ມ','duem','drink'],['ເຮືອນ','huean','house'],['ໂຮງຮຽນ','hong hian','school'],['ຕະຫຼາດ','talat','market'],['ເງິນ','ngoen','money'],['ມື້ນີ້','mue nii','today'],['ດີ','dii','good']]}]]},
+ {t:['Practice','ຝຶກຝົນ'],pg:[[{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']},
+   {q:{q:'How do you read ນົກ?',o:['nok','non','nak'],c:0,why:['ນ + ົ + ກ = nok (bird).','ນົກ = nok.']}},
+   {q:{q:'Which is the number 5?',o:['໓','໕','໗'],c:1,why:['໕ = ຫ້າ (5).','໕ = 5.']}},
+   {q:{q:'ເຂົ້າ means…',o:['water','rice','house'],c:1,why:['ເຂົ້າ = rice. ນ້ຳ = water.','ເຂົ້າ = rice.']}}]]}]},
+/* ======== BOOK 5 ======== */
+{id:'lao5',en:'Everyday Lao: First Sentences',lo:'ປະໂຫຍກທຳອິດ',sub_en:'Greet, ask, read a short story',sub_lo:'ທັກທາຍ, ຖາມ, ອ່ານເລື່ອງສັ້ນ',lvl:['Book 5','ເຫຼັ້ມ 5'],big:'ສ',ch:[
+ {t:['Greetings & polite words','ການທັກທາຍ'],pg:[[{h:['Say it every day','ເວົ້າທຸກມື້']},
+   {rd:[['ສະບາຍດີ','sabaidii','hello'],['ຂອບໃຈ','khop jai','thank you'],['ຂໍໂທດ','khor thot','sorry / excuse me'],['ບໍ່ເປັນຫຍັງ','bor pen nyang','no problem'],['ເຈົ້າສະບາຍດີບໍ່?','jao sabaidii bor?','how are you?'],['ລາກ່ອນ','laa kon','goodbye']]},
+   {tip:['Add ເດີ້ (doe) at the end to sound warmer: ຂອບໃຈເດີ້. Older people: put ທ່ານ (than) instead of ເຈົ້າ (jao) for “you”.','ເພີ່ມ ເດີ້ ເພື່ອໃຫ້ອົບອຸ່ນ. ໃຊ້ ທ່ານ ກັບຜູ້ໃຫຍ່.']}]]},
+ {t:['Building a sentence','ການສ້າງປະໂຫຍກ'],pg:[[{h:['Same order as English','ລຳດັບຄືພາສາອັງກິດ']},
+   {p:['Lao sentences are Subject – Verb – Object, like English. Verbs never change: no -s, no -ed. Time words show past or future.','ປະໂຫຍກລາວ: ປະທານ – ກິລິຍາ – ກຳ. ກິລິຍາບໍ່ປ່ຽນຮູບ.']},
+   {rd:[['ຂ້ອຍ ກິນ ເຂົ້າ','khoi kin khao','I eat rice'],['ຂ້ອຍ ກິນ ເຂົ້າ ແລ້ວ','khoi kin khao laeo','I have eaten (already)'],['ຂ້ອຍ ຈະ ໄປ ຕະຫຼາດ','khoi ja pai talat','I will go to the market'],['ລາວ ຮຽນ ພາສາອັງກິດ','lao hian phasa angkit','he / she studies English']]},
+   {tbl:{h:['Lao','Meaning','Use'],r:[['ຂ້ອຍ','I','everyday'],['ເຈົ້າ','you','everyday'],['ລາວ','he / she','everyday'],['ພວກເຮົາ','we','everyday'],['ທ່ານ','you (polite)','older people, officials']]}}],
+  [{h:['Questions and “not”','ຄຳຖາມ ແລະ ການປະຕິເສດ']},
+   {p:['Put ບໍ່ (bor) at the END to make a yes/no question. Put ບໍ່ BEFORE the verb to say “not”.','ໃສ່ ບໍ່ ທ້າຍປະໂຫຍກ = ຄຳຖາມ. ໃສ່ ບໍ່ ໜ້າກິລິຍາ = ປະຕິເສດ.']},
+   {rd:[['ເຈົ້າ ກິນ ເຂົ້າ ບໍ່?','jao kin khao bor?','Do you eat rice? / Are you eating?'],['ຂ້ອຍ ບໍ່ ກິນ ຊີ້ນ','khoi bor kin sin','I don’t eat meat'],['ນີ້ ແມ່ນ ຫຍັງ?','nii maen nyang?','What is this?'],['ເຈົ້າ ໄປ ໃສ?','jao pai sai?','Where are you going?'],['ລາຄາ ເທົ່າໃດ?','laakhaa thaodai?','How much is it?']]}]]},
+ {t:['Read a short story','ອ່ານເລື່ອງສັ້ນ'],pg:[[{h:['ນ້ອຍ ໄປ ຕະຫຼາດ','Noy goes to the market']},
+   {rd:[['ມື້ນີ້ ນ້ອຍ ໄປ ຕະຫຼາດ ກັບ ແມ່.','mue nii noi pai talat kap mae.','Today Noy goes to the market with her mother.'],['ນາງ ຊື້ ປາ ສອງ ໂຕ ແລະ ໝາກມ່ວງ.','nang sue paa song to lae mak muang.','She buys two fish and some mangoes.'],['ແມ່ ຖາມ: “ລາຄາ ເທົ່າໃດ?”','mae tham: “laakhaa thaodai?”','Mother asks: “How much is it?”'],['ແມ່ຄ້າ ຕອບ: “ຫ້າສິບພັນ ກີບ.”','mae kha top: “ha sip phan kip.”','The seller answers: “Fifty thousand kip.”'],['ນ້ອຍ ເວົ້າ: “ຂອບໃຈ ເດີ້!”','noi vao: “khop jai doe!”','Noy says: “Thank you!”']]},
+   {q:{q:'What does Noy buy?',o:['rice and water','two fish and mangoes','a cat'],c:1,why:['ປາ ສອງ ໂຕ ແລະ ໝາກມ່ວງ = two fish and mangoes.','ປາ ສອງໂຕ ແລະ ໝາກມ່ວງ.']}}]]},
+ {t:['Write your first sentences','ຂຽນປະໂຫຍກທຳອິດ'],pg:[[{h:['Trace, then write on paper','ລາກຕາມ ແລ້ວຂຽນໃສ່ເຈ້ຍ']},
+   {trace:['ສະບາຍດີ','ຂອບໃຈ','ຂ້ອຍ','ລາວ']},
+   {li:[['Write your name in Lao letters (ask a friend to check!)','ຂຽນຊື່ຂອງເຈົ້າເປັນພາສາລາວ'],['Write 3 sentences: ຂ້ອຍ ຊື່ … / ຂ້ອຍ ມາຈາກ … / ຂ້ອຍ ມັກ …','ຂຽນ 3 ປະໂຫຍກ: ຂ້ອຍຊື່… / ຂ້ອຍມາຈາກ… / ຂ້ອຍມັກ…'],['Read the story on the last page out loud, then copy it by hand','ອ່ານເລື່ອງອອກສຽງ ແລ້ວຂຽນຕາມ']]},
+   {tip:['Well done! You can now read and write simple Lao. Keep reading signs, menus and short messages every day.','ເກັ່ງຫຼາຍ! ຕອນນີ້ອ່ານ ແລະ ຂຽນພາສາລາວງ່າຍໆໄດ້ແລ້ວ.']}]]}]}];
+
+var COL=[['#FFE08A','#C98A12'],['#A7D8C8','#1F7A5C'],['#C9B6FF','#5B3BC4'],['#9FD3F5','#1565A8'],['#F7A8C4','#C2185B']];
+B.forEach(function(b,i){b.lao=1;b.band=b.lvl[0];b.sb={e:'🇱🇦',en:'Learn Lao',lo:'ຮຽນພາສາລາວ',tag:'Learn Lao',c:COL[i][0],c2:COL[i][1],ink:'#3A2418'};
+ b.coverArt='<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="'+COL[i][0]+'"/></linearGradient></defs><rect width="320" height="190" fill="url(#lg'+i+')"/>'
+  +'<g opacity=".18" font-family="\'Noto Sans Lao\',\'Phetsarath OT\',sans-serif" font-size="30" fill="'+COL[i][1]+'"><text x="16" y="40">ກ ຂ ຄ ງ</text><text x="210" y="60">ສ ຊ ຍ</text><text x="24" y="170">ມ ຢ ຣ ລ</text><text x="220" y="175">ວ ຫ ອ</text></g>'
+  +'<circle cx="160" cy="95" r="62" fill="#fff" stroke="'+COL[i][1]+'" stroke-width="5"/><text x="160" y="'+(b.big.length===1&&/[່້]/.test(b.big)?140:122)+'" text-anchor="middle" font-family="\'Noto Sans Lao\',\'Phetsarath OT\',sans-serif" font-size="78" font-weight="700" fill="'+COL[i][1]+'">'+(b.big==='້'?'ກ້':b.big)+'</text></svg>';
+ b.lvl=b.lvl});
+
+/* ---------- Lao audio: app voice service (lo-LA), device voice as backup ---------- */
+var LC={},cur=null;
+function url(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
+function devLo(t){try{var ss=window.speechSynthesis,v=(ss.getVoices()||[]).filter(function(x){return/^lo/i.test(x.lang)})[0];if(!v){toast();return}ss.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='lo-LA';u.voice=v;u.rate=.8;ss.speak(u)}catch(e){toast()}}
+function toast(){try{var d=document.createElement('div');d.className='lb-toast';d.textContent=(window.S&&S.lang==='en')?'Lao voice is not available yet on this device.':'ສຽງລາວຍັງບໍ່ພ້ອມໃນເຄື່ອງນີ້.';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}catch(e){}}
+window.laoSay=function(t){t=String(t||'').trim();if(!t)return;try{if(window.CLOUD_STOP)CLOUD_STOP();speechSynthesis.cancel()}catch(e){}
+ var play=function(src){try{if(cur)cur.pause()}catch(e){}cur=new Audio(src);cur.setAttribute('playsinline','');var p=cur.play();if(p&&p.catch)p.catch(function(){devLo(t)})};
+ if(LC[t])return play(LC[t]);var u=url();if(!u||!window.fetch)return devLo(t);
+ fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:'lo-LA',slow:true})})
+  .then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;LC[t]=URL.createObjectURL(b);play(LC[t])}).catch(function(){devLo(t)})};
+
+/* ---------- blocks ---------- */
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var O=function(a,b){return window.S&&S.lang!=='en'?b:a};
+var CN={mid:['Mid','ກາງ'],high:['High','ສູງ'],low:['Low','ຕ່ຳ']};
+window.IBX_BLK=function(o,key){
+ if(o.lt)return '<div class="lb-grid">'+o.lt.map(function(x){return '<button class="lb-card c-'+x[7]+'" data-a="lbsay" data-t="'+E(x[1])+'"><span class="cl">'+O(CN[x[7]][0],CN[x[7]][1])+'</span><b class="lao">'+E(x[0])+'</b><span class="nm lao">'+E(x[1])+'</span><span class="snd">'+E(x[2])+'</span><span class="wd"><i>'+x[6]+'</i>'+E(x[5])+'</span></button>'}).join('')+'</div>';
+ if(o.big)return '<button class="lb-big" data-a="lbsay" data-t="'+E(o.big[0]==='ກ'?'ກໍ ໄກ່':o.big[0])+'"><b class="lao">'+E(o.big[0])+'</b><span>'+E(o.big[1])+'</span><i>🔊</i></button>';
+ if(o.rd)return '<div class="lb-rd">'+o.rd.map(function(x){return '<button class="rw" data-a="lbsay" data-t="'+E(x[0].replace(/^[໐-໙]+\s*/,'').replace(/[“”]/g,''))+'"><b class="lao">'+E(x[0])+'</b><span class="rm">'+E(x[1])+'</span><span class="en">'+E(x[2])+'</span><i>🔊</i></button>'}).join('')+'</div>';
+ if(o.tbl)return '<div class="lb-tbl"><table><thead><tr>'+o.tbl.h.map(function(h){return '<th>'+E(h)+'</th>'}).join('')+'</tr></thead><tbody>'+o.tbl.r.map(function(r){return '<tr>'+r.map(function(c){return '<td class="'+(/[຀-໿]/.test(c)?'lao':'')+'">'+E(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+ if(o.trace)return '<div class="lb-trace" data-k="'+E(key)+'">'+o.trace.map(function(ch,j){return '<div class="tc"><div class="pad'+(ch.length>2?' wide':'')+'"><span class="ghost lao">'+E(ch)+'</span><canvas data-tr="1"></canvas></div><div class="ac"><button data-a="lbsay" data-t="'+E(ch)+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button><button data-a="lbclr" aria-label="'+O('Clear','ລຶບ')+'">↺</button></div></div>'}).join('')+'</div><p class="lb-tnote">✍️ '+O('Trace each letter with your finger. Tap ↺ to try again.','ລາກຕາມຕົວອັກສອນດ້ວຍນິ້ວມື. ແຕະ ↺ ເພື່ອລອງໃໝ່.')+'</p>';
+ return ''};
+/* actions (the reader passes clicks inside #ib-root to A.*) */
+A.lbsay=function(d){laoSay(d.t)};
+A.lbclr=function(){};
+/* tracing pads: draw with finger / mouse */
+function fit(c){var r=c.getBoundingClientRect(),dp=window.devicePixelRatio||1;if(c.width!==Math.round(r.width*dp)){c.width=Math.round(r.width*dp);c.height=Math.round(r.height*dp)}var x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(6,r.width/22);x.strokeStyle='#C2185B';return x}
+var drawing=null;
+function pt(e,c){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return [t.clientX-r.left,t.clientY-r.top]}
+document.addEventListener('pointerdown',function(e){var c=e.target;if(!c||!c.getAttribute||!c.getAttribute('data-tr'))return;e.preventDefault();var x=fit(c),p=pt(e,c);drawing={c:c,x:x};x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+.1,p[1]+.1);x.stroke();try{c.setPointerCapture(e.pointerId)}catch(_){}},true);
+document.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pt(e,drawing.c);drawing.x.lineTo(p[0],p[1]);drawing.x.stroke()},true);
+document.addEventListener('pointerup',function(){if(drawing)drawing.c.closest('.pad').classList.add('done');drawing=null},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a="lbclr"]');if(!b)return;var c=b.closest('.tc').querySelector('canvas');if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);c.closest('.pad').classList.remove('done')}},true);
+
+/* ---------- shelf ---------- */
+window.lbShelf=function(){var lo=window.S&&S.lang!=='en',pos={};try{pos=ld('ib_pos',{})||{}}catch(e){}
+ var h='<section class="lb-hero"><div class="tx"><b>'+O('Learn to read & write Lao','ຮຽນອ່ານ ແລະ ຂຽນພາສາລາວ')+'</b><span>'+O('Five small books — from the first letter to reading a short story. Tap letters to hear them, trace them with your finger.','5 ເຫຼັ້ມ — ແຕ່ຕົວອັກສອນທຳອິດ ຈົນອ່ານເລື່ອງສັ້ນໄດ້. ແຕະເພື່ອຟັງ, ລາກນິ້ວເພື່ອຝຶກຂຽນ.')+'</span></div><div class="lb-path">'+B.map(function(b,i){return '<span style="--c2:'+b.sb.c2+'">'+(i+1)+'</span>'}).join('<i></i>')+'</div></section>';
+ h+='<h2 class="bk-h">🇱🇦 '+O('From zero to reading','ແຕ່ເລີ່ມຕົ້ນ ຈົນອ່ານໄດ້')+'<small>'+B.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+B.map(function(b,i){var s=b.sb,n=0;try{n=Math.min(1,(pos[b.id]||0)/20)}catch(e){}
+  return '<button class="ib-bk lb-bk" data-a="ibopen" data-id="'+b.id+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" aria-label="'+E(b.en)+'"><span class="sp"><i>'+(i+1)+'</i></span><span class="cv"><span class="tg">'+O('Book','ເຫຼັ້ມ')+' '+(i+1)+'</span><span class="em lao">'+E(b.big==='້'?'ກ້':b.big)+'</span><b>'+E(lo?b.lo:b.en)+'</b><small>'+E(lo?b.en:b.sub_en)+'</small>'+(n>0?'<span class="pg"><i style="width:'+Math.round(n*100)+'%"></i></span>':'')+'</span></button>'}).join('')+'</div><i class="plank"></i></div>';
+ return h};
+})();
 /* ===== IELTS prep library: real-book reader ===== */
 (function(){
 if(!window.S||typeof render!=='function'||!window.IBK)return;
@@ -14313,7 +14555,7 @@ var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function get(k,d){try{return ld(k,d)}catch(e){return d}}function put(k,v){try{sv(k,v)}catch(e){}}
 var R=window.IBR={id:'',pg:0,dir:0,ans:{},tr:{},fs:get('ib_fs',1)};
-function all(){return IBK.concat(window.TBK||[])}
+function all(){return IBK.concat(window.TBK||[],window.LBK||[])}
 function book(id){return all().filter(function(b){return b.id===id})[0]}
 function sub(b){return b.sb||IBSUB[b.sub]}
 /* flatten a book into pages: cover, contents, [chapter opener, pages…]…, the end */
@@ -14334,6 +14576,7 @@ function blk(o,key){
  if(o.voc)return '<div class="ib-voc">'+o.voc.map(function(v){return '<div class="v"><div><b>'+E(v[0])+'</b><span>'+E(v[1])+'</span><em>'+E(v[2])+'</em></div><button class="ib-say" data-a="ibsay" data-t="'+E(v[0]+'. '+v[2])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'</div>';
  if(o.au){var open=R.tr[key];return '<div class="ib-au"><button class="pl" data-a="ibsay" data-t="'+E(o.au.t)+'" data-r=".86"><span>▶</span></button><div class="tx"><b>🎧 '+E(lo()?o.au.lb[1]:o.au.lb[0])+'</b><small>'+O('Listen once — like the real test','ຟັງຄັ້ງດຽວ — ຄືການສອບແທ້')+'</small><button class="sh" data-a="ibtr" data-k="'+key+'">'+(open?O('Hide transcript','ເຊື່ອງບົດຖອດຄວາມ'):O('Show transcript','ເບິ່ງບົດຖອດຄວາມ'))+'</button></div>'+(open?'<p class="t">'+E(o.au.t)+'</p>':'')+'</div>'}
  if(o.q){var a=R.ans[key],q=o.q,done=a!=null;return '<div class="ib-q"><b class="qq">✎ '+E(q.q)+'</b><div class="oo">'+q.o.map(function(t,j){var c=done?(j===q.c?' ok':j===a?' no':' dim'):'';return '<button class="o'+c+'" data-a="ibans" data-k="'+key+'" data-j="'+j+'"'+(done?' disabled':'')+'><i>'+'abc'[j]+'</i>'+E(t)+'</button>'}).join('')+'</div>'+(done?'<p class="why '+(a===q.c?'ok':'no')+'"><b>'+(a===q.c?O('Correct!','ຖືກຕ້ອງ!'):O('Not quite.','ຍັງບໍ່ຖືກ.'))+'</b> '+E(lo()?q.why[1]:q.why[0])+'</p>':'')+'</div>'}
+ if(window.IBX_BLK){var xr=IBX_BLK(o,key);if(xr)return xr}
  if(o.art)return '<figure class="tb-art">'+o.art+'</figure>';
  if(o.cast)return '<div class="tb-cast">'+['A','B'].map(function(k){return '<div><span class="av">'+TBART.avatar(o.cast[k][1],'n')+'</span><b>'+E(o.cast[k][0])+'</b></div>'}).join('<i>&amp;</i>')+'</div>';
  if(o.dlg){var d=o.dlg,all=d.l.map(function(l){return l[1]}).join(' ');return '<div class="tb-dlg">'+d.l.map(function(l){var k=l[0]==='B'?'B':'A';return '<div class="tb-ln '+k.toLowerCase()+'"><span class="av">'+TBART.avatar(d.cast[k][1],d.m)+'</span><div class="bb"><b>'+E(d.cast[k][0])+'</b><p>'+E(l[1])+'</p><small>'+E(l[2])+'</small></div><button class="ib-say" data-a="ibsay" data-t="'+E(l[1])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'<button class="tb-all" data-a="ibsay" data-t="'+E(all)+'">▶ '+O('Play the whole conversation','ຟັງການສົນທະນາທັງໝົດ')+'</button></div>'}
@@ -14345,13 +14588,13 @@ function blk(o,key){
 
 /* ---------- pages ---------- */
 function pageHTML(b,P,i){var p=P[i],s=sub(b),title=lo()?b.lo:b.en;
- if(p.k==='cover'&&b.sb)return '<div class="ib-cover tb-cov" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">'+E(lo()?s.lo:s.tag)+'</span><figure class="tb-cart">'+b.coverArt+'</figure><h2>'+E(b.en)+'</h2><div class="lo">'+E(b.lo)+'</div><p>'+E(lo()?b.sub_lo:b.sub_en)+'</p><span class="lvl">😊 🎩 😎 '+E(lo()?b.lvl[1]:b.lvl[0])+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
+ if(p.k==='cover'&&b.sb)return '<div class="ib-cover tb-cov" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">'+E(lo()?s.lo:s.tag)+'</span><figure class="tb-cart">'+b.coverArt+'</figure><h2>'+E(b.en)+'</h2><div class="lo">'+E(b.lo)+'</div><p>'+E(lo()?b.sub_lo:b.sub_en)+'</p><span class="lvl">'+(b.lao?'🇱🇦 ':'😊 🎩 😎 ')+E(lo()?b.lvl[1]:b.lvl[0])+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
  if(p.k==='cover')return '<div class="ib-cover" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">IELTS · '+E(lo()?s.lo:s.en)+'</span><span class="em">'+s.e+'</span><h2>'+E(b.en)+'</h2><p>'+E(b.sub_en)+'</p><div class="lo">'+E(b.lo)+'<br><small>'+E(b.sub_lo)+'</small></div><span class="lvl">'+O('Band','ຄະແນນ')+' '+E(b.band)+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
  if(p.k==='toc'){var n=0,map=[];P.forEach(function(x,j){if(x.k==='chap')map[x.ci]=j});return '<div class="ib-in"><h2 class="ib-t">'+O('Contents','ສາລະບານ')+'</h2><ol class="ib-toc">'+b.ch.map(function(c,ci){return '<li><button data-a="ibgo" data-p="'+map[ci]+'"><span class="n">'+(ci+1)+'</span><span class="tt"><b>'+E(c.t[0])+'</b><small>'+E(c.t[1])+'</small></span><span class="dots"></span><span class="pn">'+(map[ci]+1)+'</span></button></li>'}).join('')+'</ol><p class="ib-how">'+O('📖 Read each page, listen with 🔊, and answer the ✎ questions in the margin.','📖 ອ່ານແຕ່ລະໜ້າ, ຟັງດ້ວຍ 🔊, ແລະ ຕອບຄຳຖາມ ✎.')+'</p></div>'}
  if(p.k==='chap'){var c=b.ch[p.ci];return '<div class="ib-chap"><span class="no">'+O('Chapter','ບົດທີ')+' '+(p.ci+1)+'</span><i class="orn">❦</i><h2>'+E(c.t[0])+'</h2><p>'+E(c.t[1])+'</p><span class="cnt">'+c.pg.length+' '+O(c.pg.length>1?'pages':'page','ໜ້າ')+'</span></div>'}
  if(p.k==='end'){var tot=0,ok=0;P.forEach(function(x,j){if(x.k==='page')x.b.forEach(function(o,bi){if(o.q){tot++;if(R.ans[b.id+':'+j+':'+bi]===o.q.c)ok++}})});
-  var lst=b.sb?(window.TBK||[]):IBK,ix=lst.indexOf(b),nx=b.sb?lst[(ix+1)%lst.length]:lst.filter(function(x){return x.sub===b.sub&&x.id!==b.id})[0];
-  return '<div class="ib-end"><i class="orn">✿</i><h2>'+O('The End','ຈົບແລ້ວ')+'</h2><p>'+O('You finished','ເຈົ້າອ່ານຈົບ')+' <b>'+E(title)+'</b></p>'+(tot?'<div class="sc"><b>'+ok+' / '+tot+'</b><span>'+O('questions correct','ຄຳຖາມທີ່ຖືກ')+'</span></div>':'')+(b.sb?'<button class="ib-btn" data-a="tbprac" data-id="'+E(b.src)+'">🧩 '+O('Practise this conversation','ຝຶກການສົນທະນານີ້')+'</button>':'')+(nx?'<button class="ib-btn" data-a="ibopen" data-id="'+nx.id+'">📘 '+O('Next book','ປຶ້ມຕໍ່ໄປ')+': '+E(lo()?nx.lo:nx.en)+'</button>':'')+'<button class="ib-btn ghost" data-a="ibclose">📚 '+O('Back to the library','ກັບໄປຫ້ອງສະໝຸດ')+'</button></div>'}
+  var lst=b.lao?(window.LBK||[]):b.sb?(window.TBK||[]):IBK,ix=lst.indexOf(b),nx=b.sb?lst[(ix+1)%lst.length]:lst.filter(function(x){return x.sub===b.sub&&x.id!==b.id})[0];
+  return '<div class="ib-end"><i class="orn">✿</i><h2>'+O('The End','ຈົບແລ້ວ')+'</h2><p>'+O('You finished','ເຈົ້າອ່ານຈົບ')+' <b>'+E(title)+'</b></p>'+(tot?'<div class="sc"><b>'+ok+' / '+tot+'</b><span>'+O('questions correct','ຄຳຖາມທີ່ຖືກ')+'</span></div>':'')+(b.sb&&!b.lao?'<button class="ib-btn" data-a="tbprac" data-id="'+E(b.src)+'">🧩 '+O('Practise this conversation','ຝຶກການສົນທະນານີ້')+'</button>':'')+(nx?'<button class="ib-btn" data-a="ibopen" data-id="'+nx.id+'">📘 '+O('Next book','ປຶ້ມຕໍ່ໄປ')+': '+E(lo()?nx.lo:nx.en)+'</button>':'')+'<button class="ib-btn ghost" data-a="ibclose">📚 '+O('Back to the library','ກັບໄປຫ້ອງສະໝຸດ')+'</button></div>'}
  var c2=b.ch[p.ci];return '<div class="ib-in">'+p.b.map(function(o,bi){return blk(o,b.id+':'+i+':'+bi)}).join('')+'</div>'}
 function readerV(){var b=book(R.id);if(!b)return'';var P=pages(b),i=Math.max(0,Math.min(P.length-1,R.pg)),p=P[i],s=sub(b),ch=p.ci!=null?b.ch[p.ci]:null;
  var run=p.k==='page'?'<div class="ib-run"><span>'+E(ch.t[0])+'</span><span>'+E(b.en)+'</span></div>':'';
@@ -14387,8 +14630,8 @@ if(A.bkopen&&!A.bkopen0){A.bkopen0=A.bkopen;A.bkopen=function(d){if(d&&d.k==='3'
 /* the app re-renders after every action; keep the open book on top */
 var r0=render;render=function(){r0.apply(this,arguments);try{if(R.id&&!document.getElementById('ib-root'))show()}catch(e){}};
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ib-root [data-a]');if(!t)return;e.stopPropagation();e.preventDefault();var f=A[t.getAttribute('data-a')];if(f)f(Object.assign({},t.dataset))},true);
-var sx=0,sy=0;document.addEventListener('touchstart',function(e){if(!R.id||!e.touches[0])return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',function(e){if(!R.id||!e.changedTouches[0])return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)A.ibnext();else A.ibprev()}},{passive:true});
+var sx=0,sy=0;document.addEventListener('touchstart',function(e){if(!R.id||!e.touches[0])return;if(e.target&&e.target.closest&&e.target.closest('.lb-trace')){sx=-9999;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){if(!R.id||!e.changedTouches[0])return;if(sx===-9999)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)A.ibnext();else A.ibprev()}},{passive:true});
 document.addEventListener('keydown',function(e){if(!R.id)return;if(e.key==='ArrowRight')A.ibnext();else if(e.key==='ArrowLeft')A.ibprev();else if(e.key==='Escape')A.ibclose()});
 })();
 </script>
