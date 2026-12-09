@@ -14205,9 +14205,85 @@ html[data-theme="dark"] #app .bz .bz-chips i+i{background:rgba(242,184,59,.16);c
 #app .sy-hero:not(.res) .sy-best circle+circle{stroke:#EC407A}
 html[data-theme="dark"] #app .sy-hero:not(.res) .sy-hs{background:rgba(255,255,255,.05)!important}
 html[data-theme="dark"] #app .sy-hero:not(.res) .sy-hs b{color:#FFE9F2}
+
+/* ===================== Result screens v3 — soft celebration cards ===================== */
+#app .bz-res,#app .sy-hero.res{color:var(--ink)!important;background:radial-gradient(70% 60% at 50% 0%,rgba(255,224,138,.55),transparent 70%),linear-gradient(170deg,#FFFFFF,#FFEFF5)!important;box-shadow:0 20px 40px -30px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)!important}
+#app .bz-res{padding:24px 18px 20px}
+#app .bz-res .big{display:grid;place-items:center;width:84px;height:84px;margin:0 auto;border-radius:50%;font-size:44px;background:linear-gradient(160deg,#FFF6D9,#FFE3EC);box-shadow:0 10px 22px -14px rgba(216,27,96,.6),inset 0 0 0 1px rgba(236,64,122,.12)}
+#app .bz-res h2,#app .sy-hero.res h2{margin:12px 0 4px;font:700 27px/1.2 'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530!important}
+#app .bz-res p{color:#7B5866}
+#app .bz-xp,#app .sy-chips .g{display:inline-flex;margin-top:14px;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;background:linear-gradient(160deg,#FFE9A8,#F7C948)!important;color:#5B3A00!important;box-shadow:0 8px 16px -10px rgba(217,142,28,.8)}
+#app .sy-chips span{background:#FDE7EC!important;color:#C2185B!important}
+#app .sy-hero.res .sy-big{color:#5B1530}
+#app .sy-hero.res .sy-big svg circle:first-of-type{stroke:rgba(236,64,122,.12)!important}
+#app .sy-hero.res .sy-big svg circle:last-of-type{stroke:#EC407A!important}
+#app .sy-hero.res .sy-big b small{color:#9A7484;opacity:1}
+#app .sy-hero.res .sy-stars.big i{color:rgba(91,21,48,.12)}
+#app .sy-hero.res .sy-stars.big i.on{color:#F2B83B}
+#app .bz-vs div{background:#fff;box-shadow:inset 0 0 0 1px rgba(91,21,48,.07)}
+#app .bz-vs div.win{background:#FFF7DF;box-shadow:inset 0 0 0 1.5px #F2B83B}
+#app .bz-vs b{color:#5B1530}#app .bz-vs small{color:#8C6274}#app .bz-vs em{color:#C2185B}
+/* main buttons: pink, not dark red */
+#app .bz .bz-go{background:linear-gradient(160deg,#F06292,#D81B60);box-shadow:0 12px 22px -12px rgba(216,27,96,.8)}
+#app .bz .bz-go.gold{background:linear-gradient(160deg,#FFE29A,#F2B83B);color:#4A2C00}
+#app .bz .bz-go.ghost{background:#fff;color:#5B1530;box-shadow:inset 0 0 0 1.5px rgba(91,21,48,.1)}
+#app .sy-two .pr,#app .sy-cta{background:linear-gradient(160deg,#F06292,#D81B60)!important;box-shadow:0 12px 22px -12px rgba(216,27,96,.8)!important}
+/* leaderboard "you" row */
+#app .lb2-me{color:var(--ink);background:linear-gradient(160deg,#FFF6F9,#FFE6EE);box-shadow:inset 0 0 0 1.5px rgba(236,64,122,.22),0 12px 24px -18px rgba(216,27,96,.5)}
+#app .lb2-me .rk{background:linear-gradient(150deg,#F06292,#D81B60);color:#fff}
+#app .lb2-me .rk small{color:rgba(255,255,255,.8)}
+#app .lb2-me p{color:#7B5866}#app .lb2-me b{color:#5B1530}
+/* IELTS test results (reading, listening, speaking) — light theme */
+html:not([data-theme="dark"]) #app .lw-hero:not(.wf-score),html:not([data-theme="dark"]) #app .spk-hero{color:#5B1530;background:radial-gradient(80% 80% at 100% 0%,rgba(255,224,138,.5),transparent 60%),linear-gradient(165deg,#FFFFFF,#FFF0F5);box-shadow:0 18px 36px -28px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)}
+html:not([data-theme="dark"]) #app :is(.lw-hero,.spk-hero) :is(.lw-hk,.spk-hk,.spk-hq,.lw-hs b i,.lw-band small,.spk-band small,.lw-hs small,.lw-cb span,.spk-cb span,.lw-goal em,.lw-src,.spk-src,.lw-trend b){color:#8C6274!important}
+html:not([data-theme="dark"]) #app :is(.lw-band,.spk-band) .bg{stroke:rgba(236,64,122,.12)}
+html:not([data-theme="dark"]) #app :is(.lw-band,.spk-band) .fg{stroke:#EC407A}
+html:not([data-theme="dark"]) #app :is(.lw-hero,.spk-hero) :is(.lw-band b,.spk-band b,.lw-bn,.spk-bn,.lw-hs b,.lw-cb em,.spk-cb em){color:#5B1530}
+html:not([data-theme="dark"]) #app :is(.lw-cb,.spk-cb) i,html:not([data-theme="dark"]) #app .lw-goal i,html:not([data-theme="dark"]) #app .lw-trend span{background:rgba(236,64,122,.1)}
+html:not([data-theme="dark"]) #app :is(.lw-cb,.spk-cb) i b{background:linear-gradient(90deg,#F8BBD0,#EC407A)}
+html:not([data-theme="dark"]) #app .lw-trend span.on{background:linear-gradient(#F06292,#D81B60)}
+html:not([data-theme="dark"]) #app :is(.lw-bn,.spk-bn) .up{background:#E3F6EC;color:#1F9D63}
+html:not([data-theme="dark"]) #app :is(.lw-bn,.spk-bn) .dn{background:#FDE7EC;color:#D81B60}
+html:not([data-theme="dark"]) #app :is(.lw-goal,.lw-src,.spk-src){border-top-color:rgba(91,21,48,.08)}
+html:not([data-theme="dark"]) #app .lw-goal i b{background:#1F9D63}
+/* page headers that were still dark (mock test, paragraph study, writing) */
+html:not([data-theme="dark"]) body[data-pg="practice/mock"] #app#app .ph+.g,html:not([data-theme="dark"]) body[data-pg="study/para"] #app#app .ph+.g,html:not([data-theme="dark"]) body[data-pg="practice/write"] #app#app .ph+.g{color:var(--ink)!important;background:radial-gradient(80% 80% at 100% 0%,rgba(255,224,138,.45),transparent 60%),linear-gradient(165deg,#FFFFFF,#FFF0F5)!important;box-shadow:0 16px 32px -26px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)!important}
+html:not([data-theme="dark"]) body:is([data-pg="practice/mock"],[data-pg="study/para"],[data-pg="practice/write"]) #app#app .ph+.g b{color:#5B1530!important}
+html:not([data-theme="dark"]) body:is([data-pg="practice/mock"],[data-pg="study/para"],[data-pg="practice/write"]) #app#app .ph+.g .s{color:#8C6274!important}
+/* dark theme versions of the game results */
+html[data-theme="dark"] #app .bz-res,html[data-theme="dark"] #app .sy-hero.res{background:radial-gradient(70% 60% at 50% 0%,rgba(242,184,59,.18),transparent 70%),linear-gradient(170deg,#301B26,#24141C)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+html[data-theme="dark"] #app .bz-res h2,html[data-theme="dark"] #app .sy-hero.res h2,html[data-theme="dark"] #app .sy-hero.res .sy-big,html[data-theme="dark"] #app .bz-vs b{color:#FFE9F2!important}
+html[data-theme="dark"] #app .bz-res p{color:#D6AFC2}
+html[data-theme="dark"] #app .bz-res .big{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] #app .bz-vs div{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] #app .lb2-me{background:linear-gradient(160deg,#3A1F2C,#2C1722);color:#FFE9F2}
+html[data-theme="dark"] #app .lb2-me b{color:#FFE9F2}html[data-theme="dark"] #app .lb2-me p{color:#D6AFC2}
+/* paragraph points card */
+html:not([data-theme="dark"]) #app .hs-hero{color:#5B1530;background:radial-gradient(80% 80% at 100% 0%,rgba(255,224,138,.5),transparent 60%),linear-gradient(165deg,#FFFFFF,#FFF0F5);box-shadow:0 18px 36px -28px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)}
+html:not([data-theme="dark"]) #app .hs-pts{border-right-color:rgba(91,21,48,.08)}
+html:not([data-theme="dark"]) #app .hs-pts b{color:#D81B60}
+html:not([data-theme="dark"]) #app :is(.hs-pts span,.hs-pts small,.hs-bars>small){color:#8C6274}
+html:not([data-theme="dark"]) #app .hs-pts small svg{color:#F2B83B}
+html:not([data-theme="dark"]) #app .hs-bars i{background:rgba(236,64,122,.1)}
+html:not([data-theme="dark"]) #app .hs-bars u{background:linear-gradient(90deg,#F8BBD0,#EC407A)}
+/* mock test start button */
+html:not([data-theme="dark"]) body[data-pg="practice/mock"] #app#app button.btn.pri{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;box-shadow:0 12px 22px -12px rgba(216,27,96,.8)!important}
+html[data-theme="dark"] #app .sy-chips span{background:rgba(236,64,122,.16)!important;color:#FF9DBB!important}
+html[data-theme="dark"] #app .bz .bz-go.ghost{background:rgba(255,255,255,.06);color:#FFE9F2;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
 </style>
-<script id="gmjs">/* hide a subtitle that only repeats the title (English mode) */
-(function(){var r0=render;render=function(){r0.apply(this,arguments);try{document.querySelectorAll('#app .bz-top').forEach(function(t){var b=t.querySelector('b'),s=t.querySelector('small');if(b&&s&&b.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase())s.style.display='none'})}catch(e){}}})();
+<script id="gmjs">/* hide a subtitle that only repeats the title (English mode) + show Lao, never Thai */
+(function(){
+var T='กขคงจชซญดตถทนบปผฝพฟภมยรลวศษสหอฮฉฐฑฒณธฎฏฬฌะัาำิีึืุูเแโใไ่้๊๋ๆ๐๑๒๓๔๕๖๗๘๙',L='ກຂຄງຈຊຊຍດຕຖທນບປຜຝພຟພມຍຣລວສສສຫອຮຊຖທທນທດຕລຊະັາຳິີຶືຸູເແໂໃໄ່້໊໋ໆ໐໑໒໓໔໕໖໗໘໙',M={};for(var i=0;i<T.length;i++)M[T[i]]=L[i];
+function th2lo(s){return s.replace(/\u0E37\u0E2D/g,'\u0E37').replace(/[฀-๿]์/g,'')            /* silent letter with karan */
+ .replace(/หน/g,'ໜ').replace(/หม/g,'ໝ').replace(/หล/g,'ຫຼ')          /* หน หม หล */
+ .replace(/([กขคปผพ])[รล](?=[ะ-ูเ-ไก-ฮ])/g,'$1')              /* กล ปร … clusters */
+ .replace(/[฀-๿]/g,function(c){return M[c]!==undefined?M[c]:''})}
+window.TH2LAO=th2lo;
+function fixW(){try{(window.W||[]).forEach(function(x){if(x&&x.lo&&/[฀-๿]/.test(x.lo))x.lo=th2lo(x.lo)})}catch(e){}}
+var r0=render;render=function(){fixW();r0.apply(this,arguments);try{
+ document.querySelectorAll('#app .bz-top').forEach(function(t){var b=t.querySelector('b'),s=t.querySelector('small');if(b&&s&&b.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase())s.style.display='none'});
+ var a=document.getElementById('app');if(a&&/[฀-๿]/.test(a.textContent)){var w=document.createTreeWalker(a,4),n;while((n=w.nextNode()))if(/[฀-๿]/.test(n.nodeValue))n.nodeValue=th2lo(n.nodeValue)}
+}catch(e){}}})();
 </script>
 <style id="deskcss">/* ===================== Computer layout (≥1024px): sidebar + wide content ===================== */
 @media (min-width:1024px){
