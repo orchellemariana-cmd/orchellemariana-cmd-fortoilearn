@@ -13182,29 +13182,36 @@ function persp(f,a,n,fa){var t=1/Math.tan(f/2);return [t/a,0,0,0,0,t,0,0,0,0,(fa
 function look(e,c,u){var z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]],l=Math.hypot(z[0],z[1],z[2]);z=[z[0]/l,z[1]/l,z[2]/l];var x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(x[0],x[1],x[2]);x=[x[0]/l,x[1]/l,x[2]/l];var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
  return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]}
 var SCALE=1.12;
-var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;attribute vec4 j;attribute vec4 w;uniform mat4 VP;uniform vec3 mn,sc;uniform vec4 B[195];uniform float S;varying vec2 vt;varying vec3 vn,vw,vq;'+
+var VS='attribute vec3 p;attribute vec2 t;attribute vec3 n;attribute vec4 j;attribute vec4 w;uniform mat4 VP;uniform vec3 mn,sc;uniform vec4 B[195];uniform float S;uniform vec4 kb,kk,kr;varying vec2 vt;varying vec3 vn,vw,vq;'+
 'mat4 bm(float k){int i=int(k)*3;vec4 a=B[i],b=B[i+1],c=B[i+2];return mat4(a.x,b.x,c.x,0.,a.y,b.y,c.y,0.,a.z,b.z,c.z,0.,a.w,b.w,c.w,1.);}'+
-'void main(){vec3 q=mn+p*sc;vq=q;mat4 M=bm(j.x)*w.x+bm(j.y)*w.y+bm(j.z)*w.z+bm(j.w)*w.w;vec4 wp=M*vec4(q,1.);wp.xyz*=S;vw=wp.xyz;vn=normalize(mat3(M)*(n/127.));vt=t;gl_Position=VP*vec4(wp.xyz,1.);}';
-var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;uniform vec4 mo;uniform vec4 ey;uniform vec4 bk;uniform vec4 ek;varying vec2 vt;varying vec3 vn,vw,vq;'+
+'void main(){vec3 q=mn+p*sc;vq=q;if(kb.w>.001){vec2 c0=q.x<0.?kk.xy:kk.zw;vec2 r0=q.x<0.?kr.xy:kr.zw;vec2 e=(q.xy-c0)/r0;float rr=length(vec2(e.x*(e.y>0.?.85:1.),e.y>0.?e.y*.84:e.y));float wg=(1.-smoothstep(kb.x,kb.y,rr))*smoothstep(.1,.16,q.z)*kb.w*.955;float yl=kb.z+.32*e.x*e.x;e.y=mix(e.y,yl,wg);q.xy=c0+e*r0;q.z+=.004*wg;}mat4 M=bm(j.x)*w.x+bm(j.y)*w.y+bm(j.z)*w.z+bm(j.w)*w.w;vec4 wp=M*vec4(q,1.);wp.xyz*=S;vw=wp.xyz;vn=normalize(mat3(M)*(n/127.));vt=t;gl_Position=VP*vec4(wp.xyz,1.);}';
+var FS='precision mediump float;uniform sampler2D tx;uniform vec3 cam;uniform vec4 mo;uniform vec4 ey;uniform vec4 bk;uniform vec4 ek;uniform vec4 er;varying vec2 vt;varying vec3 vn,vw,vq;'+
 'void main(){vec4 c=texture2D(tx,vt);vec3 N=normalize(vn);vec3 L=normalize(vec3(.35,.8,.6));float d=dot(N,L)*.5+.5;vec3 V=normalize(cam-vw);float rim=pow(1.-max(dot(N,V),0.),2.6);'+
 /* mouth: an opening ellipse painted on the face, driven by speech level (mo.w) */
 ' vec2 m2=(vq.xy-mo.xy)/vec2(mo.z,mo.z*.55*(.25+mo.w*1.4));float fm=step(.0,vq.z-ey.w)*(1.-smoothstep(.75,1.,length(m2)))*step(.02,mo.w);'+
 ' vec3 col=c.rgb*(.62+.48*d)+rim*vec3(1.,.82,.9)*.22;col=mix(col,vec3(.45,.08,.16),fm*.92);col=mix(col,vec3(.95,.45,.55),fm*step(.25,-m2.y)*(1.-smoothstep(.5,.9,length(m2*vec2(1.,1.6))))*.7);'+
-' vec2 ec=vq.x<0.?ek.xy:ek.zw;vec2 e1=(vq.xy-ec)/vec2(bk.z,bk.z*bk.x);float le=length(e1),lid=step(.0,vq.z-ey.w)*step(le,1.)*step(1.-2.*bk.w,e1.y)*step(.01,bk.w);'+
-' col=mix(col,vec3(.98,.86,.84)*(.7+.38*d),lid);col=mix(col,vec3(.18,.08,.1),step(.0,vq.z-ey.w)*step(le,1.02)*step(.01,bk.w)*(1.-smoothstep(.0,.09,abs(e1.y-(1.-2.*bk.w))))*step(.15,bk.w));'+
+' vec2 ec=vq.x<0.?ek.xy:ek.zw;vec2 rr=vq.x<0.?er.xy:er.zw;vec2 e1=(vq.xy-ec)/rr;float fr=step(.0,vq.z-ey.w+.045);float r2=dot(e1,e1);'+
+/* eyelids: top lid comes down, bottom lid comes up; both meet on a soft downward arc at full close */
+' float cl=bk.w;float arc=-.28+.42*e1.x*e1.x;float top=mix(1.12,arc,cl)-.1*e1.x*e1.x*cl;float bot=mix(-1.12,arc,cl);'+
+' float inE=fr*(1.-smoothstep(mix(.96,1.22,cl),mix(1.12,1.5,cl),r2))*step(.01,cl);'+
+' float lidT=inE*smoothstep(top-.035,top+.035,e1.y);float lidB=inE*(1.-smoothstep(bot-.035,bot+.035,e1.y));float lid=max(lidT,lidB);'+
+' vec3 skin=mix(vec3(.985,.835,.825),vec3(.91,.675,.685),smoothstep(.05,1.15,e1.y));skin=mix(skin,vec3(.965,.79,.79),smoothstep(.55,1.2,r2)*(1.-step(.0,e1.y))*.6);skin*=1.-.12*smoothstep(.0,.35,e1.y-top)*0.;skin*=1.-.10*(1.-smoothstep(.0,.22,e1.y-top))*lidT;'+
+' float sk=smoothstep(.78,.9,c.r)*(1.-smoothstep(.88,.96,min(c.g,c.b)))*smoothstep(.45,.6,c.g)*smoothstep(.07,.14,c.r-c.g)*smoothstep(.72,.95,r2);vec3 lidc=mix(skin,col,sk);col=mix(col,lidc,lid);'+
+' float lash=inE*(1.-smoothstep(.02,.075,abs(e1.y-top)))*smoothstep(.15,.45,cl);col=mix(col,vec3(.24,.1,.1),lash*.9);'+
+' if(ey.x>.5){col=mix(col,vec3(0.,.8,.2),fr*(1.-smoothstep(.0,.03,abs(sqrt(r2)-1.))));}'+
 ' gl_FragColor=vec4(col,1.);}';
 function mount(host,opt){opt=opt||{};var g=geo();if(!g)return null;var cv=document.createElement('canvas');cv.className='jf3d';cv.setAttribute('aria-hidden','true');host.appendChild(cv);
  var gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl){cv.remove();return null}
  if(gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<200){cv.remove();return null}
  function sh(tp,src){var s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
- var U={};['VP','mn','sc','B','S','tx','cam','mo','ey','bk','ek'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+ var U={};['VP','mn','sc','B','S','kb','kk','kr','tx','cam','mo','ey','bk','ek','er'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
  function buf(d,tp){var b=gl.createBuffer();gl.bindBuffer(tp||gl.ARRAY_BUFFER,b);gl.bufferData(tp||gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b}
  function attr(name,data,size,type,norm){var l=gl.getAttribLocation(pr,name);if(l<0)return;buf(data);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,type,norm,0,0)}
  attr('p',g.P,3,gl.UNSIGNED_SHORT,true);attr('t',g.UV,2,gl.UNSIGNED_SHORT,true);attr('n',g.N,3,gl.BYTE,false);attr('j',g.J,4,gl.UNSIGNED_BYTE,false);attr('w',g.W,4,gl.UNSIGNED_BYTE,true);
  buf(g.I,gl.ELEMENT_ARRAY_BUFFER);
  gl.uniform3fv(U.mn,g.m.mn);gl.uniform3fv(U.sc,[g.m.sc[0]*65535,g.m.sc[1]*65535,g.m.sc[2]*65535]);gl.uniform1f(U.S,SCALE);
- var EYE=window.JFB_EYE||[-.101,.656,.108,.658,.066,.93],bl={next:performance.now()+1200,t0:0,dbl:0};var MO=window.JFB_MOUTH||[0,.596,.017,0];gl.uniform4fv(U.ey,[0,0,0,window.JFB_FACEZ!=null?JFB_FACEZ:.2]);
+ var EYE=window.JFB_EYE2||[-.108,.665,.066,.057,.1025,.673,.07,.056],bl={next:performance.now()+1200,t0:0,dbl:0};var MO=window.JFB_MOUTH||[0,.596,.017,0];gl.uniform4fv(U.ey,[0,0,0,window.JFB_FACEZ!=null?JFB_FACEZ:.2]);
  var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([245,170,200,255]));
  var img=new Image();img.onload=function(){if(dead)return;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};img.src=window.JFB.t;
  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
@@ -13246,11 +13253,11 @@ function mount(host,opt){opt=opt||{};var g=geo();if(!g)return null;var cv=docume
    var S=mul(GM[b],B.ib),o=b*12;BM[o]=S[0];BM[o+1]=S[4];BM[o+2]=S[8];BM[o+3]=S[12];BM[o+4]=S[1];BM[o+5]=S[5];BM[o+6]=S[9];BM[o+7]=S[13];BM[o+8]=S[2];BM[o+9]=S[6];BM[o+10]=S[10];BM[o+11]=S[14]}
   gl.uniform4fv(U.B,BM);
   var mo=st.s==='talk'?Math.min(1,st.lv*1.2):(st.mood==='surprised'?.3:0);cur.__m=(cur.__m||0)+(mo-(cur.__m||0))*Math.min(1,dtm*22);gl.uniform4fv(U.mo,[MO[0],MO[1],MO[2],cur.__m]);
-  if(t>bl.next&&!bl.t0)bl.t0=t;var bkv=0;if(bl.t0){var bu=(t-bl.t0)/90;bkv=bu<1?bu:bu<2?2-bu:0;if(bu>=2){bl.t0=0;if(!bl.dbl&&Math.random()<.2){bl.dbl=1;bl.next=t+130}else{bl.dbl=0;bl.next=t+2500+Math.random()*1600}}}
-  if(window.JFB_BK!=null)bkv=JFB_BK;var EE=window.JFB_EYE||EYE;gl.uniform4fv(U.ek,[EE[0],EE[1],EE[2],EE[3]]);gl.uniform4fv(U.bk,[EE[5],0,EE[4],bkv]);
+  if(t>bl.next&&!bl.t0)bl.t0=t;var bkv=0;if(bl.t0){var bu=t-bl.t0;bkv=bu<70?bu/70:bu<120?1:bu<240?1-(bu-120)/120:0;bkv=bkv*bkv*(3-2*bkv);if(bu>=240){bl.t0=0;if(!bl.dbl&&Math.random()<.2){bl.dbl=1;bl.next=t+130}else{bl.dbl=0;bl.next=t+2500+Math.random()*1600}}}
+  if(window.JFB_BK!=null)bkv=JFB_BK;var EE=window.JFB_EYE2||EYE;gl.uniform4fv(U.ey,[window.JFB_DBG?1:0,0,0,window.JFB_FACEZ!=null?JFB_FACEZ:.2]);gl.uniform4fv(U.ek,[EE[0],EE[1],EE[4],EE[5]]);gl.uniform4fv(U.er,[EE[2],EE[3],EE[6],EE[7]]);gl.uniform4fv(U.bk,[0,0,0,0]);var KB=window.JFB_KB||[.9,1.35,-.1];gl.uniform4fv(U.kb,[KB[0],KB[1],KB[2],bkv]);gl.uniform4fv(U.kk,[EE[0],EE[1],EE[4],EE[5]]);gl.uniform4fv(U.kr,[EE[2],EE[3],EE[6],EE[7]]);
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   if(cam.fit){var F=cam.fit,asp=cv.width/cv.height,need=Math.max(F.h,F.w/asp),d=need/(2*Math.tan(cam.f/2)),cy=F.top!=null?Math.min(F.cy,F.top-need/2):F.cy;cam.e=[0,cy+.04,d];cam.c=[0,cy,0];if(F.waist!=null){var cut=Math.max(40,Math.min(100,((cy+need/2)-F.waist)/need*100));if(cv.__cut!==(cut|0)){cv.__cut=cut|0;cv.style.setProperty('--cut',(cut|0)+'%')}}}
-  var VP=mul(persp(cam.f,cv.width/cv.height,.05,20),look(cam.e,cam.c,[0,1,0]));gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.cam,cam.e);
+  var cx0=window.JFB_CAMX||0,ce=[cam.e[0]+cx0,cam.e[1],cam.e[2]],cc=[cam.c[0]+cx0,cam.c[1],cam.c[2]];var VP=mul(persp(cam.f,cv.width/cv.height,.05,20),look(ce,cc,[0,1,0]));gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.cam,cam.e);
   gl.drawElements(gl.TRIANGLES,g.m.nt*3,gl.UNSIGNED_SHORT,0)}
  var api={cv:cv,cam:cam,mood:function(m){st.mood=m||'happy'},blink:function(){},set:function(s){if(s!==st.s){st.s=s;st.t0=performance.now()}},level:function(v){st.amp=Math.max(0,Math.min(1,v))},state:function(){return st.s},
   kill:function(){dead=1;cancelAnimationFrame(raf);try{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}cv.remove()}};
@@ -13325,6 +13332,9 @@ function stTxt(){var t={idle:O('Online · AI tutor','ອອນລາຍ · ຄ�
 /* Google voice via the app's "tts" Supabase function; device voice only as a backup */
 var AU=null,ACX=null,AN=null,ABUF=null,VC={};
 function ttsUrl(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function spk(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+function micMode(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}}
 function audioEl(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(AU)return AU;AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');try{AU.crossOrigin='anonymous'}catch(e){}return AU}
 function analyser(){if(document.documentElement.classList.contains('jf-ios'))return null;if(AN||!window.AudioContext&&!window.webkitAudioContext)return AN;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();var src=ACX.createMediaElementSource(audioEl());AN=ACX.createAnalyser();AN.fftSize=256;src.connect(AN);AN.connect(ACX.destination);ABUF=new Uint8Array(AN.frequencyBinCount)}catch(e){AN=null}return AN}
 function fetchVoice(text,lang){lang=lang||'en-US';var k=(J.slow?'s|':'n|')+lang+'|'+text;if(VC[k])return Promise.resolve(VC[k]);var u=ttsUrl();if(!u)return Promise.reject(0);
@@ -13336,8 +13346,8 @@ function segs(text,extraLo){var out=[],t=String(text||'').replace(/[()（）\[\]
 function talk(text,done,extraLo){stopTalk();var list=segs(text,extraLo);if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
  var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
 function playSeg(said,lang,k,next){
- fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;a.onended=function(){if(k===TK)next()};a.onerror=function(){if(k===TK)deviceTalk(said,next,k,lang)};
-  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(k===TK)deviceTalk(said,next,k,lang)});
+ fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;try{a.pause()}catch(e){}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},4500);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){fb()});
   (function(){var flat=0,me=a.src;(function lip(){if(k!==TK||a.src!==me)return;var v=-1;if(AN&&ABUF){AN.getByteTimeDomainData(ABUF);var m=0;for(var j=0;j<ABUF.length;j++)m=Math.max(m,Math.abs(ABUF[j]-128));v=Math.min(1,m/42);if(v<.04&&!a.paused)flat++;else if(v>.1)flat=0}
   if(v<0||flat>12){var tt=performance.now()/1000;v=a.paused?0:Math.max(0,.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3+Math.sin(tt*5.1))))}if(V3)V3.level(v);requestAnimationFrame(lip)})()})()})
  .catch(function(){if(k===TK)deviceTalk(said,next,k,lang)})}
@@ -13400,7 +13410,7 @@ function ask(t){t=String(t).trim();if(!t||J.busy)return;var qf=feelOf(t);if(qf&&
   var a={r:'a',t:o.say||O('Sorry, can you say that again?','ຂໍໂທດ ເວົ້າອີກຄັ້ງໄດ້ບໍ?'),lo:o.lo,tr:o.tr};if(o.note){a.note=o.note;var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===o.note})){nt.push({t:o.note,at:Date.now()});put('jf_notes',nt.slice(-200))}}
   if(o.save&&o.save.length&&u&&u.r==='u'&&/\b(save|saving|note|notes|notebook|write (it|them|this|that)? ?down|keep (it|this|that)|remember (it|this|that))\b|ບັນທຶກ|ຈົດ|ໂນ້ດ|ເກັບໄວ້/i.test(u.t)){var sd=toNotes(o.save);if(sd.length)a.saved=sd}J.msgs.push(a);save();
   try{var x=get('jfxp',{}),d=new Date().toDateString();x[d]=(x[d]||0)+1;put('jfxp',x);if(x[d]<=20)bump('talk')}catch(e){}
-  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=fe==='cheer'||fe==='excited'||fe==='proud';J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;setSt('speak');render();scroll();talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};
+  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=fe==='cheer'||fe==='excited'||fe==='proud';J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;setSt('speak');render();scroll();var go=function(){talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};if(J.call){J.rec=0;try{HS.abort()}catch(e){}spk();setTimeout(go,IOS?450:120)}else go()};
  var hist=[];J.msgs.slice(-24).forEach(function(m){var r=m.r==='u'?'user':'assistant';var c=m.r==='u'?m.t:('SAY: '+m.t+(m.note?'\nNOTE: '+m.note:''));if(hist.length&&hist[hist.length-1].role===r)hist[hist.length-1].content+='\n'+c;else hist.push({role:r,content:c})});
  while(hist.length&&hist[0].role!=='user')hist.shift();var opener=msn(J.mi).open[0];
  var sys=instr()+'\n\nYou started the lesson by saying: "'+opener+'"';var plain=hist.map(function(h){return{role:h.role,content:h.content}});
@@ -13412,7 +13422,7 @@ function afterTalk(){if(J.cheerNext){J.cheerNext=0;setSt('cheer');setTimeout(fun
 /* ---------- live call: hands-free turn taking ---------- */
 var CIV=0;
 function callListen(){if(!J.call||J.mute||J.busy||J.rec||J.st==='speak')return;if(!srOK()){J.callErr=O('Voice input isn’t available on this device. On iPhone turn on Siri & Dictation, or open the app in Safari.','ອຸປະກອນນີ້ໃຊ້ສຽງບໍ່ໄດ້. ໃນ iPhone ເປີດ Siri & Dictation ຫຼື ເປີດໃນ Safari.');render();return}
- J.rec=1;J.live='';J.callErr='';setSt('listen');capUp();
+ J.rec=1;J.live='';J.callErr='';setSt('listen');capUp();micMode();
  window.HS_LANG=J.ml==='lo'?'lo-LA':'en-US';HS.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}var was=J.rec;J.rec=0;if(!J.call||!was)return;var t=(alts&&alts[0]||J.live||'').trim();J.live='';
   if(t){J.empty=0;ask(t);return}
   if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){J.callErr=err==='not-allowed'?O('Please allow the microphone, then tap the mic.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ແລ້ວກົດໄມ.'):O('Tap the mic to speak.','ກົດໄມເພື່ອເວົ້າ.');J.mute=1;setSt('idle');render();return}
