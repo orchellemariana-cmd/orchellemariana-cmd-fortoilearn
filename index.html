@@ -14270,6 +14270,27 @@ html:not([data-theme="dark"]) #app .hs-bars u{background:linear-gradient(90deg,#
 html:not([data-theme="dark"]) body[data-pg="practice/mock"] #app#app button.btn.pri{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;box-shadow:0 12px 22px -12px rgba(216,27,96,.8)!important}
 html[data-theme="dark"] #app .sy-chips span{background:rgba(236,64,122,.16)!important;color:#FF9DBB!important}
 html[data-theme="dark"] #app .bz .bz-go.ghost{background:rgba(255,255,255,.06);color:#FFE9F2;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
+
+/* ===================== Sweep v3: remaining dark pieces ===================== */
+/* Picture Say game over */
+html:not([data-theme="dark"]) #app .ps2-rh{color:#5B1530;background:radial-gradient(70% 60% at 50% 0%,rgba(255,224,138,.55),transparent 70%),linear-gradient(170deg,#FFFFFF,#FFEFF5)!important;box-shadow:0 20px 40px -30px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)!important}
+html:not([data-theme="dark"]) #app .ps2-rh .big{background:radial-gradient(circle at 35% 30%,#fff,#FFE6EE)!important;box-shadow:inset 0 0 0 8px #EC407A,0 16px 30px -18px rgba(216,27,96,.7)!important}
+html:not([data-theme="dark"]) #app .ps2-rh .big b{color:#D81B60}
+html:not([data-theme="dark"]) #app .ps2-rh .big span{color:#8C6274;opacity:1}
+html:not([data-theme="dark"]) #app .ps2-rh h2{font-family:'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530}
+html:not([data-theme="dark"]) #app .ps2-rh .chips span{background:#FDE7EC;color:#C2185B}
+html:not([data-theme="dark"]) #app .ps2-rh .chips .g{background:linear-gradient(160deg,#FFE9A8,#F7C948);color:#5B3A00}
+#app .ps2-two .pr{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;box-shadow:0 12px 22px -12px rgba(216,27,96,.8)!important}
+#app .ps2-two .gh{background:#fff;color:#5B1530;box-shadow:inset 0 0 0 1.5px rgba(91,21,48,.1)}
+html:not([data-theme="dark"]) #app .ps2-cats button[aria-pressed="true"]{background:linear-gradient(160deg,#F06292,#D81B60)!important;box-shadow:0 10px 20px -12px rgba(216,27,96,.8)!important}
+/* Phrase Pairs card backs */
+html:not([data-theme="dark"]) #app .mm-c .f{background:radial-gradient(90% 70% at 100% 0%,rgba(255,224,138,.6),transparent 60%),linear-gradient(160deg,#F48FB1,#D81B60)!important;box-shadow:0 8px 16px -10px rgba(216,27,96,.7)!important}
+/* Word Match question pill and counter */
+html:not([data-theme="dark"]) #app .wm-ql,html:not([data-theme="dark"]) #app .wm-n{background:linear-gradient(160deg,#F06292,#D81B60)!important;box-shadow:0 8px 16px -10px rgba(216,27,96,.8)!important}
+/* generic: dark controls found at runtime get the soft pink style */
+html:not([data-theme="dark"]) body .soft-pk.soft-pk.soft-pk.soft-pk,html:not([data-theme="dark"]) #app#app#app .soft-pk.soft-pk.soft-pk{background:linear-gradient(160deg,#F06292,#D81B60)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 20px -12px rgba(216,27,96,.75)!important}
+html:not([data-theme="dark"]) body .soft-pk.soft-pk svg{color:#fff}
+html:not([data-theme="dark"]) #app .lt{background:radial-gradient(circle at 35% 25%,#F48FB1,#D81B60 75%)!important}
 </style>
 <script id="gmjs">/* hide a subtitle that only repeats the title (English mode) + show Lao, never Thai */
 (function(){
@@ -14284,6 +14305,17 @@ var r0=render;render=function(){fixW();r0.apply(this,arguments);try{
  document.querySelectorAll('#app .bz-top').forEach(function(t){var b=t.querySelector('b'),s=t.querySelector('small');if(b&&s&&b.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase())s.style.display='none'});
  var a=document.getElementById('app');if(a&&/[฀-๿]/.test(a.textContent)){var w=document.createTreeWalker(a,4),n;while((n=w.nextNode()))if(/[฀-๿]/.test(n.nodeValue))n.nodeValue=th2lo(n.nodeValue)}
 }catch(e){}}})();
+/* soften any leftover dark maroon control (buttons, chips, pills) in light theme */
+(function(){var busy=0;
+function cols(s){var a=[],m;var re=/rgba?\(([^)]+)\)/g,t=s.backgroundColor+' '+(s.backgroundImage&&s.backgroundImage.indexOf('url(')<0?s.backgroundImage:'');while((m=re.exec(t))){var p=m[1].split(',').map(Number);if(p[3]===undefined||p[3]>.6)a.push(p)}return a}
+function isMaroon(e){var s=getComputedStyle(e);if(s.display==='none')return false;var c=cols(s);if(!c.length)return false;
+ return c.every(function(p){var l=(0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;return Math.max(p[0],p[1],p[2])<185&&l<0.3&&p[0]>=p[1]&&p[0]>=p[2]*0.75&&p[0]>40})}
+function run(){busy=0;var h=document.documentElement;if(h.getAttribute('data-theme')==='dark')return;var a=document.body;if(!a)return;
+ a.querySelectorAll('button,a,span,label,em,b,i,div').forEach(function(e){if(e.classList.contains('soft-pk')||e.closest('nav.g,.jf-card,.jfx,.jfc,#ypmini,.yt,iframe,.soft-pk'))return;var r=e.getBoundingClientRect(),A=r.width*r.height;if(A<900||A>26000)return;if(isMaroon(e))e.classList.add('soft-pk')})}
+function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
+var r0=render;render=function(){r0.apply(this,arguments);q()};
+try{new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','data-on']})}catch(e){}
+window.addEventListener('load',q)})();
 </script>
 <style id="deskcss">/* ===================== Computer layout (≥1024px): sidebar + wide content ===================== */
 @media (min-width:1024px){
