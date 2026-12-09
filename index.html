@@ -14146,6 +14146,69 @@ document.addEventListener('touchend',function(e){if(!R.id||!e.changedTouches[0])
 document.addEventListener('keydown',function(e){if(!R.id)return;if(e.key==='ArrowRight')A.ibnext();else if(e.key==='ArrowLeft')A.ibprev();else if(e.key==='Escape')A.ibclose()});
 })();
 </script>
+<style id="gmcss">/* ===================== Game start screens v3 — soft & matching (Bee, Rush, Listen, Pairs, Pictures, Say It) ===================== */
+#app .bz .bz-top b{font:700 26px/1.15 'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530;letter-spacing:-.01em}
+#app .bz .bz-top small{font-size:13px;color:#9A7484}
+/* hero: light card, same family as Writing feedback */
+#app .bz-hero{padding:20px 20px 18px;border-radius:28px;color:var(--ink);background:radial-gradient(90% 90% at 100% 0%,rgba(255,224,138,.5),transparent 60%),linear-gradient(165deg,#FFFFFF,#FFF0F5);box-shadow:0 18px 36px -28px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)}
+#app .bz-hero .hx{opacity:.07;filter:hue-rotate(0deg);right:-30px;top:-34px}
+#app .bz-hero .k{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#C2185B;background:#FDE7EC}
+#app .bz-hero h2{margin:10px 0 6px;font:700 26px/1.2 'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530}
+#app .bz-hero p{font-size:14px;line-height:1.55;color:#7B5866}
+/* mode cards */
+#app .bz .bz-m{padding:16px 14px 16px 16px;border-radius:24px;background:#fff;box-shadow:0 12px 26px -22px rgba(122,18,56,.6),inset 0 0 0 1px rgba(91,21,48,.06);transition:transform .15s ease}
+#app .bz .bz-m:active{transform:scale(.98)}
+#app .bz .bz-m .ic{width:56px;height:56px;border-radius:18px;font-size:27px;background:linear-gradient(160deg,#FFF3F7,#FDE1EA);box-shadow:inset 0 0 0 1px rgba(236,64,122,.12)}
+#app .bz .bz-m b{font-size:16.5px;color:#5B1530}
+#app .bz .bz-m small{font-size:13px;color:#8C6274}
+#app .bz .bz-m .go{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:#C2185B;background:#FDE7EC}
+/* featured (first) mode: soft pink glow, bold pink icon */
+#app .bz .bz-modes>.bz-m:first-child,#app .bz .bz-m.duel{background:radial-gradient(100% 120% at 100% 0%,rgba(255,224,138,.45),transparent 55%),linear-gradient(160deg,#FFF6F9,#FFE6EE)!important;box-shadow:0 16px 30px -22px rgba(216,27,96,.55),inset 0 0 0 1.5px rgba(236,64,122,.22)!important}
+#app .bz .bz-modes>.bz-m:first-child .ic,#app .bz .bz-m.duel .ic{background:linear-gradient(150deg,#F06292,#D81B60)!important;color:#fff;box-shadow:0 10px 18px -10px rgba(216,27,96,.8)}
+#app .bz .bz-modes>.bz-m:first-child .go,#app .bz .bz-m.duel .go{background:#D81B60;color:#fff}
+#app .bz .bz-m.duel small{color:#8C6274}
+/* XP chips: pastel, winner chip in gold */
+#app .bz .bz-chips{gap:6px;margin-top:9px}
+#app .bz .bz-chips i{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#FDE7EC;color:#C2185B}
+#app .bz .bz-chips i+i{background:#FFF1CC;color:#8A5A00}
+#app .bz .bz-chips i.l{background:#FDE7EC;color:#C2185B}
+#app .bz .bz-chips i.l+i.l{background:#FFF1CC;color:#8A5A00}
+/* sections + lists */
+#app .bz .bz-sec b{font:700 19px/1.3 'Newsreader','Noto Serif Lao',Georgia,serif;color:#5B1530}
+#app .bz .bz-sec span{min-width:22px;height:22px;padding:0 7px;border-radius:11px;display:inline-grid;place-items:center;font-weight:800;background:#FDE7EC;color:#C2185B}
+#app .bz .bz-list{border-radius:22px;box-shadow:0 10px 24px -20px rgba(122,18,56,.5),inset 0 0 0 1px rgba(91,21,48,.05)}
+#app .bz .bz-empty{color:#9A7484}
+#app .bz .bz-row button{background:linear-gradient(160deg,#F06292,#D81B60);box-shadow:0 8px 16px -10px rgba(216,27,96,.8)}
+/* Say It hero (start screen only) */
+#app .sy-hero:not(.res){color:var(--ink);background:radial-gradient(90% 90% at 100% 0%,rgba(255,224,138,.5),transparent 60%),linear-gradient(165deg,#FFFFFF,#FFF0F5)!important;box-shadow:0 18px 36px -28px rgba(122,18,56,.6),inset 0 0 0 1px rgba(229,23,79,.08)!important}
+#app .sy-hero:not(.res) .k{color:#C2185B;background:#FDE7EC}
+#app .sy-hero:not(.res) h2{color:#5B1530}
+#app .sy-hero:not(.res) p{color:#7B5866}
+#app .sy-hero:not(.res) .sy-best{color:#5B1530}
+#app .sy-hero:not(.res) .sy-best circle:first-child{stroke:rgba(236,64,122,.14)!important}
+/* selected filter chips (Picture Say etc.) in pink, not dark maroon */
+#app .chip.on{background:linear-gradient(160deg,#F06292,#D81B60)!important;border-color:transparent!important;box-shadow:0 8px 16px -10px rgba(216,27,96,.8)}
+/* dark mode */
+html[data-theme="dark"] #app .bz-hero,html[data-theme="dark"] #app .sy-hero:not(.res){background:linear-gradient(165deg,#2E1A24,#24141C)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+html[data-theme="dark"] #app .bz .bz-m{background:#2A1821;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+html[data-theme="dark"] #app .bz .bz-modes>.bz-m:first-child,html[data-theme="dark"] #app .bz .bz-m.duel{background:linear-gradient(160deg,#3A1F2C,#2C1722)!important;box-shadow:inset 0 0 0 1.5px rgba(236,64,122,.3)!important}
+html[data-theme="dark"] #app .bz .bz-m .ic{background:rgba(236,64,122,.14)}
+html[data-theme="dark"] #app .bz-hero h2,html[data-theme="dark"] #app .bz .bz-m b,html[data-theme="dark"] #app .bz .bz-top b,html[data-theme="dark"] #app .bz .bz-sec b,html[data-theme="dark"] #app .sy-hero:not(.res) h2,html[data-theme="dark"] #app .sy-hero:not(.res) .sy-best{color:#FFE9F2}
+html[data-theme="dark"] #app .bz-hero p,html[data-theme="dark"] #app .bz .bz-m small,html[data-theme="dark"] #app .sy-hero:not(.res) p{color:#D6AFC2}
+html[data-theme="dark"] #app .bz-hero .k,html[data-theme="dark"] #app .sy-hero:not(.res) .k,html[data-theme="dark"] #app .bz .bz-chips i,html[data-theme="dark"] #app .bz .bz-m .go{background:rgba(236,64,122,.16);color:#FF9DBB}
+html[data-theme="dark"] #app .bz .bz-chips i+i{background:rgba(242,184,59,.16);color:#FFD36B}
+@media (min-width:768px){#app .bz .bz-modes{grid-template-columns:repeat(2,1fr)}#app .bz .bz-modes>.bz-m:first-child{grid-column:1/-1}}
+#app .sy-hero:not(.res) .sy-hs{background:rgba(255,255,255,.75)!important;box-shadow:inset 0 0 0 1px rgba(236,64,122,.12)!important;color:#5B1530}
+#app .sy-hero:not(.res) .sy-hs span,#app .sy-hero:not(.res) .sy-hs small{color:#8C6274!important;opacity:1}
+#app .sy-hero:not(.res) .sy-hs b{color:#5B1530}
+#app .sy-hero:not(.res) .sy-best circle{stroke:rgba(236,64,122,.14)}
+#app .sy-hero:not(.res) .sy-best circle+circle{stroke:#EC407A}
+html[data-theme="dark"] #app .sy-hero:not(.res) .sy-hs{background:rgba(255,255,255,.05)!important}
+html[data-theme="dark"] #app .sy-hero:not(.res) .sy-hs b{color:#FFE9F2}
+</style>
+<script id="gmjs">/* hide a subtitle that only repeats the title (English mode) */
+(function(){var r0=render;render=function(){r0.apply(this,arguments);try{document.querySelectorAll('#app .bz-top').forEach(function(t){var b=t.querySelector('b'),s=t.querySelector('small');if(b&&s&&b.textContent.trim().toLowerCase()===s.textContent.trim().toLowerCase())s.style.display='none'})}catch(e){}}})();
+</script>
 <style id="deskcss">/* ===================== Computer layout (≥1024px): sidebar + wide content ===================== */
 @media (min-width:1024px){
   body{padding-left:272px!important}
