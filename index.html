@@ -13786,6 +13786,72 @@ html.ib-lock,html.ib-lock body{overflow:hidden}
 :root[data-theme="dark"] .ib-page{background-color:#F2E9D6}
 :root[data-theme="dark"] .bk-lib button.on{background:#3A2632}:root[data-theme="dark"] .bk-lib button.on b{color:#FF8FB3}
 .ib-run{padding-right:56px}
+/* ===== Talk books inside the real-book reader ===== */
+.tb-art{margin:2px -4px 14px;border-radius:14px;overflow:hidden;box-shadow:0 10px 22px -16px rgba(80,40,20,.6),inset 0 0 0 1px rgba(120,90,50,.12);background:#fff}
+.tb-art svg{display:block;width:100%;height:auto}
+/* cover: soft pastel with the cartoon framed like a picture-book cover */
+.ib-cover.tb-cov{color:var(--ink);background:radial-gradient(80% 50% at 50% 10%,rgba(255,255,255,.75),transparent 70%),linear-gradient(170deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));gap:7px;padding-top:26px}
+.ib-cover.tb-cov:before{border-color:rgba(255,255,255,.8)}
+.ib-cover.tb-cov .band{color:var(--c2);background:#fff;padding:5px 12px;border-radius:999px;letter-spacing:.12em}
+.ib-cover.tb-cov h2{color:var(--ink);text-shadow:none;font-size:27px}
+.ib-cover.tb-cov .lo{font-size:17px;font-weight:700;color:var(--c2)}
+.ib-cover.tb-cov p{color:var(--ink);opacity:.8;font-size:14px}
+.ib-cover.tb-cov .lvl{background:#fff;color:var(--ink);border:0;box-shadow:0 6px 14px -10px rgba(0,0,0,.4)}
+.ib-cover.tb-cov .au,.ib-cover.tb-cov .tap{color:var(--ink);opacity:.75}
+.tb-cart{margin:4px 0 6px;width:min(100%,290px);border-radius:16px;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 16px 30px -16px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.tb-cart svg{display:block;width:100%;height:auto}
+/* characters */
+.tb-cast{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 14px}
+.tb-cast>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tb-cast .av{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 8px 16px -12px rgba(0,0,0,.5),inset 0 0 0 2px var(--c);display:grid;place-items:center;overflow:hidden}
+.tb-cast .av svg{width:58px;height:58px}
+.tb-cast b{font-family:Georgia,serif;font-size:.95em;color:var(--ink)}
+.tb-cast i{font-family:Georgia,serif;font-style:italic;font-size:1.3em;color:var(--c2);margin-bottom:22px}
+/* dialogue */
+.tb-dlg{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.tb-ln{position:relative;display:flex;align-items:flex-end;gap:8px}
+.tb-ln.b{flex-direction:row-reverse}
+.tb-ln .av{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(120,90,50,.15)}
+.tb-ln .av svg{width:38px;height:38px}
+.tb-ln .bb{position:relative;flex:1;min-width:0;padding:9px 40px 10px 12px;border-radius:16px 16px 16px 4px;background:#fff;box-shadow:0 4px 12px -8px rgba(80,40,20,.45),inset 0 0 0 1px rgba(120,90,50,.1)}
+.tb-ln.b .bb{border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--c) 28%,#fff)}
+.tb-ln .bb b{display:block;font-family:system-ui,sans-serif;font-size:.68em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c2)}
+.tb-ln .bb p{margin:2px 0 3px;font-weight:600;line-height:1.45;color:#3A2A22}
+.tb-ln .bb small{display:block;font-size:.86em;line-height:1.5;color:#7A6455}
+.tb-ln .ib-say{position:absolute;top:8px;right:8px}
+.tb-ln.b .ib-say{right:56px}
+.tb-ln.a .ib-say{right:8px}
+.tb-all{align-self:center;margin-top:4px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-family:system-ui,sans-serif;font-size:.85em;font-weight:800;color:#fff;background:var(--c2);box-shadow:0 8px 16px -10px rgba(0,0,0,.5);cursor:pointer}
+/* phrases explained */
+.tb-phr{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.tb-phr .ph{position:relative;display:flex;gap:10px;padding:11px 42px 11px 11px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
+.tb-phr .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:system-ui,sans-serif;font-size:12px;font-weight:900;color:#fff;background:var(--c2)}
+.tb-phr b{display:block;font-family:Georgia,serif;font-size:1.05em;color:var(--ink)}
+.tb-phr .lo{display:inline-block;margin:3px 0 4px;padding:2px 9px;border-radius:999px;font-size:.85em;font-weight:700;color:var(--c2);background:color-mix(in srgb,var(--c) 30%,#fff)}
+.tb-phr p{margin:0;font-size:.88em;line-height:1.5;color:#5A4A40}
+.tb-phr small{display:block;margin-top:3px;font-size:.78em;line-height:1.45;color:#9A8676}
+.tb-phr .ib-say{top:10px}
+/* compare table */
+.tb-cmp{margin:0 0 14px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
+.tb-cmp .hd,.tb-cmp .rw{display:grid;grid-template-columns:1fr 1fr}
+.tb-cmp .hd span{padding:8px 10px;font-family:system-ui,sans-serif;font-size:.74em;font-weight:900;letter-spacing:.04em;color:#7A6455;background:#F6EEDD}
+.tb-cmp .hd span+span{color:#fff;background:var(--c2)}
+.tb-cmp .rw p{margin:0;padding:8px 10px;font-size:.86em;line-height:1.45;color:#5A4A40;border-top:1px solid rgba(120,90,50,.1)}
+.tb-cmp .rw p.b{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,#fff);border-left:1px solid rgba(120,90,50,.1)}
+/* your turn */
+.tb-turn{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.tb-turn li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1.5px dashed color-mix(in srgb,var(--c2) 45%,transparent)}
+.tb-turn .mic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 35%,#fff)}
+.tb-turn b{display:block;font-weight:600;line-height:1.45;color:var(--ink)}
+.tb-turn small{display:block;margin-top:3px;font-size:.86em;line-height:1.45;color:#7A6455}
+.tb-prac{display:block;margin:4px auto 0}
+.ib-body .tb-art,.ib-body .tb-dlg,.ib-body .tb-phr,.ib-body .tb-cmp,.ib-body .tb-turn,.ib-body .tb-cast{max-width:100%;min-width:0;box-sizing:border-box;text-align:left}
+.tb-art{margin-left:0;margin-right:0}
+.tb-cmp .hd,.tb-cmp .rw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tb-phr .ph>div,.tb-ln .bb,.tb-turn li>div{min-width:0;overflow-wrap:anywhere}
+.tb-ln .bb small,.tb-phr p,.tb-cmp p{overflow-wrap:anywhere}
+.ib-book{min-width:0}.ib-page{min-width:0;max-width:100%}.ib-body{min-width:0}
+.tb-phr .ph *,.tb-turn *,.tb-ln .bb *{text-align:left}
 </style>
 <script id="bkjs">/* Curated 3-style conversation books. Each line: [speaker, en, lo] ; styles: n (normal), f (formal), i (friends) */
 window.BK3=[
@@ -14073,6 +14139,173 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.cmp>=0){B
 /* ---------- mount: take over the Conversations page ---------- */
 var r0=render;render=function(){r0.apply(this,arguments);try{if(S.tab==='study'&&S.view==='talk'){var app=document.getElementById('app');if(!app)return;var nav=app.querySelector('nav');var w=document.createElement('div');w.innerHTML=B.v==='book'?bookV():shelfV();app.innerHTML='';app.appendChild(w.firstChild);if(nav)app.appendChild(nav);document.body.dataset.pg='study/books';B.flip=0}else if(B.v==='book'&&S.view!=='talk'){B.v='shelf'}}catch(e){if(window.console)console.error(e)}};
 })();
+/* Extra teaching content for the 8 talk books (read in the real-book reader).
+   cast: A/B = [name, look]  look: hair-style|hair-colour|shirt-colour|extra
+   ph: key phrases per style  [phrase, Lao meaning, note EN, note LO]
+   q: practice questions  turn: speaking prompts */
+window.TBX={
+meet:{scene:'park',cast:{A:['Noy','long|#2B1B17|#F48FB1|'],B:['Ken','short|#1E1A1A|#64B5F6|']},
+ intro:['Noy is a student in Vientiane. At a language café she meets Ken, a visitor from Japan. Watch how the same first meeting sounds in three different ways.','ນ້ອຍເປັນນັກຮຽນຢູ່ວຽງຈັນ. ທີ່ຄາເຟຝຶກພາສາ ລາວໄດ້ພົບເຄັນ ນັກທ່ອງທ່ຽວຈາກຍີ່ປຸ່ນ. ມາເບິ່ງວ່າການພົບກັນຄັ້ງທຳອິດ ເວົ້າໄດ້ 3 ແບບແນວໃດ.'],
+ ph:{n:[['Nice to meet you.','ຍິນດີທີ່ໄດ້ຮູ້ຈັກ','Say it the first time you meet someone. Reply: “Nice to meet you too.”','ເວົ້າເມື່ອພົບກັນຄັ້ງທຳອິດ. ຕອບວ່າ “Nice to meet you too.”'],['Where are you from?','ເຈົ້າມາຈາກໃສ?','A safe, friendly question for anyone you have just met.','ຄຳຖາມທີ່ປອດໄພ ແລະ ເປັນມິດ ສຳລັບຄົນທີ່ຫາກໍຮູ້ຈັກ.'],['I hope we can talk again soon.','ຫວັງວ່າຈະໄດ້ລົມກັນອີກ','A warm way to finish the first chat.','ວິທີປິດການລົມຄັ້ງທຳອິດແບບອົບອຸ່ນ.']],
+  f:[['May I ask your name?','ຂໍຖາມຊື່ທ່ານໄດ້ບໍ່?','“May I…” makes any question more polite.','“May I…” ເຮັດໃຫ້ຄຳຖາມສຸພາບຂຶ້ນ.'],['It is a pleasure to meet you.','ຍິນດີຢ່າງຍິ່ງທີ່ໄດ້ພົບທ່ານ','The formal form of “Nice to meet you.” Reply: “The pleasure is mine.”','ແບບທາງການຂອງ “Nice to meet you.” ຕອບວ່າ “The pleasure is mine.”'],['I look forward to speaking with you again.','ຫວັງວ່າຈະໄດ້ລົມກັບທ່ານອີກ','Use it at work, in interviews and with older people.','ໃຊ້ໃນບ່ອນເຮັດວຽກ, ການສຳພາດ ແລະ ກັບຜູ້ໃຫຍ່.']],
+  i:[['Nice to meet ya!','ຍິນດີທີ່ຮູ້ຈັກເດີ້!','“Ya” is a relaxed way to say “you”. Speak it, don’t write it in an exam.','“Ya” ແມ່ນ “you” ແບບສະບາຍໆ. ເວົ້າໄດ້ ແຕ່ຢ່າຂຽນໃນການສອບເສັງ.'],['Born and raised','ເກີດ ແລະ ເຕີບໃຫຍ່ຢູ່ທີ່ນັ້ນ','“I’m from Laos, born and raised” = you were born there and grew up there.','“born and raised” = ເກີດ ແລະ ໃຫຍ່ຂຶ້ນຢູ່ທີ່ນັ້ນ.'],['Let’s hang out sometime!','ໄປທ່ຽວນຳກັນເທື່ອໜ້າເດີ້!','“Hang out” = spend free time together. Only with friends.','“Hang out” = ໃຊ້ເວລາຫວ່າງນຳກັນ. ໃຊ້ກັບໝູ່ເທົ່ານັ້ນ.']]},
+ q:[{q:'You meet your new manager. What do you say?',o:['Hey! Nice to meet ya!','Good morning. It is a pleasure to meet you.','Yo, what’s up?'],c:1,why:['A manager needs the formal style: “It is a pleasure to meet you.”','ກັບຫົວໜ້າ ຕ້ອງໃຊ້ແບບທາງການ: “It is a pleasure to meet you.”']},
+  {q:'Someone says “Nice to meet you.” You answer…',o:['Nice to meet you too.','You’re welcome.','I’m fine, thank you.'],c:0,why:['Just add “too”: “Nice to meet you too.”','ພຽງເພີ່ມ “too”: “Nice to meet you too.”']},
+  {q:'“I’m from Laos, born and raised.” This means…',o:['I was born and grew up in Laos','I am visiting Laos','I moved to Laos last year'],c:0,why:['“Born and raised” = born there and grew up there.','“Born and raised” = ເກີດ ແລະ ໃຫຍ່ຂຶ້ນຢູ່ທີ່ນັ້ນ.']}],
+ turn:[['Introduce yourself: your name, where you are from and where you live.','ແນະນຳຕົວ: ຊື່, ມາຈາກໃສ ແລະ ອາໄສຢູ່ໃສ.'],['Now say it again in the formal style, as if you are meeting a director.','ເວົ້າອີກເທື່ອໜຶ່ງແບບທາງການ ຄືກັບວ່າພົບຜູ້ອຳນວຍການ.']]},
+
+cafe:{scene:'cafe',cast:{A:['Dao','bun|#3B2418|#8D6E63|apron'],B:['Tom','short|#7B4A2A|#81C784|']},
+ intro:['Tom wants a cold drink on a hot afternoon. Dao works behind the counter. Ordering is one of the first real conversations you will have in English.','ທອມຢາກໄດ້ເຄື່ອງດື່ມເຢັນໆ ໃນຕອນບ່າຍທີ່ຮ້ອນ. ດາວເຮັດວຽກຢູ່ເຄົາເຕີ. ການສັ່ງເຄື່ອງດື່ມ ແມ່ນການລົມແທ້ໆທຳອິດໆ ທີ່ເຈົ້າຈະໄດ້ໃຊ້.'],
+ ph:{n:[['Can I have …, please?','ຂໍ … ແດ່','The easiest polite way to order anything.','ວິທີສັ່ງແບບສຸພາບທີ່ງ່າຍທີ່ສຸດ.'],['How much is it?','ລາຄາເທົ່າໃດ?','Ask the price. Plural: “How much are they?”','ຖາມລາຄາ. ຫຼາຍອັນ: “How much are they?”'],['Here you go.','ນີ້ເດີ້ / ເອົານີ້','Say it when you give money or something to someone.','ເວົ້າເວລາຍື່ນເງິນ ຫຼື ສິ່ງຂອງໃຫ້.']],
+  f:[['I would like …','ຂ້າພະເຈົ້າຢາກໄດ້ …','More polite than “I want”. Short form: “I’d like…”.','ສຸພາບກວ່າ “I want”. ແບບສັ້ນ: “I’d like…”.'],['Which size would you prefer?','ທ່ານຕ້ອງການຂະໜາດໃດ?','Staff in hotels and nice cafés speak like this.','ພະນັກງານໂຮງແຮມ ແລະ ຮ້ານດີໆ ເວົ້າແບບນີ້.'],['Could you tell me the price?','ບອກລາຄາໃຫ້ແດ່ໄດ້ບໍ່?','“Could you tell me…?” is a soft, polite question.','“Could you tell me…?” ແມ່ນຄຳຖາມອ່ອນໂຍນ ແລະ ສຸພາບ.']],
+  i:[['What can I get ya?','ຈະເອົາຫຍັງເດີ້?','Friendly staff in small shops often say this.','ພະນັກງານຮ້ານນ້ອຍໆ ມັກເວົ້າແບບນີ້.'],['Got it.','ໄດ້ເລີຍ / ເຂົ້າໃຈແລ້ວ','= “I understand.” Very common in casual talk.','= “ເຂົ້າໃຈແລ້ວ.” ໃຊ້ຫຼາຍໃນການລົມທົ່ວໄປ.'],['…’s fine.','… ກໍໄດ້','“Medium’s fine” = “Medium is OK for me.”','“Medium’s fine” = “ຂະໜາດກາງກໍໄດ້.”']]},
+ q:[{q:'Which order is the most polite?',o:['I want a latte.','Give me a latte.','I would like a latte, please.'],c:2,why:['“I would like… please” is polite. “I want” and “Give me” can sound rude.','“I would like… please” ສຸພາບ. “I want” ແລະ “Give me” ອາດຟັງບໍ່ສຸພາບ.']},
+  {q:'You give the money to the waiter. You say…',o:['Here you go.','Go here.','You are here.'],c:0,why:['“Here you go / Here you are” = take this.','“Here you go / Here you are” = ເອົານີ້.']},
+  {q:'“Got it” means…',o:['I have it in my bag','I understand','I don’t know'],c:1,why:['“Got it” = I understand.','“Got it” = ເຂົ້າໃຈແລ້ວ.']}],
+ turn:[['Order your favourite drink. Say the size and ask the price.','ສັ່ງເຄື່ອງດື່ມທີ່ມັກ. ບອກຂະໜາດ ແລະ ຖາມລາຄາ.'],['Order again, but add one more thing: “Can I have it with less sugar?”','ສັ່ງອີກເທື່ອໜຶ່ງ ແລະ ເພີ່ມ: “Can I have it with less sugar?”']]},
+
+way:{scene:'street',cast:{A:['Lin','pony|#4A2C1A|#FFB74D|bag'],B:['Mr. Bounmy','short|#9E9E9E|#7986CB|glasses']},
+ intro:['Lin is new in town and needs to post a letter. She stops Mr. Bounmy on the street. Learn to ask the way and understand the answer.','ລິນຫາກໍມາຮອດເມືອງ ແລະ ຢາກສົ່ງຈົດໝາຍ. ລາວຖາມທາງກັບລຸງບຸນມີຢູ່ແຄມທາງ. ມາຮຽນການຖາມທາງ ແລະ ເຂົ້າໃຈຄຳຕອບ.'],
+ ph:{n:[['Excuse me, where is …?','ຂໍໂທດ, … ຢູ່ໃສ?','Always start with “Excuse me” to stop a stranger politely.','ເລີ່ມດ້ວຍ “Excuse me” ສະເໝີ ເພື່ອທັກຄົນແປກໜ້າແບບສຸພາບ.'],['Go straight and turn left at …','ໄປຊື່ໆ ແລ້ວລ້ຽວຊ້າຍຢູ່ …','Key words: straight, left, right, at the corner, next to.','ຄຳສຳຄັນ: straight ຊື່, left ຊ້າຍ, right ຂວາ, at the corner ຢູ່ແຈ, next to ຢູ່ຂ້າງ.'],['about five minutes on foot','ຍ່າງປະມານ 5 ນາທີ','“On foot” = walking. “By car” = driving.','“On foot” = ຍ່າງ. “By car” = ຂັບລົດ.']],
+  f:[['Could you tell me how to get to …?','ກະລຸນາບອກທາງໄປ … ໃຫ້ແດ່ໄດ້ບໍ່?','Very polite. Good for asking officials or older people.','ສຸພາບຫຼາຍ. ເໝາະກັບເຈົ້າໜ້າທີ່ ຫຼື ຜູ້ໃຫຍ່.'],['approximately','ປະມານ','A formal word for “about”.','ຄຳທາງການຂອງ “about”.'],['You are most welcome.','ດ້ວຍຄວາມຍິນດີ','A formal answer to “Thank you”.','ຄຳຕອບແບບທາງການ ຂອງ “Thank you”.']],
+  i:[['Do you know where … is?','ຮູ້ບໍ່ວ່າ … ຢູ່ໃສ?','Notice the order: “where the post office IS”, not “where is”.','ສັງເກດລຳດັບ: “where the post office IS” ບໍ່ແມ່ນ “where is”.'],['Nah','ບໍ່','A casual “no”.','“ບໍ່” ແບບສະບາຍໆ.'],['Anytime!','ບໍ່ເປັນຫຍັງ / ຍິນດີສະເໝີ','A friendly reply to “Thanks”.','ຄຳຕອບແບບເປັນມິດ ຂອງ “Thanks”.']]},
+ q:[{q:'Which question is correct?',o:['Do you know where is the bank?','Do you know where the bank is?','Do you know the bank where?'],c:1,why:['After “Do you know…”, the verb goes at the end: “where the bank is”.','ຫຼັງ “Do you know…” ຄຳກິລິຍາຢູ່ທ້າຍ: “where the bank is”.']},
+  {q:'“It’s five minutes on foot” means…',o:['You need a car','You can walk there in five minutes','It is five kilometres'],c:1,why:['“On foot” = walking.','“On foot” = ຍ່າງ.']},
+  {q:'A police officer helped you. The best thanks is…',o:['Thank you very much for your help.','Thanks, bro!','Nice!'],c:0,why:['With an official, use the full polite form.','ກັບເຈົ້າໜ້າທີ່ ໃຊ້ຮູບແບບສຸພາບເຕັມ.']}],
+ turn:[['Ask the way to the market. Then repeat the answer back: “So I go straight and…”','ຖາມທາງໄປຕະຫຼາດ. ແລ້ວທວນຄຳຕອບ: “So I go straight and…”'],['Explain how to get from your home to your school.','ອະທິບາຍທາງຈາກບ້ານໄປໂຮງຮຽນຂອງເຈົ້າ.']]},
+
+plans:{scene:'cinema',cast:{A:['Ana','bob|#5D3A1A|#BA68C8|'],B:['Ben','short|#2B1B17|#4DB6AC|']},
+ intro:['Ana wants to see a new film this weekend and invites her classmate Ben. Inviting, accepting and setting a time — all in one short talk.','ອານາຢາກເບິ່ງໜັງໃໝ່ໃນທ້າຍອາທິດນີ້ ແລະ ຊວນເບັນ ໝູ່ຮ່ວມຫ້ອງ. ການຊວນ, ການຕອບຮັບ ແລະ ການນັດເວລາ — ຢູ່ໃນການລົມສັ້ນໆດຽວ.'],
+ ph:{n:[['Are you free this Saturday?','ວັນເສົາຫວ່າງບໍ່?','Check if someone has time before you invite them.','ຖາມວ່າຫວ່າງບໍ່ ກ່ອນຈະຊວນ.'],['Would you like to …?','ຢາກ … ບໍ່?','The classic polite invitation.','ການເຊື້ອເຊີນແບບສຸພາບທີ່ນິຍົມທີ່ສຸດ.'],['How about …?','… ເປັນແນວໃດ?','Suggest a time or idea: “How about three o’clock?”','ສະເໜີເວລາ ຫຼື ແນວຄິດ: “How about three o’clock?”']],
+  f:[['I was wondering if you would like to …','ບໍ່ຮູ້ວ່າທ່ານຢາກ … ບໍ່','A very gentle invitation — great with people you don’t know well.','ການຊວນແບບອ່ອນໂຍນຫຼາຍ — ເໝາະກັບຄົນທີ່ບໍ່ສະໜິດ.'],['I would be delighted.','ຍິນດີຫຼາຍ','A formal “Yes, I’d love to!”','“ໄດ້ເລີຍ, ຢາກໄປຫຼາຍ!” ແບບທາງການ.'],['Would three o’clock be convenient?','3 ໂມງສະດວກບໍ່?','“Convenient” = OK for your time.','“Convenient” = ສະດວກ.']],
+  i:[['Wanna …?','ຢາກ … ບໍ່?','“Wanna” = “want to”. Speech only.','“Wanna” = “want to”. ໃຊ້ເວົ້າເທົ່ານັ້ນ.'],['catch a movie','ໄປເບິ່ງໜັງ','“Catch” = go to see (a film, a show, a bus).','“Catch” = ໄປເບິ່ງ (ໜັງ, ການສະແດງ) ຫຼື ຂຶ້ນ (ລົດເມ).'],['Three-ish','ປະມານ 3 ໂມງ','“-ish” = about. “Six-ish” = about six.','“-ish” = ປະມານ. “Six-ish” = ປະມານ 6 ໂມງ.']]},
+ q:[{q:'Which is an invitation?',o:['Would you like to come to my party?','Do you like parties?','Did you go to the party?'],c:0,why:['“Would you like to…?” invites. “Do you like…?” only asks about taste.','“Would you like to…?” ແມ່ນການຊວນ. “Do you like…?” ຖາມວ່າມັກບໍ່ເທົ່ານັ້ນ.']},
+  {q:'“Let’s meet five-ish” means…',o:['at exactly 5:00','at about 5:00','after 5 days'],c:1,why:['“-ish” = about.','“-ish” = ປະມານ.']},
+  {q:'Your boss invites you to dinner. You accept politely:',o:['Sure, whatever.','I would be delighted, thank you.','Yeah, cool.'],c:1,why:['“I would be delighted” is the formal yes.','“I would be delighted” ແມ່ນການຕອບຮັບແບບທາງການ.']}],
+ turn:[['Invite a friend to something this weekend. Agree on a day and a time.','ຊວນໝູ່ໄປໃສຈັກບ່ອນໃນທ້າຍອາທິດ. ຕົກລົງວັນ ແລະ ເວລາ.'],['Politely say no: “I’d love to, but I’m busy on Saturday. How about Sunday?”','ປະຕິເສດແບບສຸພາບ: “I’d love to, but I’m busy on Saturday. How about Sunday?”']]},
+
+phone:{scene:'phone',cast:{A:['Mali','long|#3E2723|#F06292|'],B:['Kim','bun|#1E1A1A|#9575CD|']},
+ intro:['Mali calls to speak with Sam, but Kim answers — Sam is out. Phone calls are hard because you cannot see faces, so fixed phrases help a lot.','ມາລີໂທຫາແຊມ ແຕ່ຄິມເປັນຄົນຮັບ — ແຊມບໍ່ຢູ່. ການໂທລະສັບຍາກ ເພາະບໍ່ເຫັນໜ້າກັນ ສະນັ້ນປະໂຫຍກທີ່ໃຊ້ປະຈຳຊ່ວຍໄດ້ຫຼາຍ.'],
+ ph:{n:[['This is Mali.','ນີ້ແມ່ນມາລີ','On the phone say “This is…”, not “I am…”.','ທາງໂທລະສັບ ເວົ້າ “This is…” ບໍ່ແມ່ນ “I am…”.'],['Can I leave a message?','ຂໍຝາກຂໍ້ຄວາມໄດ້ບໍ່?','Use it when the person you want is not there.','ໃຊ້ເມື່ອຄົນທີ່ຕ້ອງການລົມບໍ່ຢູ່.'],['call me back','ໂທກັບຫາຂ້ອຍ','“Call back” = return a phone call.','“Call back” = ໂທກັບ.']],
+  f:[['May I speak to …, please?','ຂໍລົມກັບ … ແດ່','The standard polite phone request.','ການຂໍລົມທາງໂທລະສັບແບບສຸພາບມາດຕະຖານ.'],['I’m afraid he is not available.','ຂໍອະໄພ ລາວບໍ່ສະດວກຮັບສາຍ','“I’m afraid…” softens bad news.','“I’m afraid…” ເຮັດໃຫ້ຂ່າວບໍ່ດີ ຟັງອ່ອນລົງ.'],['I will pass on your message.','ຈະບອກຂໍ້ຄວາມຂອງທ່ານໃຫ້','“Pass on” = give the message to someone else.','“Pass on” = ສົ່ງຕໍ່ຂໍ້ຄວາມ.']],
+  i:[['Is Sam around?','ແຊມຢູ່ບໍ່?','“Around” = here / nearby.','“Around” = ຢູ່ແຖວນີ້.'],['Nope','ບໍ່','A playful “no”.','“ບໍ່” ແບບຫຼິ້ນໆ.'],['Will do.','ໄດ້ເລີຍ / ຈະເຮັດ','= “I will do it.” Short and friendly.','= “ຈະເຮັດໃຫ້.” ສັ້ນ ແລະ ເປັນມິດ.']]},
+ q:[{q:'You answer the phone at work. You say…',o:['Who are you?','Good morning, this is Mali speaking.','Yeah?'],c:1,why:['Say your name with “This is… speaking”.','ບອກຊື່ດ້ວຍ “This is… speaking”.']},
+  {q:'“I’m afraid she is not available” means…',o:['She is scared','She cannot talk now','She is angry'],c:1,why:['“I’m afraid” here just means “I’m sorry to say”.','“I’m afraid” ຢູ່ນີ້ໝາຍເຖິງ “ຂໍອະໄພທີ່ຕ້ອງບອກວ່າ”.']},
+  {q:'Which asks someone to return your call?',o:['Please call me back.','Please call me out.','Please call me up the phone.'],c:0,why:['“Call back” = phone you again later.','“Call back” = ໂທກັບມາຫາ.']}],
+ turn:[['Call a hotel and ask to speak to the manager.','ໂທຫາໂຮງແຮມ ແລະ ຂໍລົມກັບຜູ້ຈັດການ.'],['Leave a message with your name, your number and the best time to call.','ຝາກຂໍ້ຄວາມ: ຊື່, ເບີໂທ ແລະ ເວລາທີ່ສະດວກໃຫ້ໂທກັບ.']]},
+
+sorry:{scene:'office',cast:{A:['Toni','spiky|#3E2723|#FF8A65|'],B:['Ms. Keo','bun|#2B1B17|#26A69A|glasses']},
+ intro:['Toni is late for a meeting with Ms. Keo because of traffic. A good apology has three parts: say sorry, give a short reason, and make a promise.','ໂຕນີມາຊ້າ ເພາະລົດຕິດ ໃນການປະຊຸມກັບເອື້ອຍແກ້ວ. ການຂໍໂທດທີ່ດີມີ 3 ສ່ວນ: ຂໍໂທດ, ບອກເຫດຜົນສັ້ນໆ ແລະ ສັນຍາ.'],
+ ph:{n:[['I’m sorry I’m late.','ຂໍໂທດທີ່ມາຊ້າ','Say sorry first, before the reason.','ຂໍໂທດກ່ອນ ແລ້ວຈຶ່ງບອກເຫດຜົນ.'],['It happens.','ມັນກໍເກີດຂຶ້ນໄດ້','A kind way to accept an apology.','ວິທີຮັບຄຳຂໍໂທດແບບໃຈດີ.'],['It won’t happen again.','ຈະບໍ່ເກີດຂຶ້ນອີກ','The promise — it shows you are serious.','ຄຳສັນຍາ — ສະແດງວ່າເຈົ້າຈິງຈັງ.']],
+  f:[['I sincerely apologise for …','ຂໍອະໄພຢ່າງຈິງໃຈ ສຳລັບ …','Very formal. Used in emails and at work.','ທາງການຫຼາຍ. ໃຊ້ໃນອີເມວ ແລະ ບ່ອນເຮັດວຽກ.'],['I was delayed by …','ຂ້າພະເຈົ້າຊ້າຍ້ອນ …','A polite way to give the reason.','ວິທີບອກເຫດຜົນແບບສຸພາບ.'],['I assure you …','ຂໍຢືນຢັນວ່າ …','= “I promise you…” in formal English.','= “ຂ້ອຍສັນຍາ…” ແບບທາງການ.']],
+  i:[['My bad!','ຜິດຂ້ອຍເອງ!','A quick casual “It was my fault.”','“ຂ້ອຍຜິດເອງ” ແບບໄວໆ ສະບາຍໆ.'],['I know, right?','ແມ່ນແທ້!','Agree strongly with a friend.','ເຫັນດີນຳໝູ່ແບບໜັກແໜ້ນ.'],['No worries!','ບໍ່ເປັນຫຍັງ!','= “It’s OK, don’t worry.”','= “ບໍ່ເປັນຫຍັງ, ບໍ່ຕ້ອງກັງວົນ.”']]},
+ q:[{q:'Put the apology in a good order:',o:['Reason → sorry → promise','Sorry → reason → promise','Promise → reason → sorry'],c:1,why:['Say sorry first, then a short reason, then a promise.','ຂໍໂທດກ່ອນ, ແລ້ວເຫດຜົນສັ້ນໆ, ແລ້ວສັນຍາ.']},
+  {q:'You are late for a job interview. Say…',o:['My bad, traffic was crazy!','I sincerely apologise for being late.','Sorry, sorry!'],c:1,why:['Interviews need the formal apology.','ການສຳພາດຕ້ອງໃຊ້ການຂໍໂທດແບບທາງການ.']},
+  {q:'A friend says sorry. A kind reply is…',o:['No worries!','You are wrong.','I assure you.'],c:0,why:['“No worries!” = it’s OK.','“No worries!” = ບໍ່ເປັນຫຍັງ.']}],
+ turn:[['You forgot your homework. Apologise to your teacher with a reason and a promise.','ລືມເຮັດວຽກບ້ານ. ຂໍໂທດຄູ ພ້ອມເຫດຜົນ ແລະ ຄຳສັນຍາ.'],['Now accept an apology from a friend in two different ways.','ຕອນນີ້ ຮັບຄຳຂໍໂທດຈາກໝູ່ 2 ແບບ.']]},
+
+teacher:{scene:'class',cast:{A:['Vone','short|#1E1A1A|#4FC3F7|'],B:['Ms. Anna','bun|#8D5524|#E57373|glasses']},
+ intro:['Vone finds a hard word in his reading and asks Ms. Anna. Asking for help clearly is a skill that will save you a lot of time.','ວອນພົບຄຳສັບຍາກໃນບົດອ່ານ ແລະ ຖາມນາງແອນນາ. ການຂໍຄວາມຊ່ວຍເຫຼືອຢ່າງຊັດເຈນ ເປັນທັກສະທີ່ຊ່ວຍປະຢັດເວລາໄດ້ຫຼາຍ.'],
+ ph:{n:[['Can you help me?','ຊ່ວຍຂ້ອຍແດ່ໄດ້ບໍ່?','Simple and polite. Add “please” for extra care.','ງ່າຍ ແລະ ສຸພາບ. ເພີ່ມ “please” ໃຫ້ສຸພາບຂຶ້ນ.'],['I don’t understand this word.','ຂ້ອຍບໍ່ເຂົ້າໃຈຄຳນີ້','Point to the exact problem — teachers love that.','ຊີ້ບັນຫາໃຫ້ຊັດ — ຄູມັກແບບນີ້.'],['Oh, I see.','ໂອ້, ເຂົ້າໃຈແລ້ວ','= “Now I understand.”','= “ຕອນນີ້ເຂົ້າໃຈແລ້ວ.”']],
+  f:[['Would you have a moment?','ທ່ານມີເວລາຈັກໜ່ອຍບໍ່?','Ask for time politely before your question.','ຂໍເວລາແບບສຸພາບ ກ່ອນຖາມ.'],['I’m having difficulty understanding …','ຂ້ອຍມີຄວາມຫຍຸ້ງຍາກໃນການເຂົ້າໃຈ …','A formal way to say “I don’t understand”.','ວິທີເວົ້າ “ບໍ່ເຂົ້າໃຈ” ແບບທາງການ.'],['Thank you for your time.','ຂອບໃຈທີ່ສະລະເວລາ','Perfect at the end of any formal help.','ເໝາະສຳລັບທ້າຍການຊ່ວຍເຫຼືອແບບທາງການ.']],
+  i:[['What does … mean?','… ໝາຍເຖິງຫຍັງ?','The quickest way to ask about a word.','ວິທີຖາມຄວາມໝາຍທີ່ໄວທີ່ສຸດ.'],['super tired','ເມື່ອຍຫຼາຍໆ','“Super” = very (casual).','“Super” = ຫຼາຍ (ແບບສະບາຍໆ).'],['No prob!','ບໍ່ມີບັນຫາ!','Short for “No problem”.','ຫຍໍ້ມາຈາກ “No problem”.']]},
+ q:[{q:'You need help from a professor. Start with…',o:['Hey, what’s up?','Excuse me, Professor. Would you have a moment?','Help me now.'],c:1,why:['Get attention politely and ask for time first.','ທັກແບບສຸພາບ ແລະ ຂໍເວລາກ່ອນ.']},
+  {q:'“What does ‘exhausted’ mean?” is a question about…',o:['the meaning of a word','how to spell a word','how to say a word'],c:0,why:['“What does… mean?” asks for meaning.','“What does… mean?” ຖາມຄວາມໝາຍ.']},
+  {q:'“Oh, I see” means…',o:['I can see you','Now I understand','I’m looking'],c:1,why:['“I see” often means “I understand”.','“I see” ມັກໝາຍເຖິງ “ເຂົ້າໃຈແລ້ວ”.']}],
+ turn:[['Ask your teacher what a word means, then check: “So it means…, right?”','ຖາມຄູວ່າຄຳໜຶ່ງໝາຍເຖິງຫຍັງ ແລ້ວກວດ: “So it means…, right?”'],['Ask how to pronounce a word: “How do you say this word?”','ຖາມວິທີອອກສຽງ: “How do you say this word?”']]},
+
+hotel:{scene:'hotel',cast:{A:['Phonsavanh','long|#2B1B17|#FFD54F|bag'],B:['Leo','short|#5D4037|#455A64|vest']},
+ intro:['Phonsavanh arrives at a hotel after a long trip. Leo checks her in. Check-in English is short and predictable — learn it once, use it everywhere.','ພອນສະຫວັນມາຮອດໂຮງແຮມຫຼັງການເດີນທາງໄກ. ລີໂອເຊັກອິນໃຫ້. ພາສາອັງກິດຕອນເຊັກອິນສັ້ນ ແລະ ຄາດເດົາໄດ້ — ຮຽນເທື່ອດຽວ ໃຊ້ໄດ້ທຸກບ່ອນ.'],
+ ph:{n:[['I have a booking for two nights.','ຂ້ອຍຈອງຫ້ອງໄວ້ 2 ຄືນ','“Booking” = reservation. Say how many nights.','“Booking” = ການຈອງ. ບອກຈຳນວນຄືນ.'],['What time is breakfast?','ອາຫານເຊົ້າຈັກໂມງ?','Ask about times: breakfast, check-out, the pool.','ຖາມເວລາ: ອາຫານເຊົ້າ, ເຊັກເອົ້າ, ສະລອຍນ້ຳ.'],['Is there Wi-Fi in the room?','ໃນຫ້ອງມີ Wi-Fi ບໍ່?','“Is there…?” asks if something exists.','“Is there…?” ຖາມວ່າມີ … ບໍ່.']],
+  f:[['I have a reservation under the name …','ຂ້ອຍມີການຈອງໃນນາມ …','“Under the name” = booked with this name.','“Under the name” = ຈອງດ້ວຍຊື່ນີ້.'],['Breakfast is served from … to …','ອາຫານເຊົ້າມີແຕ່ … ຫາ …','“Served” = given to guests.','“Served” = ຈັດໃຫ້ແຂກ.'],['Is wireless internet available?','ມີອິນເຕີເນັດໄຮ້ສາຍບໍ່?','“Available” = you can use it.','“Available” = ມີໃຫ້ໃຊ້.']],
+  i:[['I booked a room.','ຂ້ອຍຈອງຫ້ອງໄວ້','Simple past — fine in casual talk.','ອະດີດງ່າຍໆ — ໃຊ້ໄດ້ໃນການລົມທົ່ວໄປ.'],['Got Wi-Fi?','ມີ Wi-Fi ບໍ່?','Short for “Have you got Wi-Fi?”','ຫຍໍ້ມາຈາກ “Have you got Wi-Fi?”'],['Yep','ແມ່ນ / ມີ','A casual “yes”.','“ແມ່ນ” ແບບສະບາຍໆ.']]},
+ q:[{q:'At check-in you say…',o:['I have a reservation under the name Phonsavanh.','I want sleep here.','Give me a room.'],c:0,why:['“I have a reservation under the name…” is clear and polite.','“I have a reservation under the name…” ຊັດເຈນ ແລະ ສຸພາບ.']},
+  {q:'“Breakfast is served from 6 to 10” means…',o:['You can eat breakfast between 6 and 10','Breakfast costs 6–10 dollars','There are 6 to 10 dishes'],c:0,why:['“Served from… to…” gives the time.','“Served from… to…” ບອກເວລາ.']},
+  {q:'Which asks if something exists?',o:['Is there a pool?','Is it pool?','There pool?'],c:0,why:['Use “Is there…?” for one thing, “Are there…?” for many.','ໃຊ້ “Is there…?” ສຳລັບສິ່ງດຽວ, “Are there…?” ສຳລັບຫຼາຍສິ່ງ.']}],
+ turn:[['Check in: give your name, the number of nights and ask one question about the hotel.','ເຊັກອິນ: ບອກຊື່, ຈຳນວນຄືນ ແລະ ຖາມ 1 ຄຳຖາມກ່ຽວກັບໂຮງແຮມ.'],['Ask for a late check-out politely: “Would it be possible to…?”','ຂໍເຊັກເອົ້າຊ້າແບບສຸພາບ: “Would it be possible to…?”']]}
+};
+/* ===== Talk books in the real-book reader: original cartoon scenes + rich Lao explanations ===== */
+(function(){
+if(!window.BK3||!window.TBX)return;
+var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var SKIN='#F6D3B8',SKIN2='#EBB998';
+function lk(s){var p=String(s||'').split('|');return{h:p[0]||'short',hc:p[1]||'#2B1B17',sc:p[2]||'#90CAF9',x:p[3]||''}}
+function shade(hex,a){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*(1-a));g=Math.round(g*(1-a));b=Math.round(b*(1-a));return 'rgb('+r+','+g+','+b+')'}
+/* hair drawn behind (back) and on top (front) of the face, head centre (0,0) r=20 */
+function hairBack(L){var c=L.hc;
+ if(L.h==='long')return '<path d="M-22 -4 C-24 -26 24 -26 22 -4 L23 26 C14 30 -14 30 -23 26 Z" fill="'+c+'"/>';
+ if(L.h==='pony')return '<path d="M16 -8 C34 -6 36 18 24 30 C30 14 26 2 16 0 Z" fill="'+c+'"/>';
+ if(L.h==='bob')return '<path d="M-23 -4 C-25 -27 25 -27 23 -4 L23 12 C14 16 -14 16 -23 12 Z" fill="'+c+'"/>';
+ if(L.h==='bun')return '<circle cx="0" cy="-26" r="9" fill="'+c+'"/>';
+ return ''}
+function hairFront(L){var c=L.hc;
+ if(L.h==='spiky')return '<path d="M-21 -6 L-18 -20 L-11 -15 L-6 -25 L0 -16 L6 -26 L10 -16 L17 -22 L21 -6 C14 -12 -12 -14 -21 -6 Z" fill="'+c+'"/>';
+ if(L.h==='long'||L.h==='bob')return '<path d="M-21 -4 C-20 -24 20 -24 21 -4 C12 -14 -2 -16 -8 -8 C-12 -14 -18 -10 -21 -4 Z" fill="'+c+'"/>';
+ if(L.h==='bun'||L.h==='pony')return '<path d="M-21 -3 C-20 -24 20 -24 21 -3 C14 -13 -14 -13 -21 -3 Z" fill="'+c+'"/>';
+ return '<path d="M-21 -4 C-21 -25 21 -25 21 -4 C16 -12 6 -14 -2 -10 C-8 -14 -16 -12 -21 -4 Z" fill="'+c+'"/>'}
+function face(L,mood){var g=L.x.indexOf('glasses')>=0;
+ return '<circle r="20" fill="'+SKIN+'"/><ellipse cx="-21" cy="2" rx="3.5" ry="5" fill="'+SKIN2+'"/><ellipse cx="21" cy="2" rx="3.5" ry="5" fill="'+SKIN2+'"/>'
+ +(mood==='i'?'<path d="M-10 0 q3.5 -4 7 0" stroke="#3A2A2A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 0 q3.5 -4 7 0" stroke="#3A2A2A" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+  :'<circle cx="-7" cy="0" r="2.6" fill="#3A2A2A"/><circle cx="7" cy="0" r="2.6" fill="#3A2A2A"/><circle cx="-6.2" cy="-.9" r=".9" fill="#fff"/><circle cx="7.8" cy="-.9" r=".9" fill="#fff"/>')
+ +(g?'<g fill="none" stroke="#5B3A2A" stroke-width="1.6"><circle cx="-7" cy="0" r="5.5"/><circle cx="7" cy="0" r="5.5"/><path d="M-1.5 0h3"/></g>':'')
+ +'<ellipse cx="-12" cy="7" rx="3.6" ry="2.2" fill="#F48FB1" opacity=".55"/><ellipse cx="12" cy="7" rx="3.6" ry="2.2" fill="#F48FB1" opacity=".55"/>'
+ +(mood==='f'?'<path d="M-4 9 q4 2.5 8 0" stroke="#7A3B3B" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M-6 8 q6 7 12 0 z" fill="#C2185B"/><path d="M-4 10.5 q4 3 8 0" fill="#FF8A9A"/>')}
+function head(L,mood){return hairBack(L)+face(L,mood)+hairFront(L)}
+/* a whole cartoon person, standing, centre x, ground y, facing dir (1 right / -1 left) */
+function person(x,y,look,dir,mood,prop){var L=lk(look),sc=L.sc,b='';
+ var body='<path d="M-20 0 C-20 -26 20 -26 20 0 L22 34 L-22 34 Z" fill="'+sc+'"/>';
+ if(mood==='f')body='<path d="M-20 0 C-20 -26 20 -26 20 0 L22 34 L-22 34 Z" fill="#37474F"/><path d="M-7 -20 L0 6 L7 -20 Z" fill="#fff"/><path d="M-2 -14 L2 -14 L3 4 L0 9 L-3 4 Z" fill="'+sc+'"/>';
+ if(mood==='i')body='<path d="M-20 0 C-20 -26 20 -26 20 0 L22 34 L-22 34 Z" fill="'+sc+'"/><path d="M-12 -19 q12 10 24 0" stroke="'+shade(sc,.25)+'" stroke-width="3" fill="none"/><text x="0" y="16" text-anchor="middle" font-size="12" fill="#fff" font-family="Arial" font-weight="700">★</text>';
+ if(L.x.indexOf('apron')>=0)body+='<path d="M-13 -8 L13 -8 L15 34 L-15 34 Z" fill="#FFF3E0"/><path d="M-13 -8 L-9 -20 M13 -8 L9 -20" stroke="#FFF3E0" stroke-width="3"/>';
+ if(L.x.indexOf('vest')>=0)body+='<path d="M-20 0 C-20 -26 -6 -24 -5 -18 L-3 34 L-22 34 Z M20 0 C20 -26 6 -24 5 -18 L3 34 L22 34 Z" fill="'+shade(sc,.35)+'"/>';
+ var arms='<path d="M-19 -10 q-12 14 -6 30" stroke="'+(mood==='f'?'#37474F':sc)+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="-25" cy="21" r="5" fill="'+SKIN+'"/>'
+  +(prop==='phone'?'<path d="M19 -10 q10 4 4 -18" stroke="'+(mood==='f'?'#37474F':sc)+'" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="16" y="-44" width="10" height="17" rx="2.5" fill="#263238"/><circle cx="22" cy="-28" r="5" fill="'+SKIN+'"/>'
+   :prop==='wave'?'<path d="M19 -10 q14 -8 10 -30" stroke="'+(mood==='f'?'#37474F':sc)+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="29" cy="-42" r="5.5" fill="'+SKIN+'"/>'
+   :'<path d="M19 -10 q12 14 6 30" stroke="'+(mood==='f'?'#37474F':sc)+'" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="5" fill="'+SKIN+'"/>');
+ if(L.x.indexOf('bag')>=0)b='<path d="M-16 -16 L14 30" stroke="#6D4C41" stroke-width="3"/><rect x="8" y="18" width="16" height="13" rx="3" fill="#8D6E63"/>';
+ var legs='<rect x="-14" y="34" width="10" height="20" rx="4" fill="#5D4037"/><rect x="4" y="34" width="10" height="20" rx="4" fill="#5D4037"/><ellipse cx="-9" cy="55" rx="8" ry="4" fill="#3E2723"/><ellipse cx="9" cy="55" rx="8" ry="4" fill="#3E2723"/>';
+ return '<g transform="translate('+x+' '+(y-55)+') scale('+dir+' 1)">'+legs+arms+body+b+'<g transform="translate(0 -46) rotate('+(mood==='i'?-6:0)+')">'+head(L,mood)+'</g></g>'}
+function bubble(x,y,t,w){w=w||Math.max(44,t.length*7.4+18);x=Math.min(316-w/2,Math.max(4+w/2,x));return '<g transform="translate('+x+' '+y+')"><rect x="'+(-w/2)+'" y="-16" width="'+w+'" height="26" rx="13" fill="#fff" stroke="#F3C1D2" stroke-width="1.5"/><path d="M-4 9 L0 17 L5 9 Z" fill="#fff"/><text x="0" y="2" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="700" fill="#5B1530">'+E(t)+'</text></g>'}
+var SAY={n:['Hello!','Hi!'],f:['Good day.','Welcome.'],i:['Hey!','Yo!']};
+/* scenes: 320×190 */
+function scene(id,st,cast){var A=cast.A[1],B=cast.B[1],bg='',fg='',ax=105,bx=215,gy=172,pa='',pb='';
+ var sky=st==='f'?['#E3EAF2','#F7F9FC']:st==='i'?['#FFE0EC','#FFF4D6']:['#FFF1F5','#FFF9EC'];
+ bg='<defs><linearGradient id="sk'+id+st+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="320" height="190" fill="url(#sk'+id+st+')"/>';
+ if(id==='park'){bg+='<circle cx="270" cy="38" r="20" fill="#FFD54F"/><rect y="150" width="320" height="40" fill="#C5E1A5"/><g><rect x="22" y="96" width="9" height="58" fill="#8D6E63"/><circle cx="27" cy="88" r="26" fill="#81C784"/><rect x="286" y="104" width="8" height="50" fill="#8D6E63"/><circle cx="290" cy="96" r="22" fill="#66BB6A"/></g><rect x="140" y="132" width="40" height="6" rx="3" fill="#A1887F"/>';pb='wave'}
+ if(id==='cafe'){bg+='<rect y="0" width="320" height="190" fill="'+(st==='f'?'#EFEBE9':'#FFF3E0')+'"/><rect x="20" y="40" width="120" height="6" rx="3" fill="#A1887F"/><g fill="#fff" stroke="#BCAAA4"><rect x="30" y="22" width="16" height="18" rx="3"/><rect x="56" y="24" width="14" height="16" rx="3"/><rect x="80" y="22" width="16" height="18" rx="3"/></g><text x="230" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#6D4C41" font-weight="700">CAFÉ</text><rect x="196" y="52" width="68" height="34" rx="6" fill="#5D4037"/><rect x="206" y="60" width="20" height="16" rx="3" fill="#BDBDBD"/>';
+  fg='<rect x="20" y="138" width="150" height="40" rx="6" fill="#8D6E63"/><rect x="20" y="134" width="150" height="8" rx="4" fill="#A1887F"/><g transform="translate(150 118)"><rect x="-8" y="0" width="16" height="16" rx="3" fill="#fff"/><path d="M-8 4 h16" stroke="#C2185B" stroke-width="3"/><path d="M-3 -2 q3 -8 6 0" stroke="#BDBDBD" fill="none"/></g>';ax=90;bx=232}
+ if(id==='street'){bg+='<rect x="0" y="60" width="70" height="100" fill="#FFCCBC"/><rect x="250" y="50" width="70" height="110" fill="#D1C4E9"/><rect x="258" y="58" width="54" height="16" rx="3" fill="#7E57C2"/><text x="285" y="70" text-anchor="middle" font-size="10" font-family="Arial" font-weight="700" fill="#fff">BANK</text><g fill="#fff" opacity=".8"><rect x="10" y="74" width="16" height="16"/><rect x="40" y="74" width="16" height="16"/><rect x="262" y="88" width="16" height="16"/><rect x="292" y="88" width="16" height="16"/></g><rect y="160" width="320" height="30" fill="#B0BEC5"/><path d="M0 175 H320" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/><rect x="158" y="70" width="5" height="92" fill="#6D4C41"/><path d="M163 76 h58 l10 9 l-10 9 h-58 Z" fill="#43A047"/><text x="192" y="89" text-anchor="middle" font-size="9.5" font-family="Arial" font-weight="700" fill="#fff">POST ›</text>';ax=100;bx=222;gy=168}
+ if(id==='cinema'){bg+='<rect x="96" y="14" width="128" height="34" rx="8" fill="#7E57C2"/><g fill="#FFE082">'+[0,1,2,3,4,5,6,7].map(function(k){return '<circle cx="'+(104+k*16)+'" cy="18" r="2.5"/>'}).join('')+'</g><text x="160" y="40" text-anchor="middle" font-size="15" font-family="Arial" font-weight="800" fill="#fff">MOVIE</text><rect y="150" width="320" height="40" fill="#F8BBD0"/><g transform="translate(160 118)"><path d="M-12 0 L12 0 L9 30 L-9 30 Z" fill="#fff" stroke="#E53935" stroke-width="2"/><path d="M-6 0 V30 M0 0 V30 M6 0 V30" stroke="#E53935" stroke-width="2"/><g fill="#FFF8E1"><circle cx="-7" cy="-3" r="6"/><circle cx="2" cy="-6" r="7"/><circle cx="9" cy="-2" r="5"/></g></g><g transform="translate(30 70)"><rect width="40" height="44" rx="6" fill="#fff" stroke="#E1BEE7" stroke-width="2"/><rect width="40" height="12" rx="6" fill="#BA68C8"/><text x="20" y="35" text-anchor="middle" font-size="15" font-family="Arial" font-weight="800" fill="#6A1B9A">SAT</text></g>'}
+ if(id==='phone'){bg+='<rect width="160" height="190" fill="'+(st==='f'?'#E8EAF6':'#FCE4EC')+'"/><rect x="160" width="160" height="190" fill="'+(st==='f'?'#ECEFF1':'#EDE7F6')+'"/><path d="M160 0 V190" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/><g fill="none" stroke="#EC407A" stroke-width="2.4" stroke-linecap="round"><path d="M126 52 q8 8 0 16"/><path d="M133 46 q14 14 0 28"/></g><g fill="none" stroke="#7E57C2" stroke-width="2.4" stroke-linecap="round"><path d="M196 52 q-8 8 0 16"/><path d="M189 46 q-14 14 0 28"/></g>';pa='phone';pb='phone';ax=80;bx=240}
+ if(id==='office'){bg+='<rect width="320" height="190" fill="'+(st==='f'?'#ECEFF1':'#FFF8E1')+'"/><g transform="translate(160 42)"><circle r="22" fill="#fff" stroke="#8D6E63" stroke-width="4"/><path d="M0 0 V-14 M0 0 L10 6" stroke="#C2185B" stroke-width="3" stroke-linecap="round"/></g><rect x="236" y="30" width="70" height="56" rx="4" fill="#B3E5FC" stroke="#fff" stroke-width="4"/><g transform="translate(270 70)"><rect x="-16" y="-8" width="32" height="10" rx="4" fill="#E53935"/><circle cx="-9" cy="3" r="3.5" fill="#263238"/><circle cx="9" cy="3" r="3.5" fill="#263238"/></g><rect y="160" width="320" height="30" fill="#D7CCC8"/>';
+  fg='<rect x="176" y="128" width="110" height="10" rx="4" fill="#8D6E63"/><rect x="186" y="138" width="8" height="30" fill="#8D6E63"/><rect x="268" y="138" width="8" height="30" fill="#8D6E63"/><rect x="200" y="116" width="26" height="12" rx="2" fill="#fff"/>'}
+ if(id==='class'){bg+='<rect width="320" height="190" fill="#FFFDE7"/><rect x="80" y="16" width="160" height="70" rx="6" fill="#fff" stroke="#90A4AE" stroke-width="5"/><text x="160" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1565C0" font-style="italic">exhausted</text><text x="160" y="68" text-anchor="middle" font-family="Arial" font-size="12" fill="#C2185B">= very tired</text><rect y="160" width="320" height="30" fill="#FFE0B2"/>';
+  fg='<g transform="translate(60 130)"><rect width="56" height="8" rx="3" fill="#A1887F"/><rect x="6" y="8" width="6" height="30" fill="#A1887F"/><rect x="44" y="8" width="6" height="30" fill="#A1887F"/><path d="M14 0 L28 -10 L42 0 Z" fill="#fff" stroke="#BCAAA4"/></g>';ax=110;bx=228}
+ if(id==='hotel'){bg+='<rect width="320" height="190" fill="'+(st==='f'?'#ECEFF1':'#F3E5F5')+'"/><rect x="180" y="18" width="120" height="24" rx="6" fill="#455A64"/><text x="240" y="35" text-anchor="middle" font-size="12" font-family="Arial" font-weight="700" fill="#FFE082">RECEPTION</text><g transform="translate(36 90)"><rect x="-10" y="40" width="20" height="26" rx="4" fill="#A1887F"/><ellipse cx="0" cy="30" rx="18" ry="22" fill="#66BB6A"/></g><rect y="160" width="320" height="30" fill="#D1C4E9"/>';
+  fg='<rect x="178" y="126" width="132" height="50" rx="6" fill="#6D4C41"/><rect x="174" y="122" width="140" height="8" rx="4" fill="#8D6E63"/><g transform="translate(206 116)"><path d="M-9 6 a9 9 0 0 1 18 0 Z" fill="#FFC107"/><rect x="-11" y="6" width="22" height="3" fill="#FFA000"/><circle cy="-4" r="2" fill="#FFA000"/></g><rect x="236" y="114" width="20" height="13" rx="2" fill="#FFF" stroke="#7E57C2" stroke-width="2"/>';ax=110;bx=248}
+ var said=SAY[st]||SAY.n;
+ return '<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img">'+bg+person(ax,gy,A,1,st,pa)+person(bx,gy,B,-1,st,pb||'')+fg
+  +bubble(Math.max(36,ax-38),gy-118,said[0])+bubble(Math.min(284,bx+38),gy-124,said[1])+'</svg>'}
+function avatar(look,mood){var L=lk(look);return '<svg viewBox="-28 -30 56 56" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="-2" r="27" fill="'+L.sc+'" opacity=".22"/>'+head(L,mood||'n')+'</svg>'}
+window.TBART={scene:scene,avatar:avatar};
+
+/* ---------- build the books ---------- */
+var STY={n:['😊','Normal','ທົ່ວໄປ','Everyday & polite','ໃຊ້ທຸກມື້ ແລະ ສຸພາບ'],f:['🎩','Formal','ທາງການ','Work, officials & older people','ວຽກ, ເຈົ້າໜ້າທີ່ ແລະ ຜູ້ໃຫຍ່'],i:['😎','With friends','ກັບໝູ່','Relaxed & casual','ສະບາຍໆ ເປັນກັນເອງ']};
+window.TBK=BK3.map(function(b){var X=TBX[b.id];if(!X)return null;var tip=b.tip||{};
+ function dlgPage(st){var S=STY[st];return [{art:scene(X.scene,st,X.cast)},{h:[S[1]+' — '+S[3],S[2]+' — '+S[4]]},tip[st]?{p:tip[st]}:null,{dlg:{l:b[st],cast:X.cast,m:st}}].filter(Boolean)}
+ function phrPage(st,cmpWith){var pg=[{h:['Phrases explained','ອະທິບາຍປະໂຫຍກສຳຄັນ']},{phr:X.ph[st]}];
+  if(cmpWith)pg.push({h:['What changes?','ມີຫຍັງປ່ຽນແປງ?']},{cmp:{a:b[cmpWith],b:b[st],la:STY[cmpWith],lb:STY[st]}});
+  if(st==='i')pg.push({tip:['Friends-style English is great for chatting, but never use it in the IELTS writing test or a formal email.','ພາສາແບບໝູ່ ດີສຳລັບການລົມຫຼິ້ນ ແຕ່ຢ່າໃຊ້ໃນການຂຽນ IELTS ຫຼື ອີເມວທາງການ.']});
+  if(st==='f')pg.push({tip:['In the IELTS speaking test, the Normal style is best. Formal phrases like “May I…” are great for interviews and emails.','ໃນການສອບເວົ້າ IELTS ແບບທົ່ວໄປແມ່ນດີທີ່ສຸດ. ປະໂຫຍກທາງການເຊັ່ນ “May I…” ເໝາະກັບການສຳພາດ ແລະ ອີເມວ.']});
+  return pg}
+ return {id:'tb_'+b.id,src:b.id,sub:'talk',sb:{e:b.e,en:'Talk book',lo:'ປຶ້ມສົນທະນາ',tag:'Talk book',c:b.c,c2:b.c2,ink:'#4A1B2C'},band:'3 styles',lvl:['3 ways to say it','ເວົ້າໄດ້ 3 ແບບ'],
+  en:b.en,sub_en:'One conversation · three ways to say it',lo:b.lo,sub_lo:'ການສົນທະນາດຽວ · ເວົ້າໄດ້ 3 ແບບ',coverArt:scene(X.scene,'n',X.cast),
+  ch:[{t:['The story','ເລື່ອງລາວ'],pg:[[{art:scene(X.scene,'n',X.cast)},{h:['The story','ເລື່ອງລາວ']},{p:X.intro},{cast:X.cast},{tip:['Read each version, tap 🔊 to hear every line, then compare the three styles.','ອ່ານແຕ່ລະແບບ, ແຕະ 🔊 ເພື່ອຟັງແຕ່ລະປະໂຫຍກ, ແລ້ວປຽບທຽບທັງ 3 ແບບ.']}]]},
+   {t:['Normal — everyday & polite','ແບບທົ່ວໄປ — ສຸພາບ'],pg:[dlgPage('n'),phrPage('n')]},
+   {t:['Formal — work & officials','ແບບທາງການ — ວຽກ ແລະ ຜູ້ໃຫຍ່'],pg:[dlgPage('f'),phrPage('f','n')]},
+   {t:['With friends — relaxed','ກັບໝູ່ — ສະບາຍໆ'],pg:[dlgPage('i'),phrPage('i','n')]},
+   {t:['Practice','ຝຶກຝົນ'],pg:[[{h:['Check yourself','ກວດຄວາມເຂົ້າໃຈ']}].concat(X.q.map(function(q){return {q:q}})),[{h:['Your turn to speak','ເຖິງຕາເຈົ້າເວົ້າແລ້ວ']},{turn:X.turn},{prac:b.id}]]}]}}).filter(Boolean);
+})();
 /* ===== IELTS prep library: real-book reader ===== */
 (function(){
 if(!window.S||typeof render!=='function'||!window.IBK)return;
@@ -14080,14 +14313,15 @@ var lo=function(){return S.lang!=='en'},O=function(a,b){return lo()?b:a};
 var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function get(k,d){try{return ld(k,d)}catch(e){return d}}function put(k,v){try{sv(k,v)}catch(e){}}
 var R=window.IBR={id:'',pg:0,dir:0,ans:{},tr:{},fs:get('ib_fs',1)};
-function book(id){return IBK.filter(function(b){return b.id===id})[0]}
-function sub(b){return IBSUB[b.sub]}
+function all(){return IBK.concat(window.TBK||[])}
+function book(id){return all().filter(function(b){return b.id===id})[0]}
+function sub(b){return b.sb||IBSUB[b.sub]}
 /* flatten a book into pages: cover, contents, [chapter opener, pages…]…, the end */
 function pages(b){var P=[{k:'cover'},{k:'toc'}];b.ch.forEach(function(c,ci){P.push({k:'chap',ci:ci});c.pg.forEach(function(blocks,pi){P.push({k:'page',ci:ci,pi:pi,b:blocks})})});P.push({k:'end'});return P}
 function pos(){return get('ib_pos',{})}
 function savePos(){var p=pos();p[R.id]=R.pg;p._last=R.id;put('ib_pos',p)}
 function progress(b){var n=pages(b).length,p=pos()[b.id]||0;return Math.min(1,p/(n-1))}
-function say(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||.92;speechSynthesis.speak(u)}catch(e){try{window.HS&&HS.say(t,r||.92)}catch(x){}}}
+function say(t,r){try{if(window.HS&&HS.say){HS.say(t,r||.92);return}}catch(e){}try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r||.92;speechSynthesis.speak(u)}catch(e){try{window.HS&&HS.say(t,r||.92)}catch(x){}}}
 window.ibSay=say;
 
 /* ---------- blocks ---------- */
@@ -14100,16 +14334,24 @@ function blk(o,key){
  if(o.voc)return '<div class="ib-voc">'+o.voc.map(function(v){return '<div class="v"><div><b>'+E(v[0])+'</b><span>'+E(v[1])+'</span><em>'+E(v[2])+'</em></div><button class="ib-say" data-a="ibsay" data-t="'+E(v[0]+'. '+v[2])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'</div>';
  if(o.au){var open=R.tr[key];return '<div class="ib-au"><button class="pl" data-a="ibsay" data-t="'+E(o.au.t)+'" data-r=".86"><span>▶</span></button><div class="tx"><b>🎧 '+E(lo()?o.au.lb[1]:o.au.lb[0])+'</b><small>'+O('Listen once — like the real test','ຟັງຄັ້ງດຽວ — ຄືການສອບແທ້')+'</small><button class="sh" data-a="ibtr" data-k="'+key+'">'+(open?O('Hide transcript','ເຊື່ອງບົດຖອດຄວາມ'):O('Show transcript','ເບິ່ງບົດຖອດຄວາມ'))+'</button></div>'+(open?'<p class="t">'+E(o.au.t)+'</p>':'')+'</div>'}
  if(o.q){var a=R.ans[key],q=o.q,done=a!=null;return '<div class="ib-q"><b class="qq">✎ '+E(q.q)+'</b><div class="oo">'+q.o.map(function(t,j){var c=done?(j===q.c?' ok':j===a?' no':' dim'):'';return '<button class="o'+c+'" data-a="ibans" data-k="'+key+'" data-j="'+j+'"'+(done?' disabled':'')+'><i>'+'abc'[j]+'</i>'+E(t)+'</button>'}).join('')+'</div>'+(done?'<p class="why '+(a===q.c?'ok':'no')+'"><b>'+(a===q.c?O('Correct!','ຖືກຕ້ອງ!'):O('Not quite.','ຍັງບໍ່ຖືກ.'))+'</b> '+E(lo()?q.why[1]:q.why[0])+'</p>':'')+'</div>'}
+ if(o.art)return '<figure class="tb-art">'+o.art+'</figure>';
+ if(o.cast)return '<div class="tb-cast">'+['A','B'].map(function(k){return '<div><span class="av">'+TBART.avatar(o.cast[k][1],'n')+'</span><b>'+E(o.cast[k][0])+'</b></div>'}).join('<i>&amp;</i>')+'</div>';
+ if(o.dlg){var d=o.dlg,all=d.l.map(function(l){return l[1]}).join(' ');return '<div class="tb-dlg">'+d.l.map(function(l){var k=l[0]==='B'?'B':'A';return '<div class="tb-ln '+k.toLowerCase()+'"><span class="av">'+TBART.avatar(d.cast[k][1],d.m)+'</span><div class="bb"><b>'+E(d.cast[k][0])+'</b><p>'+E(l[1])+'</p><small>'+E(l[2])+'</small></div><button class="ib-say" data-a="ibsay" data-t="'+E(l[1])+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'<button class="tb-all" data-a="ibsay" data-t="'+E(all)+'">▶ '+O('Play the whole conversation','ຟັງການສົນທະນາທັງໝົດ')+'</button></div>'}
+ if(o.phr)return '<div class="tb-phr">'+o.phr.map(function(x,j){return '<div class="ph"><span class="n">'+(j+1)+'</span><div><b>'+E(x[0])+'</b><span class="lo">'+E(x[1])+'</span><p>'+E(lo()?x[3]:x[2])+'</p>'+(lo()?'<small>'+E(x[2])+'</small>':'')+'</div><button class="ib-say" data-a="ibsay" data-t="'+E(x[0].replace(/…/g,' '))+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}).join('')+'</div>';
+ if(o.cmp){var c=o.cmp;return '<div class="tb-cmp"><div class="hd"><span>'+c.la[0]+' '+E(lo()?c.la[2]:c.la[1])+'</span><span>'+c.lb[0]+' '+E(lo()?c.lb[2]:c.lb[1])+'</span></div>'+c.a.map(function(l,j){var m=c.b[j];return m?'<div class="rw"><p>'+E(l[1])+'</p><p class="b">'+E(m[1])+'</p></div>':''}).join('')+'</div>'}
+ if(o.turn)return '<ol class="tb-turn">'+o.turn.map(function(t){return '<li><span class="mic">🎤</span><div><b>'+E(t[0])+'</b><small>'+E(t[1])+'</small></div></li>'}).join('')+'</ol>';
+ if(o.prac)return '<button class="ib-btn tb-prac" data-a="tbprac" data-id="'+E(o.prac)+'">🧩 '+O('Practise this conversation in the game','ຝຶກການສົນທະນານີ້ໃນເກມ')+'</button>';
  return ''}
 
 /* ---------- pages ---------- */
 function pageHTML(b,P,i){var p=P[i],s=sub(b),title=lo()?b.lo:b.en;
+ if(p.k==='cover'&&b.sb)return '<div class="ib-cover tb-cov" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">'+E(lo()?s.lo:s.tag)+'</span><figure class="tb-cart">'+b.coverArt+'</figure><h2>'+E(b.en)+'</h2><div class="lo">'+E(b.lo)+'</div><p>'+E(lo()?b.sub_lo:b.sub_en)+'</p><span class="lvl">😊 🎩 😎 '+E(lo()?b.lvl[1]:b.lvl[0])+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
  if(p.k==='cover')return '<div class="ib-cover" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'"><span class="band">IELTS · '+E(lo()?s.lo:s.en)+'</span><span class="em">'+s.e+'</span><h2>'+E(b.en)+'</h2><p>'+E(b.sub_en)+'</p><div class="lo">'+E(b.lo)+'<br><small>'+E(b.sub_lo)+'</small></div><span class="lvl">'+O('Band','ຄະແນນ')+' '+E(b.band)+'</span><span class="au">🦉 '+O('by Teacher Jfortoi','ໂດຍ ຄູ Jfortoi')+'</span><span class="tap">'+O('Swipe or tap › to open','ປັດ ຫຼື ແຕະ › ເພື່ອເປີດ')+'</span></div>';
  if(p.k==='toc'){var n=0,map=[];P.forEach(function(x,j){if(x.k==='chap')map[x.ci]=j});return '<div class="ib-in"><h2 class="ib-t">'+O('Contents','ສາລະບານ')+'</h2><ol class="ib-toc">'+b.ch.map(function(c,ci){return '<li><button data-a="ibgo" data-p="'+map[ci]+'"><span class="n">'+(ci+1)+'</span><span class="tt"><b>'+E(c.t[0])+'</b><small>'+E(c.t[1])+'</small></span><span class="dots"></span><span class="pn">'+(map[ci]+1)+'</span></button></li>'}).join('')+'</ol><p class="ib-how">'+O('📖 Read each page, listen with 🔊, and answer the ✎ questions in the margin.','📖 ອ່ານແຕ່ລະໜ້າ, ຟັງດ້ວຍ 🔊, ແລະ ຕອບຄຳຖາມ ✎.')+'</p></div>'}
  if(p.k==='chap'){var c=b.ch[p.ci];return '<div class="ib-chap"><span class="no">'+O('Chapter','ບົດທີ')+' '+(p.ci+1)+'</span><i class="orn">❦</i><h2>'+E(c.t[0])+'</h2><p>'+E(c.t[1])+'</p><span class="cnt">'+c.pg.length+' '+O(c.pg.length>1?'pages':'page','ໜ້າ')+'</span></div>'}
  if(p.k==='end'){var tot=0,ok=0;P.forEach(function(x,j){if(x.k==='page')x.b.forEach(function(o,bi){if(o.q){tot++;if(R.ans[b.id+':'+j+':'+bi]===o.q.c)ok++}})});
-  var nx=IBK.filter(function(x){return x.sub===b.sub&&x.id!==b.id})[0];
-  return '<div class="ib-end"><i class="orn">✿</i><h2>'+O('The End','ຈົບແລ້ວ')+'</h2><p>'+O('You finished','ເຈົ້າອ່ານຈົບ')+' <b>'+E(title)+'</b></p>'+(tot?'<div class="sc"><b>'+ok+' / '+tot+'</b><span>'+O('questions correct','ຄຳຖາມທີ່ຖືກ')+'</span></div>':'')+(nx?'<button class="ib-btn" data-a="ibopen" data-id="'+nx.id+'">📘 '+O('Next book','ປຶ້ມຕໍ່ໄປ')+': '+E(lo()?nx.lo:nx.en)+'</button>':'')+'<button class="ib-btn ghost" data-a="ibclose">📚 '+O('Back to the library','ກັບໄປຫ້ອງສະໝຸດ')+'</button></div>'}
+  var lst=b.sb?(window.TBK||[]):IBK,ix=lst.indexOf(b),nx=b.sb?lst[(ix+1)%lst.length]:lst.filter(function(x){return x.sub===b.sub&&x.id!==b.id})[0];
+  return '<div class="ib-end"><i class="orn">✿</i><h2>'+O('The End','ຈົບແລ້ວ')+'</h2><p>'+O('You finished','ເຈົ້າອ່ານຈົບ')+' <b>'+E(title)+'</b></p>'+(tot?'<div class="sc"><b>'+ok+' / '+tot+'</b><span>'+O('questions correct','ຄຳຖາມທີ່ຖືກ')+'</span></div>':'')+(b.sb?'<button class="ib-btn" data-a="tbprac" data-id="'+E(b.src)+'">🧩 '+O('Practise this conversation','ຝຶກການສົນທະນານີ້')+'</button>':'')+(nx?'<button class="ib-btn" data-a="ibopen" data-id="'+nx.id+'">📘 '+O('Next book','ປຶ້ມຕໍ່ໄປ')+': '+E(lo()?nx.lo:nx.en)+'</button>':'')+'<button class="ib-btn ghost" data-a="ibclose">📚 '+O('Back to the library','ກັບໄປຫ້ອງສະໝຸດ')+'</button></div>'}
  var c2=b.ch[p.ci];return '<div class="ib-in">'+p.b.map(function(o,bi){return blk(o,b.id+':'+i+':'+bi)}).join('')+'</div>'}
 function readerV(){var b=book(R.id);if(!b)return'';var P=pages(b),i=Math.max(0,Math.min(P.length-1,R.pg)),p=P[i],s=sub(b),ch=p.ci!=null?b.ch[p.ci]:null;
  var run=p.k==='page'?'<div class="ib-run"><span>'+E(ch.t[0])+'</span><span>'+E(b.en)+'</span></div>':'';
@@ -14138,7 +14380,10 @@ A.ibgo=function(d){R.dir=+d.p>R.pg?1:-1;R.pg=+d.p;savePos();show()};
 A.ibans=function(d){if(R.ans[d.k]!=null)return;R.ans[d.k]=+d.j;var p=d.k.split(':'),b=book(p[0]),P=pages(b),o=P[+p[1]].b[+p[2]];try{if(+d.j===o.q.c)window.HS&&HS.ding&&HS.ding();else window.HS&&HS.buzz&&HS.buzz()}catch(e){}var y=(document.getElementById('ib-body')||{}).scrollTop||0;show();var bd=document.getElementById('ib-body');if(bd)bd.scrollTop=y};
 A.ibtr=function(d){R.tr[d.k]=!R.tr[d.k];var y=(document.getElementById('ib-body')||{}).scrollTop||0;show();var bd=document.getElementById('ib-body');if(bd)bd.scrollTop=y};
 A.ibsay=function(d){say(d.t,+d.r||.92)};
+A.tbprac=function(d){R.id='';show();try{A.bkopen0({k:'3',id:d.id});A.bkpg({p:'quiz'})}catch(e){}try{render()}catch(e){}};
 A.ibfs=function(){R.fs=R.fs>=2?0:R.fs+1;put('ib_fs',R.fs);show()};
+/* talk books (Normal / Formal / Friends) open in this reader too */
+if(A.bkopen&&!A.bkopen0){A.bkopen0=A.bkopen;A.bkopen=function(d){if(d&&d.k==='3'&&book('tb_'+d.id)){A.ibopen({id:'tb_'+d.id});return}A.bkopen0(d)}}
 /* the app re-renders after every action; keep the open book on top */
 var r0=render;render=function(){r0.apply(this,arguments);try{if(R.id&&!document.getElementById('ib-root'))show()}catch(e){}};
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#ib-root [data-a]');if(!t)return;e.stopPropagation();e.preventDefault();var f=A[t.getAttribute('data-a')];if(f)f(Object.assign({},t.dataset))},true);
