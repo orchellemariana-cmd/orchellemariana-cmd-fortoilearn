@@ -12436,6 +12436,69 @@ li.is-no .lw-ah>i{background:color-mix(in srgb,var(--sr) 15%,transparent);color:
 
 :root[data-theme="dark"] .lw-ph span,:root[data-theme="dark"] .lw-ins,:root[data-theme="dark"] .lw-fl i,:root[data-theme="dark"] .lw-ql i,:root[data-theme="dark"] .lw-ev small,:root[data-theme="dark"] .lw-up b,:root[data-theme="dark"] .lw-sh{color:#FF9DBA}:root[data-theme="dark"] .lw-ins{background:rgba(242,184,59,.12)}:root[data-theme="dark"] .lw-pk span{background:#F2B83B;color:#3E0D21}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lw-ph span,:root:not([data-theme="light"]) .lw-ins,:root:not([data-theme="light"]) .lw-fl i,:root:not([data-theme="light"]) .lw-ql i,:root:not([data-theme="light"]) .lw-ev small,:root:not([data-theme="light"]) .lw-up b,:root:not([data-theme="light"]) .lw-sh{color:#FF9DBA}:root:not([data-theme="light"]) .lw-ins{background:rgba(242,184,59,.12)}:root:not([data-theme="light"]) .lw-pk span{background:#F2B83B;color:#3E0D21}}
+
+/* ================= Writing feedback v3 — soft, clear, "what next" first ================= */
+.lw-res{gap:14px}
+.wf-q{padding:14px 16px 15px;border-radius:22px;background:linear-gradient(160deg,#fff,#FFF5F8);box-shadow:inset 0 0 0 1px rgba(229,23,79,.08),0 10px 22px -20px rgba(122,18,56,.5);position:relative;overflow:hidden}
+.wf-q:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(#F48FB1,#EC407A)}
+.wf-q small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C2185B;margin-bottom:5px}
+.wf-q p{margin:0;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.45;color:var(--ink)}
+.wf-score{padding:18px 16px 14px;border-radius:28px;background:radial-gradient(120% 80% at 100% 0%,rgba(255,224,138,.45),transparent 55%),linear-gradient(165deg,#FFFFFF,#FFF0F5);box-shadow:0 18px 36px -26px rgba(122,18,56,.55),inset 0 0 0 1px rgba(229,23,79,.08)}
+.wf-top{display:flex;align-items:center;gap:16px}
+.wf-ring{position:relative;flex:none;width:112px;height:112px}
+.wf-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wf-ring circle{fill:none;stroke-width:10}.wf-ring .bg{stroke:rgba(236,64,122,.12)}.wf-ring .fg{stroke:#EC407A;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.wf-ring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.wf-ring b{font-family:'Newsreader',Georgia,serif;font-size:36px;line-height:1;color:#5B1530;font-variant-numeric:tabular-nums}
+.wf-ring small{font-size:11.5px;font-weight:800;color:#B0738A;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.wf-sum{min-width:0}
+.wf-sum>small{font-size:12px;font-weight:700;color:var(--mu)}
+.wf-sum h4{margin:1px 0 4px;font-family:'Newsreader',Georgia,serif;font-size:25px;line-height:1.1;color:#5B1530}
+.wf-sum p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#7B5866}.wf-sum p b{color:#C2185B}
+.wf-d{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.wf-d.up{background:#E3F6EC;color:#1F9D63}.wf-d.dn{background:#FDE7EC;color:#D81B60}
+.wf-crit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.wf-crit>div{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 8px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(91,21,48,.06)}
+.wf-crit span{font-size:12.5px;font-weight:700;color:#7B5866;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.wf-crit em{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#EC407A;color:#fff;letter-spacing:.02em}
+.wf-crit b{font-size:18px;color:#5B1530;font-variant-numeric:tabular-nums}
+.wf-crit i{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(236,64,122,.1);overflow:hidden}
+.wf-crit u{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#F8BBD0,#EC407A)}
+.wf-crit .lo{background:#FFF3F7;box-shadow:inset 0 0 0 1.5px rgba(236,64,122,.45)}
+.wf-src{margin-top:12px;padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.45;color:#8C6274;background:rgba(255,255,255,.6)}
+.wf-goal{padding:15px 16px;border-radius:22px;background:var(--sf);box-shadow:0 10px 24px -20px rgba(62,13,33,.5)}
+.wf-gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wf-gh b{font-size:26px;color:#5B1530;font-variant-numeric:tabular-nums}.wf-gh span{margin-left:5px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.wf-gh em{font-style:normal;font-size:12.5px;font-weight:800;color:#D81B60;padding:4px 10px;border-radius:999px;background:#FDE7EC;white-space:nowrap}
+.wf-gh em.ok{color:#1F9D63;background:#E3F6EC}
+.wf-goal>i{display:block;height:10px;margin:10px 0 14px;border-radius:10px;background:rgba(236,64,122,.1);overflow:hidden}
+.wf-goal>i u{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#F8BBD0,#EC407A)}
+.wf-goal>i.ok u{background:linear-gradient(90deg,#9BE1BE,#1F9D63)}
+.wf-mini{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(91,21,48,.07);padding-top:12px}
+.wf-mini div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2px}
+.wf-mini div+div{border-left:1px solid rgba(91,21,48,.07)}
+.wf-mini b{font-size:18px;color:#5B1530;font-variant-numeric:tabular-nums}
+.wf-mini small{font-size:11px;line-height:1.25;color:var(--mu)}
+.wf-chk h3 .wf-cnt{margin-left:auto;padding:3px 10px;border-radius:999px;font-size:12.5px;background:#E3F6EC;color:#1F9D63}
+.wf-lbl{display:block;margin:2px 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B0738A}
+.wf-todo{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.wf-todo li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:#FFF6F9;border:1.5px dashed rgba(236,64,122,.35)}
+.wf-todo i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:16px;color:#fff;background:#EC407A}
+.wf-todo b{display:block;font-size:14.5px;color:#5B1530}.wf-todo small{display:block;margin-top:1px;font-size:12.5px;color:#8C6274}
+.wf-done{display:flex;flex-wrap:wrap;gap:7px}
+.wf-done span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px 7px 7px;border-radius:999px;font-size:13px;font-weight:700;color:#256B4A;background:#EAF7F0}
+.wf-done i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;background:#1F9D63;color:#fff}
+.lw-res .lw-card{border-radius:24px;box-shadow:0 10px 24px -20px rgba(62,13,33,.45),inset 0 0 0 1px rgba(91,21,48,.04)}
+.lw-res .lw-card h3{font-size:16.5px;color:#5B1530}
+.lw-res .lw-end .pri{background:linear-gradient(160deg,#F06292,#D81B60)}
+html[data-theme="dark"] .wf-q,html[data-theme="dark"] .wf-score{background:linear-gradient(165deg,#2E1A24,#24141C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+html[data-theme="dark"] .wf-q p,html[data-theme="dark"] .wf-ring b,html[data-theme="dark"] .wf-sum h4,html[data-theme="dark"] .wf-crit b,html[data-theme="dark"] .wf-gh b,html[data-theme="dark"] .wf-mini b,html[data-theme="dark"] .wf-todo b,html[data-theme="dark"] .lw-res .lw-card h3{color:#FFE9F2}
+html[data-theme="dark"] .wf-crit>div,html[data-theme="dark"] .wf-src{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .wf-crit .lo,html[data-theme="dark"] .wf-todo li{background:rgba(236,64,122,.1)}
+html[data-theme="dark"] .wf-sum p,html[data-theme="dark"] .wf-crit span,html[data-theme="dark"] .wf-src,html[data-theme="dark"] .wf-todo small{color:#D6AFC2}
+html[data-theme="dark"] .wf-done span{background:rgba(31,157,99,.15);color:#9BE1BE}
+@media (min-width:1024px){.wf-crit{grid-template-columns:repeat(4,1fr)}.wf-score{padding:24px}.wf-ring{width:132px;height:132px}.wf-ring b{font-size:42px}}
+@media (min-width:768px) and (max-width:1023.98px){.wf-crit{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script id="lrwjs">/* ===== Listening · Reading · Writing v2: test screens + detailed results ===== */
 (function(){
@@ -12613,13 +12676,23 @@ function hlEssay(tx,r){var low=tx.toLowerCase(),M=[];function add(s,e,c,tip){for
 function wfbV2(){var r=wf.res;if(!r)return writeV();var tx=wf.essay||'',s=wstats(tx),P=WPS[ld('wi',0)%WPS.length],t1=isT1(P),goal=t1?150:250,low=tx.toLowerCase(),hist=(get('lrwh',{}).write||[]),prev=hist.length>1?hist[hist.length-2].b:0,d=prev?r.o-prev:0;
  var cn=[O(t1?'Task achievement':'Task response','ຕອບໂຈດ'),O('Coherence','ຄວາມເຊື່ອມໂຍງ'),O('Vocabulary','ຄຳສັບ'),O('Grammar','ໄວຍາກອນ')];
  var h=top(O('Writing feedback','ຜົນການຂຽນ'),(t1?'Task 1':'Task 2')+' · '+s.w+' '+O('words','ຄຳ'),null,'lwwback')
- +'<section class="lw-hero"><div class="lw-hk">✍️ '+E(P.replace(/^Task 1:\s*/,'')).slice(0,140)+'</div><div class="lw-hr"><div class="lw-band">'+ring(r.o)+'<div><b>'+r.o.toFixed(1)+'</b><small>'+O('Band','ແບນ')+'</small></div></div><div class="lw-hc"><div class="lw-bn">'+bandName(r.o)+(d?'<span class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ +':'▼ ')+d.toFixed(1)+'</span>':'')+'</div>'
- +r.c.map(function(v,i){return '<div class="lw-cb"><span>'+cn[i]+'</span><i><b style="width:'+(v/9*100).toFixed(0)+'%"></b></i><em>'+v.toFixed(1)+'</em></div>'}).join('')+'</div></div>'
- +'<div class="lw-src">'+(r.src==='ai'?'✨ '+O('Checked by your AI coach · estimate, not an official score','ກວດໂດຍຄູ AI · ຄະແນນປະມານ'):'⚡ '+O('Quick check on your phone · rough estimate. Sign in to get the AI coach’s full feedback.','ກວດໄວໃນໂທລະສັບ · ປະມານຄ່າ. ເຂົ້າສູ່ລະບົບເພື່ອຮັບຄຳແນະນຳຈາກຄູ AI.'))+'</div></section>';
- h+='<div class="lw-stats">'+[['📝',s.w,O('words','ຄຳ')],['¶',s.p,O('paragraphs','ຫຍໍ້ໜ້າ')],['💬',s.s,O('sentences','ປະໂຫຍກ')],['🔗',s.lk.length,O('linking','ຄຳເຊື່ອມ')],['📏',s.avg,O('words/sentence','ຄຳ/ປະໂຫຍກ')]].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div>';
- var ck=t1?[[s.w>=goal,O('150+ words','150+ ຄຳ')],[/\b(overall|in general|it is clear)\b/.test(low),O('Clear overview','ມີພາບລວມ')],[/\d/.test(tx),O('Numbers / data','ຕົວເລກ / ຂໍ້ມູນ')],[s.p>=3,O('3+ paragraphs','3+ ຫຍໍ້ໜ້າ')]]
-  :[[s.w>=goal,O('250+ words','250+ ຄຳ')],[/\b(in my opinion|i believe|i think|i agree|i disagree|personally)\b/.test(low),O('Clear opinion','ມີຄວາມເຫັນຊັດເຈນ')],[/\b(for example|for instance|such as)\b/.test(low),O('Examples','ມີຕົວຢ່າງ')],[s.p>=4,O('4 paragraphs','4 ຫຍໍ້ໜ້າ')],[/\b(in conclusion|to conclude|to sum up|overall)\b/.test(low),O('Conclusion','ມີບົດສະຫຼຸບ')],[s.lk.length>=4,O('Linking words','ຄຳເຊື່ອມ')]];
- h+='<section class="lw-card"><h3>🧱 '+O('Structure check','ກວດໂຄງສ້າງ')+'</h3><ul class="lw-chk">'+ck.map(function(x){return '<li class="'+(x[0]?'y':'n')+'"><i>'+(x[0]?'✓':'+')+'</i>'+x[1]+'</li>'}).join('')+'</ul>'+(r.good&&r.good.length?'<div class="lw-strong"><small>👍 '+O('What you did well','ສິ່ງທີ່ເຮັດໄດ້ດີ')+'</small>'+r.good.map(function(g){return '<p>'+E(g)+'</p>'}).join('')+'</div>':'')+'</section>';
+ ;var wi=r.c.indexOf(Math.min.apply(null,r.c)),flat=r.c.every(function(v){return v===r.c[0]});
+ h+='<section class="wf-q"><small>'+(t1?'Task 1':'Task 2')+' · '+O('Question','ຄຳຖາມ')+'</small><p>'+E(P.replace(/^Task 1:\s*/,''))+'</p></section>';
+ h+='<section class="wf-score"><div class="wf-top"><div class="wf-ring">'+ring(r.o)+'<div><b>'+r.o.toFixed(1)+'</b><small>'+O('Band','ແບນ')+'</small></div></div>'
+ +'<div class="wf-sum"><small>'+O('Overall estimate','ຄະແນນລວມປະມານ')+'</small><h4>'+bandName(r.o)+'</h4>'+(d?'<span class="wf-d '+(d>0?'up':'dn')+'">'+(d>0?'▲ +':'▼ ')+d.toFixed(1)+' '+O('since last time','ຈາກຄັ້ງກ່ອນ')+'</span>':'')
+ +'<p>'+(flat?O('All four areas are level — push them up together.','ທັງ 4 ດ້ານເທົ່າກັນ — ພັດທະນາໄປພ້ອມກັນ.'):O('Improve <b>'+cn[wi]+'</b> first — it is pulling your band down.','ພັດທະນາ <b>'+cn[wi]+'</b> ກ່ອນ — ມັນດຶງຄະແນນລົງ.'))+'</p></div></div>'
+ +'<div class="wf-crit">'+r.c.map(function(v,i){var lw=!flat&&i===wi;return '<div class="'+(lw?'lo':'')+'"><span>'+cn[i]+(lw?'<em>'+O('Focus','ເນັ້ນ')+'</em>':'')+'</span><b>'+v.toFixed(1)+'</b><i><u style="width:'+(v/9*100).toFixed(0)+'%"></u></i></div>'}).join('')+'</div>'
+ +'<div class="wf-src">'+(r.src==='ai'?'✨ '+O('Checked by your AI coach · an estimate, not an official score','ກວດໂດຍຄູ AI · ຄະແນນປະມານ, ບໍ່ແມ່ນຄະແນນທາງການ'):'⚡ '+O('Quick check on your phone · rough estimate. Sign in for the AI coach’s full feedback.','ກວດໄວໃນໂທລະສັບ · ປະມານຄ່າ. ເຂົ້າສູ່ລະບົບເພື່ອຮັບຄຳແນະນຳເຕັມຈາກຄູ AI.'))+'</div></section>';
+ var gp=Math.min(100,s.w/goal*100),left=goal-s.w;
+ h+='<section class="wf-goal"><div class="wf-gh"><div><b>'+s.w+'</b><span>/ '+goal+' '+O('words','ຄຳ')+'</span></div>'+(left>0?'<em>'+O(left+' more to go','ຂາດອີກ '+left+' ຄຳ')+'</em>':'<em class="ok">✓ '+O('Length goal reached','ຄົບຄວາມຍາວແລ້ວ')+'</em>')+'</div><i class="'+(left>0?'':'ok')+'"><u style="width:'+gp.toFixed(0)+'%"></u></i>'
+ +'<div class="wf-mini">'+[[s.p,O('paragraphs','ຫຍໍ້ໜ້າ')],[s.s,O('sentences','ປະໂຫຍກ')],[s.lk.length,O('linking words','ຄຳເຊື່ອມ')],[s.avg,O('avg length','ຍາວສະເລ່ຍ')]].map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')+'</div></section>';
+ var ck=t1?[[s.w>=goal,O('150+ words','150+ ຄຳ'),O('Add '+Math.max(0,goal-s.w)+' more words','ເພີ່ມອີກ '+Math.max(0,goal-s.w)+' ຄຳ')],[/\b(overall|in general|it is clear)\b/.test(low),O('Clear overview','ມີພາບລວມ'),O('Start a line with “Overall, …”','ເລີ່ມດ້ວຍ “Overall, …”')],[/\d/.test(tx),O('Numbers / data','ຕົວເລກ / ຂໍ້ມູນ'),O('Quote figures from the chart','ອ້າງຕົວເລກຈາກກາຟ')],[s.p>=3,O('3+ paragraphs','3+ ຫຍໍ້ໜ້າ'),O('Leave an empty line between ideas','ເວັ້ນແຖວລະຫວ່າງແນວຄິດ')]]
+  :[[s.w>=goal,O('250+ words','250+ ຄຳ'),O('Add '+Math.max(0,goal-s.w)+' more words','ເພີ່ມອີກ '+Math.max(0,goal-s.w)+' ຄຳ')],[/\b(in my opinion|i believe|i think|i agree|i disagree|personally)\b/.test(low),O('Clear opinion','ມີຄວາມເຫັນຊັດເຈນ'),O('Say “In my opinion, …”','ໃຊ້ “In my opinion, …”')],[/\b(for example|for instance|such as)\b/.test(low),O('Examples','ມີຕົວຢ່າງ'),O('Support ideas with “For example, …”','ເພີ່ມ “For example, …”')],[s.p>=4,O('4 paragraphs','4 ຫຍໍ້ໜ້າ'),O('Intro · 2 body · conclusion','ບົດນຳ · 2 ເນື້ອໃນ · ສະຫຼຸບ')],[/\b(in conclusion|to conclude|to sum up|overall)\b/.test(low),O('Conclusion','ມີບົດສະຫຼຸບ'),O('End with “In conclusion, …”','ປິດດ້ວຍ “In conclusion, …”')],[s.lk.length>=4,O('Linking words','ຄຳເຊື່ອມ'),O('Use Moreover, However, Therefore','ໃຊ້ Moreover, However, Therefore')]];
+ var yes=ck.filter(function(x){return x[0]}),no=ck.filter(function(x){return !x[0]});
+ h+='<section class="lw-card wf-chk"><h3>🧱 '+O('Structure check','ກວດໂຄງສ້າງ')+'<span class="wf-cnt">'+yes.length+'/'+ck.length+'</span></h3>'
+ +(no.length?'<small class="wf-lbl">'+O('Add these','ເພີ່ມສິ່ງເຫຼົ່ານີ້')+'</small><ul class="wf-todo">'+no.map(function(x){return '<li><i>+</i><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join('')+'</ul>':'')
+ +(yes.length?'<small class="wf-lbl">'+O('Done','ເຮັດແລ້ວ')+'</small><div class="wf-done">'+yes.map(function(x){return '<span><i>✓</i>'+x[1]+'</span>'}).join('')+'</div>':'')
+ +(r.good&&r.good.length?'<div class="lw-strong"><small>👍 '+O('What you did well','ສິ່ງທີ່ເຮັດໄດ້ດີ')+'</small>'+r.good.map(function(g){return '<p>'+E(g)+'</p>'}).join('')+'</div>':'')+'</section>';
  h+='<section class="lw-card"><h3>📄 '+O('Your writing','ບົດຂຽນຂອງເຈົ້າ')+'</h3><div class="lw-essay">'+hlEssay(tx,r)+'</div><div class="lw-lg"><span class="er">'+O('mistake','ຜິດ')+'</span><span class="wk">'+O('simple word','ຄຳງ່າຍ')+'</span><span class="ok">'+O('good linking','ເຊື່ອມດີ')+'</span></div></section>';
  h+='<section class="lw-card"><h3>✏️ '+O('Fix these','ແກ້ໄຂສິ່ງເຫຼົ່ານີ້')+'<span class="n">'+r.errors.length+'</span></h3>'+(r.errors.length?'<ul class="lw-fx">'+r.errors.map(function(e){var why=(lo()?e.lo:e.en)||e.en;return '<li><div><s>'+E(e.wrong)+'</s><span>→</span><b>'+E(e.right)+'</b></div>'+(why?'<small>'+E(why)+'</small>':'')+'</li>'}).join('')+'</ul>':'<p class="lw-good">🎉 '+O('No common mistakes found.','ບໍ່ພົບຂໍ້ຜິດທົ່ວໄປ.')+'</p>')+'</section>';
  if(r.rw&&r.rw.length)h+='<section class="lw-card lw-rw"><h3>🌟 '+O('Make these sentences stronger','ປັບປະໂຫຍກໃຫ້ດີຂຶ້ນ')+'</h3>'+r.rw.map(function(x){return '<div class="lw-rwi"><p class="a"><small>'+O('You wrote','ເຈົ້າຂຽນ')+'</small>'+E(x.from)+'</p><p class="b"><small>'+O('Band 7 version','ແບບແບນ 7')+'</small>'+E(x.to)+'</p></div>'}).join('')+'</section>';
