@@ -13524,7 +13524,7 @@ function mount(host,opt){opt=opt||{};var g=geo(opt.data);if(!g)return null;var c
   if(cam.fit){var F=cam.fit,asp=cv.width/cv.height,need=Math.max(F.h,F.w/asp),d=need/(2*Math.tan(cam.f/2)),cy=F.top!=null?Math.min(F.cy,F.top-need/2):F.cy;cam.e=[0,cy+.04,d];cam.c=[0,cy,0];if(F.waist!=null){var cut=Math.max(40,Math.min(100,((cy+need/2)-F.waist)/need*100));if(cv.__cut!==(cut|0)){cv.__cut=cut|0;cv.style.setProperty('--cut',(cut|0)+'%')}}}
   var cx0=window.JFB_CAMX||0,ce=[cam.e[0]+cx0,cam.e[1],cam.e[2]],cc=[cam.c[0]+cx0,cam.c[1],cam.c[2]];var VP=mul(persp(cam.f,cv.width/cv.height,.05,20),look(ce,cc,[0,1,0]));gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.cam,cam.e);
   gl.drawElements(gl.TRIANGLES,g.m.nt*3,gl.UNSIGNED_SHORT,0)}
- var api={cv:cv,cam:cam,mood:function(m){st.mood=m||'happy'},blink:function(){},set:function(s){var G1=ALIAS[st.s]||st.s,one=g.C[G1]&&!g.C[G1].loop;if(one&&(ALIAS[s]||s)===G1)return;if(one&&!(g.C[ALIAS[s]||s]&&!g.C[ALIAS[s]||s].loop)){st.after=s;st.tk=s==='talk';return}st.tk=0;st.after=0;if(s!==st.s||ALIAS[s]||g.C[s]){st.s=s;st.t0=performance.now()}},clips:function(){return Object.keys(g.C)},turn:function(v){st.turn=+v||0},force:function(s){st.after=0;st.tk=0;st.s=s;st.t0=performance.now()},write:function(v){st.wr=Math.max(st.wr||0,Math.min(1,+v||0))},level:function(v){st.amp=Math.max(0,Math.min(1,v))},state:function(){return st.s},
+ var api={cv:cv,cam:cam,mood:function(m){st.mood=m||'happy'},blink:function(){},set:function(s){var G1=ALIAS[st.s]||st.s,one=g.C[G1]&&!g.C[G1].loop;if(one&&(ALIAS[s]||s)===G1)return;if(one&&!(g.C[ALIAS[s]||s]&&!g.C[ALIAS[s]||s].loop)){st.after=s;st.tk=s==='talk';return}st.tk=0;st.after=0;if(s!==st.s||ALIAS[s]||g.C[s]){st.s=s;st.t0=performance.now()}},clips:function(){return Object.keys(g.C)},turn:function(v){st.turn=+v||0},talking:function(on){st.tk=!!on;if(!on)st.amp=0},force:function(s){st.after=0;st.tk=0;st.s=s;st.t0=performance.now()},write:function(v){st.wr=Math.max(st.wr||0,Math.min(1,+v||0))},level:function(v){st.amp=Math.max(0,Math.min(1,v))},state:function(){return st.s},
   kill:function(){dead=1;cancelAnimationFrame(raf);try{var x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}cv.remove()}};
  raf=requestAnimationFrame(frame);return api}
 window.JF3D={mount:mount};
@@ -14484,6 +14484,30 @@ html.wc-on,html.wc-on body{overflow:hidden}
 :root[data-theme="dark"] .wc-ti b,:root[data-theme="dark"] .wc-bub p,:root[data-theme="dark"] .wc-hello b,:root[data-theme="dark"] .wc-topics b,:root[data-theme="dark"] .wc-lao,:root[data-theme="dark"] .wc-res b{color:#F5F3FF}
 :root[data-theme="dark"] .wc-bub,:root[data-theme="dark"] .wc-bub:before,:root[data-theme="dark"] .wc-hello,:root[data-theme="dark"] .wc-topics button,:root[data-theme="dark"] .wc-opts button:not(.ok):not(.bad),:root[data-theme="dark"] .wc-res,:root[data-theme="dark"] .wc-miss div,:root[data-theme="dark"] .wc-gap{background:rgba(255,255,255,.07)!important;color:#EDE9FE!important}
 .wc-hubw{padding:0 16px;margin:6px 0 4px}
+
+/* ---- v2: stage with the teacher standing on the floor, bubble below; results card ---- */
+.wc-stagew{display:flex;flex-direction:column;flex:0 0 auto;height:min(44vh,370px);max-height:none;min-height:240px}
+.wc-stage{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0}
+.wc-floor{position:absolute;left:50%;bottom:76px;width:180px;height:26px;margin-left:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,10,60,.22),rgba(40,10,60,0));pointer-events:none}
+.wc-bub{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0 14px;flex:none}
+.wc-bub:before{top:-7px}
+.wc-body.end{padding-top:14px}
+.wc-win{position:relative;overflow:hidden;text-align:center;padding:18px 14px 14px;border-radius:24px;background:linear-gradient(160deg,#fff,#EDE9FE);box-shadow:0 16px 34px -22px rgba(40,10,60,.55),inset 0 0 0 1px rgba(255,255,255,.9)}
+.wc-win:before{content:"";position:absolute;left:50%;top:-60px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.28),rgba(250,204,21,0) 70%)}
+.wc-trophy{position:relative;font-size:46px;line-height:1;animation:wcTro .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes wcTro{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.wc-wint{position:relative;display:block;margin-top:6px;font-size:22px;font-weight:800;color:#2E1065}
+.wc-stars{position:relative;display:flex!important;flex-direction:row!important;justify-content:center;gap:8px;margin:8px 0 12px}
+.wc-stars i{display:inline-block!important;font-style:normal;font-size:34px;line-height:1;color:#E9E2F2;animation:wcStar .5s cubic-bezier(.2,1.6,.4,1) both}
+.wc-stars i.on{color:#F59E0B;text-shadow:0 4px 12px rgba(245,158,11,.45)}
+@keyframes wcStar{from{transform:scale(0)}}
+.wc-chips{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wc-chips span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(40,10,60,.06)}
+.wc-chips b{font-size:18px;font-weight:800;color:#2E1065;white-space:nowrap}.wc-chips b em{font-style:normal;font-size:12px;color:#6B5B95}
+.wc-chips small{font-size:11px;font-weight:700;color:#6B5B95;white-space:nowrap}
+.wc-btns{position:sticky;bottom:-16px;margin:12px -14px -16px!important;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,rgba(255,247,230,0),#FFF7E6 30%);z-index:2}
+:root[data-theme="dark"] .wc-win{background:rgba(255,255,255,.06)}:root[data-theme="dark"] .wc-wint,:root[data-theme="dark"] .wc-chips b{color:#fff}:root[data-theme="dark"] .wc-chips span{background:rgba(255,255,255,.06)}
+@media (max-height:700px){.wc-stagew{height:38vh;min-height:200px}}
 /* ===== Word Coach — Jfortoi (court theme: purple & gold) ===== */
 html.sc-on,html.sc-on body{overflow:hidden}
 #sc-root{position:fixed;inset:0;z-index:60;font-family:inherit;color:#3B0A24;-webkit-tap-highlight-color:transparent}
@@ -14596,6 +14620,30 @@ html.sc-on,html.sc-on body{overflow:hidden}
 .sc-hear{width:40px;height:40px;border-radius:50%;background:#FCE7F3!important}
 .sc-miss div{align-items:flex-start}.sc-miss span{margin-left:0!important;text-align:left!important;color:#4A0D2E!important;font-size:14.5px!important}
 .sc-entry .av{background:linear-gradient(160deg,#F472B6,#BE185D)!important}
+
+/* ---- v2: stage with the teacher standing on the floor, bubble below; results card ---- */
+.sc-stagew{display:flex;flex-direction:column;flex:0 0 auto;height:min(44vh,370px);max-height:none;min-height:240px}
+.sc-stage{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0}
+.sc-floor{position:absolute;left:50%;bottom:76px;width:180px;height:26px;margin-left:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,10,60,.22),rgba(40,10,60,0));pointer-events:none}
+.sc-bub{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0 14px;flex:none}
+.sc-bub:before{top:-7px}
+.sc-body.end{padding-top:14px}
+.sc-win{position:relative;overflow:hidden;text-align:center;padding:18px 14px 14px;border-radius:24px;background:linear-gradient(160deg,#fff,#FCE7F3);box-shadow:0 16px 34px -22px rgba(40,10,60,.55),inset 0 0 0 1px rgba(255,255,255,.9)}
+.sc-win:before{content:"";position:absolute;left:50%;top:-60px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.28),rgba(250,204,21,0) 70%)}
+.sc-trophy{position:relative;font-size:46px;line-height:1;animation:scTro .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes scTro{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.sc-wint{position:relative;display:block;margin-top:6px;font-size:22px;font-weight:800;color:#4A0D2E}
+.sc-stars{position:relative;display:flex!important;flex-direction:row!important;justify-content:center;gap:8px;margin:8px 0 12px}
+.sc-stars i{display:inline-block!important;font-style:normal;font-size:34px;line-height:1;color:#E9E2F2;animation:scStar .5s cubic-bezier(.2,1.6,.4,1) both}
+.sc-stars i.on{color:#F59E0B;text-shadow:0 4px 12px rgba(245,158,11,.45)}
+@keyframes scStar{from{transform:scale(0)}}
+.sc-chips{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sc-chips span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(40,10,60,.06)}
+.sc-chips b{font-size:18px;font-weight:800;color:#4A0D2E;white-space:nowrap}.sc-chips b em{font-style:normal;font-size:12px;color:#8B5A74}
+.sc-chips small{font-size:11px;font-weight:700;color:#8B5A74;white-space:nowrap}
+.sc-btns{position:sticky;bottom:-16px;margin:12px -14px -16px!important;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,rgba(255,246,236,0),#FFF6EC 30%);z-index:2}
+:root[data-theme="dark"] .sc-win{background:rgba(255,255,255,.06)}:root[data-theme="dark"] .sc-wint,:root[data-theme="dark"] .sc-chips b{color:#fff}:root[data-theme="dark"] .sc-chips span{background:rgba(255,255,255,.06)}
+@media (max-height:700px){.sc-stagew{height:38vh;min-height:200px}}
 </style>
 <script id="bkjs">/* Curated 3-style conversation books. Each line: [speaker, en, lo] ; styles: n (normal), f (formal), i (friends) */
 window.BK3=[
@@ -15427,21 +15475,21 @@ function save(){pl('wc_st',st)}
 var AC={},AU=null,seq=0;
 function au(){if(window.IOS_AE)return IOS_AE();if(!AU){AU=new Audio();AU.setAttribute('playsinline','');AU.preload='auto'}return AU}
 function say(t,done){t=String(t||'').replace(/\s+/g,' ').trim();var my=++seq;if(!t){done&&done();return}
- var V=W.v,k='boy|'+t,end=function(){if(my!==seq)return;clearInterval(W.lip);if(V){V.level(0);if(V.state()==='talk')V.force('idle')}done&&done()};
+ var V=W.v,k='boy|'+t,end=function(){if(my!==seq)return;clearInterval(W.lip);if(V){V.level(0);V.talking(0)}done&&done()};
  var go=function(src){if(my!==seq)return;var a=au();try{a.pause()}catch(e){}a.src=src;a.onended=end;a.onerror=end;
-  if(V){V.set('talk');clearInterval(W.lip);W.lip=setInterval(function(){var tt=performance.now()/1000;V.level(a.paused?0:.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}
+  if(V){V.talking(1);clearInterval(W.lip);W.lip=setInterval(function(){var tt=performance.now()/1000;V.level(a.paused?0:.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}
   var p=a.play();if(p&&p.catch)p.catch(function(){W.need=1;end();draw()})};
  if(AC[k]){go(AC[k]);return}
  var u;try{u=APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){}if(!u){end();return}
  fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:'en-US',voice:'boy'})})
   .then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;AC[k]=URL.createObjectURL(b);go(AC[k])}).catch(end)}
-function hush(){seq++;clearInterval(W.lip);try{au().pause()}catch(e){}if(W.v){W.v.level(0)}}
+function hush(){seq++;clearInterval(W.lip);try{au().pause()}catch(e){}if(W.v){W.v.level(0);W.v.talking(0)}}
 
 /* ---------- state ---------- */
 var W={open:false,v:null,view:'home',T:null,Q:[],i:0,ans:null,score:0,streak:0,best:0,miss:[],said:'',need:0};
 function root(){var r=document.getElementById('wc-root');if(!r){r=document.createElement('div');r.id='wc-root';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');document.body.appendChild(r)}return r}
 function mount3d(){var h=document.getElementById('wc-stage');if(!h)return;if(W.v&&W.v.cv.isConnected&&W.v.cv.parentNode===h)return;
- if(W.v){h.appendChild(W.v.cv);return}W.v=JF3D.mount(h,{data:JFO,cam:{fit:{h:1.08,w:.86,cy:.53},f:.6}});if(W.v){W.v.set('greet')}}
+ if(W.v){h.appendChild(W.v.cv);return}W.v=JF3D.mount(h,{data:JFO,cam:{fit:{h:1.14,w:.9,cy:.53},f:.6}});if(W.v){W.v.set('greet')}}
 function teach(txt,anim,done){W.said=txt;var c=document.getElementById('wc-say');if(c)c.textContent=txt;if(anim&&W.v)W.v.force(anim);say(txt,done)}
 
 function makeQ(T){var items=shuf(T.items),seen=st.seen,fresh=items.filter(function(x){return !seen[T.id+'|'+x.w]}),pool=(fresh.length>=8?fresh:items).slice(0,8);
@@ -15472,7 +15520,7 @@ function confetti(){var r=document.getElementById('wc-fx');if(!r)return;var h=''
 function topBar(){var q=W.Q,n=q.length;return '<header class="wc-top"><button class="wc-ic" data-wc="back" aria-label="'+O('Back','ກັບຄືນ')+'">‹</button><div class="wc-ti"><b>'+NAME+'</b><small>'+O('Word coach','ຄູສອນຄຳສັບ')+(W.T?' · '+W.T.e+' '+E(lo()?W.T.lo:W.T.en):'')+'</small></div>'
  +(W.view==='play'?'<div class="wc-sc"><span>🏀 '+W.score+'</span>'+(W.streak>=2?'<span class="fire">🔥 '+W.streak+'</span>':'')+'</div>':'<div class="wc-sc"><span>⭐ '+(st.xp||0)+'</span></div>')+'</header>'
  +(W.view==='play'?'<div class="wc-prog">'+q.map(function(x,i){return '<i class="'+(i<W.i?(W.miss.indexOf(x.x)>=0?'bad':'ok'):i===W.i?'cur':'')+'"></i>'}).join('')+'</div>':'')}
-function stage(){return '<div class="wc-stagew"><div class="wc-court" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><path d="M0 170H400M200 170V110M120 170A80 80 0 0 1 280 170"/><circle cx="200" cy="170" r="30"/></svg></div><div id="wc-stage" class="wc-stage" data-wc="poke"></div>'
+function stage(){return '<div class="wc-stagew"><div class="wc-court" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><path d="M0 170H400M200 170V110M120 170A80 80 0 0 1 280 170"/><circle cx="200" cy="170" r="30"/></svg></div><div class="wc-floor" aria-hidden="true"></div><div id="wc-stage" class="wc-stage" data-wc="poke"></div>'
  +'<div class="wc-bub" aria-live="polite"><p id="wc-say">'+E(W.said||O('Hi! I\u2019m Jfortoi, your word coach.','ສະບາຍດີ! ຂ້ອຍແມ່ນ Jfortoi ຄູສອນຄຳສັບ.'))+'</p><button data-wc="again" aria-label="'+O('Hear again','ຟັງອີກ')+'">🔊</button></div><div id="wc-fx" class="wc-fx"></div></div>'}
 function home(){var groups=[['w',O('Words · 1000 IELTS','ຄຳສັບ · 1000 IELTS')],['p',O('Everyday phrases','ວະລີປະຈຳວັນ')]];
  return topBar()+stage()+'<div class="wc-body"><div class="wc-hello"><b>'+O('Pick a topic and play!','ເລືອກຫົວຂໍ້ ແລ້ວມາຫຼິ້ນ!')+'</b><span>'+O('8 quick questions. Jfortoi says every word — get it right and he dances the lamvong!','8 ຄຳຖາມໄວໆ. Jfortoi ອ່ານທຸກຄຳ — ຕອບຖືກ ລາວຈະຟ້ອນລຳວົງ!')+'</span></div>'
@@ -15485,7 +15533,7 @@ function play(){var q=W.Q[W.i],a=W.ans;if(!q)return '';var head;
  var fb=a?'<div class="wc-fb '+(a.ok?'ok':'bad')+'"><div><b>'+(a.ok?O('Correct! +10 XP','ຖືກຕ້ອງ! +10 XP'):O('Not quite','ຍັງບໍ່ຖືກ'))+'</b><span><em>'+E(q.x.w)+'</em> — '+E(q.x.lo)+'</span>'+(q.x.nt?'<small>💡 '+E(q.x.nt)+'</small>':'')+(q.x.ex&&q.ty!=='gap'?'<small>“'+E(q.x.ex)+'”</small>':'')+'</div><button class="wc-next" data-wc="next">'+(W.i+1>=W.Q.length?O('Finish','ຈົບ'):O('Next','ຕໍ່ໄປ'))+' ›</button></div>':'';
  return topBar()+stage()+'<div class="wc-body play">'+head+opts+fb+'</div>'}
 function end(){var n=W.Q.length,s=W.score,stars=s>=n-1?3:s>=n/2?2:s>0?1:0;
- return topBar()+stage()+'<div class="wc-body"><div class="wc-res"><div class="st">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'">★</i>'}).join('')+'</div><b>'+s+' / '+n+'</b><span>'+O('Best streak','ຕິດຕໍ່ກັນສູງສຸດ')+': 🔥 '+W.best+' · +'+(s*10)+' XP</span></div>'
+ return topBar()+stage()+'<div class="wc-body end"><div class="wc-win s'+stars+'"><div class="wc-trophy">'+(stars===3?'🏆':stars===2?'🥈':stars===1?'🎖️':'💪')+'</div><b class="wc-wint">'+(stars===3?O('Champion!','ແຊ້ມ!'):stars===2?O('Great game!','ເກມດີຫຼາຍ!'):stars===1?O('Good try!','ພະຍາຍາມດີ!'):O('Keep practising!','ຝຶກຕໍ່ໄປ!'))+'</b><div class="wc-stars">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'" style="animation-delay:'+(i*.15)+'s">★</i>'}).join('')+'</div><div class="wc-chips"><span><b>'+s+'<em>/'+n+'</em></b><small>'+O('Score','ຄະແນນ')+'</small></span><span><b>'+Math.round(s/n*100)+'%</b><small>'+O('Accuracy','ຄວາມຖືກຕ້ອງ')+'</small></span><span><b>🔥'+W.best+'</b><small>'+O('Best streak','ຕິດຕໍ່ກັນ')+'</small></span><span><b>+'+(s*10)+'</b><small>XP</small></span></div></div>'
  +(W.miss.length?'<h3 class="wc-h">'+O('Practise these','ຝຶກຄຳເຫຼົ່ານີ້')+'</h3><div class="wc-miss">'+W.miss.map(function(x){return '<div><button data-wc="sayw" data-t="'+E(x.w)+'">🔊</button><b>'+E(x.w)+'</b><span>'+E(x.lo)+'</span></div>'}).join('')+'</div><button class="wc-sv'+(W.saved?' done':'')+'" data-wc="savemiss"'+(W.saved?' disabled':'')+'>'+(W.saved?'✓ '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):'📒 '+O('Save these to My notes','ບັນທຶກໃສ່ໂນ້ດ'))+'</button>':'')
  +'<div class="wc-btns"><button class="pri" data-wc="replay">'+O('Play again','ຫຼິ້ນອີກ')+'</button><button data-wc="topics">'+O('Other topics','ຫົວຂໍ້ອື່ນ')+'</button></div></div>'}
 function draw(){if(!W.open)return;var r=root(),sc=0;var b=r.querySelector('.wc-body');if(b)sc=b.scrollTop;
@@ -15546,15 +15594,15 @@ var st=gl('sc_st',{best:{},xp:0,games:0});st.best=st.best||{};function save(){pl
 var AC={},AU=null,seq=0;
 function au(){if(window.IOS_AE)return IOS_AE();if(!AU){AU=new Audio();AU.setAttribute('playsinline','');AU.preload='auto'}return AU}
 function say(t,done){t=String(t||'').replace(/\s+/g,' ').trim();var my=++seq;if(!t){done&&done();return}
- var V=Z.v,k='alina|'+t,end=function(){if(my!==seq)return;clearInterval(Z.lip);if(V){V.level(0);if(V.state()==='talk')V.force('idle')}done&&done()};
+ var V=Z.v,k='alina|'+t,end=function(){if(my!==seq)return;clearInterval(Z.lip);if(V){V.level(0);V.talking(0)}done&&done()};
  var go=function(src){if(my!==seq)return;var a=au();try{a.pause()}catch(e){}a.src=src;a.onended=end;a.onerror=end;
-  if(V){V.set('talk');clearInterval(Z.lip);Z.lip=setInterval(function(){var tt=performance.now()/1000;V.level(a.paused?0:.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}
+  if(V){V.talking(1);clearInterval(Z.lip);Z.lip=setInterval(function(){var tt=performance.now()/1000;V.level(a.paused?0:.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}
   var p=a.play();if(p&&p.catch)p.catch(function(){end()})};
  if(AC[k]){go(AC[k]);return}
  var u;try{u=APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){}if(!u){end();return}
  fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:'en-US',voice:'alina'})})
   .then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;AC[k]=URL.createObjectURL(b);go(AC[k])}).catch(end)}
-function hush(){seq++;clearInterval(Z.lip);try{au().pause()}catch(e){}if(Z.v)Z.v.level(0)}
+function hush(){seq++;clearInterval(Z.lip);try{au().pause()}catch(e){}if(Z.v){Z.v.level(0);Z.v.talking(0)}}
 
 /* ---------- rounds ---------- */
 var Z={open:false,v:null,view:'home',T:null,Q:[],i:0,ans:null,score:0,streak:0,best:0,miss:[],said:'',pickd:[]};
@@ -15596,11 +15644,11 @@ function teach(txt,anim,done){Z.said=txt;var c=document.getElementById('sc-say')
 /* ---------- views ---------- */
 function root(){var r=document.getElementById('sc-root');if(!r){r=document.createElement('div');r.id='sc-root';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');document.body.appendChild(r)}return r}
 function mount3d(){var h=document.getElementById('sc-stage');if(!h)return;if(Z.v&&Z.v.cv.parentNode===h)return;if(Z.v){h.appendChild(Z.v.cv);return}
- Z.v=JF3D.mount(h,{data:JFA,cam:{fit:{h:1.08,w:.86,cy:.53},f:.6}});if(Z.v)Z.v.set('greet')}
+ Z.v=JF3D.mount(h,{data:JFA,cam:{fit:{h:1.14,w:.9,cy:.53},f:.6}});if(Z.v)Z.v.set('greet')}
 function top(){var n=Z.Q.length;return '<header class="sc-top"><button class="sc-ic" data-sc="back" aria-label="'+O('Back','ກັບຄືນ')+'">‹</button><div class="sc-ti"><b>'+NAME()+'</b><small>'+O('Sentence studio','ຫ້ອງຮຽນປະໂຫຍກ')+(Z.T&&Z.view!=='home'?' · '+Z.T.e+' '+E(lo()?Z.T.lo:Z.T.en):'')+'</small></div>'
  +(Z.view==='play'?'<div class="sc-sc"><span>💖 '+Z.score+'</span>'+(Z.streak>=2?'<span class="fire">🔥 '+Z.streak+'</span>':'')+'</div>':'<div class="sc-sc"><span>⭐ '+(st.xp||0)+'</span></div>')+'</header>'
  +(Z.view==='play'?'<div class="sc-prog">'+Z.Q.map(function(x,i){return '<i class="'+(i<Z.i?(Z.miss.indexOf(x)>=0?'bad':'ok'):i===Z.i?'cur':'')+'"></i>'}).join('')+'</div>':'')}
-function stage(){return '<div class="sc-stagew"><div class="sc-pom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="sc-stage" class="sc-stage" data-sc="poke"></div><div class="sc-bub" aria-live="polite"><p id="sc-say">'+E(Z.said||O('Hi! I’m Teacher Alina. Let’s build great sentences together!','ສະບາຍດີ! ຂ້ອຍແມ່ນຄູ Alina. ມາສ້າງປະໂຫຍກດີໆນຳກັນ!'))+'</p><button data-sc="again" aria-label="'+O('Hear again','ຟັງອີກ')+'">🔊</button></div><div id="sc-fx" class="sc-fx"></div></div>'}
+function stage(){return '<div class="sc-stagew"><div class="sc-pom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="sc-floor" aria-hidden="true"></div><div id="sc-stage" class="sc-stage" data-sc="poke"></div><div class="sc-bub" aria-live="polite"><p id="sc-say">'+E(Z.said||O('Hi! I’m Teacher Alina. Let’s build great sentences together!','ສະບາຍດີ! ຂ້ອຍແມ່ນຄູ Alina. ມາສ້າງປະໂຫຍກດີໆນຳກັນ!'))+'</p><button data-sc="again" aria-label="'+O('Hear again','ຟັງອີກ')+'">🔊</button></div><div id="sc-fx" class="sc-fx"></div></div>'}
 function home(){var g=[[0,O('Everyday conversations','ບົດສົນທະນາປະຈຳວັນ')],[1,O('IELTS sentences','ປະໂຫຍກ IELTS')]];
  return top()+stage()+'<div class="sc-body"><div class="sc-hello"><b>'+O('Choose a topic!','ເລືອກຫົວຂໍ້!')+'</b><span>'+O('Build sentences, spot the correct one, and put conversations and paragraphs in order. Get it right and Alina cheers for you!','ສ້າງປະໂຫຍກ, ເລືອກປະໂຫຍກທີ່ຖືກ ແລະ ລຽງບົດສົນທະນາ/ຫຍໍ້ໜ້າ. ຕອບຖືກ Alina ຈະເຊຍໃຫ້!')+'</span></div>'
  +g.map(function(x){return '<h3 class="sc-h">'+x[1]+'</h3><div class="sc-topics">'+TOP.filter(function(t){return !!t.ielts===!!x[0]}).map(function(t){var b=st.best[t.id];return '<button data-sc="topic" data-id="'+t.id+'"><span class="e">'+t.e+'</span><b>'+E(lo()?t.lo:t.en)+'</b><small>'+(b!=null?'🏆 '+b+'/6':O('6 challenges','6 ພາລະກິດ'))+'</small></button>'}).join('')+'</div>'}).join('')+'</div>'}
@@ -15616,7 +15664,7 @@ function play(){var q=Z.Q[Z.i],a=Z.ans,h='';if(!q)return '';
  var fb=a?'<div class="sc-fb '+(a.ok?'ok':'bad')+'"><div><b>'+(a.ok?O('Correct! +15 XP','ຖືກຕ້ອງ! +15 XP'):O('Not quite — here’s the answer','ຍັງບໍ່ຖືກ — ນີ້ແມ່ນຄຳຕອບ'))+'</b>'+(right?'<span>'+E(right)+'</span>':'')+(q.x&&q.x.lo&&q.ty!=='order'?'<small>'+E(q.x.lo)+'</small>':'')+(q.ty==='order'&&q.lo?'<small>'+E(q.lo)+'</small>':'')+'</div><div class="sc-fbb">'+(right?'<button class="sc-hear" data-sc="sayt" data-t="'+E(right)+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button>':'')+'<button class="sc-next" data-sc="next">'+(Z.i+1>=Z.Q.length?O('Finish','ຈົບ'):O('Next','ຕໍ່ໄປ'))+' ›</button></div></div>':'';
  return top()+stage()+'<div class="sc-body play">'+h+fb+'</div>'}
 function end(){var n=Z.Q.length,s=Z.score,stars=s>=n-1?3:s>=n/2?2:s>0?1:0;
- return top()+stage()+'<div class="sc-body"><div class="sc-res"><div class="st">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'">★</i>'}).join('')+'</div><b>'+s+' / '+n+'</b><span>'+O('Best streak','ຕິດຕໍ່ກັນສູງສຸດ')+': 🔥 '+Z.best+' · +'+(s*15)+' XP</span></div>'
+ return top()+stage()+'<div class="sc-body end"><div class="sc-win s'+stars+'"><div class="sc-trophy">'+(stars===3?'🏆':stars===2?'🥈':stars===1?'🎖️':'💪')+'</div><b class="sc-wint">'+(stars===3?O('Champion!','ແຊ້ມ!'):stars===2?O('Great game!','ເກມດີຫຼາຍ!'):stars===1?O('Good try!','ພະຍາຍາມດີ!'):O('Keep practising!','ຝຶກຕໍ່ໄປ!'))+'</b><div class="sc-stars">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'" style="animation-delay:'+(i*.15)+'s">★</i>'}).join('')+'</div><div class="sc-chips"><span><b>'+s+'<em>/'+n+'</em></b><small>'+O('Score','ຄະແນນ')+'</small></span><span><b>'+Math.round(s/n*100)+'%</b><small>'+O('Accuracy','ຄວາມຖືກຕ້ອງ')+'</small></span><span><b>🔥'+Z.best+'</b><small>'+O('Best streak','ຕິດຕໍ່ກັນ')+'</small></span><span><b>+'+(s*15)+'</b><small>XP</small></span></div></div>'
  +(Z.miss.length?'<h3 class="sc-h">'+O('Practise these','ຝຶກປະໂຫຍກເຫຼົ່ານີ້')+'</h3><div class="sc-miss">'+Z.miss.map(function(q){var t=q.ty==='order'?q.lines.map(function(l){return l.en}).join(' '):q.x.en;return '<div><button data-sc="sayt" data-t="'+E(t)+'">🔊</button><span>'+E(t)+'</span></div>'}).join('')+'</div><button class="sc-sv'+(Z.saved?' done':'')+'" data-sc="savemiss"'+(Z.saved?' disabled':'')+'>'+(Z.saved?'✓ '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):'📒 '+O('Save these to My notes','ບັນທຶກໃສ່ໂນ້ດ'))+'</button>':'')
  +'<div class="sc-btns"><button class="pri" data-sc="replay">'+O('Play again','ຫຼິ້ນອີກ')+'</button><button data-sc="topics">'+O('Other topics','ຫົວຂໍ້ອື່ນ')+'</button></div></div>'}
 function draw(){if(!Z.open)return;var r=root(),sc=0,b=r.querySelector('.sc-body');if(b)sc=b.scrollTop;r.innerHTML='<div class="sc">'+(Z.view==='play'?play():Z.view==='end'?end():home())+'</div>';mount3d();var b2=r.querySelector('.sc-body');if(b2)b2.scrollTop=sc;document.documentElement.classList.add('sc-on')}
