@@ -14508,6 +14508,10 @@ html.wc-on,html.wc-on body{overflow:hidden}
 .wc-btns{position:sticky;bottom:-16px;margin:12px -14px -16px!important;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,rgba(255,247,230,0),#FFF7E6 30%);z-index:2}
 :root[data-theme="dark"] .wc-win{background:rgba(255,255,255,.06)}:root[data-theme="dark"] .wc-wint,:root[data-theme="dark"] .wc-chips b{color:#fff}:root[data-theme="dark"] .wc-chips span{background:rgba(255,255,255,.06)}
 @media (max-height:700px){.wc-stagew{height:38vh;min-height:200px}}
+/* waist-up framing */
+.wc-floor{display:none!important}
+.wc-stage canvas{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)!important}
+.wc-court svg{display:none}
 /* ===== Word Coach — Jfortoi (court theme: purple & gold) ===== */
 html.sc-on,html.sc-on body{overflow:hidden}
 #sc-root{position:fixed;inset:0;z-index:60;font-family:inherit;color:#3B0A24;-webkit-tap-highlight-color:transparent}
@@ -14644,6 +14648,9 @@ html.sc-on,html.sc-on body{overflow:hidden}
 .sc-btns{position:sticky;bottom:-16px;margin:12px -14px -16px!important;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,rgba(255,246,236,0),#FFF6EC 30%);z-index:2}
 :root[data-theme="dark"] .sc-win{background:rgba(255,255,255,.06)}:root[data-theme="dark"] .sc-wint,:root[data-theme="dark"] .sc-chips b{color:#fff}:root[data-theme="dark"] .sc-chips span{background:rgba(255,255,255,.06)}
 @media (max-height:700px){.sc-stagew{height:38vh;min-height:200px}}
+/* waist-up framing */
+.sc-floor{display:none!important}
+.sc-stage canvas{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)!important}
 </style>
 <script id="bkjs">/* Curated 3-style conversation books. Each line: [speaker, en, lo] ; styles: n (normal), f (formal), i (friends) */
 window.BK3=[
@@ -15489,7 +15496,7 @@ function hush(){seq++;clearInterval(W.lip);try{au().pause()}catch(e){}if(W.v){W.
 var W={open:false,v:null,view:'home',T:null,Q:[],i:0,ans:null,score:0,streak:0,best:0,miss:[],said:'',need:0};
 function root(){var r=document.getElementById('wc-root');if(!r){r=document.createElement('div');r.id='wc-root';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');document.body.appendChild(r)}return r}
 function mount3d(){var h=document.getElementById('wc-stage');if(!h)return;if(W.v&&W.v.cv.isConnected&&W.v.cv.parentNode===h)return;
- if(W.v){h.appendChild(W.v.cv);return}W.v=JF3D.mount(h,{data:JFO,cam:{fit:{h:1.14,w:.9,cy:.53},f:.6}});if(W.v){W.v.set('greet')}}
+ if(W.v){h.appendChild(W.v.cv);return}W.v=JF3D.mount(h,{data:JFO,cam:{fit:{h:.7,w:.66,cy:.735},f:.6}});if(W.v){W.v.set('greet')}}
 function teach(txt,anim,done){W.said=txt;var c=document.getElementById('wc-say');if(c)c.textContent=txt;if(anim&&W.v)W.v.force(anim);say(txt,done)}
 
 function makeQ(T){var items=shuf(T.items),seen=st.seen,fresh=items.filter(function(x){return !seen[T.id+'|'+x.w]}),pool=(fresh.length>=8?fresh:items).slice(0,8);
@@ -15644,7 +15651,7 @@ function teach(txt,anim,done){Z.said=txt;var c=document.getElementById('sc-say')
 /* ---------- views ---------- */
 function root(){var r=document.getElementById('sc-root');if(!r){r=document.createElement('div');r.id='sc-root';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');document.body.appendChild(r)}return r}
 function mount3d(){var h=document.getElementById('sc-stage');if(!h)return;if(Z.v&&Z.v.cv.parentNode===h)return;if(Z.v){h.appendChild(Z.v.cv);return}
- Z.v=JF3D.mount(h,{data:JFA,cam:{fit:{h:1.14,w:.9,cy:.53},f:.6}});if(Z.v)Z.v.set('greet')}
+ Z.v=JF3D.mount(h,{data:JFA,cam:{fit:{h:.7,w:.66,cy:.735},f:.6}});if(Z.v)Z.v.set('greet')}
 function top(){var n=Z.Q.length;return '<header class="sc-top"><button class="sc-ic" data-sc="back" aria-label="'+O('Back','ກັບຄືນ')+'">‹</button><div class="sc-ti"><b>'+NAME()+'</b><small>'+O('Sentence studio','ຫ້ອງຮຽນປະໂຫຍກ')+(Z.T&&Z.view!=='home'?' · '+Z.T.e+' '+E(lo()?Z.T.lo:Z.T.en):'')+'</small></div>'
  +(Z.view==='play'?'<div class="sc-sc"><span>💖 '+Z.score+'</span>'+(Z.streak>=2?'<span class="fire">🔥 '+Z.streak+'</span>':'')+'</div>':'<div class="sc-sc"><span>⭐ '+(st.xp||0)+'</span></div>')+'</header>'
  +(Z.view==='play'?'<div class="sc-prog">'+Z.Q.map(function(x,i){return '<i class="'+(i<Z.i?(Z.miss.indexOf(x)>=0?'bad':'ok'):i===Z.i?'cur':'')+'"></i>'}).join('')+'</div>':'')}
