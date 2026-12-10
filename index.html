@@ -14517,7 +14517,7 @@ html.sc-on,html.sc-on body{overflow:hidden}
 #sc-root{position:fixed;inset:0;z-index:60;font-family:inherit;color:#3B0A24;-webkit-tap-highlight-color:transparent}
 #sc-root button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #sc-root button:focus-visible{outline:3px solid rgba(219,39,119,.5);outline-offset:2px}
-.sc{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#FFE9F4 0%,#FFF0F7 42%,#FFF6EC 100%)}
+#sc-root .scx{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#FFE9F4 0%,#FFF0F7 42%,#FFF6EC 100%)}
 .sc-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 6px}
 .sc-ic{width:42px;height:42px;border-radius:50%;font-size:26px!important;line-height:1;display:grid;place-items:center;background:#fff!important;color:#9D174D!important;box-shadow:0 4px 12px -6px rgba(157,23,77,.4)}
 .sc-ti{flex:1;min-width:0}.sc-ti b{display:block;font-size:18px;font-weight:800;color:#4A0D2E}.sc-ti small{display:block;font-size:12.5px;font-weight:700;color:#A86B8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -14588,8 +14588,8 @@ html.sc-on,html.sc-on body{overflow:hidden}
 .sc-entry b{display:block;font-size:16px;margin:2px 0}.sc-entry .tx>span{display:block;font-size:13px;line-height:1.4;color:#8B5A74}.sc-entry em{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:800;color:#B45309}
 .sc-entry .go{font-size:24px;color:#DB2777}
 @media (max-height:700px){.sc-stagew{max-height:40%}.sc-opts button{min-height:50px}}
-@media (min-width:768px){.sc{left:50%;right:auto;width:min(560px,100vw);transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(30,10,60,.45)}}
-:root[data-theme="dark"] .sc{background:linear-gradient(180deg,#1E1236 0%,#1A1030 55%,#211A12 100%);color:#FCE7F3}
+@media (min-width:768px){#sc-root .scx{left:50%;right:auto;width:min(560px,100vw);transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(30,10,60,.45)}}
+:root[data-theme="dark"] #sc-root .scx{background:linear-gradient(180deg,#1E1236 0%,#1A1030 55%,#211A12 100%);color:#FCE7F3}
 :root[data-theme="dark"] .sc-ti b,:root[data-theme="dark"] .sc-bub p,:root[data-theme="dark"] .sc-hello b,:root[data-theme="dark"] .sc-topics b,:root[data-theme="dark"] .sc-lao,:root[data-theme="dark"] .sc-res b{color:#FDF2F8}
 :root[data-theme="dark"] .sc-bub,:root[data-theme="dark"] .sc-bub:before,:root[data-theme="dark"] .sc-hello,:root[data-theme="dark"] .sc-topics button,:root[data-theme="dark"] .sc-opts button:not(.ok):not(.bad),:root[data-theme="dark"] .sc-res,:root[data-theme="dark"] .sc-miss div,:root[data-theme="dark"] .sc-gap{background:rgba(255,255,255,.07)!important;color:#FCE7F3!important}
 .sc-hubw{padding:0 16px;margin:6px 0 4px}
@@ -15674,7 +15674,7 @@ function end(){var n=Z.Q.length,s=Z.score,stars=s>=n-1?3:s>=n/2?2:s>0?1:0;
  return top()+stage()+'<div class="sc-body end"><div class="sc-win s'+stars+'"><div class="sc-trophy">'+(stars===3?'🏆':stars===2?'🥈':stars===1?'🎖️':'💪')+'</div><b class="sc-wint">'+(stars===3?O('Champion!','ແຊ້ມ!'):stars===2?O('Great game!','ເກມດີຫຼາຍ!'):stars===1?O('Good try!','ພະຍາຍາມດີ!'):O('Keep practising!','ຝຶກຕໍ່ໄປ!'))+'</b><div class="sc-stars">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'" style="animation-delay:'+(i*.15)+'s">★</i>'}).join('')+'</div><div class="sc-chips"><span><b>'+s+'<em>/'+n+'</em></b><small>'+O('Score','ຄະແນນ')+'</small></span><span><b>'+Math.round(s/n*100)+'%</b><small>'+O('Accuracy','ຄວາມຖືກຕ້ອງ')+'</small></span><span><b>🔥'+Z.best+'</b><small>'+O('Best streak','ຕິດຕໍ່ກັນ')+'</small></span><span><b>+'+(s*15)+'</b><small>XP</small></span></div></div>'
  +(Z.miss.length?'<h3 class="sc-h">'+O('Practise these','ຝຶກປະໂຫຍກເຫຼົ່ານີ້')+'</h3><div class="sc-miss">'+Z.miss.map(function(q){var t=q.ty==='order'?q.lines.map(function(l){return l.en}).join(' '):q.x.en;return '<div><button data-sc="sayt" data-t="'+E(t)+'">🔊</button><span>'+E(t)+'</span></div>'}).join('')+'</div><button class="sc-sv'+(Z.saved?' done':'')+'" data-sc="savemiss"'+(Z.saved?' disabled':'')+'>'+(Z.saved?'✓ '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):'📒 '+O('Save these to My notes','ບັນທຶກໃສ່ໂນ້ດ'))+'</button>':'')
  +'<div class="sc-btns"><button class="pri" data-sc="replay">'+O('Play again','ຫຼິ້ນອີກ')+'</button><button data-sc="topics">'+O('Other topics','ຫົວຂໍ້ອື່ນ')+'</button></div></div>'}
-function draw(){if(!Z.open)return;var r=root(),sc=0,b=r.querySelector('.sc-body');if(b)sc=b.scrollTop;r.innerHTML='<div class="sc">'+(Z.view==='play'?play():Z.view==='end'?end():home())+'</div>';mount3d();var b2=r.querySelector('.sc-body');if(b2)b2.scrollTop=sc;document.documentElement.classList.add('sc-on')}
+function draw(){if(!Z.open)return;var r=root(),sc=0,b=r.querySelector('.sc-body');if(b)sc=b.scrollTop;r.innerHTML='<div class="scx">'+(Z.view==='play'?play():Z.view==='end'?end():home())+'</div>';mount3d();var b2=r.querySelector('.sc-body');if(b2)b2.scrollTop=sc;document.documentElement.classList.add('sc-on')}
 function open(){Z.open=true;Z.view='home';draw();setTimeout(function(){teach(pick(['Hi! I’m Teacher Alina. Let’s make some amazing sentences! Pick a topic.','Hey superstar! I’m Alina. Choose a topic and let’s practise sentences together!']),'greet')},500)}
 function close(){hush();Z.open=false;var r=document.getElementById('sc-root');if(r)r.remove();document.documentElement.classList.remove('sc-on');if(Z.v){try{Z.v.kill()}catch(e){}Z.v=null}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-sc]');if(!t||!Z.open)return;var a=t.getAttribute('data-sc'),q=Z.Q[Z.i];
