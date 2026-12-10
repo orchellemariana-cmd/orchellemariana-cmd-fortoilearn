@@ -4144,15 +4144,12 @@ function gwAct(){if(window.__gwAct&&!window.__gwPend)return;var first=!window.__
  var p=window.__gwPend;window.__gwPend=null;var b=document.querySelector('.gw-snd');if(b)b.classList.remove('need');
  var el=p&&(p[0].isConnected?p[0]:document.querySelector('.gw'));if(el&&!el.classList.contains('done'))setTimeout(function(){gwSay(el,p[1])},200)}
 ['click','touchend','pointerup','keydown'].forEach(function(ev){document.addEventListener(ev,gwAct,{passive:true,capture:true})});
-function gwSay(st,n){if(!gwSnd()||!window.speechSynthesis||!st.isConnected)return;
+function gwSay(st,n){if(!gwSnd()||!st.isConnected)return;
  if(!window.__gwAct){window.__gwPend=[st,n];var nb=st.querySelector('.gw-snd');if(nb)nb.classList.add('need');return}
- try{var busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();
- /* cancel() followed straight by speak() is silently dropped on Chrome/Safari, so wait a moment */
- setTimeout(function(){if(!gwSnd()||!st.isConnected)return;try{gwLoadV();var vs=GWV,L=!!(window.S&&S.lang==='lo'),vl=vs.filter(function(v){return /^lo/i.test(v.lang)})[0],useLo=L&&vl,txt=st.getAttribute(useLo?'data-l'+n:'data-e'+n);if(!txt)return;
- var v=useLo?vl:(vs.filter(function(v){return /^en/i.test(v.lang)&&/(samantha|karen|female|zira|aria|jenny|google us english)/i.test(v.name)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]);
- var u=new SpeechSynthesisUtterance(txt);u.lang=useLo?vl.lang:'en-US';if(v)u.voice=v;u.pitch=1.9;u.rate=.95;u.volume=1;
- u.onerror=function(e){if(e&&e.error==='not-allowed'){window.__gwAct=0;window.__gwPend=[st,n];var b2=st.querySelector('.gw-snd');if(b2)b2.classList.add('need')}};
- try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){}},busy?160:(GWV.length?0:350))}catch(e){}}
+ /* speak in the app's language with Jollytakie's own voice: Lao text with the Lao voice, English text with the English voice */
+ var L=!!(window.S&&S.lang==='lo'),txt=st.getAttribute(L?'data-l'+n:'data-e'+n)||st.getAttribute('data-e'+n);if(!txt)return;
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ if(window.VOICE_SAY){VOICE_SAY(txt,L&&/[຀-໿]/.test(txt)?'lo-LA':'en-US',function(why){if(why==='blocked'){window.__gwAct=0;window.__gwPend=[st,n];var b2=st.querySelector('.gw-snd');if(b2)b2.classList.add('need')}})}}
 /* ===== v3: typing-key sound for welcome text ===== */
 var GWA=null,GWN=null;
 function gwCtx(){try{if(!GWA){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;GWA=new AC()}if(GWA.state==='suspended')GWA.resume();return GWA}catch(e){return null}}
@@ -4185,7 +4182,7 @@ window.__gwTM.push(setTimeout(function(){window.__gwSeen=1},END-e))}
 clr();
 if(window.__gwSeen||matchMedia('(prefers-reduced-motion:reduce)').matches){done()}else{if(!window.__gwT0)window.__gwT0=Date.now();run()}
 st.querySelector('.gw-g').onclick=function(){unlock();var oi=st.querySelector('.gw-f img');if(oi){var ou=oi.src;oi.src='';oi.src=ou}window.__gwT0=Date.now();window.__gwSeen=0;run()};
-var sb=st.querySelector('.gw-snd');if(sb)sb.onclick=function(){var v=!gwSnd();window.__gwSnd=v;try{localStorage.setItem('gwsnd',v?'1':'0')}catch(e){}if(!v&&window.speechSynthesis)speechSynthesis.cancel();sb.innerHTML=gwIc(v)}}
+var sb=st.querySelector('.gw-snd');if(sb)sb.onclick=function(){var v=!gwSnd();window.__gwSnd=v;try{localStorage.setItem('gwsnd',v?'1':'0')}catch(e){}if(!v){try{window.VOICE_STOP&&VOICE_STOP()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}sb.innerHTML=gwIc(v)}}
 function gxPage(){var app=$('#app'),pg=app.querySelector('.pgb'),hh=app.querySelector('.nb.hh'),tb=S.tab;
 if(tb==='progress'){document.documentElement.classList.remove('cloud');var lbk=!!S.lbv,ph=app.firstElementChild;if(ph&&!ph.classList.contains('gx')&&/padding:34px 0 4px/.test(ph.getAttribute('style')||'')){ph.outerHTML='<div class="gx gx-pg"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><header class="gx-top gx-sm"><button class="round gx-back" data-a="tab" data-t="home" aria-label="'+esc(t('back'))+'">'+ic('back',20)+'</button><div class="gx-ttl"><span class="gx-badge">'+ic(lbk?'tr':'chart',22)+'</span><h1 class="w">'+esc(t(lbk?'lb':'progress'))+'</h1></div><p class="gx-sub">'+esc(other(lbk?'lb':'progress'))+'<i></i></p><div class="gx-girl" aria-hidden="true"><img src="'+IMG.grad+'" alt="">'+SP('-6px','30px',16,'#FFC83D')+'</div></header></div>'}return}
 if(hh&&tb==='home'){var h=hh.querySelector('h1'),sb=hh.querySelector('.s');hh.innerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><div class="gx-home">'+walkStage(h?h.textContent:'')+'</div></div>';hh.insertAdjacentHTML('afterend',cont('all'));walkGo(hh);return}
@@ -15419,6 +15416,18 @@ window.addEventListener('load',q)})();
   if(t.length>600){fallback();return}
   get(t,r&&r<.8).then(function(src){if(my!==seq)return;var a=el();a.src=src;try{a.playbackRate=1}catch(e){}var p=a.play();if(p&&p.catch)p.catch(function(){if(my===seq)fallback()})})
    .catch(function(){if(my===seq)fallback()})};
+})();
+
+/* Jollytakie's real voice (ElevenLabs via the app's "tts" service) for any language — used by the Home greeting */
+(function(){var C={},A=null,seq=0;
+ function el(){if(window.IOS_AE)return IOS_AE();if(!A){A=new Audio();A.setAttribute('playsinline','');A.preload='auto'}return A}
+ window.VOICE_SAY=function(t,lang,fail){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return;var my=++seq;lang=lang||'en-US';var k=lang+'|'+t;
+  var go=function(src){if(my!==seq)return;var a=el();try{a.pause()}catch(e){}a.src=src;var p=a.play();if(p&&p.catch)p.catch(function(){fail&&fail('blocked')})};
+  if(C[k]){go(C[k]);return}
+  var u;try{u=APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){}if(!u){fail&&fail('nourl');return}
+  fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:lang})})
+   .then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;C[k]=URL.createObjectURL(b);go(C[k])}).catch(function(){fail&&fail('net')})};
+ window.VOICE_STOP=function(){seq++;try{var a=el();a.pause()}catch(e){}};
 })();
 </script>
 <style id="deskcss">/* ===================== Computer layout (≥1024px): sidebar + wide content ===================== */
