@@ -13588,12 +13588,12 @@ function segs(text,extraLo){var out=[],t=String(text||'').replace(/[()（）\[\]
  if(extraLo&&String(extraLo).trim())out.push({t:String(extraLo).trim(),l:'lo-LA'});return out}
 function talk(text,done,extraLo){stopTalk();var list=segs(text,'');if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
  var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
-function playSeg(said,lang,k,next){if(lang!=='en-US'&&J.laoBad){deviceTalk(said,next,k,lang);return}
- fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;try{a.pause()}catch(e){}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},4500);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
+function playSeg(said,lang,k,next,tries){tries=tries||0;var en=true;
+ fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;if(a.src!==url){next();return}try{a.pause()}catch(e){}if(en){if(tries<1)playSeg(said,lang,k,next,tries+1);else next();return}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},7000);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
   var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(IOS&&!gone&&k===TK){gone=1;J.tapPlay={url:url,next:next,k:k};J.callErr=O('🔊 Tap Jollytakie to hear her answer','🔊 ແຕະ Jollytakie ເພື່ອຟັງຄຳຕອບ');try{render()}catch(e){}return}fb()});
   (function(){var flat=0,me=a.src;(function lip(){if(k!==TK||a.src!==me)return;var v=-1;if(AN&&ABUF){AN.getByteTimeDomainData(ABUF);var m=0;for(var j=0;j<ABUF.length;j++)m=Math.max(m,Math.abs(ABUF[j]-128));v=Math.min(1,m/42);if(v<.04&&!a.paused)flat++;else if(v>.1)flat=0}
   if(v<0||flat>12){var tt=performance.now()/1000;v=a.paused?0:Math.max(0,.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3+Math.sin(tt*5.1))))}if(V3)V3.level(v);requestAnimationFrame(lip)})()})()})
- .catch(function(){if(lang!=='en-US')J.laoBad=1;if(k===TK)deviceTalk(said,next,k,lang)})}
+ .catch(function(){if(k!==TK)return;if(en){if(tries<1)setTimeout(function(){playSeg(said,lang,k,next,tries+1)},400);else next();return}J.laoBad=1;deviceTalk(said,next,k,lang)})}
 function tapPlay(){var t=J.tapPlay;if(!t)return 0;J.tapPlay=null;J.callErr='';var a=audioEl();a.src=t.url;var ok=0;a.onended=function(){if(!ok&&t.k===TK){ok=1;t.next()}};a.onerror=function(){if(!ok&&t.k===TK){ok=1;t.next()}};var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(!ok&&t.k===TK){ok=1;t.next()}});try{render()}catch(e){}return 1}
 function deviceTalk(text,cb,k,lang){J.vsrc='device';lang=lang||'en-US';var ss=window.speechSynthesis;if(!ss){cb();return}var lv=null;if(lang!=='en-US'){try{lv=(speechSynthesis.getVoices()||[]).filter(function(v){return/^lo/i.test(v.lang)})[0]||null}catch(e){}if(!lv){if(!J.laoWarn&&!get('jf_lw',0)){J.laoWarn=1;put('jf_lw',1);try{FXS.toast(O('Lao voice not set up yet — Lao shown as text','ສຽງລາວຍັງບໍ່ພ້ອມ — ສະແດງເປັນຕົວໜັງສື'))}catch(e){}}cb();return}}var parts=String(text).match(/[^.!?]+[.!?]*/g)||[text],n=0;
  var tick=setInterval(function(){if(k!==TK){clearInterval(tick);return}if(V3)V3.level(.45+Math.random()*.55)},140);
@@ -13604,13 +13604,43 @@ function unlock(){try{if(window.IOS_UNLOCK&&J.st!=='speak'){var a0=audioEl();if(
 
 /* ---------- voice in ---------- */
 (function(){try{var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(ios&&!sa)document.documentElement.classList.add('jf-iostab');if(ios)document.documentElement.classList.add('jf-ios')}catch(e){}})();
-function srOK(){return !!(window.HS&&HS.SRC)}
+function srOK(){return MIC.ok()}
+/* ---------- MIC: ElevenLabs Scribe (hears English AND Lao, auto-detected); browser speech as fallback ---------- */
+var SCB=window.__SCB={rec:null,st:null,ctx:null,cancel:0};
+function scbOK(){return J.stt!==0&&!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.APP_CONFIG&&APP_CONFIG.supabaseUrl)}
+function scbFree(){try{SCB.st&&SCB.st.getTracks().forEach(function(t){t.stop()})}catch(e){}SCB.st=null;try{SCB.ctx&&SCB.ctx.close()}catch(e){}SCB.ctx=null}
+function scbSend(blob){var fd=new FormData(),ty=blob.type||'audio/mp4';fd.append('file',blob,'speech.'+(/webm/.test(ty)?'webm':/ogg/.test(ty)?'ogg':'m4a'));
+ var tok=function(){return (typeof sbSes==='function'?sbSes():Promise.resolve(null)).then(function(s){return s&&s.access_token||APP_CONFIG.supabaseKey}).catch(function(){return APP_CONFIG.supabaseKey})};
+ return tok().then(function(t){return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+t,apikey:APP_CONFIG.supabaseKey},body:fd})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok)return j;var e=new Error(j.error||'stt');e.code=r.status;e.perm=j.error==='no_permission'||j.error==='not_configured';throw e})})}
+function scbListen(done,part){SCB.cancel=0;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(st){
+  if(SCB.cancel||!J.rec){st.getTracks().forEach(function(t){t.stop()});return}
+  SCB.st=st;var mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].filter(function(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0]||'';
+  var r;try{r=new MediaRecorder(st,mt?{mimeType:mt}:undefined)}catch(e){scbFree();done([],'start-failed');return}
+  SCB.rec=r;var ch=[],spoke=0,loud=0,t0=performance.now(),last=t0;
+  r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=function(){scbFree();SCB.rec=null;if(SCB.cancel)return;if(!spoke||!ch.length){done([],'no-speech');return}
+   part&&part(O('Understanding…','ກຳລັງຟັງອອກ…'));
+   scbSend(new Blob(ch,{type:r.mimeType||mt||'audio/mp4'})).then(function(j){if(SCB.cancel)return;var t=String(j.text||'').replace(/\((?:[^()]*)\)|\[(?:[^\[\]]*)\]/g,'').trim();if(/^(th|tha)/i.test(j.lang||'')||/[฀-๿]/.test(t))t=fixLao(t);J.heardLo=/[຀-໿]/.test(t);done(t?[t]:[],t?null:'no-speech')})
+   .catch(function(e){if(SCB.cancel)return;if(e&&e.perm){J.stt=0;J.callErr=J.err=O('Lao listening isn’t switched on yet — using English listening for now.','ການຟັງພາສາລາວຍັງບໍ່ໄດ້ເປີດ — ໃຊ້ການຟັງພາສາອັງກິດກ່ອນ.')}done([],'stt-failed')})};
+  try{r.start(250)}catch(e){scbFree();done([],'start-failed');return}
+  try{var own=!(ACX&&ACX.state==='running'),C=own?new (window.AudioContext||window.webkitAudioContext)():ACX;if(own){SCB.ctx=C;try{C.resume()}catch(e){}}var mx=0;var an=C.createAnalyser();an.fftSize=1024;C.createMediaStreamSource(st).connect(an);var buf=new Uint8Array(an.fftSize),floor=.02;
+   (function loop(){if(r.state!=='recording')return;an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i+=2){var v=Math.abs(buf[i]-128)/128;if(v>m)m=v}var now=performance.now();if(m>mx)mx=m;if(!spoke&&mx===0&&now-t0>1500){spoke=1;setTimeout(function(){try{r.state==='recording'&&r.stop()}catch(e){}},5500);return}
+    if(!spoke)floor=floor*.97+Math.min(m,.08)*.03;var thr=Math.max(.06,floor*2.6);
+    if(m>thr){loud++;if(loud>3&&!spoke){spoke=1;part&&part(O('Listening…','ກຳລັງຟັງ…'))}last=now}else loud=Math.max(0,loud-1);
+    try{var o=document.querySelector('.jfc-orb');if(o&&m>thr&&spoke){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit')}}catch(e){}
+    if((spoke&&now-last>1400)||(!spoke&&now-t0>9000)||now-t0>30000){try{r.stop()}catch(e){}return}
+    requestAnimationFrame(loop)})()}catch(e){spoke=1;setTimeout(function(){try{r.state==='recording'&&r.stop()}catch(e){}},8000)}}).catch(function(e){done([],e&&e.name==='NotAllowedError'?'not-allowed':'audio-capture')})}
+var MIC={ok:function(){return scbOK()||!!(window.HS&&HS.SRC)},
+ listen:function(x,done,part,f){if(scbOK()){J.micSrc='scribe';scbListen(function(a,err){J.live='';if(err==='start-failed'||err==='audio-capture')J.stt=0;if((err==='stt-failed'||err==='start-failed'||err==='audio-capture')&&J.stt===0&&window.HS&&HS.SRC){J.micSrc='device';HS.listen(x,done,part,f);return}done(a,err)},part)}else{J.micSrc='device';HS.listen(x,done,part,f)}},
+ stop:function(){if(SCB.rec){try{SCB.rec.state==='recording'&&SCB.rec.stop()}catch(e){}}else try{HS.stop()}catch(e){}},
+ abort:function(){SCB.cancel=1;if(SCB.rec){try{SCB.rec.stop()}catch(e){}}scbFree();try{HS.abort()}catch(e){}}};
 function listen(){if(J.busy)return;unlock();stopTalk();if(!srOK()){J.kb=1;J.err=O('Voice input isn’t available here — type your answer instead. (iPhone: turn on Siri & Dictation.)','ໃຊ້ສຽງບໍ່ໄດ້ຢູ່ນີ້ — ພິມແທນ. (iPhone: ເປີດ Siri & Dictation)');render();return}
  J.rec=1;J.live='';J.err='';setSt('listen');render();
- window.HS_LANG=J.ml==='lo'?'lo-LA':'en-US';HS.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}if(!J.rec)return;J.rec=0;var t=(alts&&alts[0]||J.live||'').trim();
+ window.HS_LANG='en-US';MIC.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}if(!J.rec)return;J.rec=0;var t=(alts&&alts[0]||J.live||'').trim();
   if(!t){setSt('idle');J.err=err==='not-allowed'?O('Please allow the microphone to talk with Jollytakie.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ.'):O('I didn’t catch that. Tap the mic and try again.','ບໍ່ໄດ້ຍິນ. ກົດໄມ ແລ້ວລອງໃໝ່.');render();return}
   ask(t)},function(l){J.live=l||'';var e=document.getElementById('jf-live');if(e){e.textContent=J.live||'…';e.parentNode.classList.toggle('on',!!J.live)}var c=document.getElementById('jf-scroll');if(c)c.scrollTop=c.scrollHeight},false)}
-function stopListen(){if(!J.rec)return;try{HS.stop()}catch(e){}}
+function stopListen(){if(!J.rec)return;try{MIC.stop()}catch(e){}}
 
 
 /* ---------- send to the learner's notes ---------- */
@@ -13654,7 +13684,7 @@ function ask(t){t=String(t).trim();if(!t||J.busy)return;var qf=feelOf(t);if(qf&&
   var a={r:'a',t:o.say||O('Sorry, can you say that again?','ຂໍໂທດ ເວົ້າອີກຄັ້ງໄດ້ບໍ?'),lo:o.lo,tr:o.tr};if(o.note){a.note=o.note;var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===o.note})){nt.push({t:o.note,at:Date.now()});put('jf_notes',nt.slice(-200))}}
   if(o.save&&o.save.length&&u&&u.r==='u'&&/\b(save|saving|note|notes|notebook|write (it|them|this|that)? ?down|keep (it|this|that)|remember (it|this|that))\b|ບັນທຶກ|ຈົດ|ໂນ້ດ|ເກັບໄວ້/i.test(u.t)){var sd=toNotes(o.save);if(sd.length)a.saved=sd}J.msgs.push(a);save();
   try{var x=get('jfxp',{}),d=new Date().toDateString();x[d]=(x[d]||0)+1;put('jfxp',x);if(x[d]<=20)bump('talk')}catch(e){}
-  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=0;if(V3&&(fe==='cheer'||fe==='excited'||fe==='proud'))V3.set('clap');J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;setSt('speak');render();scroll();var go=function(){talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};if(J.call){J.rec=0;try{HS.abort()}catch(e){}spk();setTimeout(go,IOS?450:120)}else go()};
+  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=0;if(V3&&(fe==='cheer'||fe==='excited'||fe==='proud'))V3.set('clap');J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;setSt('speak');render();scroll();var go=function(){talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};if(J.call){J.rec=0;try{MIC.abort()}catch(e){}spk();setTimeout(go,IOS?450:120)}else go()};
  var hist=[];J.msgs.slice(-24).forEach(function(m){var r=m.r==='u'?'user':'assistant';var c=m.r==='u'?m.t:('SAY: '+m.t+(m.note?'\nNOTE: '+m.note:''));if(hist.length&&hist[hist.length-1].role===r)hist[hist.length-1].content+='\n'+c;else hist.push({role:r,content:c})});
  while(hist.length&&hist[0].role!=='user')hist.shift();var opener=msn(J.mi).open[0];
  var sys=instr()+'\n\nYou started the lesson by saying: "'+opener+'"';var plain=hist.map(function(h){return{role:h.role,content:h.content}});
@@ -13669,7 +13699,7 @@ function afterTalk(){J.qs=Date.now();J.nudged=0;if(J.cheerNext){J.cheerNext=0;se
 var CIV=0;
 function callListen(){if(!J.call||J.mute||J.busy||J.rec||J.st==='speak')return;if(!srOK()){J.callErr=O('Voice input isn’t available on this device. On iPhone turn on Siri & Dictation, or open the app in Safari.','ອຸປະກອນນີ້ໃຊ້ສຽງບໍ່ໄດ້. ໃນ iPhone ເປີດ Siri & Dictation ຫຼື ເປີດໃນ Safari.');render();return}
  J.rec=1;J.live='';J.callErr='';setSt('listen');capUp();micMode();
- window.HS_LANG=J.ml==='lo'?'lo-LA':'en-US';HS.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}var was=J.rec;J.rec=0;if(!J.call||!was)return;var t=(alts&&alts[0]||J.live||'').trim();J.live='';
+ window.HS_LANG='en-US';MIC.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}var was=J.rec;J.rec=0;if(!J.call||!was)return;var t=(alts&&alts[0]||J.live||'').trim();J.live='';
   if(t){J.empty=0;ask(t);return}
   if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){J.callErr=err==='not-allowed'?O('Please allow the microphone, then tap the mic.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ແລ້ວກົດໄມ.'):O('Tap the mic to speak.','ກົດໄມເພື່ອເວົ້າ.');J.mute=1;setSt('idle');render();return}
   J.empty=(J.empty||0)+1;if(J.qs&&(J.nudged||0)<2&&Date.now()-J.qs>(J.nudged?18000:9000)){J.nudged=(J.nudged||0)+1;J.qs=Date.now();setSt('idle');talk(nudge(),function(){J.qs=Date.now();if(J.call&&!J.mute)setTimeout(callListen,350)});return}setSt('idle');capUp();setTimeout(callListen,J.empty>6?1500:250)},
@@ -13681,7 +13711,7 @@ function startCall(){unlock();J.call=1;J.callN0=J.msgs.length;J.recap=null;J.mut
  var m=msn(J.mi),lastA=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='a'){lastA=J.msgs[i];break}
  var hi=lastA?O('Hi again! ','')+lastA.t:m.open[0];if(lastA)hi='Hi again! '+lastA.t;J.callHi=hi;
  setTimeout(function(){if(!J.call)return;if(V3)V3.set('wave');setTimeout(function(){if(J.call)talk(hi,afterTalk)},700)},300)}
-function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;clearInterval(CIV);try{HS.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
+function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;clearInterval(CIV);try{MIC.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
 function mmss(s){s=Math.max(0,Math.floor(s));return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
 function scroll(){setTimeout(function(){var c=document.getElementById('jf-scroll');if(c)c.scrollTop=c.scrollHeight},30)}
 
@@ -13803,11 +13833,11 @@ A.jfrsave=function(d){var i=+d.i,a=lesList(),L=i<0?null:(J.rev?a[i]:(J.recap&&J.
 A.jfopen=function(){S.tab='fr';S.view='jf';J.greeted=0;unlock()};
 A.jfcall=function(){S.tab='fr';S.view='jf';J.greeted=1;J.said=1;startCall()};
 A.jfhang=function(){endCall()};A.jfcallin=function(){J.sum=0;J.pick=0;startCall()};A.jfmin=function(){endCall('min');J.sum=0};
-A.jfmicx=function(){if(tapPlay())return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150);return}if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150);return}if(J.st==='think')return;J.mute=1;J.rec=0;try{HS.abort()}catch(e){}setSt('idle')};
-A.jfmute=function(){J.mute=!J.mute;if(J.mute){J.rec=0;try{HS.abort()}catch(e){}setSt('idle')}else{J.callErr='';stopTalk();setTimeout(callListen,150)}};
+A.jfmicx=function(){if(tapPlay())return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150);return}if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150);return}if(J.st==='think')return;J.mute=1;J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')};
+A.jfmute=function(){J.mute=!J.mute;if(J.mute){J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')}else{J.callErr='';stopTalk();setTimeout(callListen,150)}};
 A.jfint=function(){if(tapPlay())return;if(!J.call)return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150)}else if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150)}};
-A.jfctry=function(d){J.hint=0;if(J.rec){J.rec=0;try{HS.abort()}catch(e){}}stopTalk();ask(d.t)};
-A.jfml=function(d){J.ml=d.l==='lo'?'lo':'en';put('jf_ml',J.ml);J.callErr='';if(J.call&&J.rec){J.rec=0;try{HS.abort()}catch(e){}setTimeout(callListen,200)}};
+A.jfctry=function(d){J.hint=0;if(J.rec){J.rec=0;try{MIC.abort()}catch(e){}}stopTalk();ask(d.t)};
+A.jfml=function(d){J.ml=d.l==='lo'?'lo':'en';put('jf_ml',J.ml);J.callErr='';if(J.call&&J.rec){J.rec=0;try{MIC.abort()}catch(e){}setTimeout(callListen,200)}};
 A.jfvlo=function(){J.voLo=J.voLo?0:1;put('jf_vlo',J.voLo);if(J.voLo&&!J.showLo){J.showLo=1;put('jf_lo',1)}};
 A.jfclo=function(){J.showLo=J.showLo?0:1;put('jf_lo',J.showLo)};
 A.jfback=function(){if(J.call)endCall();J.sum=0;stopTalk();stopListen();J.rec=0;J.pick=0;J.sum=0;S.view='hub';if(V3){V3.kill();V3=null}};
@@ -13820,7 +13850,7 @@ A.jfsay=function(d){var m=+d.i<0?{t:msn(J.mi).open[0]}:J.msgs[+d.i];if(m)talk(m.
 A.jflo1=function(d){var m=J.msgs[+d.i];if(m)m.slo=!m.slo};
 A.jfhear=function(d){talk(d.t,null,d.l||'')};
 A.jfpick=function(){J.pick=!J.pick;J.sum=0};A.jflv=function(d){J.lv=d.l;put('jf_lv',d.l)};
-A.jfmis=function(d){var c=J.call;if(c){J.rec=0;try{HS.abort()}catch(e){}}stopTalk();J.mi=d.m;put('jf_m',d.m);load();J.pick=0;J.lastFix=null;J.doneShown=J.goals.length>=msn(J.mi).goals.length;setTimeout(function(){var m=msn(J.mi);if(V3)V3.set('wave');if(c){J.callHi=m.open[0];render();talk(m.open[0],afterTalk)}else if(!J.msgs.length)talk(m.open[0])},250)};
+A.jfmis=function(d){var c=J.call;if(c){J.rec=0;try{MIC.abort()}catch(e){}}stopTalk();J.mi=d.m;put('jf_m',d.m);load();J.pick=0;J.lastFix=null;J.doneShown=J.goals.length>=msn(J.mi).goals.length;setTimeout(function(){var m=msn(J.mi);if(V3)V3.set('wave');if(c){J.callHi=m.open[0];render();talk(m.open[0],afterTalk)}else if(!J.msgs.length)talk(m.open[0])},250)};
 A.jfend=function(){J.sum=!J.sum;J.pick=0};
 A.jfnew=function(){J.msgs=[];J.goals=[];J.turns=0;J.doneShown=0;save();J.sum=0;setTimeout(function(){talk(msn(J.mi).open[0])},250)};
 document.addEventListener('change',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-jfopt');if(!k)return;if(k==='ml'){J.ml=e.target.checked?'lo':'en';put('jf_ml',J.ml);return}if(k==='vlo'){J.voLo=e.target.checked?1:0;put('jf_vlo',J.voLo);return}if(k==='lo'){J.showLo=e.target.checked?1:0;put('jf_lo',J.showLo)}else{J.slow=e.target.checked?1:0;put('jf_slow',J.slow)}render()});
@@ -15377,7 +15407,7 @@ window.addEventListener('load',q)})();
  if(!IOS||!window.fetch)return;try{document.documentElement.classList.add('ios-cloud')}catch(e){}
  var AE=null,C={},ks=[],unl=0,seq=0,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
  function el(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!AE){AE=new Audio();AE.setAttribute('playsinline','');AE.preload='auto'}return AE}
- function unlock(){if(unl)return;unl=1;try{var a=el();a.src=SIL;var p=a.play();if(p&&p.catch)p.catch(function(){unl=0})}catch(e){unl=0}}
+ function unlock(){if(unl)return;unl=1;try{var a=el();if(a.src&&a.src!==SIL&&!a.paused&&!a.ended)return;a.src=SIL;var p=a.play();if(p&&p.catch)p.catch(function(){unl=0})}catch(e){unl=0}}
  window.IOS_AE=el;window.IOS_UNLOCK=function(){unl=0;unlock()};document.addEventListener('touchend',unlock,{capture:true,passive:true});document.addEventListener('click',unlock,{capture:true,passive:true});
  function url(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
  function get(t,slow){var k=(slow?'s|':'n|')+t.toLowerCase();if(C[k])return Promise.resolve(C[k]);var u=url();if(!u)return Promise.reject(0);
