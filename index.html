@@ -13757,7 +13757,10 @@ window.LRW=LW;
 .jfc.cv4 .cv-frame.tc-stage{flex:1 1 0!important;height:auto!important;min-height:170px!important;max-height:none!important}
 /* status sits top-left (the timer moved to the header) so it never covers her face */
 .cv4 .cv-pill{left:12px;top:12px;bottom:auto;transform:none;height:32px;padding:0 12px;font-size:12.5px}
-.cv4.cam-live .tc-me{height:min(124px,calc(100% - 24px))!important;width:auto!important;aspect-ratio:3/4}
+.cv4.cam-live:not(.tc-swap) .tc-me{height:min(124px,calc(100% - 24px))!important;width:auto!important;aspect-ratio:3/4}
+.cv4.tc-swap .tc-me{top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;z-index:1}
+.cv4.tc-swap .tc-me .tc-mev,.cv4.tc-swap .tc-me video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+.cv4.tc-swap .cv-frame .jf-stage{height:min(156px,calc(100% - 24px))!important;width:auto!important;aspect-ratio:3/4}
 .cv4.has-tip:not(.tc-capx) .cv-capt{-webkit-line-clamp:2}
 .cv4.has-tip:not(.tc-capx) .cv-caplo{-webkit-line-clamp:1}
 .cv4.tc-capx .cv-say{max-height:38vh}
