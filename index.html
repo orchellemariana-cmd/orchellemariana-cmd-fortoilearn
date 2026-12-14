@@ -13397,6 +13397,34 @@ window.LRW=LW;
 .tc-tip{right:12px;max-width:380px}
 .tc-tip.ok{right:auto;max-width:300px}
 .tc-me{width:98px;height:132px}
+
+/* ===== video call v2: fixed big stage, compact transcript, bigger camera, tap to swap ===== */
+.jfc.tc .tc-stage{flex:0 0 auto;height:clamp(300px,47vh,460px);min-height:0}
+.jfc.tc .tc-cap{flex:1 1 auto;min-height:0;max-height:none}
+/* compact transcript card */
+.jfc.tc .tc-card{padding:10px 12px 11px;border-radius:20px}
+.jfc.tc .tc-who{margin-bottom:2px}
+.jfc.tc .tc-card .t{font-size:15px!important;line-height:1.45;font-weight:650;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.jfc.tc .tc-card .lo{margin-top:6px;padding-top:6px;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jfc.tc.tc-capx .tc-card .t,.jfc.tc.tc-capx .tc-card .lo{-webkit-line-clamp:unset;display:block}
+.tc-more{display:inline-block;margin-top:4px;padding:0;border:0;background:none!important;font-size:12.5px;font-weight:800;color:#D81B60!important;cursor:pointer}
+.jfc.tc .tc-note{margin-top:8px;padding:6px 6px 6px 10px;font-size:12.5px;border-radius:12px}
+.jfc.tc .tc-note span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jfc.tc .tc-note button{height:26px;padding:0 10px;font-size:12px}
+.jfc.tc .tc-ub{padding:7px 12px}
+.jfc.tc .tc-ub p{font-size:14px}
+/* bigger camera window; the video always fills it */
+.tc-me{width:116px;height:156px;border-radius:22px;cursor:pointer;transition:box-shadow .25s}
+.tc-me video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+/* swapped: learner fills the stage, the bunny goes into the small window */
+.tc-swap .tc-me{top:4px;right:12px;bottom:4px;left:12px;width:auto;height:auto;border-radius:28px;z-index:1}
+.tc-swap .tc-mename{left:12px;bottom:12px;font-size:12px;padding:3px 10px}
+.tc-swap .tc-mecam{right:12px;bottom:12px;width:34px;height:34px}
+.tc-swap .tc-stage .jf-stage{inset:auto!important;top:14px!important;right:24px!important;width:116px!important;height:156px!important;border-radius:22px;overflow:hidden;z-index:4;background:radial-gradient(circle at 50% 40%,#FFE3F1,#F9C4DD);box-shadow:0 14px 28px -14px rgba(60,10,40,.7),0 0 0 2px rgba(255,255,255,.9);cursor:pointer}
+.tc-swap .tc-stage .jf-stage canvas{-webkit-mask-image:none;mask-image:none}
+.tc-swap .jfc-orb,.tc-swap .tc-plat{display:none}
+.tc-swap .tc-pill{z-index:6}
+.tc-swap .tc-tip{z-index:6}
 /* ===== sign-in loading: Jollytakie walking ===== */
 #cglWalk.bwl{opacity:1!important;visibility:visible!important;transform:none!important;position:fixed;inset:0;z-index:99999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);background:linear-gradient(180deg,#FDF0FF 0%,#FFE6F1 52%,#FFF4EA 100%);color:#2B0A1A;font-family:inherit;animation:bwIn .35s ease-out}
 @keyframes bwIn{from{opacity:0}}
@@ -13752,7 +13780,7 @@ function gemini(system,messages){if(typeof sbSes!=='function'){var e0=new Error(
   return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/tutor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify({system:system,messages:messages})})
   .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(x.ok&&j.text)return{text:j.text};var e=new Error((j&&j.error)||'fail');e.code=x.status===429?'rate_limited':x.status===401?'not_granted':x.status===503||x.status===404?'not_setup':'fail';throw e})})})}
 function feelOf(t){var l=t.toLowerCase();if(/\b(sad|tired|sick|bored|difficult|hard|confus|don'?t (know|understand)|not sure|sorry|nervous|scared|worried|stress)/.test(l))return 'concerned';if(/\b(yes|great|happy|love|fun|cool|awesome|thank|excited|good)\b/.test(l))return 'happy';if(/\b(wow|really|what)\b/.test(l))return 'surprised';return ''}
-function ask(t){t=String(t).trim();if(!t||J.busy)return;var qf=feelOf(t);if(qf&&V3){V3.mood(qf);J.mood=qf}unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
+function ask(t){t=String(t).trim();J.capX=0;if(!t||J.busy)return;var qf=feelOf(t);if(qf&&V3){V3.mood(qf);J.mood=qf}unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
  var fail=function(e){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){J.msgs.pop();J.v=t}J.err=aiErr(e);setSt('idle');if(J.call){J.callErr=J.err;J.mute=1}render();scroll()};
  var fin=function(o){J.busy=0;var u=J.msgs[J.msgs.length-1];if(u&&u.r==='u'){if(o.fix&&!same(o.fix,u.t)){u.fix=o.fix;u.why=o.why}else u.ok=1}
   var a={r:'a',t:o.say||O('Sorry, can you say that again?','ຂໍໂທດ ເວົ້າອີກຄັ້ງໄດ້ບໍ?'),lo:o.lo,tr:o.tr};if(o.note){a.note=o.note;var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===o.note})){nt.push({t:o.note,at:Date.now()});put('jf_notes',nt.slice(-200))}}
@@ -13787,7 +13815,7 @@ function startCall(){unlock();J.call=1;J.tip=null;setTimeout(camStart,400);J.cal
  var m=msn(J.mi),lastA=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='a'){lastA=J.msgs[i];break}
  var hi=lastA?O('Hi again! ','')+lastA.t:m.open[0];if(lastA)hi='Hi again! '+lastA.t;J.callHi=hi;
  setTimeout(function(){if(!J.call)return;if(V3)V3.set('wave');setTimeout(function(){if(J.call)talk(hi,afterTalk)},700)},300)}
-function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;camStop();J.tip=null;clearInterval(CIV);try{MIC.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
+function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;camStop();J.swap=0;J.capX=0;J.tip=null;clearInterval(CIV);try{MIC.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
 function mmss(s){s=Math.max(0,Math.floor(s));return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
 function scroll(){setTimeout(function(){var c=document.getElementById('jf-scroll');if(c)c.scrollTop=c.scrollHeight},30)}
 
@@ -13798,11 +13826,11 @@ var CAMV=null,CAMS=null;
 function camOn(){return get('jf_cam',1)!==0}
 function camStart(){if(CAMS||!camOn()||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;J.camErr='';
  navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:640}},audio:false}).then(function(st){if(!J.call||!camOn()){st.getTracks().forEach(function(t){t.stop()});return}CAMS=st;
-  if(!CAMV){CAMV=document.createElement('video');CAMV.setAttribute('playsinline','');CAMV.setAttribute('autoplay','');CAMV.muted=true;CAMV.className='tc-mev'}CAMV.srcObject=st;var pp=CAMV.play();if(pp&&pp.catch)pp.catch(function(){});camMount();render()})
+  if(!CAMV){CAMV=document.createElement('video');CAMV.setAttribute('playsinline','');CAMV.setAttribute('autoplay','');CAMV.muted=true;CAMV.className='tc-mev';CAMV.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)'}CAMV.srcObject=st;var pp=CAMV.play();if(pp&&pp.catch)pp.catch(function(){});camMount();render()})
  .catch(function(e){J.camErr=e&&e.name==='NotAllowedError'?'denied':'fail';render()})}
 function camStop(){if(CAMS){CAMS.getTracks().forEach(function(t){t.stop()});CAMS=null}if(CAMV){try{CAMV.srcObject=null}catch(e){}if(CAMV.parentNode)CAMV.parentNode.removeChild(CAMV)}}
 function camMount(){var h=document.getElementById('tc-mev');if(h&&CAMV&&CAMS&&CAMV.parentNode!==h){h.appendChild(CAMV);var pp=CAMV.play();if(pp&&pp.catch)pp.catch(function(){})}}
-function meTile(){var on=camOn(),live=on&&CAMS;return '<div class="tc-me'+(live?' on':'')+(J.rec?' talking':'')+'" role="group" aria-label="'+O('Your camera','ກ້ອງຂອງເຈົ້າ')+'">'
+function meTile(){var on=camOn(),live=on&&CAMS;return '<div class="tc-me'+(live?' on':'')+(J.rec?' talking':'')+'" data-a="jfswap" role="button" tabindex="0" aria-label="'+O('Your camera','ກ້ອງຂອງເຈົ້າ')+'">'
  +'<div class="tc-mevw" id="tc-mev">'+(live?'':'<div class="tc-meoff">'+(on&&!J.camErr?'<span class="tc-spin"></span>':'<span class="ic">'+IC_CAMOFF+'</span><small>'+(J.camErr==='denied'?O('Allow camera','ອະນຸຍາດກ້ອງ'):O('Camera off','ປິດກ້ອງ'))+'</small>')+'</div>')+'</div>'
  +'<span class="tc-mename">'+(J.rec?'<i class="tc-medot"></i>':'')+O('You','ເຈົ້າ')+'</span>'
  +'<button class="tc-mecam" data-a="jfcam" aria-label="'+(on?O('Turn camera off','ປິດກ້ອງ'):O('Turn camera on','ເປີດກ້ອງ'))+'">'+(on?IC_CAM:IC_CAMOFF)+'</button></div>'}
@@ -13861,15 +13889,15 @@ function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1
  var aI=lastA?J.msgs.indexOf(lastA):-1,aT=lastA?fixLao(lastA.t):(J.callHi||m.open[0]),aL=fixLao(lastA?lastA.lo:m.open[1]),note=lastA&&lastA.note,tr=lastTry(),f=J.lastFix,st=J.mute?'mute':J.st;
  var mic=J.mute?IC.mute:st==='speak'?IC.pause:st==='think'?'<span class="tc-dots"><i></i><i></i><i></i></span>':I.mic;
  var lbl=callState0(),think=st==='think';
- var h='<div class="jfc tc '+J.st+(J.mute?' muted':'')+'"><div class="tc-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>'
+ var h='<div class="jfc tc '+J.st+(J.mute?' muted':'')+(J.swap?' tc-swap':'')+(J.capX?' tc-capx':'')+'"><div class="tc-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>'
  +'<header class="tc-top"><button class="tc-ic" data-a="jfmin" aria-label="'+O('Show chat','ເບິ່ງແຊັດ')+'">'+IC.chat+'</button>'
  +'<button class="tc-title" data-a="jfpick"><b>'+NAME+'</b><span><i class="live"></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em> · '+m.e+' '+E(lo()?m.lo:m.en)+' '+I.chev+'</span></button>'
  +'<button class="tc-lo'+(J.showLo?' on':'')+'" data-a="jfclo" aria-pressed="'+!!J.showLo+'" aria-label="'+O('Lao captions','ຄຳແປລາວ')+'">ລາວ</button></header>'
- +'<div class="tc-stage" data-a="jfint"><div class="tc-plat" aria-hidden="true"></div><div class="jfc-orb" aria-hidden="true"></div><div class="jf-stage" id="jf-stage"></div>'
+ +'<div class="tc-stage" data-a="jfint"><div class="tc-plat" aria-hidden="true"></div><div class="jfc-orb" aria-hidden="true"></div><div class="jf-stage" id="jf-stage"'+(J.swap?' data-a="jfswap" role="button" aria-label="'+O('Show '+NAME+' big','ສະແດງ '+NAME+' ໃຫຍ່')+'"':'')+'></div>'
  +'<div class="tc-pill s-'+st+'"><span class="tc-ind" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jfc-state">'+lbl+'</span></div>'+meTile()+tipCard()+'</div>'
  +'<div class="tc-cap" id="jfx-mid">'
  +'<div class="tc-card'+(think?' wait':'')+'" aria-live="polite"><div class="tc-who"><span>🐰</span><b>'+NAME+'</b>'+(!think&&lastA?'<button class="tc-rep" data-a="jfhear" data-t="'+E(aT)+'" aria-label="'+O('Hear again','ຟັງອີກ')+'">'+I.spk+'</button>':'')+'</div>'
- +(think?'<div class="tc-typing"><i></i><i></i><i></i></div>':'<p class="t" id="jf-cap-a">'+TW(aT)+'</p>'+(J.showLo&&aL&&String(aL).replace(/\s/g,'')!==String(aT).replace(/\s/g,'')?'<p class="lo">'+E(aL)+'</p>':''))
+ +(think?'<div class="tc-typing"><i></i><i></i><i></i></div>':'<p class="t" id="jf-cap-a">'+TW(aT)+'</p>'+(String(aT).length>150?'<button class="tc-more" data-a="jfcapx">'+(J.capX?O('Show less','ສະແດງໜ້ອຍລົງ'):O('Show all','ສະແດງທັງໝົດ'))+'</button>':'')+(J.showLo&&aL&&String(aL).replace(/\s/g,'')!==String(aT).replace(/\s/g,'')?'<p class="lo">'+E(aL)+'</p>':''))
  +(!think&&note&&!(lastA.saved&&lastA.saved.length)?'<div class="tc-note"><span>📌 '+E(note)+'</span><button data-a="jfnsave" data-i="'+aI+'">+ '+O('Save','ບັນທຶກ')+'</button></div>':'')
  +(!think&&lastA&&lastA.saved&&lastA.saved.length?'<div class="tc-saved">📒 '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ')+' · <b>'+E(lastA.saved.join(' · '))+'</b></div>':'')+'</div>'
  +((J.rec||lastU)?'<div class="tc-you'+(J.rec?' live':'')+'"><div class="tc-ub">'+(J.rec?'<span class="tc-recd"></span>':'<small>'+O('You','ເຈົ້າ')+'</small>')+'<p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>'
@@ -13926,7 +13954,7 @@ A.jfrsave=function(d){var i=+d.i,a=lesList(),L=i<0?null:(J.rev?a[i]:(J.recap&&J.
 /* ---------- actions ---------- */
 A.jfopen=function(){S.tab='fr';S.view='jf';J.greeted=0;unlock()};
 A.jfcall=function(){S.tab='fr';S.view='jf';J.greeted=1;J.said=1;startCall()};
-A.jfhang=function(){endCall()};A.jftipx=function(){J.tip=null};A.jfcam=function(){var on=!camOn();put('jf_cam',on?1:0);if(on){J.camErr='';camStart()}else camStop()};A.jfcallin=function(){J.sum=0;J.pick=0;startCall()};A.jfmin=function(){endCall('min');J.sum=0};
+A.jfhang=function(){endCall()};A.jfswap=function(){J.swap=!J.swap};A.jfcapx=function(){J.capX=!J.capX};A.jftipx=function(){J.tip=null};A.jfcam=function(){var on=!camOn();put('jf_cam',on?1:0);if(on){J.camErr='';camStart()}else camStop()};A.jfcallin=function(){J.sum=0;J.pick=0;startCall()};A.jfmin=function(){endCall('min');J.sum=0};
 A.jfmicx=function(){if(tapPlay())return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150);return}if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150);return}if(J.st==='think')return;J.mute=1;J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')};
 A.jfmute=function(){J.mute=!J.mute;if(J.mute){J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')}else{J.callErr='';stopTalk();setTimeout(callListen,150)}};
 A.jfint=function(){if(tapPlay())return;if(!J.call)return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150)}else if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150)}};
