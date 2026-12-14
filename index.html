@@ -13361,6 +13361,42 @@ window.LRW=LW;
 :root[data-theme="dark"] .tc-fix,:root[data-theme="dark"] .tu-fix,:root[data-theme="dark"] .tc-note,:root[data-theme="dark"] .tu-note{background:rgba(247,201,72,.14);color:#FDE68A}
 :root[data-theme="dark"] .tc-fix b,:root[data-theme="dark"] .tu-fix b{color:#FFF7DD}
 :root[data-theme="dark"] .tc-fix span,:root[data-theme="dark"] .tu-fix span{color:#E8CFA0}
+
+/* ===== video call: learner's camera (picture-in-picture) ===== */
+.tc-me{position:absolute;top:10px;right:12px;z-index:4;width:92px;height:124px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#5B2A4E,#2E1430);box-shadow:0 14px 28px -14px rgba(60,10,40,.7),0 0 0 2px rgba(255,255,255,.9);transition:box-shadow .25s,transform .25s;cursor:default}
+.tc-me.talking{box-shadow:0 14px 28px -14px rgba(60,10,40,.7),0 0 0 3px #34D399,0 0 0 7px rgba(52,211,153,.25)}
+.tc-mevw{position:absolute;inset:0}
+.tc-mevw video,.tc-mev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#2E1430}
+.tc-meoff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#F9C9DE;text-align:center;padding:6px}
+.tc-meoff .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.tc-meoff small{font-size:10.5px;font-weight:800;line-height:1.2}
+.tc-spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:tcSpin .9s linear infinite}
+@keyframes tcSpin{to{transform:rotate(360deg)}}
+.tc-mename{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;background:rgba(20,8,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tc-medot{width:6px;height:6px;border-radius:50%;background:#34D399;animation:tcBlink 1s ease-in-out infinite}
+@keyframes tcBlink{50%{opacity:.3}}
+.tc-mecam{position:absolute;right:5px;bottom:5px;width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(20,8,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+.tc-mecam svg{width:15px;height:15px}
+
+/* ===== "Say it better" card — pops up after the learner speaks ===== */
+.tc-tip{position:absolute;left:12px;right:116px;bottom:54px;z-index:5;padding:10px 12px 11px;border-radius:18px;color:#3B0A24;background:rgba(255,255,255,.96);box-shadow:0 18px 34px -16px rgba(60,10,40,.7),inset 0 0 0 1.5px rgba(245,158,11,.55);animation:tcTipIn .45s cubic-bezier(.2,.9,.25,1.2);cursor:default}
+@keyframes tcTipIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.tc-tiphd{display:flex;align-items:center;justify-content:space-between}
+.tc-tiphd small{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#B45309}
+.tc-tipx{width:24px;height:24px;border:0;border-radius:50%;font-size:17px;line-height:1;color:#8A5A72;background:rgba(0,0,0,.05);cursor:pointer}
+.tc-tipyou{margin:4px 0 0;font-size:13px;line-height:1.35;color:#9B7287;text-decoration:line-through;text-decoration-color:rgba(225,29,72,.5)}
+.tc-tipbt{display:flex;align-items:center;gap:8px;margin-top:3px}
+.tc-tipbt b{flex:1;font-size:15.5px;line-height:1.35;font-weight:800;color:#047857}
+.tc-tipbt button{flex:none;width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#34D399,#059669);cursor:pointer}
+.tc-tipwhy{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:#6B4A5C}
+.tc-tip.ok{display:flex;align-items:center;gap:10px;right:auto;max-width:calc(100% - 130px);box-shadow:0 18px 34px -16px rgba(60,10,40,.7),inset 0 0 0 1.5px rgba(16,185,129,.55)}
+.tc-tip.ok b{display:block;font-size:14.5px;color:#047857}.tc-tip.ok small{display:block;font-size:12px;color:#6B4A5C}
+.tc-tipic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,#34D399,#059669)}
+.tc-tip.ok .tc-tipx{margin-left:4px}
+@media (prefers-reduced-motion:reduce){.tc-tip{animation:none}.tc-spin,.tc-medot{animation:none}}
+.tc-tip{right:12px;max-width:380px}
+.tc-tip.ok{right:auto;max-width:300px}
+.tc-me{width:98px;height:132px}
 /* ===== sign-in loading: Jollytakie walking ===== */
 #cglWalk.bwl{opacity:1!important;visibility:visible!important;transform:none!important;position:fixed;inset:0;z-index:99999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);background:linear-gradient(180deg,#FDF0FF 0%,#FFE6F1 52%,#FFF4EA 100%);color:#2B0A1A;font-family:inherit;animation:bwIn .35s ease-out}
 @keyframes bwIn{from{opacity:0}}
@@ -13722,7 +13758,7 @@ function ask(t){t=String(t).trim();if(!t||J.busy)return;var qf=feelOf(t);if(qf&&
   var a={r:'a',t:o.say||O('Sorry, can you say that again?','ຂໍໂທດ ເວົ້າອີກຄັ້ງໄດ້ບໍ?'),lo:o.lo,tr:o.tr};if(o.note){a.note=o.note;var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===o.note})){nt.push({t:o.note,at:Date.now()});put('jf_notes',nt.slice(-200))}}
   if(o.save&&o.save.length&&u&&u.r==='u'&&/\b(save|saving|note|notes|notebook|write (it|them|this|that)? ?down|keep (it|this|that)|remember (it|this|that))\b|ບັນທຶກ|ຈົດ|ໂນ້ດ|ເກັບໄວ້/i.test(u.t)){var sd=toNotes(o.save);if(sd.length)a.saved=sd}J.msgs.push(a);save();
   try{var x=get('jfxp',{}),d=new Date().toDateString();x[d]=(x[d]||0)+1;put('jfxp',x);if(x[d]<=20)bump('talk')}catch(e){}
-  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=0;if(V3&&(fe==='cheer'||fe==='excited'||fe==='proud'))V3.set('clap');J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;setSt('speak');render();scroll();var go=function(){talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};if(J.call){J.rec=0;try{MIC.abort()}catch(e){}spk();setTimeout(go,IOS?450:120)}else go()};
+  var fe=(o.feel||'happy').split(/[^a-z]/)[0];J.mood=fe;if(V3)V3.mood(fe);J.cheerNext=0;if(V3&&(fe==='cheer'||fe==='excited'||fe==='proud'))V3.set('clap');J.lastFix=u&&u.fix?{t:u.fix,why:u.why}:u&&u.ok?{ok:1}:null;if(J.call&&u&&u.r==='u'){J.tip=u.fix?{t:u.fix,why:u.why,you:u.t,at:Date.now()}:u.ok&&u.t.split(/\s+/).length>=3?{ok:1,at:Date.now()}:null;clearTimeout(J.tipT);J.tipT=setTimeout(function(){if(J.call&&J.tip&&Date.now()-J.tip.at>=12000){J.tip=null;render()}},12100)}setSt('speak');render();scroll();var go=function(){talk(a.t,afterTalk,J.showLo&&a.lo?a.lo:'')};if(J.call){J.rec=0;try{MIC.abort()}catch(e){}spk();setTimeout(go,IOS?450:120)}else go()};
  var hist=[];J.msgs.slice(-24).forEach(function(m){var r=m.r==='u'?'user':'assistant';var c=m.r==='u'?m.t:('SAY: '+m.t+(m.note?'\nNOTE: '+m.note:''));if(hist.length&&hist[hist.length-1].role===r)hist[hist.length-1].content+='\n'+c;else hist.push({role:r,content:c})});
  while(hist.length&&hist[0].role!=='user')hist.shift();var opener=msn(J.mi).open[0];
  var sys=instr()+'\n\nYou started the lesson by saying: "'+opener+'"';var plain=hist.map(function(h){return{role:h.role,content:h.content}});
@@ -13735,6 +13771,8 @@ function nudge(){var q=lastQ(),a=J.nudged>1?['Are you still there? ','Shall we t
 function afterTalk(){J.qs=Date.now();J.nudged=0;if(J.cheerNext){J.cheerNext=0;setSt('cheer');setTimeout(function(){if(J.st==='cheer')setSt('idle')},2200)}if(J.call&&!J.mute)setTimeout(callListen,J.st==='cheer'?900:350)}
 /* ---------- live call: hands-free turn taking ---------- */
 var CIV=0;
+var IC_CAM='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>';
+var IC_CAMOFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10.5 21.5 7v10l-4-2.3M13 18H5.5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h1M10 6h2.5a3 3 0 0 1 3 3v2.5M3 3l18 18"/></svg>';
 function callListen(){if(!J.call||J.mute||J.busy||J.rec||J.st==='speak')return;if(!srOK()){J.callErr=O('Voice input isn’t available on this device. On iPhone turn on Siri & Dictation, or open the app in Safari.','ອຸປະກອນນີ້ໃຊ້ສຽງບໍ່ໄດ້. ໃນ iPhone ເປີດ Siri & Dictation ຫຼື ເປີດໃນ Safari.');render();return}
  J.rec=1;J.live='';J.callErr='';setSt('listen');capUp();micMode();
  window.HS_LANG='en-US';MIC.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}var was=J.rec;J.rec=0;if(!J.call||!was)return;var t=(alts&&alts[0]||J.live||'').trim();J.live='';
@@ -13745,17 +13783,35 @@ function callListen(){if(!J.call||J.mute||J.busy||J.rec||J.st==='speak')return;i
 function capUp(){var s=document.getElementById('jfc-state');if(s)s.innerHTML=callState();var u=document.getElementById('jf-cap-u');if(u){var last=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='u'){last=J.msgs[i];break}u.textContent=J.rec?(J.live||O('…','…')):(last?last.t:'');u.parentNode.classList.toggle('live',!!J.rec)}var w=document.querySelector('.jfc');if(w)w.className='jfc tc '+J.st+(J.mute?' muted':'');var pl=document.querySelector('.tc-pill');if(pl)pl.className='tc-pill s-'+(J.mute?'mute':J.st)}
 function callState(){if(document.querySelector('.tc')){var b=document.querySelector('.tc-mic');if(b){var s2=J.mute?'mute':J.st;b.className='jfx-mic tc-mic s-'+s2;b.innerHTML=J.mute?IC.mute:s2==='speak'?IC.pause:s2==='think'?'<span class="tc-dots"><i></i><i></i><i></i></span>':I.mic}}return callState0()}
 function callState0(){return J.mute?O('Tap to talk','ແຕະເພື່ອເວົ້າ'):J.st==='listen'?(J.live?O('Listening…','ກຳລັງຟັງ…'):O('Your turn — just speak','ຕາເຈົ້າ — ເວົ້າໄດ້ເລີຍ')):J.st==='think'?O('Thinking…','ກຳລັງຄິດ…'):J.st==='speak'?O('Tap to interrupt','ແຕະເພື່ອຂັດ'):J.st==='cheer'?O('Great job!','ເກັ່ງຫຼາຍ!'):O('Your turn','ຕາເຈົ້າ')}
-function startCall(){unlock();J.call=1;J.callN0=J.msgs.length;J.recap=null;J.mute=0;J.callErr='';J.empty=0;J.callT0=Date.now();J.pick=0;J.sum=0;J.hint=0;clearInterval(CIV);CIV=setInterval(function(){if(!J.call){clearInterval(CIV);return}var e=document.getElementById('jfc-tm');if(e)e.textContent=mmss((Date.now()-J.callT0)/1000)},1000);
+function startCall(){unlock();J.call=1;J.tip=null;setTimeout(camStart,400);J.callN0=J.msgs.length;J.recap=null;J.mute=0;J.callErr='';J.empty=0;J.callT0=Date.now();J.pick=0;J.sum=0;J.hint=0;clearInterval(CIV);CIV=setInterval(function(){if(!J.call){clearInterval(CIV);return}var e=document.getElementById('jfc-tm');if(e)e.textContent=mmss((Date.now()-J.callT0)/1000)},1000);
  var m=msn(J.mi),lastA=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='a'){lastA=J.msgs[i];break}
  var hi=lastA?O('Hi again! ','')+lastA.t:m.open[0];if(lastA)hi='Hi again! '+lastA.t;J.callHi=hi;
  setTimeout(function(){if(!J.call)return;if(V3)V3.set('wave');setTimeout(function(){if(J.call)talk(hi,afterTalk)},700)},300)}
-function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;clearInterval(CIV);try{MIC.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
+function endCall(md){var wasCall=J.call;J.call=0;J.rec=0;camStop();J.tip=null;clearInterval(CIV);try{MIC.abort()}catch(e){}stopTalk();setSt('idle');J.tapPlay=null;J.sum=J.msgs.some(function(x){return x.r==='u'})?1:0;if(wasCall&&md!=='min')makeRecap()}
 function mmss(s){s=Math.max(0,Math.floor(s));return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
 function scroll(){setTimeout(function(){var c=document.getElementById('jf-scroll');if(c)c.scrollTop=c.scrollHeight},30)}
 
 /* ---------- 3D ---------- */
 var V3=null;
-function mount3d(){var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);return}
+/* ---------- video call: learner's own camera (picture-in-picture) ---------- */
+var CAMV=null,CAMS=null;
+function camOn(){return get('jf_cam',1)!==0}
+function camStart(){if(CAMS||!camOn()||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;J.camErr='';
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:640}},audio:false}).then(function(st){if(!J.call||!camOn()){st.getTracks().forEach(function(t){t.stop()});return}CAMS=st;
+  if(!CAMV){CAMV=document.createElement('video');CAMV.setAttribute('playsinline','');CAMV.setAttribute('autoplay','');CAMV.muted=true;CAMV.className='tc-mev'}CAMV.srcObject=st;var pp=CAMV.play();if(pp&&pp.catch)pp.catch(function(){});camMount();render()})
+ .catch(function(e){J.camErr=e&&e.name==='NotAllowedError'?'denied':'fail';render()})}
+function camStop(){if(CAMS){CAMS.getTracks().forEach(function(t){t.stop()});CAMS=null}if(CAMV){try{CAMV.srcObject=null}catch(e){}if(CAMV.parentNode)CAMV.parentNode.removeChild(CAMV)}}
+function camMount(){var h=document.getElementById('tc-mev');if(h&&CAMV&&CAMS&&CAMV.parentNode!==h){h.appendChild(CAMV);var pp=CAMV.play();if(pp&&pp.catch)pp.catch(function(){})}}
+function meTile(){var on=camOn(),live=on&&CAMS;return '<div class="tc-me'+(live?' on':'')+(J.rec?' talking':'')+'" role="group" aria-label="'+O('Your camera','ກ້ອງຂອງເຈົ້າ')+'">'
+ +'<div class="tc-mevw" id="tc-mev">'+(live?'':'<div class="tc-meoff">'+(on&&!J.camErr?'<span class="tc-spin"></span>':'<span class="ic">'+IC_CAMOFF+'</span><small>'+(J.camErr==='denied'?O('Allow camera','ອະນຸຍາດກ້ອງ'):O('Camera off','ປິດກ້ອງ'))+'</small>')+'</div>')+'</div>'
+ +'<span class="tc-mename">'+(J.rec?'<i class="tc-medot"></i>':'')+O('You','ເຈົ້າ')+'</span>'
+ +'<button class="tc-mecam" data-a="jfcam" aria-label="'+(on?O('Turn camera off','ປິດກ້ອງ'):O('Turn camera on','ເປີດກ້ອງ'))+'">'+(on?IC_CAM:IC_CAMOFF)+'</button></div>'}
+/* "Say it better" card that pops up after the learner speaks */
+function tipCard(){var t=J.tip;if(!t||J.rec||Date.now()-t.at>12000)return '';
+ if(t.ok)return '<div class="tc-tip ok" role="status"><span class="tc-tipic">✓</span><div><b>'+O('Great English!','ພາສາອັງກິດດີຫຼາຍ!')+'</b><small>'+O('That was correct and natural.','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ.')+'</small></div><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>';
+ return '<div class="tc-tip" role="status"><div class="tc-tiphd"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
+  +(t.you?'<p class="tc-tipyou">'+E(t.you)+'</p>':'')+'<div class="tc-tipbt"><b>'+E(t.t)+'</b><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>'+(t.why?'<p class="tc-tipwhy">'+E(t.why)+'</p>':'')+'</div>'}
+function mount3d(){camMount();var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);return}
  V3=JF3D.mount(h,{cam:{e:[0,.72,1.15],c:[0,.66,0],f:.6},neck:.6});if(V3){V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null;
 function mountMini(){var h=document.getElementById('jf-mini');if(!h||!window.JF3D)return;if(MINI){if(MINI.cv.parentNode!==h)h.appendChild(MINI.cv);return}
@@ -13810,14 +13866,14 @@ function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1
  +'<button class="tc-title" data-a="jfpick"><b>'+NAME+'</b><span><i class="live"></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em> · '+m.e+' '+E(lo()?m.lo:m.en)+' '+I.chev+'</span></button>'
  +'<button class="tc-lo'+(J.showLo?' on':'')+'" data-a="jfclo" aria-pressed="'+!!J.showLo+'" aria-label="'+O('Lao captions','ຄຳແປລາວ')+'">ລາວ</button></header>'
  +'<div class="tc-stage" data-a="jfint"><div class="tc-plat" aria-hidden="true"></div><div class="jfc-orb" aria-hidden="true"></div><div class="jf-stage" id="jf-stage"></div>'
- +'<div class="tc-pill s-'+st+'"><span class="tc-ind" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jfc-state">'+lbl+'</span></div></div>'
+ +'<div class="tc-pill s-'+st+'"><span class="tc-ind" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jfc-state">'+lbl+'</span></div>'+meTile()+tipCard()+'</div>'
  +'<div class="tc-cap" id="jfx-mid">'
  +'<div class="tc-card'+(think?' wait':'')+'" aria-live="polite"><div class="tc-who"><span>🐰</span><b>'+NAME+'</b>'+(!think&&lastA?'<button class="tc-rep" data-a="jfhear" data-t="'+E(aT)+'" aria-label="'+O('Hear again','ຟັງອີກ')+'">'+I.spk+'</button>':'')+'</div>'
  +(think?'<div class="tc-typing"><i></i><i></i><i></i></div>':'<p class="t" id="jf-cap-a">'+TW(aT)+'</p>'+(J.showLo&&aL&&String(aL).replace(/\s/g,'')!==String(aT).replace(/\s/g,'')?'<p class="lo">'+E(aL)+'</p>':''))
  +(!think&&note&&!(lastA.saved&&lastA.saved.length)?'<div class="tc-note"><span>📌 '+E(note)+'</span><button data-a="jfnsave" data-i="'+aI+'">+ '+O('Save','ບັນທຶກ')+'</button></div>':'')
  +(!think&&lastA&&lastA.saved&&lastA.saved.length?'<div class="tc-saved">📒 '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ')+' · <b>'+E(lastA.saved.join(' · '))+'</b></div>':'')+'</div>'
  +((J.rec||lastU)?'<div class="tc-you'+(J.rec?' live':'')+'"><div class="tc-ub">'+(J.rec?'<span class="tc-recd"></span>':'<small>'+O('You','ເຈົ້າ')+'</small>')+'<p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>'
-   +(!J.rec&&f&&f.t?'<div class="tc-fix"><div><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><b>'+E(f.t)+'</b>'+(f.why?'<span>'+E(f.why)+'</span>':'')+'</div><button data-a="jfhear" data-t="'+E(f.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>':!J.rec&&f&&f.ok?'<div class="tc-ok">✓ '+O('Perfect!','ດີເລີດ!')+'</div>':'')+'</div>':'')
+   +'</div>':'')
  +(J.callErr?'<p class="tc-err">'+E(J.callErr)+'</p>':'')
  +(J.hint&&tr.length?'<div class="tc-tries"><small>💡 '+O('Try saying','ລອງເວົ້າ')+'</small><div>'+tr.map(function(x){return '<button data-a="jfctry" data-t="'+E(x)+'">'+E(x)+'</button>'}).join('')+'</div></div>':'')
  +'</div>'
@@ -13870,7 +13926,7 @@ A.jfrsave=function(d){var i=+d.i,a=lesList(),L=i<0?null:(J.rev?a[i]:(J.recap&&J.
 /* ---------- actions ---------- */
 A.jfopen=function(){S.tab='fr';S.view='jf';J.greeted=0;unlock()};
 A.jfcall=function(){S.tab='fr';S.view='jf';J.greeted=1;J.said=1;startCall()};
-A.jfhang=function(){endCall()};A.jfcallin=function(){J.sum=0;J.pick=0;startCall()};A.jfmin=function(){endCall('min');J.sum=0};
+A.jfhang=function(){endCall()};A.jftipx=function(){J.tip=null};A.jfcam=function(){var on=!camOn();put('jf_cam',on?1:0);if(on){J.camErr='';camStart()}else camStop()};A.jfcallin=function(){J.sum=0;J.pick=0;startCall()};A.jfmin=function(){endCall('min');J.sum=0};
 A.jfmicx=function(){if(tapPlay())return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150);return}if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150);return}if(J.st==='think')return;J.mute=1;J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')};
 A.jfmute=function(){J.mute=!J.mute;if(J.mute){J.rec=0;try{MIC.abort()}catch(e){}setSt('idle')}else{J.callErr='';stopTalk();setTimeout(callListen,150)}};
 A.jfint=function(){if(tapPlay())return;if(!J.call)return;if(J.st==='speak'){stopTalk();J.mute=0;setTimeout(callListen,150)}else if(J.mute){J.mute=0;J.callErr='';setTimeout(callListen,150)}};
