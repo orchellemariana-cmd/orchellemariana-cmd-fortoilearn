@@ -17561,6 +17561,30 @@ var r0=render;render=function(){var pane=document.getElementById('rdq-pane'),sy=
 :root[data-theme="dark"] .sxm-lnk{color:#FF7A9C}
 @media (prefers-reduced-motion:reduce){.sxm-mic.rec .sxm-ring button,.sxm-spin{animation:none}}
 .sxm-mic:not(.rec) .sxm-ring .fg{display:none}
+/* ===== Alina on screen ===== */
+.sxm-q,.sxm-intro{overflow:hidden}
+.sxm-al{position:relative;height:clamp(170px,26vh,220px);margin:-18px -18px 14px;border-radius:24px 24px 0 0;overflow:hidden;isolation:isolate;
+ background:radial-gradient(90% 70% at 20% 0%,rgba(255,250,240,.95),rgba(255,250,240,0) 60%),radial-gradient(60% 60% at 90% 35%,rgba(222,206,255,.8),rgba(222,206,255,0) 70%),linear-gradient(180deg,#F4E8F4 0%,#EEDDEE 70%,#E3CCE3 70.2%,#DDC3DD 100%)}
+.sxm-al:before{content:"";position:absolute;left:7%;top:12%;width:22%;height:42%;border-radius:8px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.3));box-shadow:0 0 0 5px rgba(255,255,255,.4)}
+.sxm-al:after{content:"";position:absolute;right:8%;top:16%;width:26%;height:30%;border-radius:6px;background:#fff;box-shadow:0 0 0 4px #E6CFE6;opacity:.75;background-image:linear-gradient(transparent 0 30%,#E7D5E7 30% 34%,transparent 34% 52%,#E7D5E7 52% 56%,transparent 56%)}
+.sxm-alv{position:absolute;inset:0;z-index:1}
+.sxm-alv canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.sxm-alb{position:absolute;left:12px;bottom:12px;right:64px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sxm-aln{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:999px;font-size:13.5px;font-weight:800;color:#fff;background:rgba(40,18,36,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sxm-aln i{width:8px;height:8px;border-radius:50%;background:#9DE2B8}
+.sxm-aln em{font-style:normal;font-weight:600;opacity:.75;font-size:12px}
+.sxm-alb small{max-width:100%;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#3E0D21;background:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxm-al .sxm-hear{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;color:#fff;background:linear-gradient(160deg,#F0436F,#C2123F);box-shadow:0 8px 18px -8px rgba(194,18,63,.8)}
+.sxm-al.talk .sxm-aln i{background:#F0436F;animation:sxmTalk .7s ease-in-out infinite}
+.sxm-al.rec .sxm-aln i{background:#F0436F}
+@keyframes sxmTalk{50%{transform:scale(1.6);opacity:.6}}
+.sxm-q .sxm-lead{margin-top:0}
+.sxm-qc{padding:18px 18px 4px}.sxm-qc .sxm-al{margin-bottom:0;border-radius:24px}
+.sxm-intro .sxm-al{margin-bottom:4px}
+.recm .sxm-al{height:clamp(150px,22vh,190px)}
+:root[data-theme="dark"] .sxm-al{background:radial-gradient(90% 70% at 20% 0%,rgba(255,220,240,.14),transparent 60%),linear-gradient(180deg,#38223A 0%,#311E33 70%,#281828 70.2%,#24152A 100%)}
+:root[data-theme="dark"] .sxm-al:before,:root[data-theme="dark"] .sxm-al:after{opacity:.12}
+@media (prefers-reduced-motion:reduce){.sxm-al.talk .sxm-aln i{animation:none}}
 </style>
 <script id="sxjs">/* ===== Full IELTS Speaking test: Part 1 interview, Part 2 cue card (1 min prep + 2 min talk), Part 3 discussion, AI examiner scoring ===== */
 (function(){
@@ -17569,7 +17593,25 @@ var lo=function(){return S.lang==='lo'},O=function(en,l){return lo()?l:en};
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(k,d){try{var v=ld(k,d);return v==null?d:v}catch(e){return d}}
 function put(k,v){try{sv(k,v)}catch(e){}}
-function say(t){try{if(window.HS)HS.say(t,.95);else if(window.say)window.say(t,.95)}catch(e){}}
+/* Alina speaks with her own voice; her 3D mouth follows the audio */
+var AV=null,AUD=null,LIP=0,SEQ=0,TC={};
+function au(){if(window.IOS_AE)return IOS_AE();if(!AUD){AUD=new Audio();AUD.setAttribute('playsinline','');AUD.preload='auto'}return AUD}
+function talkUI(on){var e=document.querySelector('.sxm-al');if(e)e.classList.toggle('talk',!!on)}
+function hush(){SEQ++;clearInterval(LIP);try{au().pause()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(AV){AV.level(0);AV.talking(0)}talkUI(0)}
+function ttsU(t){var k='alina|'+t;if(TC[k])return TC[k];var u;try{u=APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){}if(!u)return Promise.reject(0);
+ TC[k]=fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:t,lang:'en-US',voice:'alina'})}).then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;return URL.createObjectURL(b)});
+ TC[k].catch(function(){delete TC[k]});return TC[k]}
+function say(t){hush();var my=SEQ;t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return;
+ var end=function(){if(my!==SEQ)return;clearInterval(LIP);if(AV){AV.level(0);AV.talking(0)}talkUI(0)};
+ var fake=function(){/* device voice: move the mouth for roughly as long as the line takes */try{if(window.HS)HS.say(t,.95)}catch(e){}if(AV){AV.talking(1);talkUI(1);var t0=performance.now(),dur=Math.min(14000,600+t.length*62);clearInterval(LIP);LIP=setInterval(function(){var tt=performance.now()/1000;if(performance.now()-t0>dur||my!==SEQ){end();return}AV.level(.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}};
+ ttsU(t).then(function(src){if(my!==SEQ)return;var a=au();try{a.pause()}catch(e){}a.src=src;a.onended=end;a.onerror=end;
+  if(AV){AV.talking(1);talkUI(1);clearInterval(LIP);LIP=setInterval(function(){var tt=performance.now()/1000;if(AV)AV.level(a.paused?0:.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3)))},60)}
+  var p=a.play();if(p&&p.catch)p.catch(function(){end();fake()})},function(){if(my===SEQ)fake()})}
+function mountAl(){var h=document.getElementById('sxm-al');if(!h){killAl();return}if(!window.JF3D||!window.JFA)return;
+ if(AV){if(AV.cv.parentNode!==h)h.appendChild(AV.cv);return}
+ try{AV=JF3D.mount(h,{data:JFA,cam:{fit:{h:.46,w:.62,cy:.86,ey:.8},f:.6}});if(AV&&SX.ph==='intro')setTimeout(function(){if(AV)AV.force('hello')},500)}catch(e){AV=null}}
+function killAl(){hush();if(AV){try{AV.kill()}catch(e){}AV=null}}
+function gesture(g){try{if(AV&&AV.clips().indexOf(g)>=0)AV.force(g)}catch(e){}}
 function words(t){return String(t||'').toLowerCase().match(/[a-z']+/g)||[]}
 function r5(x){return Math.round(x*2)/2}
 function cl(x){return Math.max(2.5,Math.min(8.5,x))}
@@ -17610,7 +17652,7 @@ function lim(s){return s.cue?LIM[2]:s.f?LIM.f:LIM[s.p]}
 var IV=0,FT=0,PIV=0;
 function srOK(){return !!(window.HS&&HS.SRC)}
 function startRec(){if(!srOK()){SX.typed=1;SX.msg=O('Voice typing is not available here. On iPhone turn on Siri & Dictation, or open the app in Safari. You can type your answers instead.','ບໍ່ສາມາດຟັງສຽງຢູ່ນີ້. ເປີດ Siri & Dictation ຫຼື ເປີດໃນ Safari. ພິມຄຳຕອບແທນໄດ້.');render();return}
- clearInterval(PIV);SX.ph='rec';SX.parts=[];SX.live='';SX.msg='';SX.t0=Date.now();SX.el=0;SX.stopReq=0;SX.fails=0;render();listen();clearInterval(IV);IV=setInterval(tick,250)}
+ hush();clearInterval(PIV);SX.ph='rec';SX.parts=[];SX.live='';SX.msg='';SX.t0=Date.now();SX.el=0;SX.stopReq=0;SX.fails=0;render();listen();clearInterval(IV);IV=setInterval(tick,250)}
 function listen(){var dummy=new Array(200).join('word ');SX.cur='';
  HS.listen(dummy,function(alts,err){if(SX.ph!=='rec')return;var got=(alts&&alts[0])||SX.cur||'';if(got)SX.parts.push(got.trim());SX.cur='';
   if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){if(!SX.parts.length){abortRec();SX.typed=1;SX.msg=O('The microphone could not start. Please allow the microphone, or type your answers.','ໄມໂຄຣໂຟນເລີ່ມບໍ່ໄດ້. ກະລຸນາອະນຸຍາດໄມ ຫຼື ພິມຄຳຕອບ.');render();return}done();return}
@@ -17628,7 +17670,7 @@ function abortRec(){clearInterval(IV);clearTimeout(FT);if(SX.ph==='rec'){SX.ph='
 function done(){if(SX.ph!=='rec')return;clearInterval(IV);clearTimeout(FT);var secs=SX.el||elapsed(),tx=SX.parts.join(' ').replace(/\s+/g,' ').trim();if(!tx&&SX.live)tx=SX.live.trim();
  if(!tx){SX.ph='ask';SX.msg=O('I couldn\u2019t hear you. Speak a little louder and closer to the phone \u2014 or skip this question.','ບໍ່ໄດ້ຍິນສຽງ. ເວົ້າດັງຂຶ້ນ ຫຼື ຂ້າມຄຳຖາມນີ້.');render();return}
  save(tx,secs,0)}
-function save(tx,secs,typed){var s=curS();SX.ans[SX.i]={p:s.p,q:s.cue?cueText(s.cue):s.q,tx:tx,secs:Math.round(secs),typed:typed,cue:!!s.cue,f:!!s.f};advance()}
+function save(tx,secs,typed){gesture('agree');var s=curS();SX.ans[SX.i]={p:s.p,q:s.cue?cueText(s.cue):s.q,tx:tx,secs:Math.round(secs),typed:typed,cue:!!s.cue,f:!!s.f};advance()}
 function advance(){SX.msg='';if(SX.i>=SX.st.length-1){grade();return}SX.i++;var s=curS();SX.ph=s.cue?'cue':'ask';render();try{window.scrollTo(0,0)}catch(e){}
  setTimeout(function(){if(SX.on&&curS()===s)say((s.lead?s.lead+' ':'')+(s.cue?cueText(s.cue):s.q))},350)}
 
@@ -17675,13 +17717,14 @@ var IC={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
  spk:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'};
 var PN={1:['Interview','ສຳພາດ'],2:['Long turn','ເວົ້າຍາວ'],3:['Discussion','ສົນທະນາ']};
+function stage(sub,hear){var rec=SX.ph==='rec';return '<div class="sxm-al'+(rec?' rec':'')+'"><div class="sxm-alv" id="sxm-al" aria-hidden="true"></div><div class="sxm-alb"><span class="sxm-aln"><i></i>Alina<em>'+(rec?O('Listening','ກຳລັງຟັງ'):O('Examiner','ຜູ້ສອບເສັງ'))+'</em></span>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+(hear?'<button class="sxm-hear" data-a="sxhear" aria-label="'+O('Hear again','ຟັງອີກ')+'">'+IC.spk+'</button>':'')+'</div>'}
 function head(sub){return '<div class="sxm-top"><button class="sxm-rb" data-a="sxback" aria-label="'+O('Back','ກັບຄືນ')+'">'+IC.back+'</button><div><h1>'+O('Speaking test','ແບບທົດສອບການເວົ້າ')+'</h1><small>'+sub+'</small></div></div>'}
 function stepper(){var s=curS(),p=s?s.p:3,cnt={1:0,2:0,3:0},dn={1:0,2:0,3:0};SX.st.forEach(function(x,i){cnt[x.p]++;if(i<SX.i||SX.ph==='grading'||SX.ph==='res')dn[x.p]++});
  return '<div class="sxm-step">'+[1,2,3].map(function(k){var cur=k===p&&SX.ph!=='intro'&&SX.ph!=='grading';return '<div class="'+(cur?'on':'')+(dn[k]===cnt[k]?' ok':'')+'"><i style="width:'+Math.round(dn[k]/cnt[k]*100)+'%"></i><b>'+O('Part ','ພາກ ')+k+'</b><small>'+O(PN[k][0],PN[k][1])+'</small></div>'}).join('')+'</div>'}
 function sub(){var s=curS();return (S.mock!=null?O('Mock test \u00b7 4 / 4 \u00b7 ','ທົດສອບຈຳລອງ \u00b7 4 / 4 \u00b7 '):'')+(s?O('Part ','ພາກ ')+s.p+' \u00b7 '+O(PN[s.p][0],PN[s.p][1]):'')}
 function vIntro(){var set=SETS[SX.set];
  return head(S.mock!=null?O('Mock test \u00b7 4 / 4','ທົດສອບຈຳລອງ \u00b7 4 / 4'):O('Parts 1, 2 and 3 \u00b7 about 12 minutes','ພາກ 1, 2 ແລະ 3 \u00b7 ປະມານ 12 ນາທີ'))
- +'<section class="sxm-intro"><div class="sxm-ex"><span class="sxm-av" aria-hidden="true">A</span><div><b>'+O('Your examiner: Alina','ຜູ້ສອບເສັງ: Alina')+'</b><small>'+O('She will ask the questions out loud, like the real test.','ລາວຈະອ່ານຄຳຖາມອອກສຽງ ຄືການສອບແທ້.')+'</small></div></div>'
+ +'<section class="sxm-intro">'+stage(O('Asks every question out loud','ອ່ານທຸກຄຳຖາມອອກສຽງ'),0)
  +'<ol class="sxm-plan">'
  +'<li><b>'+O('Part 1 \u00b7 Interview','ພາກ 1 \u00b7 ສຳພາດ')+'</b><span>'+O('6 short questions about you \u00b7 '+set.p1[0][0].toLowerCase()+', '+set.p1[1][0].toLowerCase()+'. Answer in 2\u20133 sentences.','6 ຄຳຖາມສັ້ນກ່ຽວກັບເຈົ້າ. ຕອບ 2\u20133 ປະໂຫຍກ.')+'</span><em>4\u20135 min</em></li>'
  +'<li><b>'+O('Part 2 \u00b7 Long turn','ພາກ 2 \u00b7 ເວົ້າຍາວ')+'</b><span>'+O('A topic card. 1 minute to make notes, then talk for up to 2 minutes.','ບັດຫົວຂໍ້. 1 ນາທີຂຽນບັນທຶກ, ແລ້ວເວົ້າໄດ້ເຖິງ 2 ນາທີ.')+'</span><em>3\u20134 min</em></li>'
@@ -17697,13 +17740,14 @@ function micArea(s){var rec=SX.ph==='rec';
   :'<b>'+O('Tap to answer','ແຕະເພື່ອຕອບ')+'</b><small>'+(s.p===1?O('aim for 20\u201330 seconds','ປະມານ 20\u201330 ວິນາທີ'):s.f?O('a short answer is fine','ຕອບສັ້ນໆໄດ້'):O('aim for 40\u201360 seconds','ປະມານ 40\u201360 ວິນາທີ'))+'</small>')+'</div>'
   +(rec?'':'<div class="sxm-alt"><button class="sxm-lnk" data-a="sxtype">'+O('Type instead','ພິມແທນ')+'</button><button class="sxm-lnk" data-a="sxskip">'+O('Skip question','ຂ້າມຄຳຖາມ')+'</button></div>')}
 function vAsk(){var s=curS(),n=SX.st.length;
- var h=head(sub())+stepper()+'<section class="sxm-q"><div class="sxm-ex"><span class="sxm-av" aria-hidden="true">A</span><div><b>Alina</b><small>'+O('Question ','ຄຳຖາມ ')+(SX.i+1)+' / '+n+(s.topic?' \u00b7 '+E(s.topic):'')+'</small></div><button class="sxm-hear" data-a="sxhear" aria-label="'+O('Hear the question','ຟັງຄຳຖາມ')+'">'+IC.spk+'</button></div>'
+ var h=head(sub())+stepper()+'<section class="sxm-q">'+stage(O('Question ','ຄຳຖາມ ')+(SX.i+1)+' / '+n+(s.topic?' \u00b7 '+E(s.topic):''),1)
   +(s.lead&&SX.ph!=='rec'?'<p class="sxm-lead">'+E(s.lead)+'</p>':'')+'<h2>'+E(s.q)+'</h2></section>';
  if(SX.msg)h+='<p class="sxm-msg">'+E(SX.msg)+'</p>';
  return h+micArea(s)}
 function cueCard(c){return '<div class="sxm-cue"><small>'+O('Topic card','ບັດຫົວຂໍ້')+'</small><h2>'+E(c.t)+'</h2><p>'+O('You should say:','ເຈົ້າຄວນເວົ້າ:')+'</p><ul>'+c.b.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul><p>'+E(c.x)+'</p></div>'}
 function vCue(){var s=curS(),prep=SX.ph==='prep',rec=SX.ph==='rec';
  var h=head(sub())+stepper();
+ h+='<section class="sxm-q sxm-qc">'+stage(O('Part 2 \u00b7 your topic card','ພາກ 2 \u00b7 ບັດຫົວຂໍ້'),1)+'</section>';
  h+=cueCard(s.cue);
  if(SX.ph==='cue')h+=(SX.msg?'<p class="sxm-msg">'+E(SX.msg)+'</p>':'')+'<section class="sxm-pbox"><p>'+O('You have one minute to prepare. Write a few key words \u2014 not full sentences.','ມີ 1 ນາທີກຽມຕົວ. ຂຽນຄຳສຳຄັນ \u2014 ບໍ່ຕ້ອງຂຽນເປັນປະໂຫຍກ.')+'</p><button class="sxm-go" data-a="sxprep">'+O('Start 1-minute preparation','ເລີ່ມກຽມຕົວ 1 ນາທີ')+'</button><button class="sxm-lnk" data-a="sxrec">'+O('I\u2019m ready \u2014 start talking now','ພ້ອມແລ້ວ \u2014 ເລີ່ມເວົ້າເລີຍ')+'</button></section>';
  if(prep)h+='<section class="sxm-pbox on"><div class="sxm-pt"><b id="sxm-pt">'+mmss(SX.pt)+'</b><span>'+O('Preparation time','ເວລາກຽມຕົວ')+'</span></div><button class="sxm-go" data-a="sxrec">'+O('Start talking now','ເລີ່ມເວົ້າດຽວນີ້')+'</button></section>';
@@ -17755,13 +17799,13 @@ addEventListener('input',function(e){if(e.target&&e.target.id==='sxm-nt')SX.note
 /* ---------- render hook: full test in the mock, and from the Speaking page ---------- */
 function mine(){return S.tab==='practice'&&(S.view==='sxam'||(S.view==='speak'&&S.mock!=null))}
 var r0=render;render=function(){var out=r0.apply(this,arguments);try{
- if(!mine()){if(SX.on&&SX.ph==='rec')abortRec();clearInterval(PIV);SX.on=0;SX.v='';
+ if(!mine()){if(SX.on&&SX.ph==='rec')abortRec();clearInterval(PIV);if(AV||SX.on)killAl();SX.on=0;SX.v='';
   if(S.tab==='practice'&&(S.view==='speak'||S.view==='spq')){var tp=document.querySelector('#app .spk-top');if(tp&&!document.getElementById('sxm-entry')&&!(window.SPK&&SPK.state&&SPK.state.ph==='rec'))tp.insertAdjacentHTML('afterend',entry())}
   return out}
  var key=S.view+'|'+S.mock;if(!SX.on||SX.v!==key){reset();SX.on=1;SX.v=key}
  var a=document.getElementById('app');if(!a)return out;var nv=a.querySelector('nav'),nh=nv?nv.outerHTML:'';
  a.innerHTML=view()+(SX.ph==='rec'||SX.ph==='prep'?'':nh);document.body.dataset.pg='practice/sxam';
- if(SX.ph==='rec')tick()}catch(e){if(window.console)console.error(e)}return out};
+ mountAl();if(SX.ph==='rec')tick()}catch(e){if(window.console)console.error(e)}return out};
 function entry(){var L=get('sx_last',null);return '<button class="sxm-entry" id="sxm-entry" data-a="sxopen"><span class="sxm-av" aria-hidden="true">A</span><span><b>'+O('Full speaking test','ແບບທົດສອບການເວົ້າເຕັມ')+'</b><small>'+O('Parts 1, 2 and 3 with an examiner \u00b7 about 12 min','ພາກ 1, 2 ແລະ 3 ກັບຜູ້ສອບເສັງ \u00b7 ປະມານ 12 ນາທີ')+'</small></span>'+(L?'<em>'+L.o.toFixed(1)+'</em>':'<em class="go">\u203a</em>')+'</button>'}
 window.SXM={state:SX,reset:reset,local:local,prompt:prompt,_save:save,_grade:grade};
 })();
