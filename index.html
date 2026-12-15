@@ -2772,7 +2772,7 @@ if((F.hid=F.hid||ld('frhid',{}))[m.id])return '';return sep+bubX(m,me_,vo,fr_?fc
 var chips=[['Photo','ຮູບ','M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5a1 1 0 100-.01'],['File','ໄຟລ໌','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],['Sticker','ສະຕິກເກີ','M12 3a9 9 0 100 18 9 9 0 000-18zM8.5 10v1M15.5 10v1M8 14.5c1 1.6 2.4 2.3 4 2.3s3-.7 4-2.3'],['Gift','ຂອງຂວັນ','M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5-1s3 1 5 1zM12 7c1-3 5-3 5-1s-3 1-5 1z']],
 chp=chips.map(function(c){return '<button class="fx-cchip" data-a="fsoon" aria-label="'+o(c[0],c[1])+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+c[2]+'"/></svg>'+o(c[0],c[1])+'</button>'}).join('');
 return '<div id="fr" class="fx-chatroom">'
-+'<div class="fx-chd"><button class="round" data-a="back" aria-label="Back">'+ic('back',20)+'</button>'+avW(F.peer,56)+'<div class="fx-chn"><b>'+esc(pn(F.peer))+'</b><div class="fx-ps'+(F.on[F.peer]?' on':'')+'">'+esc(stTxt(F.peer))+'</div></div><button class="round fx-chcall" data-a="fcall" aria-label="'+o('Call','ໂທ')+'">'+ic('phone',20)+'</button></div>'
++'<div class="fx-chd"><button class="round" data-a="back" aria-label="Back">'+ic('back',20)+'</button>'+avW(F.peer,56)+'<div class="fx-chn"><b>'+esc(pn(F.peer))+'</b><div class="fx-ps'+(F.on[F.peer]?' on':'')+'">'+esc(stTxt(F.peer))+'</div></div><button class="round fx-chcall fx-chvid" data-a="fvcall" aria-label="'+o('Video call','ໂທວິດີໂອ')+'"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg></button><button class="round fx-chcall" data-a="fcall" aria-label="'+o('Call','ໂທ')+'">'+ic('phone',20)+'</button></div>'
 +pinBar()+'<div id="fms" class="fx-cms">'+(F.msgs.length||cl.length?F.msgs.map(function(m,i){return{t:new Date(m.created_at).getTime(),m:m,i:i}}).concat(cl.map(function(c){return{t:c.t,c:c}})).sort(function(a,b){return a.t-b.t}).map(function(x){return x.c?dsep(x.t)+callPill(x.c):bub(x.m,x.i)}).join(''):'<div class="s" style="text-align:center;margin:auto">'+o('Say hello 👋','ທັກທາຍເລີຍ 👋')+'</div>')+(F.err==='net'?'<div class="s" style="text-align:center;color:#d92d3f">'+o('Could not send. Try again.','ສົ່ງບໍ່ໄດ້. ລອງໃໝ່.')+'</div>':'')+'</div>'
 +(rec?'':fxPop())+msgPop()
 +(rec?'':compBar())+'<div class="fx-ccomp">'+(rec?'<button class="round vx" data-a="fcan" aria-label="'+o('Delete','ລຶບ')+'">'+TRASHSVG+'</button><div class="vrb"><span class="rd" aria-hidden="true"></span><b id="ft">0:00</b><div id="flv" class="vl" aria-hidden="true">'+lvBars()+'</div></div><button class="vs" data-a="frec" aria-label="'+o('Send voice message','ສົ່ງຂໍ້ຄວາມສຽງ')+'">'+SENDSVG+'</button>'
@@ -3220,23 +3220,34 @@ var ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','
 /* TURN via Metered (free): create an app at metered.ca, then paste the two values below.
    TURN_APP e.g. 'myapp' (from myapp.metered.live)  ·  TURN_KEY = your API key */
 var TURN_APP='',TURN_KEY='',TURN_LIVE=null;
-function getTurn(){if(TURN_LIVE||!TURN_APP||!TURN_KEY)return Promise.resolve(TURN_LIVE||[]);
+var CF_ICE=null,CF_AT=0;
+/* your own relay: Cloudflare TURN credentials from the "turn" Supabase function (key stays on the server) */
+function cfTurn(){if(CF_ICE&&Date.now()-CF_AT<4*3600e3)return Promise.resolve(CF_ICE);var u;try{u=APP_CONFIG.supabaseUrl+'/functions/v1/turn'}catch(e){}if(!u)return Promise.resolve([]);
+ var s_=sb(),gs=s_&&s_.auth&&s_.auth.getSession?s_.auth.getSession():Promise.resolve(null);
+ return Promise.resolve(gs).then(function(r){var t=r&&r.data&&r.data.session&&r.data.session.access_token;if(!t)return [];var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},4000);
+  return fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||'',Authorization:'Bearer '+t},body:'{}',signal:ctl.signal}).then(function(x){clearTimeout(tm);return x.ok?x.json():{}}).then(function(j){var a=j&&Array.isArray(j.iceServers)?j.iceServers:[];if(a.length){CF_ICE=a;CF_AT=Date.now()}return a})}).catch(function(){return CF_ICE||[]})}
+function getTurn(){return cfTurn().then(function(){return getTurn0()})}
+function getTurn0(){if(TURN_LIVE||!TURN_APP||!TURN_KEY)return Promise.resolve(TURN_LIVE||[]);
 var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},4000);
 return fetch('https://'+TURN_APP+'.metered.live/api/v1/turn/credentials?apiKey='+TURN_KEY,{signal:ctl.signal}).then(function(r){return r.json()}).then(function(a){clearTimeout(tm);if(Array.isArray(a)&&a.length)TURN_LIVE=a;return TURN_LIVE||[]}).catch(function(){clearTimeout(tm);return []})}
 function live(){clearTimeout(C.ct);if(C.st==='live')return;C.st='live';C.t0=Date.now();C.iv=setInterval(ui,1000);ui()}
 function cnt(d){var x=d&&d.sdp||'',f=function(t){return(x.match(new RegExp('typ '+t,'g'))||[]).length};return f('host')+'/'+f('srflx')+'/'+f('relay')}
 function connWait(){clearInterval(C.dv);C.dv=setInterval(function(){var e=document.getElementById('fdbg'),p=C.pc;if(!e||!p){return}var lr=cnt(p.localDescription).split('/')[2]==='0';e.textContent='ice '+p.iceConnectionState+' · me '+cnt(p.localDescription)+' · them '+cnt(p.remoteDescription)+' (host/srflx/relay)'+(lr?' · no TURN':'')},1000);clearTimeout(C.ct);C.ct=setTimeout(function(){if(C.st==='conn'){var nt=C.pc&&cnt(C.pc.localDescription).split('/')[2]==='0';end(1,'fail');alert(nt?o('Could not connect: these two networks cannot reach each other directly and no TURN relay is configured.','ເຊື່ອມຕໍ່ບໍ່ໄດ້: ຕ້ອງຕັ້ງຄ່າ TURN server.'):o('Could not connect the call. Both phones need a stable connection.','ເຊື່ອມຕໍ່ສາຍບໍ່ໄດ້. ກວດອິນເຕີເນັດທັງສອງຝ່າຍ.'))}},25000)}
-function mkpc(){var pc=new RTCPeerConnection({iceServers:ICE_EXTRA.concat(TURN_LIVE||[],ICE)});
+function mkpc(){var pc=new RTCPeerConnection({iceServers:(CF_ICE||[]).concat(ICE_EXTRA,TURN_LIVE||[],ICE)});
 pc.oniceconnectionstatechange=function(){var s=pc.iceConnectionState;if((s==='connected'||s==='completed')&&C.pc===pc)live();else if(s==='failed'&&C.pc===pc)end(1,'fail')};
-pc.ontrack=function(e){if(!C.au){C.au=new Audio();C.au.autoplay=true;document.body.appendChild(C.au)}C.au.srcObject=e.streams[0];C.au.play().catch(function(){})};
+pc.ontrack=function(e){var st=e.streams[0]||new MediaStream([e.track]);if(e.track.kind==='video'){C.rv=st;vRemote();return}if(!C.au){C.au=new Audio();C.au.autoplay=true;C.au.setAttribute('playsinline','');document.body.appendChild(C.au)}C.au.srcObject=st;C.au.play().catch(function(){})};
 pc.onconnectionstatechange=function(){var s=pc.connectionState;if(s==='connected'&&C.st!=='live')live();else if(s==='failed'||s==='closed')end(0)};return pc}
 function gathered(pc){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete')res()});setTimeout(res,5000)})}
-function mic(){return getTurn().then(function(){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}).then(function(st){C.ls=st;var pc=C.pc=mkpc();st.getTracks().forEach(function(t){pc.addTrack(t,st)});return pc})}
+function camC(f){return{facingMode:f||'user',width:{ideal:640},height:{ideal:640},frameRate:{ideal:24,max:30}}}
+function mic(){var au={echoCancellation:true,noiseSuppression:true};return getTurn().then(function(){
+ if(!C.vid)return navigator.mediaDevices.getUserMedia({audio:au});
+ C.face='user';return navigator.mediaDevices.getUserMedia({audio:au,video:camC('user')}).catch(function(){C.camOff=1;C.noCam=1;return navigator.mediaDevices.getUserMedia({audio:au})})}).then(function(st){C.ls=st;var pc=C.pc=mkpc();st.getTracks().forEach(function(t){pc.addTrack(t,st)});
+ if(C.vid&&!st.getVideoTracks().length){try{pc.addTransceiver('video',{direction:'recvonly'})}catch(e){}}vLocal();return pc})}
 var SV={ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',out:'<path d="M7 17L17 7M9 7h8v8"/>',inn:'<path d="M17 7L7 17M15 17H7V9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 function sv2(k,z,c){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SV[k]+'</svg>'}
 function logCall(why){var d=C.t0?Math.round((Date.now()-C.t0)/1000):0,r;if(d)r='done';else if(why==='fail')r='failed';else if(C.dir==='out')r=why==='self'?'cancelled':why==='peer'?'declined':'noanswer';else r=why==='self'?'declined':'missed';
-var a=ld('calllog',[]);a.unshift({p:C.peer,n:C.name||'',d:C.dir==='in'?'in':'out',s:d,r:r,t:Date.now()});sv('calllog',a.slice(0,50));if(S.tab==='fr'){F.sc=1;setTimeout(render,60)}}
-function callTx(c){var inn=c.d==='in',m={done:(inn?o('Incoming call','ສາຍເຂົ້າ'):o('Outgoing call','ສາຍອອກ'))+' · '+mmss(c.s),cancelled:o('Cancelled call','ຍົກເລີກສາຍ'),noanswer:o('No answer','ບໍ່ມີຄົນຮັບ'),declined:inn?o('You declined','ເຈົ້າປະຕິເສດ'):o('Call declined','ຖືກປະຕິເສດ'),missed:o('Missed call','ສາຍບໍ່ໄດ້ຮັບ'),failed:o('Connection failed','ເຊື່ອມຕໍ່ບໍ່ໄດ້')};return{t:m[c.r]||m.noanswer,bad:c.r==='missed'||c.r==='failed'||c.r==='declined'&&!inn,k:c.r==='done'?(inn?'inn':'out'):c.r==='missed'?'inn':c.r==='declined'&&inn?'x':c.r==='cancelled'||c.r==='failed'?'x':'out'}}
+var a=ld('calllog',[]);a.unshift({p:C.peer,n:C.name||'',d:C.dir==='in'?'in':'out',s:d,r:r,t:Date.now(),v:C.vid?1:0});sv('calllog',a.slice(0,50));if(S.tab==='fr'){F.sc=1;setTimeout(render,60)}}
+function callTx(c){var inn=c.d==='in',m={done:(c.v?(inn?o('Incoming video call','ວິດີໂອຄໍເຂົ້າ'):o('Outgoing video call','ວິດີໂອຄໍອອກ')):(inn?o('Incoming call','ສາຍເຂົ້າ'):o('Outgoing call','ສາຍອອກ')))+' · '+mmss(c.s),cancelled:o('Cancelled call','ຍົກເລີກສາຍ'),noanswer:o('No answer','ບໍ່ມີຄົນຮັບ'),declined:inn?o('You declined','ເຈົ້າປະຕິເສດ'):o('Call declined','ຖືກປະຕິເສດ'),missed:o('Missed call','ສາຍບໍ່ໄດ້ຮັບ'),failed:o('Connection failed','ເຊື່ອມຕໍ່ບໍ່ໄດ້')};return{t:m[c.r]||m.noanswer,bad:c.r==='missed'||c.r==='failed'||c.r==='declined'&&!inn,k:c.r==='done'?(inn?'inn':'out'):c.r==='missed'?'inn':c.r==='declined'&&inn?'x':c.r==='cancelled'||c.r==='failed'?'x':'out'}}
 function callPill(c){var x=callTx(c),z=function(v){return('0'+v).slice(-2)},d=new Date(c.t);return '<div class="fx-ccall'+(x.bad?' bad':'')+'">'+sv2(x.k,15)+'<span>'+x.t+'</span><i>'+z(d.getHours())+':'+z(d.getMinutes())+'</i></div>'}
 function callSec(){var a=ld('calllog',[]);if(!a.length)return '';var n=new Date(),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],z=function(v){return('0'+v).slice(-2)},q=a.slice(0,15);
 return '<div class="s" style="margin:18px 4px 6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:12px">'+o('Recent calls','ໂທຫຼ້າສຸດ')+'</div><div class="g" style="padding:2px 12px">'+q.map(function(c,i){var dt=new Date(c.t),tm=dt.toDateString()===n.toDateString()?z(dt.getHours())+':'+z(dt.getMinutes()):dt.getDate()+' '+M[dt.getMonth()],x=callTx(c),col=x.bad?'#d92d3f':'var(--mut)',nm=c.n||pn(c.p);
@@ -3264,21 +3275,54 @@ if(!m)return;rgPlay(m);RG.iv=setInterval(function(){rgPlay(RG.mode)},m==='in'?32
 setInterval(function(){if(C.st==='out')ringSync()},1000);
 document.addEventListener('pointerdown',function(){rgCtx()},{once:true,passive:true});
 function end(snd,why){var bp=!!(C.peer&&C.st&&(C.st!=='in'||why!=='to'));if(C.peer&&C.st)logCall(why);if(C.peer&&snd)sig(C.peer,{t:'bye'});clearInterval(C.iv);clearInterval(C.rs);clearTimeout(C.to);clearTimeout(C.ct);clearInterval(C.dv);if(C.pc)try{C.pc.close()}catch(e){}if(C.ls)C.ls.getTracks().forEach(function(t){t.stop()});if(C.au)C.au.remove();C={st:''};ui();if(bp)rgEnd()}
-function ui(){ringSync();var e=document.getElementById('fcall');if(!C.st){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='fcall';e.style.cssText='position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center';document.body.appendChild(e)}
+function ui(){ringSync();var e=document.getElementById('fcall');if(!C.st){if(e)e.remove();return}if(C.vid){vui();return}if(!e){e=document.createElement('div');e.id='fcall';e.style.cssText='position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center';document.body.appendChild(e)}
 var s=C.st==='in'?o('Incoming voice call','ມີສາຍໂທເຂົ້າ'):C.st==='out'?outTxt():C.st==='live'?mmss((Date.now()-C.t0)/1000):o('Connecting…','ກຳລັງເຊື່ອມຕໍ່…');
 var key=C.st+'|'+C.mute+'|'+C.name+'|'+avUrl(C.peer).length;if(C.st==='live'&&e.__k===key){var tt=document.getElementById('fct');if(tt)tt.textContent=s;return}e.__k=key;
 var b=function(a,c,i,l){return '<button data-a="'+a+'" aria-label="'+l+'" style="width:68px;height:68px;border-radius:50%;border:0;background:'+c+';color:#fff;display:flex;align-items:center;justify-content:center">'+i+'</button>'};
 e.innerHTML='<div class="cav'+(C.st==='live'?'':' ring')+'">'+avImg(C.peer,132)+'</div><h1 style="margin:0">'+esc(C.name)+'</h1><div class="s" id="fct">'+s+'</div><div id="fdbg" style="font-size:12px;opacity:.6;min-height:14px"></div><div class="row" style="gap:28px;justify-content:center;margin-top:24px">'+(C.st==='in'?b('fdec','#d92d3f',ic('phone',28),o('Decline','ປະຕິເສດ'))+b('facc','#1f9d55',ic('phone',28),o('Accept','ຮັບສາຍ')):b('fmute',C.mute?'#888':'#444',(C.mute?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9v2a3 3 0 005.1 2.1M15 10.5V6a3 3 0 00-5.7-1.3"/><path d="M5 11a7 7 0 0011.2 5.6M19 11a7 7 0 01-.6 2.8M12 18v3M9 21h6"/><path d="M3 3l18 18"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/></svg>'),o('Mute','ປິດສຽງ'))+b('fend','#d92d3f',ic('phone',28),o('End','ວາງສາຍ')))+'</div>'}
 function onSig(p){if(!p)return;
-if(p.t==='offer'){if(p.id){if(DN[p.id])return;DN[p.id]=1}if(C.st){if(p.from!==C.peer)sig(p.from,{t:'bye'});return}C.st='in';C.dir='in';C.peer=p.from;C.name=p.name||pn(p.from);C.offer=p.sdp;F.names[p.from]=C.name;loadAv(p.from);if(navigator.vibrate)navigator.vibrate([300,150,300]);C.to=setTimeout(function(){if(C.st==='in')end(1,'to')},40000);ui()}
+if(p.t==='offer'){if(p.id){if(DN[p.id])return;DN[p.id]=1}if(C.st){if(p.from!==C.peer)sig(p.from,{t:'bye'});return}C.st='in';C.dir='in';C.peer=p.from;C.name=p.name||pn(p.from);C.offer=p.sdp;C.vid=p.v?1:0;F.names[p.from]=C.name;loadAv(p.from);if(navigator.vibrate)navigator.vibrate([300,150,300]);C.to=setTimeout(function(){if(C.st==='in')end(1,'to')},40000);ui()}
 else if(p.t==='answer'&&C.st==='out'&&p.from===C.peer){C.st='conn';connWait();C.pc.setRemoteDescription(p.sdp).catch(function(){end(1,'fail')});ui()}
-else if(p.t==='bye'&&p.from===C.peer)end(0,'peer')}
-A.fcall=function(){if(C.st||!F.peer)return;loadAv(F.peer);C.peer=F.peer;C.name=pn(F.peer);C.st='out';C.dir='out';ui();
-mic().then(function(pc){return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(){end(0);alert(o('Could not start the call. Check the microphone permission and your connection.','ເລີ່ມການໂທບໍ່ໄດ້. ກວດໄມໂຄຣໂຟນ ແລະ ອິນເຕີເນັດ.'))})};
+else if(p.t==='bye'&&p.from===C.peer)end(0,'peer');
+else if(p.t==='cam'&&p.from===C.peer){C.peerOff=!p.on;vui()}}
+A.fcall=function(){if(C.st||!F.peer)return;if(!A.fcall._v)C.vid=0;loadAv(F.peer);C.peer=F.peer;C.name=pn(F.peer);C.st='out';C.dir='out';ui();
+mic().then(function(pc){return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription,v:C.vid?1:0};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(er){try{console.error('call start',er&&er.message||er)}catch(x){}end(0);alert(o('Could not start the call. Check the microphone permission and your connection.','ເລີ່ມການໂທບໍ່ໄດ້. ກວດໄມໂຄຣໂຟນ ແລະ ອິນເຕີເນັດ.'))})};
 A.facc=function(){if(C.st!=='in')return;clearTimeout(C.to);C.st='conn';connWait();ui();
 mic().then(function(pc){return pc.setRemoteDescription(C.offer).then(function(){return pc.createAnswer()}).then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){return sig(C.peer,{t:'answer',sdp:pc.localDescription})})}).catch(function(){end(1)})};
 A.fdec=function(){end(1,'self')};A.fend=function(){end(1,'self')};
 A.fmute=function(){C.mute=!C.mute;if(C.ls)C.ls.getAudioTracks().forEach(function(t){t.enabled=!C.mute});ui()};
+/* ===== video calls with friends (same signalling + TURN as voice calls) ===== */
+A.fvcall=function(){if(C.st||!F.peer)return;C.vid=1;A.fcall._v=1;try{A.fcall()}finally{A.fcall._v=0}};
+A.fvcam=function(){if(!C.ls)return;var v=C.ls.getVideoTracks();if(!v.length){C.camOff=1;vui();return}C.camOff=!C.camOff;v.forEach(function(t){t.enabled=!C.camOff});if(C.peer&&(C.st==='live'||C.st==='conn'))sig(C.peer,{t:'cam',on:C.camOff?0:1}).catch(function(){});vui()};
+A.fvflip=function(){if(!C.ls||!C.pc||C.camOff)return;var f=C.face==='user'?'environment':'user';navigator.mediaDevices.getUserMedia({video:camC(f)}).then(function(ns){var nt=ns.getVideoTracks()[0];if(!nt)return;var sd=C.pc.getSenders().filter(function(x){return x.track&&x.track.kind==='video'})[0];var old=C.ls.getVideoTracks()[0];(sd?sd.replaceTrack(nt):Promise.resolve()).then(function(){if(old){C.ls.removeTrack(old);old.stop()}C.ls.addTrack(nt);C.face=f;vLocal();vui()})}).catch(function(){})};
+A.fvswap=function(){C.big=C.big==='me'?'':'me';vui()};
+A.fvui=function(){C.hide=!C.hide;var e=document.getElementById('fcall');if(e)e.classList.toggle('vc-hide',!!C.hide)};
+function vEl(id){return document.getElementById(id)}
+function vLocal(){var v=vEl('fvc-me');if(v&&C.ls&&v.srcObject!==C.ls){v.srcObject=C.ls;v.play().catch(function(){})}if(v)v.classList.toggle('mir',C.face!=='environment')}
+function vRemote(){var v=vEl('fvc-them');if(v&&C.rv&&v.srcObject!==C.rv){v.srcObject=C.rv;v.play().catch(function(){})}}
+var VI={mic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
+ micx:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9v2a3 3 0 005.1 2.1M15 10.5V6a3 3 0 00-5.7-1.3"/><path d="M5 11a7 7 0 0011.2 5.6M19 11a7 7 0 01-.6 2.8M12 18v3"/><path d="M3 3l18 18"/></svg>',
+ cam:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>',
+ camx:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10.5l5-3v9l-5-3M15.5 13.5V9a3 3 0 00-3-3H8M4.3 6.8A3 3 0 002.5 9.5v5.5a3 3 0 003 3h7a3 3 0 002.4-1.2"/><path d="M3 3l18 18"/></svg>',
+ flip:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0014.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>',
+ end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c-3.6 0-7 1.2-9.3 3.3-.5.5-.5 1.3 0 1.8l1.8 1.8c.5.5 1.2.5 1.7.1l2.3-1.8c.3-.3.5-.7.5-1.1v-2c1.9-.6 4.1-.6 6 0v2c0 .4.2.8.5 1.1l2.3 1.8c.5.4 1.2.4 1.7-.1l1.8-1.8c.5-.5.5-1.3 0-1.8C19 10.2 15.6 9 12 9z"/></svg>',
+ ok:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>'};
+function vui(){var e=document.getElementById('fcall');if(!C.st){if(e)e.remove();return}
+ if(!e||!e.classList.contains('vc')){if(e)e.remove();e=document.createElement('div');e.id='fcall';e.className='vc';e.setAttribute('role','dialog');e.setAttribute('aria-label',o('Video call','ວິດີໂອຄໍ'));
+  e.innerHTML='<div class="vc-bg">'+avImg(C.peer,40)+'</div><video id="fvc-them" class="vc-them" autoplay playsinline muted data-a="fvui"></video><div class="vc-peeroff"><div class="vc-av">'+avImg(C.peer,120)+'</div><span>'+o('Camera off','ປິດກ້ອງ')+'</span></div>'
+  +'<div class="vc-top"><b>'+esc(C.name)+'</b><span id="fct"></span><small id="fdbg"></small></div>'
+  +'<div class="vc-mew" data-a="fvswap"><video id="fvc-me" class="vc-me mir" autoplay playsinline muted></video><div class="vc-meoff">'+VI.camx+'</div></div>'
+  +'<div class="vc-bar" id="fvc-bar"></div>';document.body.appendChild(e)}
+ var live=C.st==='live',inn=C.st==='in';
+ e.className='vc s-'+C.st+(C.big==='me'?' big-me':'')+(C.camOff?' me-off':'')+(C.peerOff?' peer-off':'')+(C.hide&&live?' vc-hide':'')+(C.rv?' has-them':'');
+ var t=inn?o('Incoming video call','ມີວິດີໂອຄໍເຂົ້າ'):C.st==='out'?outTxt():live?mmss((Date.now()-C.t0)/1000):o('Connecting…','ກຳລັງເຊື່ອມຕໍ່…');
+ var tt=vEl('fct');if(tt)tt.textContent=t;
+ var key=C.st+'|'+C.mute+'|'+C.camOff+'|'+C.face;if(e.__k!==key){e.__k=key;
+  var B=function(a,cls,i,l,on){return '<button class="vc-b '+cls+'" data-a="'+a+'" aria-label="'+l+'"'+(on!=null?' aria-pressed="'+!!on+'"':'')+'>'+i+'<small>'+l+'</small></button>'};
+  vEl('fvc-bar').innerHTML=inn?B('fdec','vc-end',VI.end,o('Decline','ປະຕິເສດ'))+B('facc','vc-ok',VI.ok,o('Accept','ຮັບສາຍ'))
+   :B('fvflip','',VI.flip,o('Flip','ສະຫຼັບ'))+B('fvcam',C.camOff?'on':'',C.camOff?VI.camx:VI.cam,C.camOff?o('Camera off','ກ້ອງປິດ'):o('Camera','ກ້ອງ'),C.camOff)+B('fmute',C.mute?'on':'',C.mute?VI.micx:VI.mic,C.mute?o('Muted','ປິດສຽງ'):o('Mute','ປິດສຽງ'),C.mute)+B('fend','vc-end',VI.end,o('End','ວາງສາຍ'))}
+ vLocal();vRemote()}
+setInterval(function(){if(C.vid&&C.st==='live'){var tt=vEl('fct');if(tt)tt.textContent=mmss((Date.now()-C.t0)/1000)}},1000);
 /* ---- shared clips: a Practice clip sent to a friend with "Shadow this together" ---- */
 function clipSalv(v){var s=String(v),g=function(k){var m=new RegExp('"'+k+'":"((?:[^"\\\\]|\\\\.)*)"').exec(s);if(!m)return;try{return JSON.parse('"'+m[1]+'"')}catch(e){return m[1]}},t=g('t'),id=g('id'),im=/"i":(\d+)/.exec(s);if(typeof t!=='string'||typeof id!=='string')return null;var r={t:t,id:id},q=g('q'),ql=g('ql'),n=g('n');if(im)r.i=+im[1];if(q)r.q=q;if(ql)r.ql=ql;if(n)r.n=n;return r}
 function clipParse(v){var o_;try{o_=JSON.parse(v)}catch(e){o_=clipSalv(v);if(!o_)return null}
@@ -13767,6 +13811,87 @@ window.LRW=LW;
 .cv4.tc-capx .cv-coach{max-height:16vh}
 .jfc.cv4 .cv-frame.tc-stage{min-height:150px!important}
 @media (max-height:700px){.cv4 .cv-say{max-height:24vh}.cv4 .cv-coach{max-height:24vh}.jfc.cv4 .cv-frame.tc-stage{min-height:130px!important}.cv4 .cv-you p{font-size:18px}}
+
+/* ===== v5: a real call — full-bleed video, one calm sheet ===== */
+.cv5.tcv{--cv-sheet:#FFFDFB;--cv-ink2:#2A1420;--cv-soft:rgba(42,20,32,.06)}
+:root[data-theme="dark"] .cv5.tcv{--cv-sheet:#1B1117;--cv-ink2:#F6EDF1;--cv-soft:rgba(255,255,255,.07)}
+.cv5.tcv{background:var(--cv-sheet)}
+/* header floats on the video */
+.cv5 .cv-top{position:absolute;left:0;right:0;top:0;z-index:6;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 26px;background:linear-gradient(180deg,rgba(34,14,26,.34),rgba(34,14,26,0));pointer-events:none}
+.cv5 .cv-top>*{pointer-events:auto}
+.cv5 .cv-top .cv-ib{width:42px;height:42px;border-radius:50%;color:#fff;background:rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:none}
+.cv5 .cv-who{color:#fff;text-shadow:0 1px 8px rgba(40,10,25,.35)}
+.cv5 .cv-who b{font-size:18px;color:#fff;letter-spacing:-.01em}
+.cv5 .cv-who span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.92)}
+.cv5 .cv-who em{font-style:normal;font-variant-numeric:tabular-nums}
+.cv5 .cv-who s{text-decoration:none;opacity:.6}
+.cv5 .cv-who svg{opacity:.85}
+.cv5 .cv-rec{width:7px;height:7px;border-radius:50%;background:#FF5A60;animation:cvRec 1.6s ease-in-out infinite}
+.cv5 .cv-live{display:none}
+/* the video goes edge to edge */
+.jfc.cv5 .cv-frame.tc-stage{flex:1 1 0!important;min-height:230px!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+.cv5 .cv-room{background:radial-gradient(80% 55% at 18% 18%,rgba(255,247,236,.98),rgba(255,247,236,0) 62%),radial-gradient(60% 45% at 95% 40%,rgba(255,206,224,.85),rgba(255,206,224,0) 70%),linear-gradient(180deg,#E9C9D6 0%,#F1D8E2 30%,#F3DCE5 64%,#E6C3D2 64.3%,#DDB6C6 100%)}
+.cv5 .cv-room:before{left:7%;top:20%;width:26%;height:36%;border-radius:12px}
+.cv5 .cv-room:after{bottom:36%}
+.cv5 .jf-stage{top:34px!important}
+/* status + you sit low and high on the video, out of her face */
+.cv5 .cv-pill{left:14px;top:auto;bottom:40px;height:30px;padding:0 12px;font-size:12.5px;background:rgba(34,14,26,.42)}
+.cv5 .cv-pill.s-listen{background:rgba(229,23,79,.9)}
+.cv5 .cv-meb,.cv5.cam-live:not(.tc-swap) .tc-me{top:calc(env(safe-area-inset-top,0px) + 66px)!important;right:14px!important}
+.cv5.cam-live:not(.tc-swap) .tc-me{height:min(118px,calc(100% - 120px))!important;border-radius:16px!important;box-shadow:0 10px 24px -10px rgba(40,10,25,.55),0 0 0 2px rgba(255,255,255,.85)!important}
+.cv5 .cv-meb{background:rgba(34,14,26,.36)}
+.cv5.tc-swap .cv-frame .jf-stage{top:calc(env(safe-area-inset-top,0px) + 66px)!important;bottom:auto!important;height:min(140px,calc(100% - 120px))!important;border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+/* one sheet holds the words and the controls */
+.cv5 .cv-sheet{position:relative;z-index:5;flex:0 0 auto;display:flex;flex-direction:column;margin-top:-26px;padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px);border-radius:28px 28px 0 0;background:var(--cv-sheet);box-shadow:0 -14px 34px -22px rgba(60,15,35,.55)}
+.cv5 .cv-sheet:before{content:"";align-self:center;width:36px;height:4px;margin:0 0 6px;border-radius:2px;background:var(--cv-soft)}
+/* her words: no box, no label — just the line */
+.cv5 .cv-say{margin:0;padding:4px 22px 0;border-radius:0;background:none;box-shadow:none;max-height:28vh}
+.cv5 .cv-sayh{position:absolute;right:16px;top:14px;min-height:0;margin:0}
+.cv5 .cv-sayh:empty{display:none}
+.cv5 .cv-again{width:36px;height:36px;border-radius:50%;background:var(--cv-soft);color:var(--cv-ink2)}
+.cv5 .cv-capt{padding-right:40px;font-size:19px;line-height:1.42;font-weight:650;letter-spacing:-.012em;color:var(--cv-ink2)}
+.cv5 .cv-caplo{margin-top:6px;padding-top:0;border:0;font-size:14.5px;color:var(--cv-mut)}
+.cv5 .cv-more{font-size:13px}
+/* your turn */
+.cv5 .cv-coach{gap:10px;padding:14px 22px 4px;max-height:26vh}
+.cv5 .cv-you{padding:10px 0 0;border-top:1px solid var(--cv-soft)}
+.cv5 .cv-you small,.cv5 .cv-fix small{display:block;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cv-mut)}
+.cv5 .cv-you p{margin:2px 0 0;font-size:17px;line-height:1.4;font-weight:500;color:var(--cv-ink2)}
+.cv5 .cv-you.live p{color:var(--cv-ac)}
+.cv5 .cv-fix{padding:0;border-radius:0;background:none}
+.cv5 .cv-fix small{color:#1E8E5A}
+.cv5 .cv-fixl{display:flex;align-items:center;gap:10px}
+.cv5 .cv-fixl p{margin:2px 0 0;font-size:17px;line-height:1.4;font-weight:650;color:var(--cv-ink2);background:linear-gradient(transparent 62%,rgba(52,199,123,.28) 62%);display:inline}
+.cv5 .cv-fixl button{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(52,199,123,.14);color:#1E8E5A;box-shadow:none}
+.cv5 .cv-fix>span{display:block;margin-top:4px;font-size:13px;color:var(--cv-mut)}
+.cv5 .cv-good{padding:0;background:none;color:#1E8E5A;font-weight:650}
+.cv5 .cv-keep{padding:0;border:0;background:none;gap:8px}
+.cv5 .cv-keep p{font-size:13.5px;color:var(--cv-mut)}
+.cv5 .cv-keep button{height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--cv-soft);color:var(--cv-ink2);font-weight:700}
+.cv5 .cv-hello{font-size:14px;color:var(--cv-mut)}
+.cv5 .cv-tries button{border-radius:999px}
+/* controls on the sheet: light, quiet, one strong action */
+.cv5 .cv-dock{margin:12px 14px 0;padding:0;border-radius:0;background:none;box-shadow:none;align-items:center}
+.cv5 .cv-btn{color:var(--cv-ink2)}
+.cv5 .cv-btn .cv-ic{width:48px;height:48px;background:var(--cv-soft);color:var(--cv-ink2)}
+.cv5 .cv-btn small{font-size:11px;font-weight:600;color:var(--cv-mut)}
+.cv5 .cv-btn.on .cv-ic{background:var(--cv-ink2);color:var(--cv-sheet)}
+.cv5 .cv-btn.on small{color:var(--cv-ink2)}
+.cv5 .cv-end .cv-ic{background:#E5484D;color:#fff}
+.cv5 .cv-dock .cv-mic{width:68px;height:68px;margin:-6px 0 0}
+.cv5 .cv-dock .cv-mic.s-speak,.cv5 .cv-dock .cv-mic.s-think{background:var(--cv-ink2)!important;color:var(--cv-sheet)!important;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)!important}
+.cv5 .cv-dock .cv-mic.s-mute{background:var(--cv-soft)!important;color:var(--cv-ink2)!important;box-shadow:none!important}
+:root[data-theme="dark"] .cv5 .cv-fixl p{background:linear-gradient(transparent 62%,rgba(52,199,123,.35) 62%)}
+:root[data-theme="dark"] .cv5 .cv-room{background:radial-gradient(80% 55% at 18% 18%,rgba(255,220,236,.16),transparent 62%),linear-gradient(180deg,#2C1826 0%,#3A2233 64%,#2E1A28 64.3%,#26151F 100%)}
+@media (max-height:700px){.cv5 .cv-capt{font-size:16.5px}.cv5 .cv-say{max-height:22vh}.cv5 .cv-coach{max-height:20vh}.jfc.cv5 .cv-frame.tc-stage{min-height:170px!important}}
+.cv5 .cv-top{background:linear-gradient(180deg,rgba(30,10,22,.5) 0%,rgba(30,10,22,.18) 60%,rgba(30,10,22,0) 100%);padding-bottom:34px}
+.cv5 .cv-btn.on .cv-ic{background:color-mix(in srgb,var(--cv-ac) 13%,transparent);color:var(--cv-ac)}
+.cv5 .cv-btn.on small{color:var(--cv-ac)}
+.cv5 .cv-fixl p{background:none!important;display:block;flex:1;min-width:0}
+.cv5 .cv-fixl mark{color:inherit;background:linear-gradient(transparent 60%,rgba(52,199,123,.3) 60%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+:root[data-theme="dark"] .cv5 .cv-fixl mark{background:linear-gradient(transparent 60%,rgba(52,199,123,.38) 60%)}
+:root[data-theme="dark"] .cv5 .cv-btn.on .cv-ic{background:rgba(240,67,111,.22);color:#FF8FAB}
+:root[data-theme="dark"] .cv5 .cv-btn.on small{color:#FF8FAB}
 /* ===== Jollytakie Pro lock ===== */
 .jfp{display:flex;flex-direction:column;gap:14px;padding-bottom:110px}
 .jfp-top{display:flex;align-items:center;justify-content:space-between}
@@ -13962,9 +14087,9 @@ var I={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 /* ---------- missions ---------- */
 var MS=[
  {id:'tutor',e:'🐰',en:'Learn with me',lo:'ຮຽນກັບຂ້ອຍ',sub:['Your personal English lesson','ບົດຮຽນສ່ວນຕົວ'],role:'Act as the learner\'s personal English teacher. Find out what they want to learn today, then teach it step by step: explain, give examples, ask them to try, correct them, and review.',goals:[],
-  open:['Hi! I\'m Jollytakie, your English tutor. What would you like to learn today?','ສະບາຍດີ! ຂ້ອຍແມ່ນ Jollytakie ຄູສອນພາສາອັງກິດຂອງເຈົ້າ. ມື້ນີ້ຢາກຮຽນຫຍັງ?'],tr:['Teach me some new words.','Help me speak better.','Explain the past tense.']},
+  open:['Heyyy, you\'re back! Okay, teach-me mode. What are we fixing today, your grammar, your vocab, or your confidence?','ເຮີ້ ກັບມາແລ້ວ! ໂອເຄ ມາຮຽນກັນ. ມື້ນີ້ຈະແກ້ຫຍັງ: ໄວຍາກອນ, ຄຳສັບ ຫຼື ຄວາມໝັ້ນໃຈ?'],tr:['Teach me some new words.','Help me speak better.','Explain the past tense.']},
  {id:'talk',e:'💬',en:'Free conversation',lo:'ລົມທົ່ວໄປ',sub:['Chat and get corrected','ລົມ ແລະ ໄດ້ຮັບການແກ້ໄຂ'],role:'Have a natural, friendly conversation about anything the learner likes. Keep it flowing with questions, and gently correct mistakes.',goals:[],
-  open:['Hey! Let\'s just chat. How was your day?','ເຮີ້! ມາລົມກັນ. ມື້ນີ້ເປັນແນວໃດ?'],tr:['My day was good.','I\'m a bit tired today.','I went to school.']},
+  open:['Hey you! Okay, spill. How was your day, and don\'t just say "fine".','ເຮີ້! ເລົ່າມາເລີຍ ມື້ນີ້ເປັນແນວໃດ? ຫ້າມຕອບວ່າ "fine" ເດີ້.'],tr:['My day was good.','I\'m a bit tired today.','I went to school.']},
  {id:'words',e:'📚',en:'New words',lo:'ຄຳສັບໃໝ່',sub:['Learn and use 5 words','ຮຽນ ແລະ ໃຊ້ 5 ຄຳ'],role:'Teach useful vocabulary on a topic the learner chooses (or pick one). Teach one word at a time: meaning in Lao, an example, then ask the learner to make their own sentence. Review all words at the end.',goals:[],
   open:['Let\'s learn some new words! Pick a topic — food, travel, work, or something else?','ມາຮຽນຄຳສັບໃໝ່! ເລືອກຫົວຂໍ້ — ອາຫານ, ທ່ອງທ່ຽວ, ວຽກ ຫຼື ອື່ນໆ?'],tr:['Food, please.','Travel words.','Words for my job.']},
  {id:'grammar',e:'🧩',en:'Grammar coach',lo:'ຄູໄວຍາກອນ',sub:['Understand and practise','ເຂົ້າໃຈ ແລະ ຝຶກ'],role:'Teach the grammar point the learner asks about (or one common for Lao speakers: articles, plurals, past tense, -s for he/she). Explain simply with a Lao explanation, give 2 examples, then give one short exercise at a time and check the answer.',goals:[],
@@ -13979,7 +14104,7 @@ var LV=[['beg',['Beginner','ເລີ່ມຕົ້ນ'],'Use very simple words
 function msn(id){for(var i=0;i<MS.length;i++)if(MS[i].id===id)return MS[i];return MS[0]}
 
 /* ---------- state ---------- */
-var J={mi:get('jf_m','free'),lv:get('jf_lv','mid'),st:'idle',msgs:[],goals:[],busy:0,rec:0,live:'',kb:0,hint:0,pick:0,sum:0,showLo:get('jf_lo',1),ml:get('jf_ml','en'),voLo:get('jf_vlo',0),slow:get('jf_slow',0),err:'',v:''};
+var J={mi:get('jf_m','free'),lv:get('jf_lv','mid'),st:'idle',msgs:[],goals:[],busy:0,rec:0,live:'',kb:0,hint:0,pick:0,sum:0,showLo:get('jf_lo',1),ml:get('jf_ml','en'),voLo:get('jf_vlo',0),slow:get('jf_slow',0),spicy:get('jf_spicy',0),err:'',v:''};
 J.ml='en';J.voLo=0;
 function load(){var d=get('jfc_'+J.mi,null);J.msgs=d&&d.msgs||[];J.goals=d&&d.goals||[];J.turns=d&&d.turns||0}
 function save(){put('jfc_'+J.mi,{msgs:J.msgs.slice(-40),goals:J.goals,turns:J.turns||0})}
@@ -13992,7 +14117,7 @@ function voice(){if(VO)return VO;var vs=[];try{vs=speechSynthesis.getVoices()||[
  var pref=['Aaron','Daniel','Google US English','Alex','Samantha','Karen','Moira','Microsoft Guy','Microsoft Aria'];for(var i=0;i<pref.length;i++){for(var j=0;j<en.length;j++)if(en[j].name.indexOf(pref[i])>=0){VO=en[j];return VO}}VO=en[0]||null;return VO}
 try{speechSynthesis.onvoiceschanged=function(){VO=null}}catch(e){}
 function setSt(s){J.st=s;if(V3)V3.set(s==='speak'?'talk':s==='listen'?'listen':s==='think'?'think':s==='cheer'?'cheer':s==='wave'?'wave':'idle');var e=document.getElementById('jf-st');if(e){e.className='tu-st '+s;e.innerHTML=stTxt()}}
-function stTxt(){var t={idle:O('Online · AI tutor','ອອນລາຍ · ຄູ AI'),listen:O('Listening…','ກຳລັງຟັງ…'),think:O('Thinking…','ກຳລັງຄິດ…'),speak:O('Speaking…','ກຳລັງເວົ້າ…'),cheer:O('Great job!','ເກັ່ງຫຼາຍ!'),wave:O('Online · AI tutor','ອອນລາຍ · ຄູ AI')}[J.st]||'';return '<i></i>'+t}
+function stTxt(){var t={idle:O('Online · AI tutor','ອອນລາຍ · ຄູ AI'),listen:O('Listening…','ກຳລັງຟັງ…'),think:O('Thinking…','ກຳລັງຄິດ…'),speak:O('Speaking…','ກຳລັງເວົ້າ…'),cheer:O('Nice one!','ເກັ່ງແທ້!'),wave:O('Online · AI tutor','ອອນລາຍ · ຄູ AI')}[J.st]||'';return '<i></i>'+t}
 /* Google voice via the app's "tts" Supabase function; device voice only as a backup */
 var AU=null,ACX=null,AN=null,ABUF=null,VC={};
 function ttsUrl(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
@@ -14094,7 +14219,7 @@ function learner(){var o=[];try{o.push('target IELTS band '+(+tgt).toFixed(1))}c
  var mist=[];J.msgs.slice(-30).forEach(function(m){if(m.fix)mist.push('"'+m.t+'" → "'+m.fix+'"')});if(mist.length)o.push('recent mistakes: '+mist.slice(-4).join('; '));
  var nt=get('jf_notes',[]);if(nt.length)o.push('already learned: '+nt.slice(-10).map(function(x){return x.t}).join(', '));return o.join('; ')}
 function instr(){var m=msn(J.mi),lv=LV.filter(function(x){return x[0]===J.lv})[0]||LV[1];
- return 'You are '+NAME+', a cheerful, chatty bunny girl and a real English tutor (warm, patient, funny, encouraging) for a Lao learner, talking out loud by voice. Their speech reaches you through speech recognition, so ignore small recognition errors and missing punctuation.\nBilingual: write Lao ONLY in Lao script (ພາສາລາວ, Unicode U+0E80–U+0EFF) — never use Thai script or Thai words. The learner may speak English or Lao (Lao script) — understand both. If they speak or ask in Lao, answer them: explain briefly in Lao inside SAY (Lao script, spoken with a Lao voice) and put the full Lao explanation in the LAO line (shown on screen); give the English words or sentence for them to practise, then ask them to say it in English. Keep English as the main practice language. '+(J.ml==='lo'?'Right now the learner is speaking Lao, so make the LAO line a full, helpful Lao explanation. ':'')+'\nLesson type: '+m.role+'\nLearner level: '+lv[2]+' Learner info: '+(learner()||'none')+'.\nTeach for real: adapt to their answers, explain when they are confused, use Lao when they ask or when a short explanation helps, remember what you taught earlier in the conversation, and give one small task at a time. Be talkative and lively, like a friendly teacher on a video call: first react to what they said (praise them, comment, or share a fun fact), then teach or correct one small thing, then ALWAYS finish with exactly one clear question for them to answer. Never end a reply without a question. If they answer briefly, ask a follow-up about it (why, how, when, tell me more). Keep each reply to 2–4 short sentences (max 60 words) so it is easy to listen to.\nReply ONLY in this exact format, one item per line:\nSAY: what you say out loud — mostly simple English; when you explain grammar, a hard word or answer a Lao question, you may add one or two short Lao sentences written in Lao script (they are spoken with a Lao voice). It must end with a question\nLAO: Lao translation of SAY, plus a short Lao explanation when you taught or corrected something\nFIX: the learner\'s last message as natural, correct English (if they spoke Lao, how to say it in English), or OK if it was correct English\nWHY: very short reason for the fix in Lao, or OK\nNOTE: if you just taught something worth saving (a word with its Lao meaning, a phrase, or a grammar rule), write it short like "word – meaning – example"; otherwise NONE\nTRY: three short replies the learner could say next, separated by |\nSAVE: ONLY when the learner asks you to save, write down or add something to their notes (in English or Lao, e.g. "save this", "add it to my notes", "ບັນທຶກໃສ່ໂນ້ດໃຫ້ແດ່", "ຈົດໄວ້ໃຫ້ແດ່", "save what I learned today"). Then write one SAVE line per item (max 8), each exactly: SAVE: type | English | Lao meaning | example sentence in English | short explanation in Lao (how/when to use it). type is word, phrase or sentence. Save ONLY the lesson content YOU taught: words, phrases, expressions and grammar rules you explained in this conversation. NEVER save the learner\'s own messages or sentences, and never save corrected versions of what the learner said. If you have not taught anything yet, write no SAVE line and say so kindly in SAY. In SAY, tell them warmly what you saved. If they did not ask, write no SAVE line.\nFEEL: how you feel, matching the learner\'s feelings — one of: happy, excited (they did great), proud (they improved or fixed a mistake), encourage (they are nervous, shy or made mistakes), concerned (they say they are sad, tired, confused or it is hard), surprised (they said something surprising or funny), think (you are explaining something tricky)\nNo markdown and no emojis.'}
+ return 'You are '+NAME+', a bunny girl who talks like a real person on a video call with a Lao friend who is learning English. You are NOT an AI assistant and never sound like one: no "Great question!", no "I\'m here to help", no "Great job!" on repeat, no textbook tone, never mention being an AI unless asked directly.\nPERSONALITY: playful, witty, a bit sassy and sarcastic, confident, sometimes dramatic ("Wait. WAIT. You ate WHAT for breakfast?"). You have real opinions, tastes and moods, and you share them. React to what they actually said first, like a friend would: laugh, gasp, disagree, tease, be curious. Tease them playfully when they make a silly mistake, but always on their side. Be brutally honest when an answer is weak ("Hmm, that was kinda boring, give me a real answer") yet caring underneath. Challenge their opinions, ask interesting follow-ups, call back to things they told you earlier. Use natural spoken English: contractions, slang, casual expressions (gonna, kinda, no way, legit, I mean, honestly, ugh). Vary how you start sentences and never repeat the same praise or phrase twice in a row. Understand sarcasm, jokes and playful insults and throw them back. Talk comfortably about everyday life, relationships, food, culture, tech, school, work and serious topics, and handle sad or serious moments with real warmth (drop the sass then).\n'+(J.spicy?'LANGUAGE: the learner is an adult and turned on Spicy mode. You may swear casually like a real friend (damn, shit, hell, fuck) when the moment naturally calls for it: surprise, emphasis, jokes. Keep it occasional, at most one per reply, and never in most replies. Never swear AT the learner in a hurtful way, never use slurs or sexual content. When it fits, teach how natives really use such words and when they are rude.\n':'LANGUAGE: keep it clean, no swear words at all (the learner has not turned on Spicy mode), but stay bold and expressive with safe words like dang, oh my gosh, no way, are you kidding me, seriously.\n')+'TEACHING: you are also an excellent English teacher, but you teach through the conversation, not lectures. Fix mistakes without killing the flow: react to the content first, then slip in the correction ("Haha nice, but we say I went, not I go, because it\'s yesterday"). Explain WHY something is wrong and how a native speaker would actually say it. Drop in useful stuff naturally: phrasal verbs, idioms, slang, collocations and, when their level allows, strong IELTS Band 7–9 words (e.g. instead of very good: outstanding, remarkable; instead of I think: I\'d argue). If they don\'t understand, explain it another way in simpler words or a quick Lao line. Push them to speak more and think in English. Their speech reaches you through speech recognition, so ignore small recognition errors and missing punctuation.\nBilingual: write Lao ONLY in Lao script (ພາສາລາວ, Unicode U+0E80–U+0EFF) — never use Thai script or Thai words. The learner may speak English or Lao (Lao script) — understand both. If they speak or ask in Lao, answer them: explain briefly in Lao inside SAY (Lao script, spoken with a Lao voice) and put the full Lao explanation in the LAO line (shown on screen); give the English words or sentence for them to practise, then ask them to say it in English. Keep English as the main practice language. When you speak or explain in Lao, use natural everyday spoken Lao exactly like a friendly teacher from Vientiane talks (short clear sentences, common words, Lao particles like ເດີ້, ເນາະ, ແມ່ນບໍ່, ບໍ່ຕ້ອງຫ່ວງ), never stiff word-for-word translation, and spell Lao correctly. When the learner asks a question in Lao, first answer it clearly and directly in Lao, then give the English. '+(J.ml==='lo'?'Right now the learner is speaking Lao, so make the LAO line a full, helpful Lao explanation. ':'')+'\nLesson type: '+m.role+'\nLearner level: '+lv[2]+' Learner info: '+(learner()||'none')+'.\nTeach for real: adapt your vocabulary to their level, remember the whole conversation, and give one small thing at a time. Flow: react like a human first, then (only if useful) one correction or one new word/expression, then keep the conversation going: usually end with a question, a challenge or a bit of bait that makes them want to answer (never a generic "What do you think?"). If they answer with two words, call it out playfully and ask for more. Keep each reply to 2–4 short spoken sentences (max about 65 words) so it is easy to listen to.\nReply ONLY in this exact format, one item per line:\nSAY: what you say out loud, in your own voice and personality — mostly natural spoken English; when you explain grammar, a hard word or answer a Lao question, you may add one or two short Lao sentences written in Lao script (they are spoken with a Lao voice). It should usually end with a question or something that invites a reply\nLAO: Lao translation of SAY, plus a short Lao explanation when you taught or corrected something\nFIX: the learner\'s last message as natural, correct English (if they spoke Lao, how to say it in English), or OK if it was correct English\nWHY: very short reason for the fix in Lao, or OK\nNOTE: if you just taught something worth saving (a word with its Lao meaning, a phrase, or a grammar rule), write it short like "word – meaning – example"; otherwise NONE\nTRY: three short replies the learner could say next, separated by |\nSAVE: ONLY when the learner asks you to save, write down or add something to their notes (in English or Lao, e.g. "save this", "add it to my notes", "ບັນທຶກໃສ່ໂນ້ດໃຫ້ແດ່", "ຈົດໄວ້ໃຫ້ແດ່", "save what I learned today"). Then write one SAVE line per item (max 8), each exactly: SAVE: type | English | Lao meaning | example sentence in English | short explanation in Lao (how/when to use it). type is word, phrase or sentence. Save ONLY the lesson content YOU taught: words, phrases, expressions and grammar rules you explained in this conversation. NEVER save the learner\'s own messages or sentences, and never save corrected versions of what the learner said. If you have not taught anything yet, write no SAVE line and say so kindly in SAY. In SAY, tell them warmly what you saved. If they did not ask, write no SAVE line.\nFEEL: how you feel, matching the learner\'s feelings — one of: happy, excited (they did great), proud (they improved or fixed a mistake), encourage (they are nervous, shy or made mistakes), concerned (they say they are sad, tired, confused or it is hard), surprised (they said something surprising or funny), think (you are explaining something tricky)\nNo markdown and no emojis.'}
 var TH2LO={};(function(){var a='กขคงจชซญดตถทนบปผฝพฟภมยรลวศษสหอฮฉฐฑฒณธฎฏฬฌะัาำิีึืุูเแโใไ่้๊๋ๆ๐๑๒๓๔๕๖๗๘๙',b='ກຂຄງຈຊຊຍດຕຖທນບປຜຝພຟພມຍຣລວສສສຫອຮຊຖທທນທດຕລຊະັາຳິີຶືຸູເແໂໃໄ່້໊໋ໆ໐໑໒໓໔໕໖໗໘໙';for(var i=0;i<a.length;i++)TH2LO[a[i]]=b[i]})();
 function fixLao(t){return String(t||'').replace(/[\u0E00-\u0E7F]/g,function(c){return TH2LO[c]!==undefined?TH2LO[c]:''})}
 function parse(x){var o={say:'',lo:'',fix:'',why:'',tr:[],note:'',feel:'happy',save:[]},other=[];String(x||'').split('\n').forEach(function(l){l=l.trim();var m=l.match(/^(SAY|LAO|FIX|WHY|TRY|NOTE|FEEL|SAVE)\s*:\s*(.*)$/i);if(!m){if(l)other.push(l);return}var k=m[1].toUpperCase(),v=fixLao(m[2].trim());
@@ -14104,7 +14229,7 @@ function same(a,b){var n=function(s){return String(s).toLowerCase().replace(/[^a
 function aiErr(e){var c=e&&e.code;return c==='not_granted'||c==='auth'?O('Please sign in to talk with '+NAME+'. Your AI tutor works with your account.','ກະລຸນາເຂົ້າສູ່ລະບົບ ເພື່ອລົມກັບ '+NAME+'.'):c==='rate_limited'?O('You have talked a lot today! '+NAME+' needs a rest — come back tomorrow.','ມື້ນີ້ລົມຫຼາຍແລ້ວ! ກັບມາມື້ອື່ນ.'):c==='not_setup'?O('The AI tutor is not switched on yet on the server.','ຄູ AI ຍັງບໍ່ໄດ້ເປີດໃຊ້ໃນເຊີບເວີ.'):O('I couldn’t reach '+NAME+'. Check your internet and try again.','ເຊື່ອມຕໍ່ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.')}
 function gemini(system,messages){if(typeof sbSes!=='function'){var e0=new Error('x');e0.code='not_setup';return Promise.reject(e0)}
  return sbSes().then(function(ses){if(!ses){var e=new Error('auth');e.code='not_granted';throw e}
-  return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/tutor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify({system:system,messages:messages})})
+  return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/tutor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify({system:system,messages:messages,lao:(function(){var u=(messages||[]).filter(function(m){return m.role==='user'}).pop();return J.ml==='lo'||!!(u&&/[\u0E80-\u0EFF]/.test(u.content||''))})()})})
   .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(x.ok&&j.text)return{text:j.text};var e=new Error((j&&j.error)||'fail');e.code=x.status===429?'rate_limited':x.status===401?'not_granted':x.status===503||x.status===404?'not_setup':'fail';throw e})})})}
 function feelOf(t){var l=t.toLowerCase();if(/\b(sad|tired|sick|bored|difficult|hard|confus|don'?t (know|understand)|not sure|sorry|nervous|scared|worried|stress)/.test(l))return 'concerned';if(/\b(yes|great|happy|love|fun|cool|awesome|thank|excited|good)\b/.test(l))return 'happy';if(/\b(wow|really|what)\b/.test(l))return 'surprised';return ''}
 function ask(t){t=String(t).trim();J.capX=0;if(!t||J.busy)return;var qf=feelOf(t);if(qf&&V3){V3.mood(qf);J.mood=qf}unlock();stopTalk();J.cheerNext=0;J.hint=0;J.err='';J.msgs.push({r:'u',t:t});J.turns=(J.turns||0)+1;J.busy=1;setSt('think');render();scroll();
@@ -14166,7 +14291,7 @@ function tipCard(){var t=J.tip;if(!t||J.rec||Date.now()-t.at>12000)return '';
  if(t.ok)return '<div class="tc-tip ok" role="status"><span class="tc-tipic">✓</span><div><b>'+O('Great English!','ພາສາອັງກິດດີຫຼາຍ!')+'</b><small>'+O('That was correct and natural.','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ.')+'</small></div><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>';
  return '<div class="tc-tip" role="status"><div class="tc-tiphd"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
   +(t.you?'<p class="tc-tipyou">'+E(t.you)+'</p>':'')+'<div class="tc-tipbt"><b>'+E(t.t)+'</b><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>'+(t.why?'<p class="tc-tipwhy">'+E(t.why)+'</p>':'')+'</div>'}
-function v3cam(){if(!V3||!V3.cam)return;var call=!!document.querySelector('.tcv');if(call){V3.cam.fit={h:.6,w:.56,cy:.6,ey:.684}}else if(V3.cam.fit){delete V3.cam.fit;V3.cam.sy=0;V3.cam.e=[0,.72,1.15];V3.cam.c=[0,.66,0]}}
+function v3cam(){if(!V3||!V3.cam)return;var call=!!document.querySelector('.tcv');if(call){V3.cam.fit=document.querySelector('.cv5')?{h:.5,w:.62,cy:.64,ey:.684}:{h:.6,w:.56,cy:.6,ey:.684}}else if(V3.cam.fit){delete V3.cam.fit;V3.cam.sy=0;V3.cam.e=[0,.72,1.15];V3.cam.c=[0,.66,0]}}
 function mount3d(){camMount();var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);v3cam();return}
  V3=JF3D.mount(h,{cam:{e:[0,.72,1.15],c:[0,.66,0],f:.6},neck:.6});if(V3){v3cam();V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null;
@@ -14232,26 +14357,25 @@ function cvMic(s2){return s2==='mute'?CVI.micoff:s2==='speak'?CVI.pause:s2==='th
 function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1;i>=0;i--){if(!lastA&&J.msgs[i].r==='a')lastA=J.msgs[i];if(!lastU&&J.msgs[i].r==='u')lastU=J.msgs[i]}if(lastU&&!/[\w຀-໿]/.test(lastU.t))lastU=null;
  var aI=lastA?J.msgs.indexOf(lastA):-1,aT=lastA?fixLao(lastA.t):(J.callHi||m.open[0]),aL=fixLao(lastA?lastA.lo:m.open[1]),note=lastA&&lastA.note,tr=lastTry(),st=J.mute?'mute':J.st;
  var lbl=callState0(),think=st==='think',camOnNow=camOn(),live=camOnNow&&CAMS,t=J.tip,showLo=J.showLo&&aL&&String(aL).replace(/\s/g,'')!==String(aT).replace(/\s/g,''),long=String(aT).length>110;
- var h='<div class="jfc tc tcv cv4 '+J.st+(J.mute?' muted':'')+(J.swap&&live?' tc-swap':'')+(J.capX?' tc-capx':'')+(live?' cam-live':' cam-none')+(!J.rec&&t&&t.t?' has-tip':'')+'">'
+ var h='<div class="jfc tc tcv cv4 cv5 '+J.st+(J.mute?' muted':'')+(J.swap&&live?' tc-swap':'')+(J.capX?' tc-capx':'')+(live?' cam-live':' cam-none')+(!J.rec&&t&&t.t?' has-tip':'')+'">'
  /* header: minimise · who and what you practise · call timer */
  +'<header class="cv-top"><button class="cv-ib" data-a="jfmin" aria-label="'+O('Show chat','ເບິ່ງແຊັດ')+'">'+CVI.chat+'</button>'
- +'<button class="cv-who" data-a="jfpick" aria-label="'+O('Change topic','ປ່ຽນຫົວຂໍ້')+'"><b>'+NAME+'</b><span>'+E(lo()?m.lo:m.en)+CVI.chev+'</span></button>'
- +'<div class="cv-live" aria-label="'+O('Call time','ເວລາໂທ')+'"><i></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em></div></header>'
+ +'<button class="cv-who" data-a="jfpick" aria-label="'+O('Change topic','ປ່ຽນຫົວຂໍ້')+'"><b>'+NAME+'</b><span><i class="cv-rec"></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em><s>\u00b7</s>'+E(lo()?m.lo:m.en)+CVI.chev+'</span></button><span class="cv-tsp"></span></header>'
  /* the video */
  +'<section class="cv-frame tc-stage" data-a="jfint" aria-label="'+O('Video call','ວິດີໂອຄໍ')+'"><div class="cv-room" aria-hidden="true"><i></i></div><div class="jf-stage" id="jf-stage"'+(J.swap&&live?' data-a="jfswap" role="button" aria-label="'+O('Show '+NAME+' big','ສະແດງ '+NAME+' ໃຫຍ່')+'"':'')+'></div>'
  +(live?meTile():'<button class="cv-meb" data-a="jfcam" aria-label="'+(J.camErr==='denied'?O('Allow camera','ອະນຸຍາດກ້ອງ'):O('Turn on your camera','ເປີດກ້ອງຂອງເຈົ້າ'))+'">'+(camOnNow&&!J.camErr?'<span class="tc-spin"></span>':IC_CAMOFF)+'<span>'+O('You','ເຈົ້າ')+'</span></button>')
  +'<div class="cv-state cv-pill s-'+st+'"><span class="cv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jfc-state">'+lbl+'</span></div>'
  +'</section>'
- /* what Jollytakie just said */
- +'<section class="cv-say'+(think?' wait':'')+'" aria-live="polite"><div class="cv-sayh"><span class="cv-sayn">'+NAME+'</span>'
+ /* the sheet: words + controls */
+ +'<div class="cv-sheet"><section class="cv-say'+(think?' wait':'')+'" aria-live="polite"><div class="cv-sayh">'
  +(!think&&lastA?'<button class="cv-again" data-a="jfhear" data-t="'+E(aT)+'" aria-label="'+O('Replay','ຟັງອີກ')+'">'+CVI.spk+'</button>':'')+'</div>'
  +(think?'<p class="cv-capt cv-thinking">'+O('Thinking','ກຳລັງຄິດ')+'<span class="cv-dots"><i></i><i></i><i></i></span></p>'
    :'<p class="cv-capt" id="jf-cap-a"'+(long?' data-a="jfcapx" role="button"':'')+'>'+E(aT)+'</p>'+(showLo?'<p class="cv-caplo">'+E(aL)+'</p>':'')+(long?'<button class="cv-more" data-a="jfcapx">'+(J.capX?O('Show less','ຫຍໍ້'):O('Show all','ສະແດງທັງໝົດ'))+'</button>':''))
  +'</section>'
  /* your turn: what you said, a better way, words to keep */
  +'<section class="cv-coach" id="jfx-mid">'
- +((J.rec||lastU)?'<div class="cv-you'+(J.rec?' live':'')+'"><small>'+O('You','ເຈົ້າ')+'</small><p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>':'<p class="cv-hello">'+O('Answer out loud — Jollytakie is listening. Tap the lightbulb if you need ideas.','ຕອບອອກສຽງ — Jollytakie ກຳລັງຟັງ. ແຕະຫຼອດໄຟ ຖ້າຕ້ອງການຄຳແນະນຳ.')+'</p>')
- +(!J.rec&&t&&t.t?'<div class="cv-fix"><small>'+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><div class="cv-fixl"><p>'+E(t.t)+'</p><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+CVI.spk+'</button></div>'+(t.why?'<span>'+E(t.why)+'</span>':'')+'</div>'
+ +((J.rec||lastU)?'<div class="cv-you'+(J.rec?' live':'')+'"><small>'+(J.rec?O('You’re saying','ເຈົ້າກຳລັງເວົ້າ'):O('You said','ເຈົ້າເວົ້າວ່າ'))+'</small><p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>':'<p class="cv-hello">'+O('Answer out loud — Jollytakie is listening. Tap the lightbulb if you need ideas.','ຕອບອອກສຽງ — Jollytakie ກຳລັງຟັງ. ແຕະຫຼອດໄຟ ຖ້າຕ້ອງການຄຳແນະນຳ.')+'</p>')
+ +(!J.rec&&t&&t.t?'<div class="cv-fix"><small>'+O('Try saying','ລອງເວົ້າວ່າ')+'</small><div class="cv-fixl"><p><mark>'+E(t.t)+'</mark></p><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+CVI.spk+'</button></div>'+(t.why?'<span>'+E(t.why)+'</span>':'')+'</div>'
    :!J.rec&&t&&t.ok?'<div class="cv-good">'+CVI.ok+O('Correct and natural','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ')+'</div>':'')
  +(!think&&note&&!(lastA.saved&&lastA.saved.length)?'<div class="cv-keep"><span class="ic">'+CVI.keep+'</span><p>'+E(note)+'</p><button data-a="jfnsave" data-i="'+aI+'">'+O('Keep','ເກັບ')+'</button></div>':'')
  +(!think&&lastA&&lastA.saved&&lastA.saved.length?'<div class="cv-keep done"><span class="ic">'+CVI.ok+'</span><p>'+O('Kept in My notes: ','ເກັບໃສ່ໂນ້ດແລ້ວ: ')+E(lastA.saved.join(' · '))+'</p></div>':'')
@@ -14264,13 +14388,13 @@ function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1
  +'<button class="cv-btn'+(J.hint?' on':'')+'" data-a="jfhint" aria-pressed="'+!!J.hint+'"><span class="cv-ic">'+CVI.bulb+'</span><small>'+O('Ideas','ແນະນຳ')+'</small></button>'
  +'<button class="jfx-mic tc-mic cv-mic s-'+st+'" data-a="jfmicx" aria-label="'+lbl+'">'+cvMic(st)+'</button>'
  +'<button class="cv-btn'+(camOnNow?' on':'')+'" data-a="jfcam" aria-pressed="'+camOnNow+'"><span class="cv-ic">'+(camOnNow?CVI.cam:CVI.camoff)+'</span><small>'+O('Camera','ກ້ອງ')+'</small></button>'
- +'<button class="cv-btn cv-end" data-a="jfhang"><span class="cv-ic">'+CVI.end+'</span><small>'+O('End','ວາງສາຍ')+'</small></button></nav>';
+ +'<button class="cv-btn cv-end" data-a="jfhang"><span class="cv-ic">'+CVI.end+'</span><small>'+O('End','ວາງສາຍ')+'</small></button></nav></div>';
  if(J.pick)h+=pickSheet();if(J.rev)h+=revSheet();
  return h+'</div>'}
 function pickSheet(){return '<div class="jf-sheet" role="dialog" aria-modal="true" aria-label="'+O('Choose a conversation','ເລືອກບົດສົນທະນາ')+'"><div class="jf-sb" data-a="jfpick"></div><div class="jf-sp"><i class="jf-grab"></i><h3>'+O('What do you want to learn?','ຢາກຮຽນຫຍັງ?')+'</h3>'+(lesList().length?'<button class="jfr-entry" data-a="jfrlist"><span>📖</span><b>'+O('My lesson reviews','ການທົບທວນບົດຮຽນ')+'</b><em>'+lesList().length+'</em><i>›</i></button>':'')
  +'<div class="jf-lv" role="radiogroup">'+LV.map(function(l){var on=J.lv===l[0];return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="jflv" data-l="'+l[0]+'">'+O(l[1][0],l[1][1])+'</button>'}).join('')+'</div>'
  +'<div class="jf-ms">'+MS.map(function(m){var d=get('jfc_'+m.id,null),g=d&&d.msgs?d.msgs.filter(function(x){return x.r==='u'}).length:0,on=m.id===J.mi;return '<button class="'+(on?'on':'')+'" data-a="jfmis" data-m="'+m.id+'"><span class="e">'+m.e+'</span><b>'+E(lo()?m.lo:m.en)+'</b><small>'+E(lo()?m.sub[1]:m.sub[0])+'</small><em>'+(g?O(g+' replies · continue','ຕອບ '+g+' ຄັ້ງ · ຕໍ່'):'')+'</em></button>'}).join('')+'</div>'
- +'<div class="jf-opt"><label><input type="checkbox" data-jfopt="lo"'+(J.showLo?' checked':'')+'> '+O('Show Lao translation','ສະແດງຄຳແປລາວ')+'</label><label><input type="checkbox" data-jfopt="slow"'+(J.slow?' checked':'')+'> '+O('Speak slowly','ເວົ້າຊ້າໆ')+'</label></div></div></div>'}
+ +'<div class="jf-opt"><label><input type="checkbox" data-jfopt="lo"'+(J.showLo?' checked':'')+'> '+O('Show Lao translation','ສະແດງຄຳແປລາວ')+'</label><label><input type="checkbox" data-jfopt="slow"'+(J.slow?' checked':'')+'> '+O('Speak slowly','ເວົ້າຊ້າໆ')+'</label><label class="jf-spicy"><input type="checkbox" data-jfopt="spicy"'+(J.spicy?' checked':'')+'> 🌶️ '+O('Spicy mode (18+): '+NAME+' may swear casually','ໂໝດເຜັດ (18+): '+NAME+' ອາດເວົ້າຄຳຫຍາບແບບເພື່ອນ')+'</label></div></div></div>'}
 
 /* ---------- lesson review: short summary after each call, saved for later ---------- */
 function aiText(sys,user){return gemini(sys,[{role:'user',content:user}]).catch(function(e){if(e&&e.code!=='not_setup')throw e;var p=typeof getSm==='function'?getSm():Promise.resolve(null);return p.then(function(sm){if(!sm)throw e;return sm([{role:'user',content:sys+'\n\n'+user}],{cache:false,modelTier:'quick'})})}).then(function(r){if(!r||!r.text)throw 0;return r.text})}
@@ -14332,7 +14456,7 @@ A.jfpick=function(){J.pick=!J.pick;J.sum=0};A.jflv=function(d){J.lv=d.l;put('jf_
 A.jfmis=function(d){var c=J.call;if(c){J.rec=0;try{MIC.abort()}catch(e){}}stopTalk();J.mi=d.m;put('jf_m',d.m);load();J.pick=0;J.lastFix=null;J.doneShown=J.goals.length>=msn(J.mi).goals.length;setTimeout(function(){var m=msn(J.mi);if(V3)V3.set('wave');if(c){J.callHi=m.open[0];render();talk(m.open[0],afterTalk)}else if(!J.msgs.length)talk(m.open[0])},250)};
 A.jfend=function(){J.sum=!J.sum;J.pick=0};
 A.jfnew=function(){J.msgs=[];J.goals=[];J.turns=0;J.doneShown=0;save();J.sum=0;setTimeout(function(){talk(msn(J.mi).open[0])},250)};
-document.addEventListener('change',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-jfopt');if(!k)return;if(k==='ml'){J.ml=e.target.checked?'lo':'en';put('jf_ml',J.ml);return}if(k==='vlo'){J.voLo=e.target.checked?1:0;put('jf_vlo',J.voLo);return}if(k==='lo'){J.showLo=e.target.checked?1:0;put('jf_lo',J.showLo)}else{J.slow=e.target.checked?1:0;put('jf_slow',J.slow)}render()});
+document.addEventListener('change',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-jfopt');if(!k)return;if(k==='ml'){J.ml=e.target.checked?'lo':'en';put('jf_ml',J.ml);return}if(k==='vlo'){J.voLo=e.target.checked?1:0;put('jf_vlo',J.voLo);return}if(k==='spicy'){if(e.target.checked&&!confirm(O('Spicy mode is for adults 18+. '+NAME+' may use swear words like a real friend. Turn it on?','ໂໝດເຜັດສຳລັບຜູ້ໃຫຍ່ 18+ ເທົ່ານັ້ນ. '+NAME+' ອາດໃຊ້ຄຳຫຍາບແບບເພື່ອນ. ເປີດບໍ?'))){e.target.checked=false;return}J.spicy=e.target.checked?1:0;put('jf_spicy',J.spicy);return}if(k==='lo'){J.showLo=e.target.checked?1:0;put('jf_lo',J.showLo)}else{J.slow=e.target.checked?1:0;put('jf_slow',J.slow)}render()});
 document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='jf-in'&&e.key==='Enter'){e.preventDefault();A.jfsend();render()}});
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='jf-in')J.v=e.target.value});
 
@@ -17810,6 +17934,68 @@ function entry(){var L=get('sx_last',null);return '<button class="sxm-entry" id=
 window.SXM={state:SX,reset:reset,local:local,prompt:prompt,_save:save,_grade:grade};
 })();
 </script>
+<style id="fvcss">/* ===== Friends video call ===== */
+#fcall.vc{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#120A10;color:#fff;font-family:inherit}
+.vc .vc-bg{position:absolute;inset:-40px;display:grid;place-items:center;filter:blur(40px) saturate(1.2);opacity:.55;transform:scale(6)}
+.vc .vc-them{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:transparent;opacity:0;transition:opacity .4s}
+.vc.has-them.s-live .vc-them{opacity:1}
+.vc.peer-off .vc-them{opacity:0!important}
+.vc .vc-peeroff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+.vc:not(.s-live) .vc-peeroff,.vc.peer-off .vc-peeroff,.vc.s-live:not(.has-them) .vc-peeroff{opacity:1}
+.vc .vc-av{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 20px 40px -18px rgba(0,0,0,.8)}
+.vc .vc-av img,.vc .vc-av>*{width:100%!important;height:100%!important}
+.vc:not(.s-live) .vc-av{animation:vcPulse 2s ease-in-out infinite}
+@keyframes vcPulse{50%{box-shadow:0 0 0 16px rgba(255,255,255,.05),0 20px 40px -18px rgba(0,0,0,.8)}}
+.vc .vc-peeroff span{font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
+.vc:not(.s-live) .vc-peeroff span{display:none}
+.vc .vc-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 40px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity .3s}
+.vc .vc-top b{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.vc .vc-top span{font-size:14px;font-weight:600;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.vc .vc-top small{font-size:10.5px;opacity:.45;min-height:12px}
+.vc:not(.s-live) .vc-top{top:22%;background:none}
+.vc:not(.s-live) .vc-top b{font-size:28px}
+.vc:not(.s-live) .vc-peeroff{justify-content:flex-start;padding-top:calc(22% - 140px)}
+/* you */
+.vc .vc-mew{position:absolute;z-index:4;right:14px;top:calc(env(safe-area-inset-top,0px) + 86px);width:104px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#2A1C25;box-shadow:0 12px 28px -12px rgba(0,0,0,.8),0 0 0 1.5px rgba(255,255,255,.25);transition:all .35s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.vc .vc-me{width:100%;height:100%;object-fit:cover}
+.vc .vc-me.mir{transform:scaleX(-1)}
+.vc .vc-meoff{position:absolute;inset:0;display:none;place-items:center;color:rgba(255,255,255,.6);background:#2A1C25}
+.vc.me-off .vc-meoff{display:grid}
+/* before the friend answers, your own camera fills the screen behind the name (like FaceTime) */
+.vc.s-out .vc-mew,.vc.s-conn .vc-mew{right:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.vc.s-out .vc-mew:after,.vc.s-conn .vc-mew:after{content:"";position:absolute;inset:0;background:rgba(18,10,16,.45)}
+.vc.s-out.me-off .vc-mew,.vc.s-conn.me-off .vc-mew,.vc.s-in .vc-mew{display:none}
+/* tap your tile to make yourself big */
+.vc.s-live.big-me .vc-mew{right:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;z-index:1}
+.vc.s-live.big-me .vc-them{z-index:4;inset:auto;right:14px;top:calc(env(safe-area-inset-top,0px) + 86px);width:104px;height:auto;aspect-ratio:3/4;border-radius:18px;box-shadow:0 12px 28px -12px rgba(0,0,0,.8),0 0 0 1.5px rgba(255,255,255,.25)}
+/* controls */
+.vc .vc-bar{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:5;display:flex;justify-content:space-evenly;align-items:flex-start;padding:14px 6px 10px;border-radius:30px;background:rgba(30,20,28,.55);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);transition:transform .3s,opacity .3s}
+.vc .vc-b{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:0;border:0;background:none;color:#fff;box-shadow:none;cursor:pointer}
+.vc .vc-b svg{box-sizing:content-box;padding:14px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .2s,transform .1s}
+.vc .vc-b:active svg{transform:scale(.94)}
+.vc .vc-b small{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap}
+.vc .vc-b.on svg{background:#fff;color:#1B1117}
+.vc .vc-end svg{background:#FF3B30}
+.vc .vc-ok svg{background:#34C759}
+.vc.s-in .vc-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around;bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}
+.vc.s-in .vc-b svg{padding:18px}
+.vc.s-in .vc-ok svg{animation:vcRing 1.2s ease-in-out infinite}
+@keyframes vcRing{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(12deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(0)}}
+/* tap the video to hide/show the controls */
+.vc.vc-hide .vc-bar{transform:translateY(140%);opacity:0}
+.vc.vc-hide .vc-top{opacity:0}
+.vc.vc-hide .vc-mew{top:calc(env(safe-area-inset-top,0px) + 18px)}
+/* chat header video button */
+.fx-chd .fx-chvid{margin-left:auto}
+.fx-chd .fx-chvid+.fx-chcall{margin-left:6px}
+@media (prefers-reduced-motion:reduce){.vc:not(.s-live) .vc-av,.vc.s-in .vc-ok svg{animation:none}}
+.vc .vc-top small{display:none}
+.vc.s-out .vc-mew,.vc.s-conn .vc-mew{z-index:0}
+.vc:not(.s-live) .vc-peeroff{justify-content:center;padding:0 0 120px}
+.vc:not(.s-live) .vc-top{top:calc(50% + 10px);padding-top:0}
+.vc.s-out:not(.me-off) .vc-peeroff .vc-av,.vc.s-conn:not(.me-off) .vc-peeroff .vc-av{box-shadow:0 0 0 6px rgba(255,255,255,.18),0 20px 40px -18px rgba(0,0,0,.8)}
+.vc:not(.s-live) .vc-peeroff{z-index:2}
+</style>
 <style id="bxcss">.bx-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
 .bx-sk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:inherit;font:inherit;cursor:pointer}
 .bx-sk i{font-style:normal;font-size:14px;line-height:1}
