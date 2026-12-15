@@ -3239,9 +3239,10 @@ pc.ontrack=function(e){var st=e.streams[0]||new MediaStream([e.track]);if(e.trac
 pc.onconnectionstatechange=function(){var s=pc.connectionState;if(s==='connected'&&C.st!=='live')live();else if(s==='failed'||s==='closed')end(0)};return pc}
 function gathered(pc){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete')res()});setTimeout(res,5000)})}
 function camC(f){return{facingMode:f||'user',width:{ideal:640},height:{ideal:640},frameRate:{ideal:24,max:30}}}
-function mic(){var au={echoCancellation:true,noiseSuppression:true};return getTurn().then(function(){
- if(!C.vid)return navigator.mediaDevices.getUserMedia({audio:au});
- C.face='user';return navigator.mediaDevices.getUserMedia({audio:au,video:camC('user')}).catch(function(){C.camOff=1;C.noCam=1;return navigator.mediaDevices.getUserMedia({audio:au})})}).then(function(st){C.ls=st;var pc=C.pc=mkpc();st.getTracks().forEach(function(t){pc.addTrack(t,st)});
+function gum(c){return navigator.mediaDevices.getUserMedia(c).catch(function(e){var n=e&&e.name||'';if(n==='NotAllowedError'||n==='SecurityError')throw e;try{window.JFrelease&&JFrelease()}catch(x){}return new Promise(function(r){setTimeout(r,700)}).then(function(){return navigator.mediaDevices.getUserMedia(c)})})}
+function mic(){var au={echoCancellation:true,noiseSuppression:true};try{window.JFrelease&&JFrelease()}catch(e){}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){var e0=new Error('nomedia');e0.name='NotSupportedError';return Promise.reject(e0)}
+ var media=(!C.vid?gum({audio:au}):(C.face='user',gum({audio:au,video:camC('user')}).catch(function(e){if(e&&e.name==='NotAllowedError'&&!/video|camera/i.test(e.message||''))throw e;C.camOff=1;C.noCam=1;return gum({audio:au})}))).catch(function(e){e=e||new Error('mic');e.mic=1;throw e});
+ return Promise.all([media,getTurn().catch(function(){})]).then(function(r){return r[0]}).then(function(st){C.ls=st;var pc=C.pc=mkpc();st.getTracks().forEach(function(t){pc.addTrack(t,st)});
  if(C.vid&&!st.getVideoTracks().length){try{pc.addTransceiver('video',{direction:'recvonly'})}catch(e){}}vLocal();return pc})}
 var SV={ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',out:'<path d="M7 17L17 7M9 7h8v8"/>',inn:'<path d="M17 7L7 17M15 17H7V9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 function sv2(k,z,c){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SV[k]+'</svg>'}
@@ -3285,8 +3286,12 @@ if(p.t==='offer'){if(p.id){if(DN[p.id])return;DN[p.id]=1}if(C.st){if(p.from!==C.
 else if(p.t==='answer'&&C.st==='out'&&p.from===C.peer){C.st='conn';connWait();C.pc.setRemoteDescription(p.sdp).catch(function(){end(1,'fail')});ui()}
 else if(p.t==='bye'&&p.from===C.peer)end(0,'peer');
 else if(p.t==='cam'&&p.from===C.peer){C.peerOff=!p.on;vui()}}
+function callErrMsg(er){var n=er&&er.name||'';
+ if(n==='NotAllowedError'||n==='SecurityError')return o('Microphone is blocked. Allow the microphone for this app in your phone Settings, then try again.','ໄມໂຄຣໂຟນຖືກປິດ. ອະນຸຍາດໄມໂຄຣໂຟນໃຫ້ແອັບນີ້ໃນການຕັ້ງຄ່າໂທລະສັບ ແລ້ວລອງໃໝ່.');
+ if(er&&er.mic||n==='NotReadableError'||n==='AbortError'||n==='NotFoundError'||n==='NotSupportedError')return o('Your microphone is busy (another call or app is using it). Close it and try again.','ໄມໂຄຣໂຟນກຳລັງຖືກໃຊ້ຢູ່ (ສາຍອື່ນ ຫຼື ແອັບອື່ນ). ປິດມັນກ່ອນ ແລ້ວລອງໃໝ່.');
+ return o('Could not reach your friend. Check your internet and try again.','ຕິດຕໍ່ໝູ່ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.')}
 A.fcall=function(){if(C.st||!F.peer)return;if(!A.fcall._v)C.vid=0;loadAv(F.peer);C.peer=F.peer;C.name=pn(F.peer);C.st='out';C.dir='out';ui();
-mic().then(function(pc){return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription,v:C.vid?1:0};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(er){try{console.error('call start',er&&er.message||er)}catch(x){}end(0);alert(o('Could not start the call. Check the microphone permission and your connection.','ເລີ່ມການໂທບໍ່ໄດ້. ກວດໄມໂຄຣໂຟນ ແລະ ອິນເຕີເນັດ.'))})};
+mic().then(function(pc){return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription,v:C.vid?1:0};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(er){try{console.error('call start',er&&er.message||er)}catch(x){}end(0);alert(callErrMsg(er))})};
 A.facc=function(){if(C.st!=='in')return;clearTimeout(C.to);C.st='conn';connWait();ui();
 mic().then(function(pc){return pc.setRemoteDescription(C.offer).then(function(){return pc.createAnswer()}).then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){return sig(C.peer,{t:'answer',sdp:pc.localDescription})})}).catch(function(){end(1)})};
 A.fdec=function(){end(1,'self')};A.fend=function(){end(1,'self')};
@@ -14166,7 +14171,7 @@ function scbListen(done,part){SCB.cancel=0;
   SCB.rec=r;var ch=[],spoke=0,loud=0,t0=performance.now(),last=t0;
   r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
   r.onstop=function(){scbFree();SCB.rec=null;if(SCB.cancel)return;if(!spoke||!ch.length){done([],'no-speech');return}
-   part&&part(O('Understanding…','ກຳລັງຟັງອອກ…'));
+   part&&part(O('Understanding…','ກຳລັງຟັງອອກ…'));try{setSt('think')}catch(e){}
    scbSend(new Blob(ch,{type:r.mimeType||mt||'audio/mp4'})).then(function(j){if(SCB.cancel)return;var t=String(j.text||'').replace(/\((?:[^()]*)\)|\[(?:[^\[\]]*)\]/g,'').trim();if(/^(th|tha)/i.test(j.lang||'')||/[฀-๿]/.test(t))t=fixLao(t);J.heardLo=/[຀-໿]/.test(t);done(t?[t]:[],t?null:'no-speech')})
    .catch(function(e){if(SCB.cancel)return;if(e&&e.perm){J.stt=0;J.callErr=J.err=O('Lao listening isn’t switched on yet — using English listening for now.','ການຟັງພາສາລາວຍັງບໍ່ໄດ້ເປີດ — ໃຊ້ການຟັງພາສາອັງກິດກ່ອນ.')}done([],'stt-failed')})};
   try{r.start(250)}catch(e){scbFree();done([],'start-failed');return}
@@ -14469,7 +14474,7 @@ var r0=render;render=function(){r0.apply(this,arguments);try{var a=document.getE
  else if(MINI&&!document.getElementById('jf-mini')){MINI.kill();MINI=null}
 }catch(e){if(window.console)console.error(e)}};
 ['jfsay','jflo1','jfhear','jfhint','jfpick','jflv','jfend'].forEach(function(k){var f=A[k];A[k]=function(d){J.keepY=k!=='jfhint';return f(d)}});
-window.JF=J;window.JFmini=function(){try{mountMini()}catch(e){}};
+window.JF=J;window.JFrelease=function(){try{if(J.call){endCall('min');J.sum=0}}catch(e){}try{J.rec=0;MIC.abort()}catch(e){}try{camStop()}catch(e){}try{stopTalk()}catch(e){}};window.JFmini=function(){try{mountMini()}catch(e){}};
 })();
 /* ===== Jollytakie (AI chat + live call) is a Pro feature ===== */
 (function(){
