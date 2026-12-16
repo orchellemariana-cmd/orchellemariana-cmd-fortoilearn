@@ -14131,13 +14131,20 @@ function spk(){try{if(navigator.audioSession)navigator.audioSession.type='playba
 function micMode(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}}
 function audioEl(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(window.IOS_AE){AU=IOS_AE();return AU}if(AU)return AU;AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');try{AU.crossOrigin='anonymous'}catch(e){}return AU}
 function analyser(){if(document.documentElement.classList.contains('jf-ios'))return null;if(AN||!window.AudioContext&&!window.webkitAudioContext)return AN;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();var src=ACX.createMediaElementSource(audioEl());AN=ACX.createAnalyser();AN.fftSize=256;src.connect(AN);AN.connect(ACX.destination);ABUF=new Uint8Array(AN.frequencyBinCount)}catch(e){AN=null}return AN}
-function fetchVoice(text,lang){lang=lang||'en-US';var k=(J.slow?'s|':'n|')+lang+'|'+text;if(VC[k])return Promise.resolve(VC[k]);var u=ttsUrl();if(!u)return Promise.reject(0);
+var VP={};function fetchVoice(text,lang){lang=lang||'en-US';var k=(J.slow?'s|':'n|')+lang+'|'+text;if(VC[k])return Promise.resolve(VC[k]);if(VP[k])return VP[k];var u=ttsUrl();if(!u)return Promise.reject(0);
+ var p=VP[k]=fetchVoice0(u,text,lang,k);p.then(function(){delete VP[k]},function(){delete VP[k]});return p}
+function fetchVoice0(u,text,lang,k){
  return fetch(u,{method:'POST',headers:{'Content-Type':'application/json',apikey:(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||''},body:JSON.stringify({text:text,lang:lang,slow:!!J.slow})}).then(function(r){if(!r.ok)throw r.status;J.vsrc=r.headers.get('X-TTS-Source')||'google';return r.blob()}).then(function(b){if(!b||b.size<200)throw 0;var url=URL.createObjectURL(b);VC[k]=url;var ks=Object.keys(VC);if(ks.length>40){URL.revokeObjectURL(VC[ks[0]]);delete VC[ks[0]]}return url})}
 /* split into English and Lao parts so each is spoken with the right voice */
 function segs(text,extraLo){var out=[],t=String(text||'').replace(/[()（）\[\]]/g,' ');
  (t.match(/[຀-໿][຀-໿\s\d.,!?'"“”‘’\-–—:;]*|[^຀-໿]+/g)||[]).forEach(function(p){var l=/[຀-໿]/.test(p)?'lo-LA':'en-US';p=p.replace(/\s+/g,' ').trim();if(!p||!/[\w຀-໿]/.test(p))return;var L=out[out.length-1];if(L&&L.l===l)L.t+=' '+p;else out.push({t:p,l:l})});
  if(extraLo&&String(extraLo).trim())out.push({t:String(extraLo).trim(),l:'lo-LA'});return out}
-function talk(text,done,extraLo){stopTalk();var list=segs(text,'');if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
+/* one voice for Lao + English: split by sentence (not by language) and fetch them all at once so she starts sooner */
+function sents(text){var t=String(text||'').replace(/[()（）\[\]]/g,' ').replace(/\s+/g,' ').trim();if(!t)return [];
+ var parts=t.match(/[^.!?。]+[.!?。]*["”’']?\s*/g)||[t],out=[],cur='';
+ parts.forEach(function(p){if((cur+p).length<70||!cur)cur+=p;else{out.push(cur.trim());cur=p}});if(cur.trim())out.push(cur.trim());
+ return out.filter(function(x){return /[\w\u0E80-\u0EFF]/.test(x)}).map(function(x){return{t:x,l:/[\u0E80-\u0EFF]/.test(x)?'lo-LA':'en-US'}})}
+function talk(text,done,extraLo){stopTalk();var list=sents(text);list.forEach(function(sg){fetchVoice(sg.t,sg.l).catch(function(){})});if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
  var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
 function playSeg(said,lang,k,next,tries){tries=tries||0;var en=true;
  fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;if(a.src!==url){next();return}try{a.pause()}catch(e){}if(en){if(tries<1)playSeg(said,lang,k,next,tries+1);else next();return}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},7000);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
