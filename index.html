@@ -1,5 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
+<script>/* media registry: lets a friend call free the microphone from anything else in the app (recorders, speech recognition, AI tutor) */
+(function(){var MS=[],SRS=[];window.__MS=MS;window.__SRS=SRS;
+try{var md=navigator.mediaDevices;if(md&&md.getUserMedia){var g=md.getUserMedia.bind(md);md.getUserMedia=function(c){return g(c).then(function(st){MS.push(st);if(MS.length>30)MS.splice(0,MS.length-30);return st})}}}catch(e){}
+['SpeechRecognition','webkitSpeechRecognition'].forEach(function(k){var O=window[k];if(!O)return;try{var W=function(){var r=new O();SRS.push(r);if(SRS.length>30)SRS.splice(0,SRS.length-30);return r};W.prototype=O.prototype;window[k]=W}catch(e){}});
+window.releaseMedia=function(keep){var n=0;MS.forEach(function(st){if(st===keep)return;try{st.getTracks().forEach(function(t){if(t.readyState==='live'){t.stop();n++}})}catch(e){}});
+ SRS.forEach(function(r){try{r.onend=null;r.onerror=null;r.abort()}catch(e){}});SRS.length=0;return n}})();
+</script>
 <script id="errshow">
 (function(){var shown=0;function show(m){try{if(shown>2)return;shown++;var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;left:10px;right:10px;top:calc('+(10+(shown-1)*86)+'px + env(safe-area-inset-top,0px));z-index:2147483647;background:#3E0D21;color:#fff;font:13px/1.45 -apple-system,system-ui,sans-serif;padding:12px 40px 12px 14px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);word-break:break-word';d.textContent='⚠️ Error: '+m;var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Close');x.style.cssText='position:absolute;right:8px;top:6px;border:0;background:none;color:#fff;font-size:22px;line-height:1';x.onclick=function(){d.remove()};d.appendChild(x);var put=function(){(document.body||document.documentElement).appendChild(d)};if(document.body)put();else document.addEventListener('DOMContentLoaded',put)}catch(e){}}
 window.addEventListener('error',function(e){if(!e||!e.message)return;if(/Script error|ResizeObserver/.test(e.message))return;show(e.message+(e.lineno?' (line '+e.lineno+':'+e.colno+')':''))});
@@ -3244,7 +3251,10 @@ function iceFail(pc){if(C.pc!==pc||!C.st)return;if((C.rst||0)>=2){failEnd();retu
 function restartIce(){var pc=C.pc;if(!pc)return;CF_ICE=null;getTurn().then(function(){try{pc.setConfiguration({iceServers:(CF_ICE||[]).concat(ICE_EXTRA,TURN_LIVE||[],ICE)})}catch(e){}return pc.createOffer({iceRestart:true})}).then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){if(C.pc===pc)return sig(C.peer,{t:'re',sdp:pc.localDescription})}).catch(function(){})}
 function gathered(pc){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete')res()});setTimeout(res,5000)})}
 function camC(f){return{facingMode:f||'user',width:{ideal:640},height:{ideal:640},frameRate:{ideal:24,max:30}}}
-function gum(c){return navigator.mediaDevices.getUserMedia(c).catch(function(e){var n=e&&e.name||'';if(n==='NotAllowedError'||n==='SecurityError')throw e;try{window.JFrelease&&JFrelease()}catch(x){}return new Promise(function(r){setTimeout(r,700)}).then(function(){return navigator.mediaDevices.getUserMedia(c)})})}
+function freeAll(){try{window.JFrelease&&JFrelease()}catch(x){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(x){}try{window.releaseMedia&&releaseMedia(C.ls)}catch(x){}try{if(window.HS&&HS.stop)HS.stop()}catch(x){}}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function simple(c){var o={};if(c.audio)o.audio=true;if(c.video)o.video={facingMode:'user'};return o}
+function gum(c){freeAll();return wait(150).then(function(){return navigator.mediaDevices.getUserMedia(c)}).catch(function(e){var n=e&&e.name||'';if(n==='NotAllowedError'||n==='SecurityError')throw e;freeAll();return wait(800).then(function(){return navigator.mediaDevices.getUserMedia(c)})}).catch(function(e){var n=e&&e.name||'';if(n==='NotAllowedError'||n==='SecurityError')throw e;freeAll();return wait(1500).then(function(){return navigator.mediaDevices.getUserMedia(simple(c))})})}
 function mic(){var au={echoCancellation:true,noiseSuppression:true};try{window.JFrelease&&JFrelease()}catch(e){}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){var e0=new Error('nomedia');e0.name='NotSupportedError';return Promise.reject(e0)}
  var media=(!C.vid?gum({audio:au}):(C.face='user',gum({audio:au,video:camC('user')}).catch(function(e){if(e&&e.name==='NotAllowedError'&&!/video|camera/i.test(e.message||''))throw e;C.camOff=1;C.noCam=1;return gum({audio:au})}))).catch(function(e){e=e||new Error('mic');e.mic=1;throw e});
  return Promise.all([media,getTurn().catch(function(){})]).then(function(r){return r[0]}).then(function(st){C.ls=st;var pc=C.pc=mkpc();st.getTracks().forEach(function(t){pc.addTrack(t,st)});
@@ -3275,7 +3285,7 @@ else if(m==='in'){/* incoming: bouncy music-box tune */[[1047,0],[1319,.14],[156
 function rgStop(){clearInterval(RG.iv);RG.iv=0;var a=RG.ac;RG.nodes.slice().forEach(function(n){try{n.g.gain.cancelScheduledValues(0);n.g.gain.setValueAtTime(0,a.currentTime);n.o.stop()}catch(e){}});RG.nodes=[]}
 function rgEnd(){rgPop(720,460,0,.2,.28);rgPop(540,330,.22,.24,.28)}
 function outTxt(){return o('Calling…','ກຳລັງໂທ…')+' · '+(F.on[C.peer]?o('Online','ອອນລາຍ'):o('Offline','ອອຟລາຍ'))}
-function ringSync(){var m=C.st==='out'?(F.on[C.peer]?'on':'off'):C.st==='in'?'in':'';if(m===RG.mode)return;var pv=RG.mode;rgStop();RG.mode=m;if(pv&&!m&&(C.st==='conn'||C.st==='live'))rgConn();
+function ringSync(){var m=C.gum?'':C.st==='out'?(F.on[C.peer]?'on':'off'):C.st==='in'?'in':'';if(m===RG.mode)return;var pv=RG.mode;rgStop();RG.mode=m;if(pv&&!m&&(C.st==='conn'||C.st==='live'))rgConn();
 if(C.st==='out'){var e=document.getElementById('fct');if(e)e.textContent=outTxt()}
 if(!m)return;rgPlay(m);RG.iv=setInterval(function(){rgPlay(RG.mode)},m==='in'?3200:m==='on'?2600:2400)}
 setInterval(function(){if(C.st==='out')ringSync()},1000);
@@ -3294,14 +3304,17 @@ else if(p.t==='re'&&p.from===C.peer&&C.pc){var pc=C.pc;pc.setRemoteDescription(p
 else if(p.t==='rea'&&p.from===C.peer&&C.pc){C.pc.setRemoteDescription(p.sdp).catch(function(){})}
 else if(p.t==='rq'&&p.from===C.peer&&C.dir==='out'&&C.pc){if((C.rst||0)<2){C.rst=(C.rst||0)+1;restartIce()}}
 else if(p.t==='cam'&&p.from===C.peer){C.peerOff=!p.on;vui()}}
-function callErrMsg(er){var n=er&&er.name||'';
+function callErrMsg(er){var n=er&&er.name||'',tail=n?' ('+n+')':'';return callErrMsg0(er,n)+tail}
+function callErrMsg0(er,n){
  if(n==='NotAllowedError'||n==='SecurityError')return o('Microphone is blocked. Allow the microphone for this app in your phone Settings, then try again.','ໄມໂຄຣໂຟນຖືກປິດ. ອະນຸຍາດໄມໂຄຣໂຟນໃຫ້ແອັບນີ້ໃນການຕັ້ງຄ່າໂທລະສັບ ແລ້ວລອງໃໝ່.');
- if(er&&er.mic||n==='NotReadableError'||n==='AbortError'||n==='NotFoundError'||n==='NotSupportedError')return o('Your microphone is busy (another call or app is using it). Close it and try again.','ໄມໂຄຣໂຟນກຳລັງຖືກໃຊ້ຢູ່ (ສາຍອື່ນ ຫຼື ແອັບອື່ນ). ປິດມັນກ່ອນ ແລ້ວລອງໃໝ່.');
+ if(n==='NotReadableError'||n==='AbortError')return o('Your phone would not give the microphone to the app. Another app may be using it (a phone call, WhatsApp, a voice recorder). Close it, then try again. If it keeps happening, close this tab and open the app again.','ໂທລະສັບບໍ່ໃຫ້ແອັບໃຊ້ໄມໂຄຣໂຟນ. ອາດມີແອັບອື່ນກຳລັງໃຊ້ (ໂທລະສັບ, WhatsApp, ອັດສຽງ). ປິດມັນ ແລ້ວລອງໃໝ່. ຖ້າຍັງເປັນຢູ່ ໃຫ້ປິດແຖບນີ້ ແລ້ວເປີດແອັບໃໝ່.');
+ if(n==='NotFoundError'||n==='NotSupportedError'||n==='OverconstrainedError')return o('No microphone or camera could be found on this device.','ບໍ່ພົບໄມໂຄຣໂຟນ ຫຼື ກ້ອງໃນອຸປະກອນນີ້.');
+ if(er&&er.mic)return o('Could not start the microphone. Please try again.','ເປີດໄມໂຄຣໂຟນບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.');
  return o('Could not reach your friend. Check your internet and try again.','ຕິດຕໍ່ໝູ່ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.')}
-A.fcall=function(){if(C.st||!F.peer)return;if(!A.fcall._v)C.vid=0;loadAv(F.peer);C.peer=F.peer;C.name=pn(F.peer);C.st='out';C.dir='out';ui();
-mic().then(function(pc){return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription,v:C.vid?1:0};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(er){try{console.error('call start',er&&er.message||er)}catch(x){}end(0);alert(callErrMsg(er))})};
-A.facc=function(){if(C.st!=='in')return;clearTimeout(C.to);C.st='conn';connWait();ui();
-mic().then(function(pc){return pc.setRemoteDescription(C.offer).then(function(){return pc.createAnswer()}).then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.ans={t:'answer',sdp:pc.localDescription};return sig(C.peer,C.ans)})}).catch(function(er){try{console.error('call answer',er&&er.message||er)}catch(x){}var m=er&&(er.mic||er.name==='NotAllowedError')?callErrMsg(er):o('Could not answer the call. Please try again.','ຮັບສາຍບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.');end(1);setTimeout(function(){alert(m)},50)})};
+A.fcall=function(){if(C.st||!F.peer)return;if(!A.fcall._v)C.vid=0;loadAv(F.peer);C.peer=F.peer;C.name=pn(F.peer);C.st='out';C.dir='out';C.gum=1;ui();
+mic().then(function(pc){C.gum=0;ringSync();return pc.createOffer().then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.op={t:'offer',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:myName(),sdp:pc.localDescription,v:C.vid?1:0};return sig(C.peer,C.op)})}).then(function(){C.rs=setInterval(function(){if(C.st!=='out'){clearInterval(C.rs);return}sig(C.peer,C.op).catch(function(){})},4000);C.to=setTimeout(function(){if(C.st==='out')end(1,'to')},40000)}).catch(function(er){try{console.error('call start',er&&er.message||er)}catch(x){}end(0);alert(callErrMsg(er))})};
+A.facc=function(){if(C.st!=='in')return;clearTimeout(C.to);C.st='conn';C.gum=1;rgStop();RG.mode='';connWait();ui();
+mic().then(function(pc){C.gum=0;return pc.setRemoteDescription(C.offer).then(function(){return pc.createAnswer()}).then(function(x){return pc.setLocalDescription(x)}).then(function(){return gathered(pc)}).then(function(){C.ans={t:'answer',sdp:pc.localDescription};return sig(C.peer,C.ans)})}).catch(function(er){try{console.error('call answer',er&&er.message||er)}catch(x){}var m=er&&(er.mic||er.name==='NotAllowedError')?callErrMsg(er):o('Could not answer the call. Please try again.','ຮັບສາຍບໍ່ໄດ້. ກະລຸນາລອງໃໝ່.');end(1);setTimeout(function(){alert(m)},50)})};
 A.fdec=function(){end(1,'self')};A.fend=function(){end(1,'self')};
 A.fmute=function(){C.mute=!C.mute;if(C.ls)C.ls.getAudioTracks().forEach(function(t){t.enabled=!C.mute});ui()};
 /* ===== video calls with friends (same signalling + TURN as voice calls) ===== */
