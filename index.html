@@ -20183,6 +20183,7 @@ var IC={
  spk:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
  clip:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="4" rx="1.5"/><path d="M7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1"/></svg>',
  yt:'<svg viewBox="0 0 28 20" width="28" height="20"><rect width="28" height="20" rx="6" fill="#FF0033"/><path d="M11.3 6v8l6.9-4z" fill="#fff"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>',
  mic:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
  x:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  trash:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></svg>'};
@@ -20204,7 +20205,7 @@ var THAI=/[\u0E00-\u0E7F]/;
 function ai(prompt){if(!window.sbAI)return Promise.reject({code:'not_setup'});return sbAI({prompt:prompt})}
 
 /* ---------- state ---------- */
-var V={el:null,scr:'home',id:'',data:null,lo:{},yt:null,iv:0,cur:-1,mode:get('vmode','both'),rate:1,auto:get('vauto',false),loop:false,pausedAt:-1,busy:{},sheet:null};
+var V={el:null,scr:'home',id:'',data:null,lo:{},yt:null,iv:0,cur:-1,mode:get('vmode','both'),rate:get('vrate',1),auto:get('vauto',false),loop:get('vloop',false),aplay:get('vaplay',true),trs:get('vtrs',true),pausedAt:-1,busy:{},sheet:null};
 
 function rec(){return get('vids',[])}
 function saveRec(o){var r=rec().filter(function(x){return x.id!==o.id});r.unshift(o);r=r.slice(0,30);put('vids',r);
@@ -20262,11 +20263,11 @@ function openVideo(id,pre,k){V.id=id;V.clipK=k==null?-1:k;V.data=null;V.cur=-1;V
  V.el.innerHTML='<div class="vl-top vl-top-p"><button class="vl-ib" data-vl="close" aria-label="Back">'+IC.back+'</button><div class="vl-tt"><b id="vltt">'+E(r.title||O('Loading…','ກຳລັງໂຫຼດ…'))+'</b><small id="vlau">'+E(r.author||'YouTube')+'</small></div></div>'
  +'<div class="vl-vid"><div class="vl-frame"><div id="vlyt"></div></div></div>'
  +'<div class="vl-bar" role="toolbar"><div class="vl-seg" role="group" aria-label="Subtitles">'
- +[['both','EN · ລາວ'],['en','EN'],['hide',O('Listen','ຟັງ')]].map(function(m){return '<button data-vl="mode" data-m="'+m[0]+'" class="'+(V.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join('')+'</div>'
- +'<button class="vl-pill" data-vl="rate" id="vlrate">1×</button><button class="vl-pill'+(V.auto?' on':'')+'" data-vl="auto" id="vlauto" aria-pressed="'+V.auto+'">'+O('Auto-pause','ຢຸດທຸກປະໂຫຍກ')+'</button></div>'
+ +[['en','EN'],['lo','ລາວ'],['both','EN · ລາວ'],['hide',O('Listen','ຟັງ')]].map(function(m){return '<button data-vl="mode" data-m="'+m[0]+'" class="'+(V.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join('')+'</div>'
+ +'<button class="vl-pill vl-sbtn" data-vl="settings" aria-label="Player settings">'+IC.gear+'<span id="vlsum">'+setSum()+'</span></button></div>'
  +'<div class="vl-now" id="vlnow"><div class="vl-ld"><i></i><i></i><i></i><span>'+O('Reading the subtitles…','ກຳລັງອ່ານຄຳບັນຍາຍ…')+'</span></div></div>'
- +'<div class="vl-ctl"><button class="vl-cbtn" data-vl="prev" aria-label="Previous line">'+IC.prev+'</button><button class="vl-cbtn" data-vl="again" aria-label="Replay line">'+IC.again+'</button><button class="vl-big" data-vl="pp" id="vlpp" aria-label="Play">'+IC.play+'</button><button class="vl-cbtn" data-vl="loop" id="vlloop" aria-pressed="false" aria-label="Repeat this line"><b>∞</b></button><button class="vl-cbtn" data-vl="next" aria-label="Next line">'+IC.next+'</button></div>'
- +'<div class="vl-trh"><h2>'+O('Transcript','ບົດຄຳເວົ້າ')+'</h2><span id="vlcnt"></span></div><div class="vl-tr" id="vltr"></div>';
+ +'<div class="vl-ctl"><button class="vl-cbtn" data-vl="prev" aria-label="Previous line">'+IC.prev+'</button><button class="vl-cbtn" data-vl="again" aria-label="Replay line">'+IC.again+'</button><button class="vl-big" data-vl="pp" id="vlpp" aria-label="Play">'+IC.play+'</button><button class="vl-cbtn'+(V.loop?' on':'')+'" data-vl="loop" id="vlloop" aria-pressed="'+V.loop+'" aria-label="Repeat this line"><b>∞</b></button><button class="vl-cbtn" data-vl="next" aria-label="Next line">'+IC.next+'</button></div>'
+ +'<div class="vl-trh'+(V.trs?'':' off')+'"><h2>'+O('Transcript','ບົດຄຳເວົ້າ')+'</h2><span id="vlcnt"></span></div><div class="vl-tr'+(V.trs?'':' off')+'" id="vltr"></div>';
  makePlayer(id);
  (pre?Promise.resolve(pre):fetchTr(id)).then(function(d){if(V.id!==id||!V.el)return;V.data=d;
    var t=V.el.querySelector('#vltt');if(t&&d.title)t.textContent=d.title;var a=V.el.querySelector('#vlau');if(a)a.textContent=(d.author||'YouTube')+(d.auto?' · '+O('auto subtitles','ຄຳບັນຍາຍອັດຕະໂນມັດ'):'');
@@ -20287,7 +20288,7 @@ function ytApi(){return new Promise(function(res,rej){if(window.YT&&YT.Player)re
  setTimeout(function(){if(!(window.YT&&YT.Player))rej()},15000)})}
 function makePlayer(id){ytApi().then(function(){if(V.id!==id||!V.el)return;
   V.yt=new YT.Player('vlyt',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1,cc_load_policy:0,iv_load_policy:3,origin:location.origin&&location.origin!=='null'?location.origin:undefined},
-   events:{onReady:function(){try{V.yt.setPlaybackRate(V.rate)}catch(e){}tickOn()},onStateChange:function(e){ppIcon(e.data===1);if(e.data===1)tickOn()}}})})
+   events:{onReady:function(){try{V.yt.setPlaybackRate(V.rate)}catch(e){}tickOn();if(V.aplay)try{V.yt.playVideo()}catch(e){}},onStateChange:function(e){ppIcon(e.data===1);if(e.data===1)tickOn()}}})})
  .catch(function(){var f=V.el&&V.el.querySelector('.vl-frame');if(f)f.innerHTML='<div class="vl-noyt">'+O('YouTube could not load. Check your internet.','ໂຫຼດ YouTube ບໍ່ໄດ້. ກວດອິນເຕີເນັດ.')+'</div>'})}
 function stopPlayer(){clearInterval(V.iv);V.iv=0;try{V.yt&&V.yt.destroy()}catch(e){}V.yt=null;closeSheet(true)}
 function ppIcon(p){var b=V.el&&V.el.querySelector('#vlpp');if(b){b.innerHTML=p?IC.pause:IC.play;b.setAttribute('aria-label',p?'Pause':'Play')}}
@@ -20308,19 +20309,20 @@ function words(t){return E(t).replace(/([A-Za-z][A-Za-z'’-]*)/g,function(w){re
 function setCur(i,first){var d=V.data;if(!d||!d.lines[i])return;var old=V.cur;V.cur=i;if(V.pausedAt!==i)V.pausedAt=-1;var ln=d.lines[i];
  var n=V.el.querySelector('#vlnow');if(!n)return;var lo=V.lo[i];
  n.innerHTML='<div class="vl-line" key="'+i+'"><div class="vl-meta"><span>'+fmt(ln.s)+'</span><span>'+(i+1)+' / '+d.lines.length+'</span>'+(V.clipK>=0?'<button class="vl-sv vl-shd" data-vl="shadow" aria-label="Shadow this sentence">'+IC.mic+'<span>'+O('Shadow','ເວົ້າຕາມ')+'</span></button>':'')+'<button class="vl-sv" data-vl="saveline" aria-label="Save sentence">'+IC.star+'<span>'+O('Save','ບັນທຶກ')+'</span></button></div>'
-  +'<p class="vl-en'+(V.mode==='hide'?' blur':'')+'" lang="en">'+words(ln.t)+'</p>'
+  +(V.mode==='lo'?'<p class="vl-lo big" lang="lo" id="vllo">'+(lo?E(lo):'<span class="vl-sk"></span>')+'</p><button class="vl-show" data-vl="show">'+O('Show English','ສະແດງພາສາອັງກິດ')+'</button><p class="vl-en blur hid" lang="en">'+words(ln.t)+'</p>'
+   :'<p class="vl-en'+(V.mode==='hide'?' blur':'')+'" lang="en">'+words(ln.t)+'</p>'
   +(V.mode==='hide'?'<button class="vl-show" data-vl="show">'+O('Show the sentence','ສະແດງປະໂຫຍກ')+'</button>':'')
-  +(V.mode==='both'?'<p class="vl-lo" lang="lo" id="vllo">'+(lo?E(lo):'<span class="vl-sk"></span>')+'</p>':'')+'</div>';
+  +(V.mode==='both'?'<p class="vl-lo" lang="lo" id="vllo">'+(lo?E(lo):'<span class="vl-sk"></span>')+'</p>':''))+'</div>';
  var tr=V.el.querySelector('#vltr');if(tr){var a=tr.querySelector('.on');if(a)a.classList.remove('on');var b=tr.querySelector('[data-i="'+i+'"]');if(b){b.classList.add('on');
    var r=rec(),me=r.filter(function(x){return x.id===V.id})[0];if(me&&i+1>(me.seen||0)){me.seen=i+1;put('vids',r)}
    if(!first){var top=b.offsetTop-tr.offsetTop-12;tr.scrollTo({top:top,behavior:'smooth'})}}}
- if(V.mode==='both'&&!lo)translateNear(i)}
+ if((V.mode==='both'||V.mode==='lo')&&!lo)translateNear(i)}
 function drawTr(){var d=V.data,tr=V.el.querySelector('#vltr');if(!tr)return;
  tr.innerHTML=d.lines.map(function(l,i){return '<button class="vl-tl" data-vl="seekl" data-i="'+i+'"><span class="vl-ts">'+fmt(l.s)+'</span><span class="vl-tx"><span lang="en">'+E(l.t)+'</span>'+(V.lo[i]?'<small lang="lo">'+E(V.lo[i])+'</small>':'')+'</span></button>'}).join('');
  var c=V.el.querySelector('#vlcnt');if(c)c.textContent=d.lines.length+' '+O('lines','ແຖວ')}
 
 /* Lao translation, 24 lines at a time around where the learner is */
-function translateNear(i){var d=V.data;if(!d||V.mode!=='both')return;var B=24,c=Math.floor(i/B);[c,c+1].forEach(function(ch){translateChunk(ch,B)})}
+function translateNear(i){var d=V.data;if(!d||!(V.mode==='both'||V.mode==='lo'))return;var B=24,c=Math.floor(i/B);[c,c+1].forEach(function(ch){translateChunk(ch,B)})}
 function translateChunk(ch,B){var d=V.data,id=V.id,a=ch*B,b=Math.min(d.lines.length,a+B);if(a>=b||V.busy[ch])return;
  var need=false;for(var k=a;k<b;k++)if(!V.lo[k]){need=true;break}if(!need)return;V.busy[ch]=1;
  var src=d.lines.slice(a,b).map(function(l,k){return {n:k,t:l.t}});
@@ -20332,11 +20334,30 @@ function translateChunk(ch,B){var d=V.data,id=V.id,a=ch*B,b=Math.min(d.lines.len
  .catch(function(e){V.busy[ch]=0;var p=V.el&&V.el.querySelector('#vllo');if(!p||V.lo[V.cur])return;var c=e&&e.code;
    p.innerHTML='<span class="vl-loerr">'+(c==='not_granted'?O('Sign in to see the Lao translation','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳແປພາສາລາວ'):c==='rate_limited'?O('Lao translation limit reached for today','ໃຊ້ການແປພາສາລາວຄົບກຳນົດມື້ນີ້ແລ້ວ'):O('Lao translation is not available right now','ຕອນນີ້ຍັງແປພາສາລາວບໍ່ໄດ້'))+'</span>'})}
 
+/* ---------- player settings (same choices as the clip page's Player settings) ---------- */
+function pmode(){return V.loop?'loop':V.auto?'once':'cont'}
+function setSum(){var m=pmode();return (m==='loop'?O('Loop','ວົນ'):m==='once'?O('Play once','ຫຼິ້ນເທື່ອດຽວ'):O('Continue','ຕໍ່ເນື່ອງ'))+(V.rate!==1?' · '+V.rate+'×':'')}
+function openSettings(){closeSheet(true);var s=document.createElement('div');s.className='vl-sheet';V.sheet={el:s,resume:false};
+ var tg=function(k,on,ic,l,sub){return '<div class="vl-row"><span class="vl-ric">'+ic+'</span><span class="vl-rl"><b>'+l+'</b><small>'+sub+'</small></span><button class="vl-tg'+(on?' on':'')+'" data-vl="'+k+'" role="switch" aria-checked="'+on+'" aria-label="'+l+'"><i></i></button></div>'};
+ var pills=function(k,cur,opts){return '<div class="vl-ps3">'+opts.map(function(o){return '<button data-vl="'+k+'" data-x="'+o[0]+'" class="'+(String(cur)===String(o[0])?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'};
+ s.innerHTML='<div class="vl-scrim" data-vl="shx"></div><div class="vl-sh vl-set" role="dialog" aria-label="Player settings"><i class="vl-grab"></i>'
+ +'<div class="vl-sth"><b>'+O('Player settings','ຕັ້ງຄ່າເຄື່ອງຫຼິ້ນ')+'</b><button class="vl-ib" data-vl="shx" aria-label="Close">'+IC.x+'</button></div>'
+ +'<p class="vl-sl">'+O('After each sentence','ຫຼັງແຕ່ລະປະໂຫຍກ')+'</p>'+pills('pm',pmode(),[['once',O('Play once','ຫຼິ້ນເທື່ອດຽວ')],['loop',O('Loop','ວົນຊ້ຳ')],['cont',O('Continue','ຕໍ່ເນື່ອງ')]])
+ +tg('aplay',V.aplay,IC.play,O('Auto Play','ຫຼິ້ນອັດຕະໂນມັດ'),O('Start the video when you open it','ເລີ່ມວິດີໂອທັນທີເມື່ອເປີດ'))
+ +tg('trs',V.trs,IC.clip,O('Show transcript','ສະແດງບົດຄຳເວົ້າ'),O('The full list of lines under the player','ລາຍການປະໂຫຍກທັງໝົດໃຕ້ວິດີໂອ'))
+ +'<p class="vl-sl">'+O('Subtitles','ຄຳບັນຍາຍ')+'</p>'+pills('sm',V.mode,[['en','English'],['lo','ລາວ'],['both',O('Both','ທັງສອງ')],['hide',O('Listen','ຟັງ')]])
+ +'<p class="vl-sl">'+O('Speed','ຄວາມໄວ')+'</p>'+pills('sp',V.rate,[[.5,'0.5×'],[.75,'0.75×'],[1,'1×']])
+ +'</div>';
+ V.el.appendChild(s);requestAnimationFrame(function(){s.classList.add('in')})}
+function refreshBar(){var x=V.el&&V.el.querySelector('#vlsum');if(x)x.textContent=setSum();var l=V.el&&V.el.querySelector('#vlloop');if(l){l.classList.toggle('on',V.loop);l.setAttribute('aria-pressed',V.loop)}
+ [].forEach.call(V.el.querySelectorAll('.vl-seg [data-vl="mode"]'),function(x){x.classList.toggle('on',x.dataset.m===V.mode)})}
+function setMode(m){V.mode=m;put('vmode',m);refreshBar();if(V.data){var c=V.cur;V.cur=-1;setCur(c<0?0:c,true)}}
+
 /* ---------- word sheet ---------- */
-function openWord(w){var was=playing();try{V.yt&&V.yt.pauseVideo()}catch(e){}var ln=V.data&&V.data.lines[V.cur];
+function openWord(w,ctx){var was=playing();try{V.yt&&V.yt.pauseVideo()}catch(e){}var ln=ctx?{t:ctx}:V.data&&V.data.lines[V.cur];
  var s=document.createElement('div');s.className='vl-sheet';V.sheet={el:s,resume:was};
  s.innerHTML='<div class="vl-scrim" data-vl="shx"></div><div class="vl-sh" role="dialog" aria-label="'+E(w)+'"><i class="vl-grab"></i><div class="vl-shb" id="vlshb"></div></div>';
- V.el.appendChild(s);requestAnimationFrame(function(){s.classList.add('in')});
+ (V.el||document.body).appendChild(s);requestAnimationFrame(function(){s.classList.add('in')});
  var e=look(w);if(e)fillWord(w,e);else{fillWord(w,null,true);
   ai('Give a short learner dictionary entry for the English word "'+w+'" as it is used in this sentence: "'+(ln?ln.t:'')+'". The learner speaks Lao. JSON: {"w":"base form","pos":"part of speech","ipa":"British IPA","lo":"Lao meaning in Lao script, Lao words only, never Thai","d":"very simple English definition","ex":"a new short example sentence"}')
   .then(function(j){if(!j||!j.w)throw new Error('fail');if(THAI.test(j.lo||''))j.lo='';var c=lget('vdict',{});c[w.toLowerCase()]=j;var keys=Object.keys(c);if(keys.length>400)delete c[keys[0]];lput('vdict',c);if(V.sheet&&V.sheet.el===s)fillWord(w,j)})
@@ -20347,7 +20368,7 @@ function fillWord(w,e,loading,ecode){var b=V.sheet&&V.sheet.el.querySelector('#v
   :e?((e.lo?'<p class="vl-wlo" lang="lo">'+E(e.lo)+'</p>':'')+(e.d?'<p class="vl-wd">'+E(e.d)+'</p>':'')+(e.ex?'<p class="vl-wex">“'+E(e.ex)+'”</p>':''))
   :'<p class="vl-wd">'+(ecode==='not_granted'?O('Sign in to look up new words.','ເຂົ້າສູ່ລະບົບເພື່ອຊອກຄຳສັບໃໝ່.'):O('Couldn’t find this word right now.','ຕອນນີ້ຊອກຄຳນີ້ບໍ່ພົບ.'))+'</p>')
  +'<div class="vl-wa"><button class="vl-go sm" data-vl="savew" data-w="'+E(hw)+'" data-lo="'+E(e&&e.lo||'')+'"'+(loading?' disabled':'')+'>'+IC.star+'<span>'+O('Save to my notes','ບັນທຶກໄວ້')+'</span></button><button class="vl-pill" data-vl="shx">'+O('Close','ປິດ')+'</button></div>'}
-function closeSheet(silent){var s=V.sheet;if(!s)return;V.sheet=null;s.el.classList.remove('in');setTimeout(function(){s.el.remove()},260);if(!silent&&s.resume&&!V.auto)try{V.yt.playVideo()}catch(e){}}
+function closeSheet(silent){var s=V.sheet;if(!s)return;V.sheet=null;s.el.classList.remove('in');setTimeout(function(){s.el.remove()},260);if(!silent&&s.resume&&!V.auto&&V.yt)try{V.yt.playVideo()}catch(e){}}
 function bumpSaved(){var r=rec(),me=r.filter(function(x){return x.id===V.id})[0];if(me){me.saved=(me.saved||0)+1;put('vids',r)}}
 
 /* ---------- actions ---------- */
@@ -20362,23 +20383,29 @@ function act(a,b,ev){var d=V.data;
  case 'openv':openVideo(b.dataset.id);break;
  case 'del':put('vids',rec().filter(function(x){return x.id!==b.dataset.id}));try{localStorage.removeItem('vtr_'+b.dataset.id);localStorage.removeItem('vlo_'+b.dataset.id)}catch(e){}home();break;
  case 'retry':try{localStorage.removeItem('vtr_'+V.id)}catch(e){}V.el.classList.remove('vl-nosub');stopPlayer();openVideo(V.id);break;
- case 'mode':V.mode=b.dataset.m;put('vmode',V.mode);[].forEach.call(V.el.querySelectorAll('[data-vl="mode"]'),function(x){x.classList.toggle('on',x===b)});if(d){var c=V.cur;V.cur=-1;setCur(c<0?0:c,true)}break;
+ case 'mode':setMode(b.dataset.m);break;
+ case 'settings':openSettings();break;
+ case 'pm':var m=b.dataset.x;V.loop=m==='loop';V.auto=m==='once';put('vauto',V.auto);put('vloop',V.loop);V.pausedAt=-1;refreshBar();[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});break;
+ case 'aplay':V.aplay=!V.aplay;put('vaplay',V.aplay);b.classList.toggle('on',V.aplay);b.setAttribute('aria-checked',V.aplay);break;
+ case 'trs':V.trs=!V.trs;put('vtrs',V.trs);b.classList.toggle('on',V.trs);b.setAttribute('aria-checked',V.trs);[].forEach.call(V.el.querySelectorAll('.vl-tr,.vl-trh'),function(x){x.classList.toggle('off',!V.trs)});break;
+ case 'sm':setMode(b.dataset.x);[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});break;
+ case 'sp':V.rate=+b.dataset.x;put('vrate',V.rate);try{V.yt.setPlaybackRate(V.rate)}catch(e){}refreshBar();[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});break;
  case 'rate':V.rate=V.rate===1?.75:V.rate===.75?.5:1;b.textContent=V.rate+'×';b.classList.toggle('on',V.rate!==1);try{V.yt.setPlaybackRate(V.rate)}catch(e){}break;
  case 'auto':V.auto=!V.auto;put('vauto',V.auto);b.classList.toggle('on',V.auto);b.setAttribute('aria-pressed',V.auto);V.pausedAt=V.auto?-1:V.pausedAt;toast(V.auto?O('Pauses after every sentence','ຢຸດຫຼັງທຸກປະໂຫຍກ'):O('Plays without stopping','ຫຼິ້ນຕໍ່ເນື່ອງ'));break;
- case 'loop':V.loop=!V.loop;b.classList.toggle('on',V.loop);b.setAttribute('aria-pressed',V.loop);if(V.loop&&d&&d.lines[V.cur])seek(d.lines[V.cur].s,true);break;
+ case 'loop':V.loop=!V.loop;if(V.loop)V.auto=false;put('vloop',V.loop);put('vauto',V.auto);refreshBar();if(V.loop&&d&&d.lines[V.cur])seek(d.lines[V.cur].s,true);break;
  case 'pp':if(playing())V.yt.pauseVideo();else{if(V.auto&&V.pausedAt===V.cur&&d&&d.lines[V.cur+1]){V.pausedAt=-1;seek(d.lines[V.cur+1].s,true)}else try{V.yt.playVideo()}catch(e){}}break;
  case 'again':if(d&&d.lines[V.cur]){V.pausedAt=-1;seek(d.lines[V.cur].s,true)}break;
  case 'prev':if(d){var p=Math.max(0,V.cur-(T()-d.lines[Math.max(0,V.cur)].s>1.5?0:1));V.pausedAt=-1;setCur(p);seek(d.lines[p].s,true)}break;
  case 'next':if(d&&V.cur+1<d.lines.length){var n=V.cur+1;V.pausedAt=-1;setCur(n);seek(d.lines[n].s,true)}break;
  case 'seekl':var i=+b.dataset.i;V.pausedAt=-1;setCur(i);seek(d.lines[i].s,true);window.scrollTo&&V.el.querySelector('.vl-vid').scrollIntoView({block:'nearest'});break;
- case 'show':var p2=V.el.querySelector('.vl-en');if(p2)p2.classList.remove('blur');b.remove();break;
+ case 'show':var p2=V.el.querySelector('.vl-en');if(p2)p2.classList.remove('blur','hid');b.remove();break;
  case 'word':openWord(b.dataset.w);break;
  case 'shx':closeSheet();break;
  case 'sayw':try{say(b.dataset.w,.85)}catch(e){}break;
  case 'savew':addNote('word',b.dataset.w,b.dataset.lo||'');bumpSaved();toast(O('Saved to My notes ✿','ບັນທຶກໄວ້ແລ້ວ ✿'));closeSheet();break;
  case 'saveline':if(d&&d.lines[V.cur]){addNote('sentence',d.lines[V.cur].t,V.lo[V.cur]||'');bumpSaved();toast(O('Sentence saved ✿','ບັນທຶກປະໂຫຍກແລ້ວ ✿'))}break;
  }}
-document.addEventListener('click',function(e){if(!V.el||!V.el.contains(e.target))return;var b=e.target.closest('[data-vl]');if(!b||b.tagName==='FORM')return;e.preventDefault();act(b.dataset.vl,b,e)});
+document.addEventListener('click',function(e){var inSheet=V.sheet&&V.sheet.el.contains(e.target);if(!inSheet&&(!V.el||!V.el.contains(e.target)))return;var b=e.target.closest('[data-vl]');if(!b||b.tagName==='FORM')return;e.preventDefault();act(b.dataset.vl,b,e)});
 document.addEventListener('submit',function(e){if(V.el&&e.target.closest&&e.target.closest('#vl')){e.preventDefault();start(V.el.querySelector('#vlu').value)}},true);
 document.addEventListener('paste',function(e){if(!V.el||V.scr!=='home'||e.target.id!=='vlu')return;setTimeout(function(){var v=e.target.value;if(ytId(v))start(v)},30)});
 document.addEventListener('keydown',function(e){if(!V.el)return;if(e.key==='Escape'){if(V.sheet)closeSheet();else if(V.scr==='play')home();else close()}});
@@ -20408,14 +20435,25 @@ function decor(){if(!window.S||S.tab!=='practice')return;var app=document.getEle
   var hd=app.querySelector('.gx-cont')||app.querySelector('.gx');var anchor=app.querySelector('.c2-ch,.c2-f,[data-a="c2t"]');anchor=anchor?anchor.closest('section')||anchor.parentNode:null;
   var card='<button class="vl-add" data-a="ytnew"><span class="vl-eic">'+IC.yt+'</span><span class="vl-et"><b>'+O('Learn from any YouTube video','ຮຽນຈາກວິດີໂອ YouTube ໃດກໍໄດ້')+'</b><small>'+O('Paste a link · subtitles, Lao and shadowing are made for you','ວາງລິ້ງ · ໄດ້ຄຳບັນຍາຍ, ຄຳແປລາວ ແລະ ຝຶກເວົ້າຕາມ')+'</small></span><span class="vl-ep">'+IC.clip+O('Paste','ວາງ')+'</span></button>';
   if(anchor)anchor.insertAdjacentHTML('beforebegin',card);else if(hd)hd.insertAdjacentHTML('afterbegin',card)}
- if((S.view==='detail'||S.view==='shadow')&&!app.querySelector('.vl-wl')){var c=CL[sh.c];if(!c||!c.yt||!c.ts||!c.ts.length)return;
-  var fr=app.querySelector('iframe'),box=fr?(fr.closest('.cd-v,.sd-v,.g')||fr.parentNode):null;while(box&&box.parentNode&&box.parentNode!==app&&!/^(SECTION|MAIN)$/.test(box.parentNode.tagName)&&box.parentNode.children.length<3)box=box.parentNode;
-  var btn='<button class="vl-wl" data-a="vlclip"><span class="vl-wli">'+IC.play+'</span><span class="vl-et"><b>'+O('Watch & learn','ເບິ່ງ ແລະ ຮຽນ')+'</b><small>'+O('Subtitles follow the video · tap words · Lao','ຄຳບັນຍາຍຕາມວິດີໂອ · ແຕະຄຳ · ຄຳແປລາວ')+'</small></span><i class="ch">›</i></button>';
-  var tr=app.querySelector('[data-a="dline"]');var host=tr?(tr.closest('section')||tr.parentNode):null;
-  if(S.view==='detail'&&host)host.insertAdjacentHTML('beforebegin',btn);else if(box)box.insertAdjacentHTML('afterend',btn)}}
+ tapWords();}
 setTimeout(decor,800);
 /* the clip pages are rebuilt after render() by other scripts, so watch #app and re-apply */
-(function(){var app=document.getElementById('app'),tm=0;if(!app||!window.MutationObserver)return;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){try{decor()}catch(e){}},120)}).observe(app,{childList:true,subtree:true})})();
+(function(){var app=document.getElementById('app'),tm=0;if(!app||!window.MutationObserver)return;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){try{decor()}catch(e){}},120)}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})})();
+
+/* ---------- on the clip pages: tap a word for its Lao meaning, ⭐ save the sentence ---------- */
+function wrapWords(el){if(!el||el.querySelector('.vw'))return;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!n.nodeValue.trim())return;var sp=document.createElement('span');sp.innerHTML=E(n.nodeValue).replace(/([A-Za-z][A-Za-z'’-]*)/g,function(w){return '<span class="vw" data-vlw="'+w.replace(/"/g,'')+'">'+w+'</span>'});n.parentNode.replaceChild(sp,n)})}
+function tapWords(){var app=document.getElementById('app'),c=CL[sh.c];if(!app||!c)return;
+ if(S.view==='detail'){[].forEach.call(app.querySelectorAll('.zqrow:not(.on) .vw'),function(v){var p=v.parentNode;p.replaceWith(document.createTextNode(p.textContent))});
+  [].forEach.call(app.querySelectorAll('.zqrow:not(.on) .vl-rs'),function(x){x.remove()});
+  var row=app.querySelector('.zqrow.on');if(!row)return;var tx=row.querySelector('.zqtx'),b=row.querySelector('[data-a="dline"]');if(!tx||!b)return;wrapWords(tx);
+  if(!row.querySelector('.vl-rs'))tx.insertAdjacentHTML('beforeend','<span class="vl-rs" data-vls="'+b.dataset.i+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save','ບັນທຶກ')+'</em></span><span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span>')}
+ if(S.view==='shadow'){var cur=sh.i||0,big=null;[].forEach.call(app.querySelectorAll('div,p'),function(d){if(!big&&!d.querySelector('div,p,button')&&d.textContent.trim().replace(/\s+/g,' ')===String(c.s[cur]).trim().replace(/\s+/g,' '))big=d});
+  if(!big)return;wrapWords(big);if(!app.querySelector('.vl-ss')){var after=big.nextElementSibling&&big.nextElementSibling.classList.contains('vl-slo')?big.nextElementSibling:big;after.insertAdjacentHTML('afterend','<div class="vl-ss"><span class="vl-rs" data-vls="'+cur+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save sentence','ບັນທຶກປະໂຫຍກ')+'</em></span><span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span></div>')}}}
+/* these sit inside the line's button, so catch the tap before the button does */
+document.addEventListener('click',function(e){if(!window.S||S.tab!=='practice'||V.el)return;var w=e.target.closest&&e.target.closest('[data-vlw]'),sv0=e.target.closest&&e.target.closest('[data-vls]');if(!w&&!sv0)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var c=CL[sh.c];if(!c)return;
+ if(w){var i=+((w.closest('[data-a="dline"]')||{dataset:{}}).dataset.i);if(isNaN(i))i=sh.i||0;openWord(w.dataset.vlw,c.s[i])}
+ else{var k=+sv0.dataset.vls,lo=lget('vlo_'+c.yt,{})[k]||'';addNote('sentence',c.s[k],lo);sv0.classList.add('done');toast(O('Sentence saved ✿','ບັນທຶກປະໂຫຍກແລ້ວ ✿'))}},true);
 
 /* ---------- Lao under every transcript line on the clip pages ---------- */
 var TB={},TERR='';
@@ -20532,6 +20570,20 @@ var css=document.createElement('style');css.id='vlcss';css.textContent=[
 '.vl-shd{background:#FFE3EC!important;color:#B3123F!important}',
 '.vl-meta .vl-sv+.vl-sv{margin-left:0}',
 '.vl-dlo{display:block;margin-top:3px;font:14px/1.5 "Noto Sans Lao",sans-serif;font-weight:400;color:#9A5A72;text-align:left}','.vl-dlo.sk{height:12px;width:60%;border-radius:6px;background:linear-gradient(90deg,#FBE1E9,#FFF3F6,#FBE1E9);background-size:200% 100%;animation:vlSk 1.2s linear infinite}','.vl-slo{margin:8px 0 0;font:600 17px/1.55 "Noto Sans Lao",sans-serif;color:#9A3A5E}','.vl-tnote{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFF3D6;color:#7A5200;font-size:13px}',
+'.vl-sbtn{display:flex;align-items:center;gap:6px;margin-left:auto;max-width:46%;overflow:hidden}.vl-sbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.vl-tr.off,.vl-trh.off{display:none!important}',
+'.vl-lo.big{margin-top:8px;padding-top:0;border-top:0;font:600 21px/1.55 "Noto Sans Lao",sans-serif;color:#2B0E19}','.vl-en.hid{display:none}',
+'.vl-set{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}','.vl-sth{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.vl-sth b{font:700 22px/1.2 Newsreader,"Noto Serif Lao",Georgia,serif;color:#7A1236}',
+'.vl-sl{margin:16px 2px 8px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#A07D8A}',
+'.vl-ps3{display:flex;gap:8px}.vl-ps3 button{flex:1;min-width:0;height:46px;border:0;border-radius:16px;background:#FFF1F5;font-weight:700!important;font-size:14.5px!important;color:#7A1236!important;box-shadow:0 0 0 1px rgba(229,23,79,.12) inset}.vl-ps3 button.on{background:linear-gradient(180deg,#D93A63,#A8173F);color:#fff!important;box-shadow:0 8px 16px -10px rgba(168,23,63,.8)}',
+'.vl-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #F7DDE5}',
+'.vl-ric{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#FFF1F5;color:#A8173F}',
+'.vl-rl{flex:1;min-width:0}.vl-rl b{display:block;font-size:16px;color:#5A1430}.vl-rl small{display:block;margin-top:1px;font-size:12.5px;color:#A07D8A}',
+'.vl-tg{flex:none;position:relative;width:54px;height:32px;border:0;border-radius:16px;background:#EBD3DB;transition:background .2s}.vl-tg i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}.vl-tg.on{background:linear-gradient(180deg,#E04A78,#B81B4C)}.vl-tg.on i{transform:translateX(22px)}',
+'.zqrow.on .vw{cursor:pointer;border-radius:5px;box-shadow:0 1.5px 0 rgba(229,23,79,.35)}.vw:active{background:#FFE3EC}',
+'.vl-rs{display:inline-flex;align-items:center;gap:4px;margin:8px 8px 0 0;height:30px;padding:0 10px;border-radius:10px;background:#FFF3D6;color:#9A6A00;font-size:12.5px;font-weight:700;vertical-align:middle;cursor:pointer}.vl-rs em{font-style:normal}.vl-rs.done{background:#E6F6EE;color:#0E6B47}',
+'.vl-rh{display:inline-block;margin-top:8px;font-size:12px;font-weight:400;color:#A07D8A;vertical-align:middle}',
+'.vl-ss{margin-top:6px}',
 '.vl-rights{margin:12px 4px 0;font-size:12px;line-height:1.45;color:#A07D8A}',
 '.vl-err.on p{margin:0 0 8px}',
 '.vl-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:vlRot .8s linear infinite}',
