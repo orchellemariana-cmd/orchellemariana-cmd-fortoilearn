@@ -20445,10 +20445,10 @@ function wrapWords(el){if(!el||el.querySelector('.vw'))return;[].slice.call(el.c
 function tapWords(){var app=document.getElementById('app'),c=CL[sh.c];if(!app||!c)return;
  if(S.view==='detail'){[].forEach.call(app.querySelectorAll('.zqrow:not(.on) .vw'),function(v){var p=v.parentNode;p.replaceWith(document.createTextNode(p.textContent))});
   [].forEach.call(app.querySelectorAll('.zqrow:not(.on) .vl-rs'),function(x){x.remove()});
-  var row=app.querySelector('.zqrow.on');if(!row)return;var tx=row.querySelector('.zqtx'),b=row.querySelector('[data-a="dline"]');if(!tx||!b)return;wrapWords(tx);
-  if(!row.querySelector('.vl-rs'))tx.insertAdjacentHTML('beforeend','<span class="vl-rs" data-vls="'+b.dataset.i+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save','ບັນທຶກ')+'</em></span><span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span>')}
- if(S.view==='shadow'){var cur=sh.i||0,big=null;[].forEach.call(app.querySelectorAll('div,p'),function(d){if(!big&&!d.querySelector('div,p,button')&&d.textContent.trim().replace(/\s+/g,' ')===String(c.s[cur]).trim().replace(/\s+/g,' '))big=d});
-  if(!big)return;wrapWords(big);if(!app.querySelector('.vl-ss')){var after=big.nextElementSibling&&big.nextElementSibling.classList.contains('vl-slo')?big.nextElementSibling:big;after.insertAdjacentHTML('afterend','<div class="vl-ss"><span class="vl-rs" data-vls="'+cur+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save sentence','ບັນທຶກປະໂຫຍກ')+'</em></span><span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span></div>')}}}
+  var row=app.querySelector('.zqrow.on');if(!row)return;var tx=row.querySelector('.zqtx'),b=row.querySelector('[data-a="dline"]');if(!tx||!b)return;wrapWords(tx);var canTap=!!tx.querySelector('.vw');
+  if(!row.querySelector('.vl-rs'))tx.insertAdjacentHTML('beforeend','<span class="vl-rs" data-vls="'+b.dataset.i+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save','ບັນທຶກ')+'</em></span>'+(canTap?'<span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span>':''))}
+ if(S.view==='shadow'){var cur=sh.i||0,big=app.querySelector('.zqss');
+  if(!big)return;wrapWords(big);if(!app.querySelector('.vl-ss')){var cardEnd=big.parentNode;cardEnd.insertAdjacentHTML('beforeend','<div class="vl-ss"><span class="vl-rs" data-vls="'+cur+'" role="button" tabindex="0" aria-label="Save sentence">'+IC.star+'<em>'+O('Save sentence','ບັນທຶກປະໂຫຍກ')+'</em></span><span class="vl-rh">'+O('Tap a word for its meaning','ແຕະຄຳສັບເພື່ອເບິ່ງຄວາມໝາຍ')+'</span></div>')}}}
 /* these sit inside the line's button, so catch the tap before the button does */
 document.addEventListener('click',function(e){if(!window.S||S.tab!=='practice'||V.el)return;var w=e.target.closest&&e.target.closest('[data-vlw]'),sv0=e.target.closest&&e.target.closest('[data-vls]');if(!w&&!sv0)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var c=CL[sh.c];if(!c)return;
@@ -20457,24 +20457,32 @@ document.addEventListener('click',function(e){if(!window.S||S.tab!=='practice'||
 
 /* ---------- Lao under every transcript line on the clip pages ---------- */
 var TB={},TERR='';
-function trClip(c,ch,done){var key=c.yt,lo=lget('vlo_'+key,{}),B=24,a=ch*B,b=Math.min(c.s.length,a+B);if(a>=b)return;
- var need=false;for(var k=a;k<b;k++)if(!lo[k]){need=true;break}if(!need)return;var bk=key+':'+ch;if(TB[bk])return;TB[bk]=1;
+/* the clip pages already know how to show Lao (Settings → Subtitles: English / Lao / Both) from c.sl,
+   so translated lines go into c.sl and the page's own design shows them */
+function applySl(c){if(!c||!c.yt||!c.s)return;var lo=lget('vlo_'+c.yt,{});if(!Object.keys(lo).length)return;var base=c.sl||[];c.sl=c.s.map(function(_,i){return base[i]||lo[i]||''})}
+function hasLo(c,k){return !!(c.sl&&c.sl[k])}
+function trClip(c,ch,done){var key=c.yt,B=24,a=ch*B,b=Math.min(c.s.length,a+B);if(a>=b)return;
+ var need=false;for(var k=a;k<b;k++)if(!hasLo(c,k)){need=true;break}if(!need)return;var bk=key+':'+ch;if(TB[bk])return;TB[bk]=1;
  var src=c.s.slice(a,b).map(function(t,k){return {n:k,t:t}});
  ai('You translate English video subtitles for Lao learners of English. Translate each line into natural, everyday spoken Lao (ພາສາລາວ) as a Lao person would say it. Use Lao script and Lao vocabulary only: never Thai words, never Thai script. Keep names as they are (a speaker label like "MIA:" stays as it is). The lines are consecutive parts of one video, so use the context. Return JSON: {"lo":["...", ...]} with exactly '+src.length+' items in the same order.\n\nVideo title: '+(c.t||'')+'\nLines:\n'+JSON.stringify(src))
- .then(function(j){var arr=j&&j.lo;if(!Array.isArray(arr))throw new Error('fail');var lo2=lget('vlo_'+key,{});arr.forEach(function(x,k){x=String(x||'').trim();if(x&&!THAI.test(x))lo2[a+k]=x});lput('vlo_'+key,lo2);TERR='';done&&done()})
- .catch(function(e){TB[bk]=0;TERR=e&&e.code||'fail';done&&done(e)})}
+ .then(function(j){var arr=j&&j.lo;if(!Array.isArray(arr))throw new Error('fail');var lo2=lget('vlo_'+key,{});arr.forEach(function(x,k){x=String(x||'').trim();if(x&&!THAI.test(x))lo2[a+k]=x});lput('vlo_'+key,lo2);TERR='';
+   CL.forEach(function(x){if(x.yt===key)applySl(x)});done&&done(a,b)})
+ .catch(function(e){TB[bk]=0;TERR=e&&e.code||'fail';done&&done(-1,-1,e)})}
+/* put new Lao into the page without re-rendering it (re-rendering would restart the video) */
+function paintLao(c,a,b){var app=document.getElementById('app');if(!app||!c.sl)return;var m=(window.YP&&YP.pref&&YP.pref.sub)||'both';
+ [].forEach.call(app.querySelectorAll('[data-a="dline"]'),function(btn){var i=+btn.dataset.i;if(i<a||i>=b||!c.sl[i])return;var tx=btn.querySelector('.zqtx');if(!tx||tx.getAttribute('data-lo'))return;
+  tx.setAttribute('data-lo','1');if(m==='lo')tx.textContent=c.sl[i];else if(m==='both'&&!tx.querySelector('small')){var rs=tx.querySelector('.vl-rs');if(rs)rs.insertAdjacentHTML('beforebegin','<small>'+E(c.sl[i])+'</small>');else tx.insertAdjacentHTML('beforeend','<small>'+E(c.sl[i])+'</small>')}});
+ if(S.view==='shadow'){var cur=sh.i||0;if(cur>=a&&cur<b&&c.sl[cur]&&!app.querySelector('.zqsl')){var ss=app.querySelector('.zqss');if(ss)ss.insertAdjacentHTML('afterend','<div class="zqsl">'+E(c.sl[cur])+'</div>')}}}
 var IO=null;
-function laoLines(){var app=document.getElementById('app'),c=CL[sh.c];if(!app||!c||!c.yt||!c.s)return;var lo=lget('vlo_'+c.yt,{}),refresh=function(){try{laoLines()}catch(e){}};
- var btns=app.querySelectorAll('[data-a="dline"]');
- [].forEach.call(btns,function(b){var i=+b.dataset.i,t=lo[i],sm=b.querySelector('.vl-dlo');if(!t){if(!sm&&!TERR){var tx=b.querySelector('.zqtx')||b.querySelector('span:not(.zqtm):not(.s):not(.zqwave)')||b;tx.insertAdjacentHTML('beforeend','<small class="vl-dlo sk" lang="lo"></small>')}return}
-  if(sm&&!sm.classList.contains('sk'))return;if(sm)sm.remove();var host=b.querySelector('.zqtx')||b.querySelector('span:not(.zqtm):not(.s):not(.zqwave)')||b;if(host.querySelector('.vl-dlo'))return;host.insertAdjacentHTML('beforeend','<small class="vl-dlo" lang="lo">'+E(t)+'</small>')});
- if(TERR){[].forEach.call(app.querySelectorAll('.vl-dlo.sk'),function(x){x.remove()});if(!app.querySelector('.vl-tnote')&&btns[0]){var box=btns[0].parentNode;box.insertAdjacentHTML('afterbegin','<p class="vl-tnote">'+(TERR==='not_granted'?O('Sign in to see the Lao translation under each line.','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳແປພາສາລາວໃຕ້ແຕ່ລະແຖວ.'):TERR==='rate_limited'?O('Lao translation limit reached for today.','ໃຊ້ການແປພາສາລາວຄົບກຳນົດມື້ນີ້ແລ້ວ.'):O('Lao translation is not available right now.','ຕອນນີ້ຍັງແປພາສາລາວບໍ່ໄດ້.'))+'</p>')}return}
+function laoLines(){var app=document.getElementById('app'),c=CL[sh.c];if(!app||!c||!c.yt||!c.s)return;applySl(c);
+ var btns=app.querySelectorAll('[data-a="dline"]'),done=function(a,b){if(a>=0)paintLao(c,a,b);else note()};
+ function note(){if(!TERR||app.querySelector('.vl-tnote')||!btns[0])return;var box=btns[0].closest('.zqrow')||btns[0];box.parentNode.insertAdjacentHTML('afterbegin','<p class="vl-tnote">'+(TERR==='not_granted'?O('Sign in to see the Lao translation.','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳແປພາສາລາວ.'):TERR==='rate_limited'?O('Lao translation limit reached for today.','ໃຊ້ການແປພາສາລາວຄົບກຳນົດມື້ນີ້ແລ້ວ.'):O('Lao translation is not available right now.','ຕອນນີ້ຍັງແປພາສາລາວບໍ່ໄດ້.'))+'</p>')}
+ if(TERR){note();return}
  /* translate the part the learner can see, a chunk at a time */
- if(window.IntersectionObserver){if(IO)IO.disconnect();IO=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=+en.target.dataset.i;trClip(c,Math.floor(i/24),refresh)}})},{rootMargin:'200px'});[].forEach.call(btns,function(b){if(!lo[+b.dataset.i])IO.observe(b)})}
- else trClip(c,0,refresh);
- /* shadowing screen: Lao under the sentence being practised */
- if(S.view==='shadow'){var cur=sh.i||0,t=lo[cur],big=null;[].forEach.call(app.querySelectorAll('div,p'),function(d){if(!big&&d.children.length===0&&d.textContent.trim()===String(c.s[cur]).trim())big=d});
-  if(big&&!big.nextElementSibling?.classList?.contains('vl-slo')){if(t)big.insertAdjacentHTML('afterend','<p class="vl-slo" lang="lo">'+E(t)+'</p>');else trClip(c,Math.floor(cur/24),refresh)}}}
+ if(window.IntersectionObserver){if(IO)IO.disconnect();IO=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=+en.target.dataset.i;trClip(c,Math.floor(i/24),done)}})},{rootMargin:'200px'});[].forEach.call(btns,function(b){if(!hasLo(c,+b.dataset.i))IO.observe(b)})}
+ else trClip(c,0,done);
+ if(S.view==='shadow'){var cur=sh.i||0;if(!hasLo(c,cur))trClip(c,Math.floor(cur/24),done)}}
+try{var ya0=window.ytAttach;if(typeof ya0==='function'){window.ytAttach=ytAttach=function(){var r=ya0.apply(this,arguments);try{CL.forEach(applySl)}catch(e){}return r}}CL.forEach(applySl)}catch(e){}
 
 var css=document.createElement('style');css.id='vlcss';css.textContent=[
 'html.vl-on,html.vl-on body{overflow:hidden}',
