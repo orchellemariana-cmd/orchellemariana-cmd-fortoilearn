@@ -20402,6 +20402,7 @@ try{var q=new URLSearchParams(location.search),sh0=q.get('yt')||q.get('text')||q
    clip page of a YouTube clip: a "Watch & learn" button (subtitles, tap words, Lao) */
 var r1=window.render;if(typeof r1==='function'){window.render=render=function(){var o=r1.apply(this,arguments);try{decor()}catch(e){}return o}}
 function decor(){if(!window.S||S.tab!=='practice')return;var app=document.getElementById('app');if(!app)return;
+ if(S.view==='detail'||S.view==='shadow'){try{laoLines()}catch(e){}}
  if(S.view==='clips'&&!app.querySelector('.vl-add')){var old=app.querySelectorAll('[data-a="ytnew"]');[].forEach.call(old,function(b){b.remove()});
   var hd=app.querySelector('.gx-cont')||app.querySelector('.gx');var anchor=app.querySelector('.c2-ch,.c2-f,[data-a="c2t"]');anchor=anchor?anchor.closest('section')||anchor.parentNode:null;
   var card='<button class="vl-add" data-a="ytnew"><span class="vl-eic">'+IC.yt+'</span><span class="vl-et"><b>'+O('Learn from any YouTube video','ຮຽນຈາກວິດີໂອ YouTube ໃດກໍໄດ້')+'</b><small>'+O('Paste a link · subtitles, Lao and shadowing are made for you','ວາງລິ້ງ · ໄດ້ຄຳບັນຍາຍ, ຄຳແປລາວ ແລະ ຝຶກເວົ້າຕາມ')+'</small></span><span class="vl-ep">'+IC.clip+O('Paste','ວາງ')+'</span></button>';
@@ -20412,6 +20413,29 @@ function decor(){if(!window.S||S.tab!=='practice')return;var app=document.getEle
   var tr=app.querySelector('[data-a="dline"]');var host=tr?(tr.closest('section')||tr.parentNode):null;
   if(S.view==='detail'&&host)host.insertAdjacentHTML('beforebegin',btn);else if(box)box.insertAdjacentHTML('afterend',btn)}}
 setTimeout(decor,800);
+/* the clip pages are rebuilt after render() by other scripts, so watch #app and re-apply */
+(function(){var app=document.getElementById('app'),tm=0;if(!app||!window.MutationObserver)return;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){try{decor()}catch(e){}},120)}).observe(app,{childList:true,subtree:true})})();
+
+/* ---------- Lao under every transcript line on the clip pages ---------- */
+var TB={},TERR='';
+function trClip(c,ch,done){var key=c.yt,lo=lget('vlo_'+key,{}),B=24,a=ch*B,b=Math.min(c.s.length,a+B);if(a>=b)return;
+ var need=false;for(var k=a;k<b;k++)if(!lo[k]){need=true;break}if(!need)return;var bk=key+':'+ch;if(TB[bk])return;TB[bk]=1;
+ var src=c.s.slice(a,b).map(function(t,k){return {n:k,t:t}});
+ ai('You translate English video subtitles for Lao learners of English. Translate each line into natural, everyday spoken Lao (ພາສາລາວ) as a Lao person would say it. Use Lao script and Lao vocabulary only: never Thai words, never Thai script. Keep names as they are (a speaker label like "MIA:" stays as it is). The lines are consecutive parts of one video, so use the context. Return JSON: {"lo":["...", ...]} with exactly '+src.length+' items in the same order.\n\nVideo title: '+(c.t||'')+'\nLines:\n'+JSON.stringify(src))
+ .then(function(j){var arr=j&&j.lo;if(!Array.isArray(arr))throw new Error('fail');var lo2=lget('vlo_'+key,{});arr.forEach(function(x,k){x=String(x||'').trim();if(x&&!THAI.test(x))lo2[a+k]=x});lput('vlo_'+key,lo2);TERR='';done&&done()})
+ .catch(function(e){TB[bk]=0;TERR=e&&e.code||'fail';done&&done(e)})}
+var IO=null;
+function laoLines(){var app=document.getElementById('app'),c=CL[sh.c];if(!app||!c||!c.yt||!c.s)return;var lo=lget('vlo_'+c.yt,{}),refresh=function(){try{laoLines()}catch(e){}};
+ var btns=app.querySelectorAll('[data-a="dline"]');
+ [].forEach.call(btns,function(b){var i=+b.dataset.i,t=lo[i],sm=b.querySelector('.vl-dlo');if(!t){if(!sm&&!TERR){var tx=b.querySelector('.zqtx')||b.querySelector('span:not(.zqtm):not(.s):not(.zqwave)')||b;tx.insertAdjacentHTML('beforeend','<small class="vl-dlo sk" lang="lo"></small>')}return}
+  if(sm&&!sm.classList.contains('sk'))return;if(sm)sm.remove();var host=b.querySelector('.zqtx')||b.querySelector('span:not(.zqtm):not(.s):not(.zqwave)')||b;if(host.querySelector('.vl-dlo'))return;host.insertAdjacentHTML('beforeend','<small class="vl-dlo" lang="lo">'+E(t)+'</small>')});
+ if(TERR){[].forEach.call(app.querySelectorAll('.vl-dlo.sk'),function(x){x.remove()});if(!app.querySelector('.vl-tnote')&&btns[0]){var box=btns[0].parentNode;box.insertAdjacentHTML('afterbegin','<p class="vl-tnote">'+(TERR==='not_granted'?O('Sign in to see the Lao translation under each line.','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງຄຳແປພາສາລາວໃຕ້ແຕ່ລະແຖວ.'):TERR==='rate_limited'?O('Lao translation limit reached for today.','ໃຊ້ການແປພາສາລາວຄົບກຳນົດມື້ນີ້ແລ້ວ.'):O('Lao translation is not available right now.','ຕອນນີ້ຍັງແປພາສາລາວບໍ່ໄດ້.'))+'</p>')}return}
+ /* translate the part the learner can see, a chunk at a time */
+ if(window.IntersectionObserver){if(IO)IO.disconnect();IO=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=+en.target.dataset.i;trClip(c,Math.floor(i/24),refresh)}})},{rootMargin:'200px'});[].forEach.call(btns,function(b){if(!lo[+b.dataset.i])IO.observe(b)})}
+ else trClip(c,0,refresh);
+ /* shadowing screen: Lao under the sentence being practised */
+ if(S.view==='shadow'){var cur=sh.i||0,t=lo[cur],big=null;[].forEach.call(app.querySelectorAll('div,p'),function(d){if(!big&&d.children.length===0&&d.textContent.trim()===String(c.s[cur]).trim())big=d});
+  if(big&&!big.nextElementSibling?.classList?.contains('vl-slo')){if(t)big.insertAdjacentHTML('afterend','<p class="vl-slo" lang="lo">'+E(t)+'</p>');else trClip(c,Math.floor(cur/24),refresh)}}}
 
 var css=document.createElement('style');css.id='vlcss';css.textContent=[
 'html.vl-on,html.vl-on body{overflow:hidden}',
@@ -20506,6 +20530,7 @@ var css=document.createElement('style');css.id='vlcss';css.textContent=[
 '.vl-wl .vl-et small{opacity:.7}.vl-wl .ch{font-style:normal;font-size:22px;color:#C29AAA}',
 '.vl-shd{background:#FFE3EC!important;color:#B3123F!important}',
 '.vl-meta .vl-sv+.vl-sv{margin-left:0}',
+'.vl-dlo{display:block;margin-top:3px;font:14px/1.5 "Noto Sans Lao",sans-serif;font-weight:400;color:#9A5A72;text-align:left}','.vl-dlo.sk{height:12px;width:60%;border-radius:6px;background:linear-gradient(90deg,#FBE1E9,#FFF3F6,#FBE1E9);background-size:200% 100%;animation:vlSk 1.2s linear infinite}','.vl-slo{margin:8px 0 0;font:600 17px/1.55 "Noto Sans Lao",sans-serif;color:#9A3A5E}','.vl-tnote{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFF3D6;color:#7A5200;font-size:13px}',
 '.vl-rights{margin:12px 4px 0;font-size:12px;line-height:1.45;color:#A07D8A}',
 '.vl-err.on p{margin:0 0 8px}',
 '.vl-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;animation:vlRot .8s linear infinite}',
