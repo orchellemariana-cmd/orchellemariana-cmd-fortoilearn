@@ -20235,11 +20235,11 @@ function start(raw){var id=ytId(raw);V.raw=raw;if(!id){err(O('That does not look
  var have=get('ytc',[]).filter(function(x){return x.yt===id})[0];if(have){openClip(have.id);return}
  var g=V.el.querySelector('#vlgo');if(g){g.disabled=true;g.innerHTML='<span class="vl-spin"></span><span>'+O('Reading the subtitles…','ກຳລັງອ່ານຄຳບັນຍາຍ…')+'</span>'}
  var e0=V.el.querySelector('#vlerr');if(e0)e0.classList.remove('on');
- fetchTr(id).then(function(d){var c=makeClip(id,d);var l=get('ytc',[]);l.push(c);put('ytc',l);try{ytAttach()}catch(e){}openClip(c.id)})
- .catch(function(e){var g=V.el&&V.el.querySelector('#vlgo');if(g){g.disabled=false;g.innerHTML=IC.play+'<span>'+O('Make my lesson','ສ້າງບົດຮຽນ')+'</span>'}var c=e&&e.code;
+ V.errTitle='';fetchTr(id).then(function(d){var c=makeClip(id,d);var l=get('ytc',[]);l.push(c);put('ytc',l);try{ytAttach()}catch(e){}openClip(c.id)})
+ .catch(function(e){V.errTitle=e&&e.title||'';var g=V.el&&V.el.querySelector('#vlgo');if(g){g.disabled=false;g.innerHTML=IC.play+'<span>'+O('Make my lesson','ສ້າງບົດຮຽນ')+'</span>'}var c=e&&e.code;
   err(c==='no_captions'?O('This video has no English subtitles, so the app can’t make the lesson by itself. Pick a video with CC, or type the transcript yourself.','ວິດີໂອນີ້ບໍ່ມີຄຳບັນຍາຍພາສາອັງກິດ ແອັບຈຶ່ງສ້າງບົດຮຽນເອງບໍ່ໄດ້. ເລືອກວິດີໂອທີ່ມີ CC ຫຼື ພິມບົດຄຳເວົ້າເອງ.')
    :c==='unavailable'?O('This video is private or removed.','ວິດີໂອນີ້ເປັນສ່ວນຕົວ ຫຼື ຖືກລຶບແລ້ວ.')
-   :c==='blocked'?O('YouTube didn’t let us read the subtitles right now. Try again later, or type the transcript yourself.','ຕອນນີ້ YouTube ບໍ່ໃຫ້ອ່ານຄຳບັນຍາຍ. ລອງໃໝ່ພາຍຫຼັງ ຫຼື ພິມບົດຄຳເວົ້າເອງ.')
+   :c==='blocked'?O('YouTube blocked the app’s server from reading this video’s subtitles (it asks servers to prove they are not robots). You can still add it: copy the transcript from YouTube and paste it.','YouTube ບໍ່ໃຫ້ເຊີບເວີຂອງແອັບອ່ານຄຳບັນຍາຍຂອງວິດີໂອນີ້ (ມັນກວດວ່າບໍ່ແມ່ນຫຸ່ນຍົນ). ເຈົ້າຍັງເພີ່ມໄດ້: ສຳເນົາບົດຄຳເວົ້າຈາກ YouTube ແລ້ວວາງ.')
    :O('Couldn’t load the subtitles. Check your internet and try again.','ໂຫຼດຄຳບັນຍາຍບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່.'),c!=='unavailable')})}
 /* turn fetched subtitles into a clip for the Video shadowing library */
 function makeClip(id,d){var lines=d.lines.map(function(l){return {s:Math.floor(l.s),e:l.t}}),wc=0,lw=0;d.lines.forEach(function(l){var w=l.t.split(/\s+/);wc+=w.length;w.forEach(function(x){if(x.replace(/\W/g,'').length>7)lw++})});
@@ -20353,7 +20353,7 @@ function bumpSaved(){var r=rec(),me=r.filter(function(x){return x.id===V.id})[0]
 function act(a,b,ev){var d=V.data;
  switch(a){
  case 'close':close();break;
- case 'manual':var raw=V.raw||'';close(true);try{YF.url=raw;YF.err='';}catch(e){}S.tab='practice';S.view='ytadd';render();try{window.scrollTo(0,0)}catch(e){}break;
+ case 'manual':var raw=V.raw||'',ttl=V.errTitle||'';close(true);try{YF.url=raw;YF.err='';if(ttl&&!YF.t)YF.t=ttl}catch(e){}S.tab='practice';S.view='ytadd';render();try{window.scrollTo(0,0)}catch(e){}break;
  case 'shadow':var ck=V.clipK,li=Math.max(0,V.cur);close(true);S.tab='practice';try{A.clip({c:ck});A.dstart();sh.i=li}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}break;
  case 'home':home();break;
  case 'paste':(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(function(t){var i=V.el.querySelector('#vlu');i.value=t.trim();if(ytId(t))start(t)}).catch(function(){var i=V.el.querySelector('#vlu');i.focus();toast(O('Press and hold the box, then Paste','ກົດຄ້າງໃນຊ່ອງ ແລ້ວເລືອກ ວາງ'))});break;
@@ -20385,7 +20385,16 @@ document.addEventListener('keydown',function(e){if(!V.el)return;if(e.key==='Esca
 window.openVideoLearn=function(link){open();if(link)start(link)};
 function clipData(c){return {title:c.t,author:c.author||'',auto:!!c.auto,lines:c.s.map(function(t,i){var st=+c.ts[i]||0,nx=c.ts[i+1]!=null?+c.ts[i+1]:st+6;return {s:st,e:Math.max(st+1,nx),t:t}})}}
 window.openClipLearn=function(k){var c=CL[k];if(!c||!c.yt||!c.ts||!c.ts.length)return;if(!V.el){var el=V.el=document.createElement('div');el.id='vl';el.setAttribute('role','dialog');el.setAttribute('aria-label','Watch and learn');document.body.appendChild(el);document.documentElement.classList.add('vl-on')}openVideo(c.yt,clipData(c),k)};
-window.A=window.A||{};A.ytnew=function(){open();return false};A.vlclip=function(){openClipLearn(sh.c)};
+window.A=window.A||{};A.ytnew=function(){open();return false};
+function ytNorm(txt){var L=String(txt||'').replace(/\r/g,'').split('\n').map(function(x){return x.trim()}).filter(Boolean),out=[],tm=/^(\d{1,2}:)?\d{1,2}:\d{2}$/;
+ if(/-->/.test(txt))return txt;
+ var alone=L.filter(function(x){return tm.test(x)}).length;if(alone<2)return txt;
+ for(var i=0;i<L.length;i++){if(tm.test(L[i])){var t=L[i],w=[];while(i+1<L.length&&!tm.test(L[i+1])&&!/^\d+ (seconds?|minutes?)/.test(L[i+1])){w.push(L[++i])}
+   var p=t.split(':').map(Number),sec=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];if(w.length)out.push(Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+' '+w.join(' '))}}
+ return out.length?out.join('\n'):txt}
+var ys0=A.ytsave;if(ys0)A.ytsave=function(){var x=document.getElementById('ytx');if(x)x.value=ytNorm(x.value);return ys0.apply(this,arguments)};
+try{Object.assign(T.en,{ytlines:'Transcript. Easiest: on YouTube open the video, tap “…more” under it → “Show transcript”, select all the lines, copy, and paste them here. You can also paste an .srt file, or one sentence per line with the start time first (0:04 You meet people…).'});
+ Object.assign(T.lo,{ytlines:'ບົດຄຳເວົ້າ. ງ່າຍທີ່ສຸດ: ເປີດວິດີໂອໃນ YouTube, ກົດ “…ເພີ່ມເຕີມ” ໃຕ້ວິດີໂອ → “ສະແດງບົດຖອດຄວາມ”, ເລືອກທຸກແຖວ, ສຳເນົາ ແລ້ວວາງບ່ອນນີ້. ວາງໄຟລ໌ .srt ກໍໄດ້ ຫຼື ໜຶ່ງປະໂຫຍກຕໍ່ແຖວ ໂດຍໃສ່ເວລາເລີ່ມກ່ອນ (0:04 You meet people…).'})}catch(e){}A.vlclip=function(){openClipLearn(sh.c)};
 /* a YouTube link shared into the app (?yt=…) opens the add screen with it */
 try{var q=new URLSearchParams(location.search),sh0=q.get('yt')||q.get('text')||q.get('url');if(sh0&&ytId(sh0))setTimeout(function(){window.openVideoLearn(sh0)},1200)}catch(e){}
 
