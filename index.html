@@ -20490,6 +20490,20 @@ A.vljt=function(){var c=CL[sh.c];if(!c)return;try{YP.p&&YP.p.pauseVideo()}catch(
  var cur=sh.seg!=null?sh.seg:(window.YP&&YP.i>=0?YP.i:(sh.i||0));
  if(window.JFvideo)JFvideo({id:c.yt||c.id,t:c.t,lines:(c.s||[]).slice(0,220),i:cur,cur:(c.s||[])[cur]||''});return false};
 
+/* ---------- keep the video going when the learner leaves the app (home screen, another app, screen lock) ----------
+   Phones pause web video in the background; when that happens we try to start it again, and when the learner
+   comes back we carry on from the same place. Closing the app ends it, as normal. */
+(function(){var BG={on:0,t:[]};function P(){return window.YP&&YP.p&&YP.ready?YP.p:null}
+ function playing(){try{var p=P();return !!p&&(p.getPlayerState()===1||p.getPlayerState()===3)}catch(e){return false}}
+ function kick(){var p=P();if(!p||!BG.on)return;try{var tm=p.getCurrentTime(),m=YP.pref&&YP.pref.m;if(m!=='auto'&&!YP.free&&YP.end!=null&&tm>=YP.end-.2)return;if(p.getPlayerState()!==1){YP.g=Date.now()+1500;p.playVideo()}}catch(e){}}
+ function clear(){BG.t.forEach(clearTimeout);BG.t=[]}
+ document.addEventListener('visibilitychange',function(){
+  if(document.hidden){BG.on=playing()?1:0;clear();if(BG.on)[60,400,1200,3000].forEach(function(ms){BG.t.push(setTimeout(kick,ms))})}
+  else{clear();if(BG.on){kick();BG.t.push(setTimeout(kick,500));BG.t.push(setTimeout(function(){BG.on=0},1500))}}});
+ window.addEventListener('pagehide',function(e){if(!e.persisted){BG.on=0;clear()}});
+ /* the learner pausing it on purpose cancels this */
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#yppp,#ytcov,[data-yp="pp"]'))BG.on=0},true)})();
+
 /* ---------- Lao under every transcript line on the clip pages ---------- */
 var TB={},TERR='';
 /* the clip pages already know how to show Lao (Settings → Subtitles: English / Lao / Both) from c.sl,
