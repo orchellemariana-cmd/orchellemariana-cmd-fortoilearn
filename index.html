@@ -14226,32 +14226,44 @@ function unlock(){try{if(window.IOS_UNLOCK&&J.st!=='speak'){var a0=audioEl();if(
 function srOK(){return MIC.ok()}
 /* ---------- MIC: ElevenLabs Scribe (hears English AND Lao, auto-detected); browser speech as fallback ---------- */
 var SCB=window.__SCB={rec:null,st:null,ctx:null,cancel:0};
-function scbOK(){return J.stt!==0&&!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.APP_CONFIG&&APP_CONFIG.supabaseUrl)}
+function scbOK(){return J.stt!==0&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.APP_CONFIG&&APP_CONFIG.supabaseUrl)}
+/* tell the server what went wrong with the microphone on this phone (no audio, just the error name) */
+function micDiag(msg){try{var fd=new FormData();fd.append('diag',String(msg).slice(0,300)+' | '+navigator.userAgent.slice(0,140));fetch(APP_CONFIG.supabaseUrl+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+APP_CONFIG.supabaseKey,apikey:APP_CONFIG.supabaseKey},body:fd}).catch(function(){})}catch(e){}}
+/* backup recorder for phones where MediaRecorder fails: records raw sound and makes a small .wav file */
+function WavRec(st){var self=this,AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),src=ctx.createMediaStreamSource(st),pr=ctx.createScriptProcessor(4096,1,1),bufs=[],len=0;self.state='inactive';self.mimeType='audio/wav';
+ pr.onaudioprocess=function(e){if(self.state!=='recording')return;var d=e.inputBuffer.getChannelData(0);bufs.push(new Float32Array(d));len+=d.length};
+ self.start=function(){self.state='recording';try{ctx.resume()}catch(e){}src.connect(pr);pr.connect(ctx.destination)};
+ self.stop=function(){if(self.state!=='recording')return;self.state='inactive';try{src.disconnect();pr.disconnect()}catch(e){}
+  var rate=ctx.sampleRate,tgt=16000,ratio=rate/tgt,n=Math.floor(len/ratio),all=new Float32Array(len),o=0;bufs.forEach(function(b){all.set(b,o);o+=b.length});
+  var buf=new ArrayBuffer(44+n*2),dv=new DataView(buf),w=function(o,t){for(var i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,tgt,true);dv.setUint32(28,tgt*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++){var v=Math.max(-1,Math.min(1,all[Math.floor(i*ratio)]||0));dv.setInt16(44+i*2,v<0?v*32768:v*32767,true)}
+  try{ctx.close()}catch(e){}if(self.ondataavailable)self.ondataavailable({data:new Blob([buf],{type:'audio/wav'})});if(self.onstop)self.onstop()}}
 function scbFree(){try{SCB.st&&SCB.st.getTracks().forEach(function(t){t.stop()})}catch(e){}SCB.st=null;try{SCB.ctx&&SCB.ctx.close()}catch(e){}SCB.ctx=null}
-function scbSend(blob){var fd=new FormData(),ty=blob.type||'audio/mp4';fd.append('file',blob,'speech.'+(/webm/.test(ty)?'webm':/ogg/.test(ty)?'ogg':'m4a'));
+function scbSend(blob){var fd=new FormData(),ty=blob.type||'audio/mp4';fd.append('file',blob,'speech.'+(/webm/.test(ty)?'webm':/ogg/.test(ty)?'ogg':/wav/.test(ty)?'wav':'m4a'));
  var tok=function(){return (typeof sbSes==='function'?sbSes():Promise.resolve(null)).then(function(s){return s&&s.access_token||APP_CONFIG.supabaseKey}).catch(function(){return APP_CONFIG.supabaseKey})};
  return tok().then(function(t){return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+t,apikey:APP_CONFIG.supabaseKey},body:fd})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok)return j;var e=new Error(j.error||'stt');e.code=r.status;e.perm=j.error==='no_permission'||j.error==='not_configured';throw e})})}
 function scbListen(done,part){SCB.cancel=0;
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).catch(function(e){if(e&&e.name==='NotAllowedError')throw e;return navigator.mediaDevices.getUserMedia({audio:true})}).then(function(st){
   if(SCB.cancel||!J.rec){st.getTracks().forEach(function(t){t.stop()});return}
   SCB.st=st;var mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].filter(function(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0]||'';
-  var r;try{r=new MediaRecorder(st,mt?{mimeType:mt}:undefined)}catch(e){try{r=new MediaRecorder(st);mt=''}catch(e2){scbFree();done([],'start-failed');return}}
-  SCB.rec=r;var ch=[],spoke=0,loud=0,t0=performance.now(),last=t0;
+  var r,why='';try{if(!window.MediaRecorder||get('jf_wav',0))throw new Error('no MediaRecorder');r=new MediaRecorder(st,mt?{mimeType:mt}:undefined)}catch(e){why=e&&(e.name||e.message);try{if(!window.MediaRecorder||get('jf_wav',0))throw e;r=new MediaRecorder(st);mt=''}catch(e2){try{r=new WavRec(st);mt='audio/wav';if(why)micDiag('recorder fallback wav: '+why)}catch(e3){micDiag('no recorder: '+(e3&&(e3.name||e3.message)));scbFree();done([],'start-failed');return}}}
+  SCB.rec=r;SCB.recType=mt||r.mimeType||'';var ch=[],spoke=0,loud=0,t0=performance.now(),last=t0;
   r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
-  r.onstop=function(){scbFree();SCB.rec=null;if(SCB.cancel)return;if(!spoke||!ch.length){done([],'no-speech');return}
+  var onStop;r.onstop=onStop=function(){scbFree();SCB.rec=null;if(SCB.cancel)return;if(!spoke||!ch.length){done([],'no-speech');return}
    part&&part(O('Understanding…','ກຳລັງຟັງອອກ…'));try{setSt('think')}catch(e){}
-   scbSend(new Blob(ch,{type:r.mimeType||mt||'audio/mp4'})).then(function(j){if(SCB.cancel)return;var t=String(j.text||'').replace(/\((?:[^()]*)\)|\[(?:[^\[\]]*)\]/g,'').trim();if(/^(th|tha)/i.test(j.lang||'')||/[฀-๿]/.test(t))t=fixLao(t);J.heardLo=/[຀-໿]/.test(t);done(t?[t]:[],t?null:'no-speech')})
+   scbSend(new Blob(ch,{type:(SCB.recType||r.mimeType||mt||'audio/mp4')})).then(function(j){if(SCB.cancel)return;var t=String(j.text||'').replace(/\((?:[^()]*)\)|\[(?:[^\[\]]*)\]/g,'').trim();if(/^(th|tha)/i.test(j.lang||'')||/[฀-๿]/.test(t))t=fixLao(t);J.heardLo=/[຀-໿]/.test(t);done(t?[t]:[],t?null:'no-speech')})
    .catch(function(e){if(SCB.cancel)return;if(e&&e.perm){J.stt=0;J.callErr=J.err=O('Lao listening isn’t switched on yet — using English listening for now.','ການຟັງພາສາລາວຍັງບໍ່ໄດ້ເປີດ — ໃຊ້ການຟັງພາສາອັງກິດກ່ອນ.')}done([],e&&e.perm?'stt-failed':'stt-retry')})};
-  try{r.start(250)}catch(e){try{r.start()}catch(e2){scbFree();done([],'start-failed');return}}
+  try{r.start(250)}catch(e){try{r.start()}catch(e2){try{put('jf_wav',1);micDiag('recorder start failed, use wav: '+(e2&&(e2.name||e2.message)));r=new WavRec(st);SCB.rec=r;mt='audio/wav';r.ondataavailable=function(ev){if(ev.data&&ev.data.size)ch.push(ev.data)};r.onstop=onStop;r.start()}catch(e3){scbFree();done([],'start-failed');return}}}
   try{var own=!(ACX&&ACX.state==='running'),C=own?new (window.AudioContext||window.webkitAudioContext)():ACX;if(own){SCB.ctx=C;try{C.resume()}catch(e){}}var mx=0;var an=C.createAnalyser();an.fftSize=1024;C.createMediaStreamSource(st).connect(an);var buf=new Uint8Array(an.fftSize),floor=.02;
    (function loop(){if(r.state!=='recording')return;an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i+=2){var v=Math.abs(buf[i]-128)/128;if(v>m)m=v}var now=performance.now();if(m>mx)mx=m;if(!spoke&&mx===0&&now-t0>1500){spoke=1;setTimeout(function(){try{r.state==='recording'&&r.stop()}catch(e){}},5500);return}
     if(!spoke)floor=floor*.97+Math.min(m,.08)*.03;var thr=Math.max(.045,floor*2.4);
     if(m>thr){loud++;if(loud>3&&!spoke){spoke=1;part&&part(O('Listening…','ກຳລັງຟັງ…'))}last=now}else loud=Math.max(0,loud-1);
     try{var o=document.querySelector('.jfc-orb');if(o&&m>thr&&spoke){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit')}}catch(e){}
     if((spoke&&now-last>1400)||(!spoke&&now-t0>9000)||now-t0>30000){try{r.stop()}catch(e){}return}
-    requestAnimationFrame(loop)})()}catch(e){spoke=1;setTimeout(function(){try{r.state==='recording'&&r.stop()}catch(e){}},8000)}}).catch(function(e){done([],e&&e.name==='NotAllowedError'?'not-allowed':'audio-capture')})}
+    requestAnimationFrame(loop)})()}catch(e){spoke=1;setTimeout(function(){try{r.state==='recording'&&r.stop()}catch(e){}},8000)}}).catch(function(e){micDiag('getUserMedia failed: '+(e&&(e.name+' '+e.message)));done([],e&&e.name==='NotAllowedError'?'not-allowed':'audio-capture')})}
 var MIC={ok:function(){return scbOK()||!!(window.HS&&HS.SRC)},
- listen:function(x,done,part,f){if(scbOK()){J.micSrc='scribe';scbListen(function(a,err){J.live='';J.micErr=err||'';if((err==='start-failed'||err==='audio-capture')&&window.HS&&HS.SRC){J.micSrc='device';HS.listen(x,done,part,f);return}if(err==='stt-failed'&&J.stt===0&&window.HS&&HS.SRC){J.micSrc='device';HS.listen(x,done,part,f);return}done(a,err)},part)}else{J.micSrc='device';HS.listen(x,done,part,f)}},
+ listen:function(x,done,part,f){if(scbOK()){J.micSrc='scribe';scbListen(function(a,err){J.live='';J.micErr=err||'';if(err==='start-failed'||err==='audio-capture'){J.err=J.callErr=O('The microphone didn’t start. Close other apps using the mic and try again.','ໄມໂຄຣໂຟນບໍ່ເລີ່ມ. ປິດແອັບອື່ນທີ່ໃຊ້ໄມ ແລ້ວລອງໃໝ່.')}if(err==='stt-failed'&&J.stt===0&&window.HS&&HS.SRC){J.micSrc='device';HS.listen(x,done,part,f);return}done(a,err)},part)}else{J.micSrc='device';HS.listen(x,done,part,f)}},
  stop:function(){if(SCB.rec){try{SCB.rec.state==='recording'&&SCB.rec.stop()}catch(e){}}else try{HS.stop()}catch(e){}},
  abort:function(){SCB.cancel=1;if(SCB.rec){try{SCB.rec.stop()}catch(e){}}scbFree();try{HS.abort()}catch(e){}}};
 /* shared teacher kit: lets Jfortoi & Alina use the same AI brain and microphone */
