@@ -3772,6 +3772,62 @@ render();
 .fx-menu{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:20px;min-width:190px}
 .fx-mi{font-size:15px;padding:6px 12px 6px 6px;gap:10px}.fx-mic{width:32px;height:32px}
 </style>
+<style id="calmcss">/* Finishing layer for the main screens: flat colour, thin lines, one accent.
+   Keep it last in the file. Colour marks meaning only: pink = action, blue/green/amber/red = the four skills. */
+html{--c-page:#FFF1F4;--c-card:#fff;--c-soft:#FCE8EE;--c-line:#F2D5DE;--c-act:#D3174C;--c-ink2:#8A1538}
+html[data-theme="dark"]{--c-page:#1B1015;--c-card:#281920;--c-soft:#3A2430;--c-line:#46303A;--c-act:#D3174C;--c-ink2:#FFB3CB}
+html.gmh{background:var(--c-page)!important}
+/* cards: flat surface and a hairline, no glow and no decorative circles */
+#app#app#app#app .hx,#app#app#app#app .hero.s2h,#app#app#app#app .p3w .p3-band,#app#app#app#app .g3-st,#app#app#app#app .wc-entry,#app#app#app#app .sc-entry,#app#app#app#app .vl-add,#app#app#app#app .s2-t,#app#app#app#app .s2-r,#app#app#app#app .p3w .p3-t,#app#app#app#app .p3w .p3-ex,#app#app#app#app .p2-card,#app#app#app#app .hd-c,#app#app#app#app .pl-emp,#app#app#app#app .g3-c,#app#app#app#app .pf4-goal,#app#app#app#app .pf3-list,#app#app#app#app .pf3-acc,#app#app#app#app .pf4-bgs,#app#app#app#app .pf5-id,#app#app#app#app .hp-l button{background:var(--c-card)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#app#app#app#app .hx::before,#app#app#app#app .hx::after,#app#app#app#app .hero.s2h::before,#app#app#app#app .hero.s2h::after,#app#app#app#app .vl-add::after,#app#app#app#app .pf3-pay::after,#app#app#app#app .jf-card::before,#app#app#app#app .p3w .p3-s .art3{display:none!important}
+#app#app#app#app .hp-l li:not(:first-child) button{background:none!important;box-shadow:none!important}
+#app#app#app#app div.g:not(.pf3-pay):not(.glass){box-shadow:inset 0 0 0 1px var(--c-line)!important}
+/* one main button style */
+#app#app#app#app .zqprac,#app#app#app#app .hx-cta,#app#app#app#app .btn.pri,#app#app#app#app .vl-ep,#app#app#app#app .chip.on{background:var(--c-act)!important;color:#fff!important;box-shadow:none!important}
+#app#app#app#app :not(.pf4-bgs *).soft-pk,#app#app#app#app .btn.pri{background:var(--c-act)!important;box-shadow:none!important}
+@media (min-width:1024px){#app#app#app#app nav.g[aria-label] button.on{background:var(--c-act)!important;box-shadow:none!important}}
+#app#app#app#app .hx-cta i{background:none!important;box-shadow:none!important;color:#fff!important}
+html #app#app#app#app .c2-row button.chip.on,html[data-theme] #app#app#app#app .c2-row button.chip.on{background:var(--c-act)!important;box-shadow:none!important}
+#app#app#app#app .wc-entry,#app#app#app#app .sc-entry{color:var(--c-ink2)!important}
+#app#app#app#app .chip,#app#app#app#app .c2-lv,#app#app#app#app .hx-lnk,#app#app#app#app .p2-bt,#app#app#app#app .p3w .p3-band .go,#app#app#app#app .pf4-plan,#app#app#app#app .g3vs,#app#app#app#app .pf5-crown,#app#app#app#app .jfp-pb,#app#app#app#app .jf-cb .call{box-shadow:none!important}
+#app#app#app#app .hx-lnk,#app#app#app#app .p2-bt{background:var(--c-soft)!important}
+/* the four skills keep their colours, flat */
+#app#app#app#app .p3w .p3-s{box-shadow:none!important}
+#app#app#app#app .p3w .p3-s.k0{background:#2C57A8!important}#app#app#app#app .p3w .p3-s.k1{background:#1F7A54!important}
+#app#app#app#app .p3w .p3-s.k2{background:#A3640A!important}#app#app#app#app .p3w .p3-s.k3{background:#C2164A!important}
+/* bottom menu: solid, so the page no longer shows through the labels */
+#app#app#app#app nav.g{background:var(--c-card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--c-line)!important;box-shadow:0 6px 18px -10px rgba(70,20,40,.35)!important}
+#app#app#app#app nav.g::after,#app#app#app#app nav.g .lens::after{display:none!important}
+#app#app#app#app nav.g .lens{background:var(--c-soft)!important;box-shadow:none!important;border:0!important}
+/* page titles: the word is enough, the yellow tile repeated the menu icon */
+#app#app#app#app .gx-ttl .gx-badge{display:none!important}
+/* study: teachers line up with the other cards, one calm tone */
+#app#app#app#app .wc-hubw{padding-left:0!important;padding-right:0!important}
+#app#app#app#app .wc-entry .av,#app#app#app#app .sc-entry .av{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important;text-shadow:none!important}
+#app#app#app#app .wc-entry small,#app#app#app#app .sc-entry small,#app#app#app#app .wc-entry b,#app#app#app#app .sc-entry b,#app#app#app#app .wc-entry em,#app#app#app#app .sc-entry em{color:var(--c-ink2)!important}
+#app#app#app#app .wc-entry .tx span,#app#app#app#app .sc-entry .tx span{color:var(--mut)!important}
+#app#app#app#app .bx-sk i,#app#app#app#app .pl-emp .pl-em{color:var(--c-ink2)}
+#app#app#app#app .bx-sk i svg{display:block}
+/* kids' cards, games and video covers: solid colour */
+#app#app#app#app .s2-kt.a,#app#app#app#app .g3-k.a{background:#FFDD8A!important}#app#app#app#app .s2-kt.b,#app#app#app#app .g3-k.b{background:#FFC2D5!important}
+#app#app#app#app .g3-d{background:#FFF0CC!important;box-shadow:none!important;border:0!important}#app#app#app#app .g3-d+.g3-d{background:#FCDDE7!important}
+#app#app#app#app .c2-th{box-shadow:none!important}#app#app#app#app .c2-th .fb.l1{background:#E0527D!important}#app#app#app#app .c2-th .fb.l2{background:#B9771A!important}#app#app#app#app .c2-th .fb.l3{background:#3F6FB8!important}#app#app#app#app .c2-th .fb.l4{background:#B03263!important}
+/* tutor card */
+#app#app#app#app .jf-card{background:#7A1744!important;box-shadow:none!important}
+#app#app#app#app .jf-cb button svg{vertical-align:-3px}
+/* profile: settings icons share one tone, stat tiles too */
+#app#app#app#app .pf4-cv:not(.img){background:var(--c-soft)!important;box-shadow:none!important}
+#app#app#app#app .pf5-av{background:var(--c-line)!important;box-shadow:none!important}
+#app#app#app#app .pf5-xp,#app#app#app#app .pf5-st>div,#app#app#app#app .pf4-gt .big{background:var(--c-soft)!important}
+#app#app#app#app .pf5-st>div span{background:none!important;color:var(--c-ink2)!important}
+#app#app#app#app .pf3-pay{background:#FFE9B0!important;box-shadow:none!important}
+#app#app#app#app .pf3-r .ti,#app#app#app#app .pf4-rows .ti{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important}
+html[data-theme="dark"] #app#app#app#app .g3-d{background:#3D3020!important}html[data-theme="dark"] #app#app#app#app .g3-d+.g3-d{background:#432734!important}
+html[data-theme="dark"] #app#app#app#app .g3-d .xp{color:#FFC98A!important}
+html[data-theme="dark"] #app#app#app#app .vl-add b,html[data-theme="dark"] #app#app#app#app .vl-add .vl-et b{color:#FFE9F2!important}html[data-theme="dark"] #app#app#app#app .vl-add{color:#DDB9C7!important}html[data-theme="dark"] #app#app#app#app .vl-add small,html[data-theme="dark"] #app#app#app#app .vl-add span:not(.vl-ep):not(.vl-eic){color:#DDB9C7!important}
+html[data-theme="dark"] #app#app#app#app .p3w .p3-r>:last-child{background:var(--c-soft)!important;color:#FFD9E5!important}
+html[data-theme="dark"] #app#app#app#app .s2h>:first-child{color:#DDB9C7!important}
+</style>
 </body></html>
 
 <style>
@@ -7176,14 +7232,14 @@ function build(){if(!window.S||S.tab!=='game'||S.view!=='hub')return;var app=doc
  var h='<div class="gh3">'
  +'<div class="g3-st"><div><b>'+s.xp+'</b><small>XP</small></div><div><b>'+s.won+'</b><small>'+O('Challenges won','ຊະນະການທ້າ')+'</small></div><div><b>'+s.pend+'</b><small>'+O('Waiting for you','ຄຳທ້າລໍຖ້າ')+'</small></div></div>'
  +(s.pend?'<button class="g3-pend" data-a="g3pend"><span class="n">'+s.pend+'</span><span class="t"><b>'+O('Friends challenged you!','ໝູ່ທ້າເຈົ້າແລ້ວ!')+'</b><small>'+O('Accept and beat their score','ຮັບຄຳທ້າ ແລ້ວເອົາຊະນະຄະແນນເຂົາ')+'</small></span><span class="go">›</span></button>':'')
- +'<div class="g3-h"><b>⚔️ '+O('Play with friends','ແຂ່ງກັບໝູ່')+'</b><span>+10 · +20 XP</span></div>'
+ +'<div class="g3-h"><b>'+O('Play with friends','ແຂ່ງກັບໝູ່')+'</b><span>+10 · +20 XP</span></div>'
  +'<div class="g3-duel">'
  +'<button class="g3-d" data-a="gopen" data-m="bee"><span class="g3vs">VS</span><span class="em">🐝</span><span class="bg" aria-hidden="true">🐝</span><b>'+e2(G('bee').t||O('Spelling Bee','ສະກົດຄຳ'))+'</b><small>'+O('Same 10 words. Who spells faster?','10 ຄຳດຽວກັນ ໃຜສະກົດໄວກວ່າ?')+'</small><span class="xp">'+O('Solo or challenge','ຄົນດຽວ ຫຼື ທ້າໝູ່')+' ›</span></button>'
  +'<button class="g3-d" data-a="gopen" data-m="rush"><span class="g3vs">VS</span><span class="em">⚡</span><span class="bg" aria-hidden="true">⚡</span><b>'+e2(G('rush').t||O('Word Rush','ແຂ່ງຄຳສັບ'))+'</b><small>'+O('60 seconds, combos ×2 ×3. Beat my score!','60 ວິນາທີ ຄອມໂບ ×2 ×3 ເອົາຊະນະຄະແນນຂ້ອຍ!')+'</small><span class="xp">'+O('Solo or challenge','ຄົນດຽວ ຫຼື ທ້າໝູ່')+' ›</span></button>'
  +'</div>'
- +'<div class="g3-h"><b>🎯 '+O('Skill games','ເກມຝຶກທັກສະ')+'</b><span>'+O('Level by level','ຫຼິ້ນເທື່ອລະບົດ')+'</span></div>'
+ +'<div class="g3-h"><b>'+O('Skill games','ເກມຝຶກທັກສະ')+'</b><span>'+O('Level by level','ຫຼິ້ນເທື່ອລະບົດ')+'</span></div>'
  +'<div class="g3-grid">'+['match','listen','say','pairs'].map(prac).join('')+'</div>'
- +'<div class="g3-h"><b>🧸 '+O('Picture games','ເກມຮູບພາບ')+'</b><span>'+O('Great for kids','ເໝາະກັບເດັກນ້ອຍ')+'</span></div>'
+ +'<div class="g3-h"><b>'+O('Picture games','ເກມຮູບພາບ')+'</b><span>'+O('Great for kids','ເໝາະກັບເດັກນ້ອຍ')+'</span></div>'
  +'<div class="g3-kids"><button class="g3-k a" data-a="gopen" data-m="pic"><span class="em" aria-hidden="true">🐒</span><b>'+e2(G('pic').t)+'</b><small>'+e2(G('pic').d)+'</small></button><button class="g3-k b" data-a="gopen" data-m="psay"><span class="em" aria-hidden="true">🔍</span><b>'+e2(G('psay').t)+'</b><small>'+e2(G('psay').n||G('psay').d)+'</small></button></div>'
  +'</div>';
  var sub=app.querySelector('.gx-sub');if(sub&&sub.firstChild)sub.firstChild.textContent=O('Play, learn and challenge your friends.','ຫຼິ້ນ · ຮຽນ · ແຂ່ງກັບໝູ່');
@@ -9636,7 +9692,7 @@ function askDone(){var a=S.plAct;if(!a||Date.now()-a.t<45000)return'';var it=all
 /* ---------- home section ---------- */
 function homeSec(){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
  var h='<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'"><div class="pl-hd"><h2>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h2><button class="pl-add" data-a="pladd">+ '+O('Add','ເພີ່ມ')+'</button></div>'+askDone();
- if(!L.length)return h+'<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">📝</span><span><b>'+O('What will you learn today?','ມື້ນີ້ຈະຮຽນຫຍັງ?')+'</b><span>'+O('Write your plan, choose a time and how important it is. We remind you on time.','ຂຽນແຜນ, ເລືອກເວລາ ແລະ ຄວາມສຳຄັນ. ແອັບຈະແຈ້ງເຕືອນເມື່ອຮອດເວລາ.')+'</span></span></button></section>';
+ if(!L.length)return h+'<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">'+window.ic('pen',22)+'</span><span><b>'+O('What will you learn today?','ມື້ນີ້ຈະຮຽນຫຍັງ?')+'</b><span>'+O('Write your plan, choose a time and how important it is. We remind you on time.','ຂຽນແຜນ, ເລືອກເວລາ ແລະ ຄວາມສຳຄັນ. ແອັບຈະແຈ້ງເຕືອນເມື່ອຮອດເວລາ.')+'</span></span></button></section>';
  return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length+' ›':(left?left+' '+O('left today','ລາຍການທີ່ຍັງເຫຼືອ'):'🎉 '+O('All done today','ມື້ນີ້ຮຽນຄົບແລ້ວ'))+' · '+O('Open plan ›','ເປີດແຜນ ›'))+'</button></section>'}
 
 /* ---------- full page ---------- */
@@ -9654,7 +9710,7 @@ function pageV(){var t=today(),d=S.pld||t,L=forDay(d),k=L.filter(function(x){ret
  var h='<div class="pl-w"><div class="pl-top"><button class="pl-bk" data-a="plback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><h1>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h1></div>'
   +'<div class="pl-days" role="group" aria-label="'+O('Day','ວັນ')+'">'+days+'</div>'+permNote()+askDone();
  h+='<div class="pl-sum">'+ring(k,L.length)+'<div><b>'+k+'/'+L.length+'</b><br>'+E(dayName(d))+' · '+(L.length?(k===L.length?O('everything done 🎉','ສຳເລັດໝົດແລ້ວ 🎉'):O('tap Start to learn now','ກົດ ເລີ່ມ ເພື່ອຮຽນເລີຍ')):O('nothing planned yet','ຍັງບໍ່ມີແຜນ'))+'</div></div>';
- if(!L.length)h+='<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">🗓️</span><span><b>'+O('Plan this day','ວາງແຜນສຳລັບມື້ນີ້')+'</b><span>'+O('Pick what to learn, a time, and mark it urgent or important.','ເລືອກສິ່ງທີ່ຈະຮຽນ, ເວລາ ແລະ ໝາຍວ່າດ່ວນ ຫຼື ສຳຄັນ.')+'</span></span></button>';
+ if(!L.length)h+='<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">'+window.ic('pen',22)+'</span><span><b>'+O('Plan this day','ວາງແຜນສຳລັບມື້ນີ້')+'</b><span>'+O('Pick what to learn, a time, and mark it urgent or important.','ເລືອກສິ່ງທີ່ຈະຮຽນ, ເວລາ ແລະ ໝາຍວ່າດ່ວນ ຫຼື ສຳຄັນ.')+'</span></span></button>';
  else{var G=[['u',O('Urgent','ດ່ວນ')],['i',O('Important','ສຳຄັນ')],['n',O('Other plans','ແຜນອື່ນໆ')]];
   var todo=L.filter(function(x){return!dn(x,d)}),fin=L.filter(function(x){return dn(x,d)});
   G.forEach(function(g){var a=todo.filter(function(x){return(x.p||'n')===g[0]});if(a.length)h+='<div class="pl-grp">'+PR[g[0]][2]+' '+g[1]+' · '+a.length+'</div><ul class="pl-list">'+a.map(function(it){return row(it,d)}).join('')+'</ul>'});
@@ -11035,7 +11091,7 @@ function build(app){
   +'<label class="pf5-bio"><input id="pbio" value="'+E(bio)+'" placeholder="'+O('Say something about you','ຂຽນກ່ຽວກັບຕົວເຈົ້າ')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'"></label>'
   +(pro?'<span class="pf5-pro">'+ic('crown',13)+' Pro</span>':'')
   +'<div class="pf5-fw"><button data-fl="open" data-t="f"><b id="pf3-nf">'+nf+'</b><span>'+O('Followers','ຜູ້ຕິດຕາມ')+'</span></button><button data-fl="open" data-t="g"><b id="pf3-ng">'+ng+'</b><span>'+O('Following','ກຳລັງຕິດຕາມ')+'</span></button></div>'
-  +'<div class="pf5-xp"><div class="t"><b>'+ic('star',14)+O('Level','ເລເວວ')+' '+L+'</b><span><b>'+x+'</b> / '+hi+' XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(L+1)+' ✨</small></div>'
+  +'<div class="pf5-xp"><div class="t"><b>'+ic('star',14)+O('Level','ເລເວວ')+' '+L+'</b><span><b>'+x+'</b> / '+hi+' XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(L+1)+'</small></div>'
   +'<div class="pf5-st">'
    +'<div class="f"><span>'+ic('fire',18)+'</span><b>'+E(tv(0))+'</b><small>'+O('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</small></div>'
    +'<div class="c"><span>'+ic('film',18)+'</span><b>'+E(tv(1))+'</b><small>'+O('Clips','ຄລິບ')+'</small></div>'
@@ -14398,7 +14454,7 @@ function mountMini(){var h=document.getElementById('jf-mini');if(!h||!window.JF3
 
 /* ---------- views ---------- */
 function card(){var m=msn(J.mi),n=J.msgs.filter(function(x){return x.r==='u'}).length;
- return '<div class="jf-card"><div class="jf-mini" id="jf-mini"></div><div class="jf-ct"><span class="jf-tag"><i></i>'+O('AI tutor · online','ຄູ AI · ອອນລາຍ')+'</span><b>'+NAME+'</b><small>'+(n?O('Continue: ','ຕໍ່: ')+E(lo()?m.lo:m.en):O('Your AI English tutor — talk, learn and get corrected by voice.','ຄູ AI ສອນພາສາອັງກິດ — ລົມ, ຮຽນ ແລະ ແກ້ໄຂດ້ວຍສຽງ.'))+'</small><div class="jf-cb"><button class="call" data-a="jfcall">📞 '+O('Live call','ໂທສົດ')+'</button><button data-a="jfopen" aria-label="'+O('Chat with '+NAME,'ແຊັດກັບ '+NAME)+'">💬 '+O('Chat','ແຊັດ')+'</button></div></div></div>'}
+ return '<div class="jf-card"><div class="jf-mini" id="jf-mini"></div><div class="jf-ct"><span class="jf-tag"><i></i>'+O('AI tutor · online','ຄູ AI · ອອນລາຍ')+'</span><b>'+NAME+'</b><small>'+(n?O('Continue: ','ຕໍ່: ')+E(lo()?m.lo:m.en):O('Your AI English tutor — talk, learn and get corrected by voice.','ຄູ AI ສອນພາສາອັງກິດ — ລົມ, ຮຽນ ແລະ ແກ້ໄຂດ້ວຍສຽງ.'))+'</small><div class="jf-cb"><button class="call" data-a="jfcall">'+window.ic('phone',17)+' '+O('Live call','ໂທສົດ')+'</button><button data-a="jfopen" aria-label="'+O('Chat with '+NAME,'ແຊັດກັບ '+NAME)+'">'+window.ic('chat',17)+' '+O('Chat','ແຊັດ')+'</button></div></div></div>'}
 function bubA(m,i,last){return '<div class="jf-msg a"><div class="jf-b">'+(m.off?'<span class="jf-off">'+O('Practice mode','ໂໝດຝຶກ')+'</span>':'')+'<p>'+TW(m.t)+'</p>'+(m.lo&&(J.showLo||m.slo)?'<p class="jf-lo">'+E(m.lo)+'</p>':'')+(m.note?'<div class="jf-note">📌 '+E(m.note)+(m.saved&&m.saved.length?'':'<button class="jf-nsv" data-a="jfnsave" data-i="'+i+'">+ '+O('Save','ບັນທຶກ')+'</button>')+'</div>':'')+(m.saved&&m.saved.length?'<div class="jf-saved">'+'📒 '+O('Saved to your notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ')+': <b>'+E(m.saved.join(', '))+'</b>'+'<button data-a="jfopennotes">'+O('Open notes','ເປີດໂນ້ດ')+' →</button></div>':'')+'<div class="jf-bt"><button data-a="jfsay" data-i="'+i+'" aria-label="'+O('Listen again','ຟັງອີກ')+'">'+I.spk+'</button>'+(m.lo&&!J.showLo?'<button data-a="jflo1" data-i="'+i+'">'+(m.slo?O('Hide Lao','ເຊື່ອງລາວ'):'ລາວ')+'</button>':'')+'</div></div></div>'}
 function bubU(m){return '<div class="jf-msg u"><div class="jf-b">'+E(m.t)+'</div>'+(m.fix?'<div class="jf-fix"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><b>'+E(m.fix)+'</b>'+(m.why?'<span>'+E(m.why)+'</span>':'')+'<button data-a="jfhear" data-t="'+E(m.fix)+'">'+I.spk+'</button></div>':m.ok&&!/[\u0E80-\u0EFF]/.test(m.t||'')?'<div class="jf-ok">✓ '+O('Perfect sentence!','ປະໂຫຍກດີເລີດ!')+'</div>':'')+'</div>'}
 function goalsHTML(){var m=msn(J.mi);if(!m.goals.length)return '<div class="jf-goals"><button class="jf-mis" data-a="jfpick" aria-haspopup="dialog"><span>'+m.e+'</span><b>'+E(lo()?m.lo:m.en)+'</b>'+I.chev+'</button><small class="jf-lvl">'+O((LV.filter(function(x){return x[0]===J.lv})[0]||LV[1])[1][0],(LV.filter(function(x){return x[0]===J.lv})[0]||LV[1])[1][1])+'</small></div>';return '<div class="jf-goals"><button class="jf-mis" data-a="jfpick" aria-haspopup="dialog"><span>'+m.e+'</span><b>'+E(lo()?m.lo:m.en)+'</b>'+I.chev+'</button><div class="jf-gl" aria-label="'+O('Goals','ເປົ້າໝາຍ')+'">'+m.goals.map(function(g,i){var d=J.goals.indexOf(i+1)>=0;return '<span class="'+(d?'on':'')+'" title="'+E(lo()?g[1]:g[0])+'"><i>'+(d?'✓':(i+1))+'</i>'+E(lo()?g[1]:g[0])+'</span>'}).join('')+'</div></div>'}
@@ -17616,7 +17672,7 @@ window.WC=T1;if(window.A)A.wcopen=function(){T1.open()};
 
 /* entry card on the Study tab and the book shelf */
 window.wcCard=function(){var s=T1._st,n=Object.keys(s.srs||{}).length,d=Object.keys(s.srs||{}).filter(function(k){return s.srs[k].due<=Date.now()}).length;
- return '<button class="wc-entry" data-a="wcopen"><span class="av">🏀</span><span class="tx"><small>'+O('Teacher · Words & phrases','ຄູ · ຄຳສັບ ແລະ ວະລີ')+'</small><b>'+O('Learn words with Jfortoi','ຮຽນຄຳສັບກັບ Jfortoi')+'</b><span>'+O('He teaches you, you practise, then you use the words in your own sentences.','ລາວສອນ, ເຈົ້າຝຶກ, ແລ້ວໃຊ້ຄຳສັບໃນປະໂຫຍກຂອງເຈົ້າເອງ.')+'</span><em>'+(d?'📅 '+d+' '+O('to review','ຄຳລໍຖ້າທົບທວນ')+' · ':'')+n+' '+O('learned','ຄຳທີ່ຮຽນແລ້ວ')+' · ⚡ '+(s.xp||0)+' XP</em></span><span class="go">›</span></button>'};
+ return '<button class="wc-entry" data-a="wcopen"><span class="av">'+window.ic('book',26)+'</span><span class="tx"><small>'+O('Teacher · Words & phrases','ຄູ · ຄຳສັບ ແລະ ວະລີ')+'</small><b>'+O('Learn words with Jfortoi','ຮຽນຄຳສັບກັບ Jfortoi')+'</b><span>'+O('He teaches you, you practise, then you use the words in your own sentences.','ລາວສອນ, ເຈົ້າຝຶກ, ແລ້ວໃຊ້ຄຳສັບໃນປະໂຫຍກຂອງເຈົ້າເອງ.')+'</span><em>'+(d?'📅 '+d+' '+O('to review','ຄຳລໍຖ້າທົບທວນ')+' · ':'')+n+' '+O('learned','ຄຳທີ່ຮຽນແລ້ວ')+' · '+(s.xp||0)+' XP</em></span><span class="go">›</span></button>'};
 if(window.ibShelf){var s0=window.ibShelf;window.ibShelf=function(){return wcCard()+s0.apply(this,arguments)}}
 })();
 (function(){if(!window.wcCard||typeof render!=='function')return;var r0=render;render=function(){r0.apply(this,arguments);try{
@@ -17733,7 +17789,7 @@ var T2=LSTEACH({key:'sc',theme:'t-girl',voice:'alina',bump:'sent',nameEn:'Teache
  conf:['#EC4899','#A855F7','#F59E0B','#22D3EE','#F43F5E','#FDE047']});
 window.SC=T2;if(window.A)A.scopen=function(){T2.open()};
 window.scCard=function(){var s=T2._st,n=Object.keys(s.srs||{}).length,d=Object.keys(s.srs||{}).filter(function(k){return s.srs[k].due<=Date.now()}).length;
- return '<button class="sc-entry" data-a="scopen"><span class="av">📣</span><span class="tx"><small>'+O('Teacher · Sentences & conversation','ຄູ · ປະໂຫຍກ ແລະ ການສົນທະນາ')+'</small><b>'+O('Speak & write with Teacher Alina','ເວົ້າ ແລະ ຂຽນກັບຄູ Alina')+'</b><span>'+O('Real conversations, formal vs casual English, role-play and IELTS mini writing — with feedback.','ບົດສົນທະນາແທ້, ພາສາທາງການ ແລະ ກັນເອງ, ສະແດງບົດບາດ ແລະ ຂຽນ IELTS — ມີຄຳແນະນຳ.')+'</span><em>'+(d?'📅 '+d+' '+O('to review','ລໍຖ້າທົບທວນ')+' · ':'')+n+' '+O('learned','ທີ່ຮຽນແລ້ວ')+' · ⚡ '+(s.xp||0)+' XP</em></span><span class="go">›</span></button>'};
+ return '<button class="sc-entry" data-a="scopen"><span class="av">'+window.ic('chat',26)+'</span><span class="tx"><small>'+O('Teacher · Sentences & conversation','ຄູ · ປະໂຫຍກ ແລະ ການສົນທະນາ')+'</small><b>'+O('Speak & write with Teacher Alina','ເວົ້າ ແລະ ຂຽນກັບຄູ Alina')+'</b><span>'+O('Real conversations, formal vs casual English, role-play and IELTS mini writing — with feedback.','ບົດສົນທະນາແທ້, ພາສາທາງການ ແລະ ກັນເອງ, ສະແດງບົດບາດ ແລະ ຂຽນ IELTS — ມີຄຳແນະນຳ.')+'</span><em>'+(d?'📅 '+d+' '+O('to review','ລໍຖ້າທົບທວນ')+' · ':'')+n+' '+O('learned','ທີ່ຮຽນແລ້ວ')+' · '+(s.xp||0)+' XP</em></span><span class="go">›</span></button>'};
 if(window.wcCard){var w0=window.wcCard;window.wcCard=function(){return w0()+scCard()}}
 })();
 </script>
@@ -20031,7 +20087,7 @@ window.BANDX=function(){var h=g('lrwh',{}),out={};
  var bs=['listen','read','write','speak'].map(function(k){return out[k]&&out[k].b}).filter(function(x){return x!=null});
  out.n=bs.length;out.o=bs.length?ir(bs.reduce(function(a,b){return a+b},0)/bs.length):null;return out};
 /* the four skills under the Home band */
-window.bxRow=function(){var X=BANDX(),sk=[['listen','🎧',O('Listening','ຟັງ'),'xlisten'],['read','📖',O('Reading','ອ່ານ'),'xread'],['write','✍️',O('Writing','ຂຽນ'),'write'],['speak','🎤',O('Speaking','ເວົ້າ'),'speak']];
+window.bxRow=function(){var X=BANDX(),sk=[['listen',window.ic('head',18),O('Listening','ຟັງ'),'xlisten'],['read',window.ic('book',18),O('Reading','ອ່ານ'),'xread'],['write',window.ic('pen',18),O('Writing','ຂຽນ'),'write'],['speak',window.ic('mic',18),O('Speaking','ເວົ້າ'),'speak']];
  var note=X.n===0?O('From your level test. Do a practice test to get your real band.','ຈາກແບບທົດສອບລະດັບ. ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.')
   :X.n<4?O('From your practice results · '+X.n+' of 4 skills','ຈາກຜົນການຝຶກ · '+X.n+' ໃນ 4 ທັກສະ'):O('From your latest practice in all 4 skills','ຈາກການຝຶກລ່າສຸດທັງ 4 ທັກສະ');
  return '<div class="bx-row">'+sk.map(function(s){var v=X[s[0]];return '<button class="bx-sk'+(v?'':' none')+'" data-a="jump" data-t="practice" data-v="'+s[3]+'" aria-label="'+s[2]+' '+(v?v.b.toFixed(1):O('not tested','ຍັງບໍ່ໄດ້ທົດສອບ'))+'"><i aria-hidden="true">'+s[1]+'</i><b>'+(v?v.b.toFixed(1):'–')+'</b><small>'+s[2]+'</small></button>'}).join('')+'</div><p class="bx-note">'+note+'</p>'};
