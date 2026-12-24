@@ -6244,6 +6244,66 @@ try{if(S.tab==='home')render()}catch(_){}
 .p2-wk span{padding:7px 13px;border-radius:999px;background:var(--sf);font-size:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd) 18%,transparent)}
 @media (prefers-reduced-motion:no-preference){.p2w>*{animation:h2in .5s cubic-bezier(.2,.7,.2,1) both}.p2w>*:nth-child(2){animation-delay:.05s}.p2w>*:nth-child(3){animation-delay:.1s}.p2w>*:nth-child(4){animation-delay:.15s}.p2-xb i,.p2-sr .tr i{animation:p2g 1s .2s cubic-bezier(.2,.7,.2,1) both}@keyframes p2g{from{width:0}}@keyframes h2in{from{opacity:0;transform:translateY(10px)}}}
 </style>
+<script id="prog6js">
+(function(){
+var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
+var ARW='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function go(at,b,s){return '<button class="h6-go" '+at+'><span><b>'+b+'</b><small>'+s+'</small></span>'+ARW+'</button>'}
+function X(){var x=0,l=1;try{x=LBX.xp();l=LBX.lv(x)}catch(_){}return {x:x,l:l,lo:60*(l-1)*(l-1),hi:60*l*l}}
+function sk(){try{return streak()||0}catch(_){return 0}}
+function bx(){try{return BANDX()}catch(_){return {n:0}}}
+function skl(){return [['listen',O('Listening','ການຟັງ'),'xlisten'],['read',O('Reading','ການອ່ານ'),'xread'],['write',O('Writing','ການຂຽນ'),'write'],['speak',O('Speaking','ການເວົ້າ'),'speak']]}
+function dl(k){var p=String(k).split('-');return (+p[2])+'/'+(+p[1])}
+/* the band over time, only once there are two days to compare */
+function chart(tg){var bh=st.bh||{},ks=Object.keys(bh).sort(function(a,b){var f=function(k){var p=k.split('-');return p[0]*400+p[1]*32+ +p[2]};return f(a)-f(b)}).slice(-14);if(ks.length<2)return '';
+ var W=320,H=96,vs=ks.map(function(k){return +bh[k]}).concat([tg]),lo=Math.min.apply(0,vs)-.4,hi=Math.max.apply(0,vs)+.4,Y=function(b){return (8+(hi-b)/(hi-lo)*(H-16)).toFixed(1)},pt=ks.map(function(k,i){return (6+i*((W-12)/(ks.length-1))).toFixed(1)+','+Y(bh[k])}),e=pt[pt.length-1].split(',');
+ return '<div class="p6-ch"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+O('Your band from ','ລະດັບຂອງເຈົ້າ ຈາກ ')+(+bh[ks[0]]).toFixed(1)+O(' to ',' ຫາ ')+(+bh[ks[ks.length-1]]).toFixed(1)+'"><line x1="0" x2="'+W+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'"/><polyline points="'+pt.join(' ')+'"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="5"/></svg><p><span>'+dl(ks[0])+'</span><span>'+O('Dashed line: your target','ເສັ້ນຂີດ: ເປົ້າໝາຍຂອງເຈົ້າ')+'</span><span>'+dl(ks[ks.length-1])+'</span></p></div>'}
+function top(){var e=window.est||0,tg=window.tgt||6.5,B=bx(),R=skl(),nx=null,btn;
+ if(!e)return '<section class="p6-top"><h2>'+O('What’s your IELTS level?','ລະດັບ IELTS ຂອງເຈົ້າແມ່ນເທົ່າໃດ?')+'</h2><p>'+O('Take a short test to see where you are now. Your target is ','ເຮັດແບບທົດສອບສັ້ນໆ ເພື່ອເບິ່ງລະດັບປັດຈຸບັນ. ເປົ້າໝາຍຂອງເຈົ້າແມ່ນ ')+tg.toFixed(1)+'.</p>'+go('data-a="retake"',O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ'),O('10 questions, about 2 min','10 ຂໍ້, ປະມານ 2 ນາທີ'))+'</section>';
+ R.forEach(function(r){if(!nx&&!B[r[0]])nx=r});
+ if(nx)btn=go('data-a="jump" data-t="practice" data-v="'+nx[2]+'"',O('Test your '+nx[1].toLowerCase(),'ທົດສອບ'+nx[1]),O('You don’t have a band for it yet','ທັກສະນີ້ຍັງບໍ່ມີລະດັບ'));
+ else{R.forEach(function(r){if(!nx||B[r[0]].b<B[nx[0]].b)nx=r});btn=go('data-a="jump" data-t="practice" data-v="'+nx[2]+'"',O('Practise '+nx[1].toLowerCase(),'ຝຶກ'+nx[1]),O('Your lowest skill, ','ທັກສະທີ່ຕ່ຳສຸດ, ')+B[nx[0]].b.toFixed(1))}
+ return '<section class="p6-top"><h2>'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'</h2><div class="p6-n"><b>'+e.toFixed(1)+'</b><p>'+(e<tg?'<strong>'+(L()?'ອີກ '+(tg-e).toFixed(1):(tg-e).toFixed(1)+' to go')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Your target is ','ເປົ້າໝາຍ ')+tg.toFixed(1)+'</p></div>'+chart(tg)+btn+'</section>'}
+function days(){var dc=(st&&st.dc)||{},ds=(st&&st.days)||[],s=sk(),n=0,o='',i,d,k,on;
+ var W=L()?['ອາ','ຈ','ອ','ພ','ພຫ','ສຸ','ສ']:['Su','Mo','Tu','We','Th','Fr','Sa'],hd='';
+ for(i=13;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);k=fd(d);on=!!(dc[k]||ds.indexOf(k)>=0);if(on)n++;if(i>6)hd+='<span>'+W[d.getDay()]+'</span>';o+='<i class="'+(on?'on':'')+(i?'':' td')+'">'+d.getDate()+'</i>'}
+ return '<section class="p6-c"><h2>'+(s>1?O(s+' days in a row','ຝຶກຕິດຕໍ່ກັນ '+s+' ມື້'):O('Days you practised','ມື້ທີ່ເຈົ້າຝຶກ'))+'</h2><p class="p6-s">'+(n?O(n+' of the last 14 days',n+' ມື້ ໃນ 14 ມື້ຜ່ານມາ'):O('Practise today and your first day turns pink.','ຝຶກມື້ນີ້ ແລ້ວມື້ທຳອິດຂອງເຈົ້າຈະເປັນສີບົວ.'))+'</p><div class="p6-d" role="img" aria-label="'+O(n+' of the last 14 days',n+' ມື້ ໃນ 14 ມື້ຜ່ານມາ')+'">'+hd+o+'</div></section>'}
+function skills(){var B=bx();
+ return '<section class="p6-c"><h2>'+O('Your four skills','4 ທັກສະຂອງເຈົ້າ')+'</h2><ul class="h6-l">'+skl().map(function(r){var v=B[r[0]],k=v&&v.k,s;
+  s=!v?O('No band yet','ຍັງບໍ່ມີລະດັບ'):r[0]==='write'?O(k+(k===1?' essay':' essays'),k+' ບົດຂຽນ'):r[0]==='speak'&&!v.full?O(k+(k===1?' answer':' answers'),k+' ຄຳຕອບ'):O(k+(k===1?' test':' tests'),k+' ແບບທົດສອບ');
+  return '<li'+(v?' class="hv"':'')+'><button data-a="jump" data-t="practice" data-v="'+r[2]+'"><span><b>'+r[1]+'</b><small>'+s+'</small></span><em>'+(v?v.b.toFixed(1):O('Test','ທົດສອບ'))+'</em></button></li>'}).join('')+'</ul></section>'}
+function level(){var q=X(),s=sk(),n=(st.days||[]).length,p=Math.max(2,Math.min(100,(q.x-q.lo)/(q.hi-q.lo)*100)).toFixed(0);
+ function of(a,b,en,lo){return a>=b?'':O(a+' of '+b+' '+en,a+'/'+b+' '+lo)}
+ var B=[['1',O('First day','ມື້ທຳອິດ'),n,1,'day','ມື້'],['3',O('3-day streak','3 ມື້ຕິດຕໍ່ກັນ'),s,3,'days','ມື້'],['7',O('7-day streak','7 ມື້ຕິດຕໍ່ກັນ'),s,7,'days','ມື້'],['100','100 XP',q.x,100,'XP','XP'],['500','500 XP',q.x,500,'XP','XP'],['5',O('Level 5','ເລເວວ 5'),q.l,5,'levels','ເລເວວ']];
+ return '<section class="p6-c p6-lv"><h2>'+O('Level ','ເລເວວ ')+q.l+'</h2><p class="p6-s">'+O(q.x+' XP. '+(q.hi-q.x)+' more for level '+(q.l+1),q.x+' XP. ອີກ '+(q.hi-q.x)+' XP ຮອດເລເວວ '+(q.l+1))+'</p><div class="s6-bar" role="progressbar" aria-valuemin="'+q.lo+'" aria-valuemax="'+q.hi+'" aria-valuenow="'+q.x+'" aria-label="XP"><i style="width:'+p+'%"></i></div>'
+ +'<ul class="p6-b">'+B.map(function(b){var ok=b[2]>=b[3];return '<li class="'+(ok?'on':'')+'"><i aria-hidden="true">'+b[0]+'</i><b>'+b[1]+'</b><small>'+(ok?O('Done','ໄດ້ແລ້ວ'):(b[4]==='levels'?O('Now level '+b[2],'ຕອນນີ້ເລເວວ '+b[2]):of(b[2],b[3],b[4],b[5])))+'</small></li>'}).join('')+'</ul></section>'}
+function weak(){var wk=Object.keys(st.wk||{}).sort(function(a,b){return st.wk[b]-st.wk[a]}).slice(0,8);if(!wk.length)return '';
+ return '<section class="p6-c p6-w"><h2>'+O('Words to say again','ຄຳທີ່ຄວນຝຶກອອກສຽງອີກ')+'</h2><p lang="en">'+wk.map(esc).join(', ')+'</p></section>'}
+/* ---------- leaderboard ---------- */
+function isF(id){var f=ld('fol',[]);return Array.isArray(f)&&f.indexOf(id)>=0}
+function n(v){return (v||0).toLocaleString('en-US')}
+function img(r,z){return '<img src="'+avu(r)+'" alt="" width="'+z+'" height="'+z+'">'}
+function pod(R){return '<ol class="p6-pd">'+[1,0,2].map(function(i){var r=R[i];return r?'<li class="r'+(i+1)+(r.id===LB.id?' me':'')+'"><button data-a="pview" data-i="'+esc(r.id)+'">'+img(r,i?72:92)+'<b>'+esc(r.name||'Learner')+'</b><small>'+n(r.xp)+' XP</small></button><i>'+(i+1)+'</i></li>':'<li class="r'+(i+1)+' no"><i>'+(i+1)+'</i></li>'}).join('')+'</ol>'}
+function me(R){var k=-1,h,s,x=X().x,g;R.forEach(function(r,i){if(r.id===LB.id)k=i});
+ if(!LB.joined&&k<0)return '<section class="p6-top"><h2>'+O('Join the leaderboard','ເຂົ້າຮ່ວມອັນດັບ')+'</h2><p>'+O('Other learners will see your nickname ('+esc(LBX.nm())+'), photo, level and XP.','ຜູ້ຮຽນຄົນອື່ນຈະເຫັນຊື່ຫຼິ້ນ ('+esc(LBX.nm())+'), ຮູບ, ເລເວວ ແລະ XP ຂອງເຈົ້າ.')+'</p>'+go('data-a="lbjoin"',O('Join','ເຂົ້າຮ່ວມ'),O('You can leave at any time','ອອກເມື່ອໃດກໍໄດ້'))+'</section>';
+ if(k===0){h=O('You’re number 1','ເຈົ້າຢູ່ອັນດັບ 1');s=O('Keep practising to stay on top.','ຝຶກຕໍ່ເພື່ອຮັກສາອັນດັບ.')}
+ else if(k>0){g=Math.max(1,(R[k-1].xp||0)-(R[k].xp||0)+1);h=O('You’re number '+(k+1),'ເຈົ້າຢູ່ອັນດັບ '+(k+1));s=O(n(g)+' XP more to pass '+esc(R[k-1].name||'Learner')+'.','ອີກ '+n(g)+' XP ຈະແຊງ '+esc(R[k-1].name||'Learner')+'.')}
+ else if(R.length>=20){g=Math.max(1,(R[R.length-1].xp||0)-x+1);h=O('You have '+n(x)+' XP','ເຈົ້າມີ '+n(x)+' XP');s=O(n(g)+' XP more to get into the top 20.','ອີກ '+n(g)+' XP ຈະເຂົ້າ 20 ອັນດັບທຳອິດ.')}
+ else{h=O('You’ve joined','ເຈົ້າເຂົ້າຮ່ວມແລ້ວ');s=O('Your name will show here in a moment.','ອີກບຶດໜຶ່ງ ຊື່ຂອງເຈົ້າຈະຂຶ້ນຢູ່ນີ້.')}
+ return '<section class="p6-top"><h2>'+h+'</h2><p>'+s+'</p>'+go('data-a="tab" data-t="practice"',O('Earn more XP','ເກັບ XP ເພີ່ມ'),O('10 XP for each exercise','ແຕ່ລະບົດຝຶກໄດ້ 10 XP'))+'</section>'}
+function row(r,k){var m=r.id===LB.id,on=isF(r.id);return '<li'+(m?' class="me"':'')+'><span class="k">'+k+'</span><button class="p" data-a="pview" data-i="'+esc(r.id)+'">'+img(r,44)+'<span><b>'+esc(r.name||'Learner')+(m?O(' (you)',' (ເຈົ້າ)'):'')+'</b><small>'+n(r.xp)+' XP</small></span></button>'+(m?'':'<button class="f" data-a="fol" data-i="'+esc(r.id)+'" aria-pressed="'+on+'">'+(on?O('Following','ຕິດຕາມແລ້ວ'):O('Follow','ຕິດຕາມ'))+'</button>')+'</li>'}
+function note(h,s,b){return '<div class="p6"><section class="p6-top"><h2>'+h+'</h2><p>'+s+'</p>'+(b||'')+'</section></div>'}
+A.lbf=function(d){S.lbf=d.v==='1'};
+window.P6={prog:function(){return '<div class="p6">'+top()+days()+skills()+level()+weak()+'</div>'},
+lb:function(){var R=LB.rows||[];
+ if(LB.err&&!R.length)return LB.id?note(O('The leaderboard didn’t load','ໂຫຼດອັນດັບບໍ່ໄດ້'),O('Check your internet and try again.','ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.'),'<button class="h6-go" data-a="lbseg" data-v="1"><span><b>'+O('Try again','ລອງໃໝ່')+'</b></span></button>')
+  :note(O('Sign in to see the leaderboard','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງອັນດັບ'),O('You keep the '+X().x+' XP you have now.','XP '+X().x+' ທີ່ເຈົ້າມີຍັງຢູ່ຄືເກົ່າ.'),'<button class="h6-go" data-a="tab" data-t="profile"><span><b>'+O('Go to my profile','ໄປທີ່ໂປຣໄຟລ໌')+'</b></span>'+ARW+'</button>');
+ if(!LB.ready&&!R.length)return '<div class="p6"><p class="p6-s p6-ld" role="status">'+O('Loading the leaderboard…','ກຳລັງໂຫຼດອັນດັບ…')+'</p></div>';
+ var fo=R.filter(function(r){return isF(r.id)&&r.id!==LB.id}),F=!!S.lbf&&fo.length>0,rows=R.map(function(r,i){return {r:r,k:i+1}}).filter(function(q){return F?isF(q.r.id)&&q.r.id!==LB.id:q.k>3});
+ return '<div class="p6 p6-lb">'+(R.length?pod(R):'')+me(R)+(rows.length||fo.length?'<section class="p6-c">'+(fo.length?'<div class="p6-tb"><button data-a="lbf" data-v="0" aria-pressed="'+!F+'">'+O('All learners','ທຸກຄົນ')+'</button><button data-a="lbf" data-v="1" aria-pressed="'+F+'">'+O('Following','ກຳລັງຕິດຕາມ')+' ('+fo.length+')</button></div>':'<h2>'+(R.length>=20?O('Top 20','20 ອັນດັບທຳອິດ'):O('All learners','ທຸກຄົນ'))+'</h2>')+'<ol class="p6-l">'+rows.map(function(q){return row(q.r,q.k)}).join('')+'</ol></section>':'')
+ +(LB.joined?'<button class="p6-lv2" data-a="lbleave">'+O('Leave the leaderboard','ອອກຈາກອັນດັບ')+'</button>':'')+'</div>'}};
+})();
+</script>
 <script id="prog2js">
 (function(){
 var L=function(){return window.S&&S.lang==='lo'},O=function(en,lo){return L()?lo:en};
@@ -6277,7 +6337,7 @@ function weak(){var wk=Object.keys(st.wk||{}).sort(function(a,b){return st.wk[b]
  return '<section><div class="h2-hd"><h2>'+O('Words to work on','ຄຳທີ່ຕ້ອງຝຶກຕື່ມ')+'</h2></div><div class="p2-wk">'+wk.map(function(w){return '<span>'+esc(w)+'</span>'}).join('')+'</div></section>'}
 var pOld=progV;progV=function(){var h=pOld();if(S.lbv)return h;var k='<div class="seg g lbs">',i=h.indexOf(k);if(i<0)return h;
  var j=h.indexOf('</div>',i)+6,top=h.slice(0,j);
- try{return top+'<div class="p2w">'+hero()+activity()+skills()+trend()+badges()+weak()+'</div>'}catch(e){return h}};
+ try{return top+P6.prog()}catch(e){return h}};
 try{if(S.tab==='progress')render()}catch(_){}
 })();
 </script>
@@ -6331,13 +6391,7 @@ function strip(){var R=LB.rows||[],i=-1,k;for(k=0;k<R.length;k++)if(R[k].id===LB
  return '<div class="lb2-me"><span class="rk"><span><small>'+O('Rank','ອັນດັບ')+'</small><br>'+rk+'</span></span><div style="flex:1;min-width:0"><p>'+txt+'</p>'+(i?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+'</div></div>'}
 var lOld=progV;progV=function(){var h=lOld();if(!S.lbv)return h;try{
  var k='<div class="seg g lbs">',a=h.indexOf(k);if(a<0)return h;var se=h.indexOf('</div>',a)+6,top=h.slice(0,se),rest=h.slice(se);
- var li=rest.indexOf('<div class="lrl">');if(li<0)return top+'<div class="lb2w">'+rest+'</div>';
- var le=blk(rest,li),list=rest.slice(li,le),pod=rest.slice(0,li),after=rest.slice(le);
- var fi=list.indexOf('<div class="fcard">'),fol='';if(fi>=0){var fe=blk(list,fi);fol=list.slice(fi,fe);list=list.slice(0,fi)+list.slice(fe)}
- list=list.replace(/ · (ທ່ານ|You|you)<\/div>/g,'</div>');
- list=list.replace(/(<div class="lr me">[\s\S]*?<div class="lxp">[\s\S]*?<\/div><\/div>)/,'$1<span class="lme">'+O('You','ເຈົ້າ')+'</span>');
- var n=(LB.rows||[]).length;
- return top+'<div class="lb2w">'+pod+strip()+'<section><div class="h2-hd"><h2>'+O('Rankings','ການຈັດອັນດັບ')+'</h2><span class="h2-meta">'+n+' '+O('learners','ຄົນ')+'</span></div>'+list+'</section>'+(fol?'<section>'+fol+'</section>':'')+after+'</div>'}catch(e){return h}};
+ return top+P6.lb()}catch(e){return h}};
 try{if(S.tab==='progress'&&S.lbv)render()}catch(_){}
 })();
 </script>
@@ -20638,6 +20692,86 @@ html[data-theme="dark"]{--t6-j:#2C4262;--t6-a:#4A3563;--k6-a:#5E4A17;--k6-b:#1F4
 :is(#app#app#app#app#app#app,body)[data-pg="study/hub"] .gx-ttl{padding-top:0!important}
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body)[data-pg="study/hub"] .gx-top{margin-top:-20px!important}}
 :is(#app#app#app#app#app#app,body) .s2w.s6>*{animation:none!important}
+
+html{--p6-1:#FFE08F;--p6-2:#E3E0EE;--p6-3:#FBD3B8;--p6-on:#D3174B}
+html[data-theme="dark"]{--p6-1:#6A5316;--p6-2:#4A4458;--p6-3:#64412B}
+:is(#app#app#app#app#app#app,body) .gx-pg .gx-ttl h1{font:700 26px/1.35 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;letter-spacing:-.025em!important}
+:is(#app#app#app#app#app#app,body) .gx-pg .gx-sub{display:none!important}
+:is(#app#app#app#app#app#app,body) .gx-pg .gx-back{width:44px!important;height:44px!important}
+@media(max-width:1023px){:is(#app#app#app#app#app#app,body) .gx-pg .gx-top{margin-top:-28px!important}}
+:is(#app#app#app#app#app#app,body) .lbs{display:flex!important;gap:4px!important;margin:14px 0 0!important;padding:4px!important;border:0!important;border-radius:16px!important;background:color-mix(in srgb,var(--h6-top) 70%,transparent)!important;box-shadow:none!important}
+:is(#app#app#app#app#app#app,body) .lbs button{flex:1;min-height:44px!important;padding:0 8px!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;font-size:16px!important;font-weight:700!important;color:var(--s-ink)!important}
+:is(#app#app#app#app#app#app,body) .lbs button.on{background:var(--h6-card)!important}
+:is(#app#app#app#app#app#app,body) .lbs button svg{display:none!important}
+:is(#app#app#app#app#app#app,body) .p6{margin-top:16px;padding-bottom:12px;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p6>*+*{margin-top:16px}
+:is(#app#app#app#app#app#app,body) .p6 h2{margin:0;font-family:'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.015em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p6-top{display:block;background:var(--h6-top);border-radius:24px;padding:20px 14px 14px}
+:is(#app#app#app#app#app#app,body) .p6-top>:not(.h6-go){margin-left:6px;margin-right:6px}
+:is(#app#app#app#app#app#app,body) .p6-top h2+p{margin-top:4px;margin-bottom:0;font-size:16px;line-height:1.5;max-width:44ch}
+:is(#app#app#app#app#app#app,body) .p6-top .h6-go{margin-top:18px}
+:is(#app#app#app#app#app#app,body) .p6-n{display:flex;align-items:flex-end;gap:14px;margin-top:8px}
+:is(#app#app#app#app#app#app,body) .p6-n>b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .p6-n p{margin:0 0 4px;font-size:15px;line-height:1.4}
+:is(#app#app#app#app#app#app,body) .p6-n strong{display:block;font-size:17px}
+:is(#app#app#app#app#app#app,body) .p6-ch{margin-top:16px;max-width:520px}
+:is(#app#app#app#app#app#app,body) .p6-ch svg{display:block;width:100%;height:auto;overflow:visible}
+:is(#app#app#app#app#app#app,body) .p6-ch line{stroke:var(--s-ink);stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:3 5}
+:is(#app#app#app#app#app#app,body) .p6-ch polyline{fill:none;stroke:var(--c-ink2);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+:is(#app#app#app#app#app#app,body) .p6-ch circle{fill:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .p6-ch p{display:flex;justify-content:space-between;gap:8px;margin:6px 0 0;font-size:13.5px;line-height:1.4}
+:is(#app#app#app#app#app#app,body) .p6-c{display:block;background:var(--h6-card);border-radius:20px;padding:16px 18px 18px}
+:is(#app#app#app#app#app#app,body) .p6-c:has(.h6-l),:is(#app#app#app#app#app#app,body) .p6-c:has(.p6-l){padding-bottom:6px}
+:is(#app#app#app#app#app#app,body) .p6-s{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-d{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 6px;justify-items:center;margin-top:14px;max-width:420px}
+:is(#app#app#app#app#app#app,body) .p6-d span{font-size:13.5px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-d i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-style:normal;font-size:15px;font-variant-numeric:tabular-nums;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-d i.on{background:var(--p6-on);color:#fff;font-weight:700}
+:is(#app#app#app#app#app#app,body) .p6-d i.td{box-shadow:0 0 0 2px var(--h6-card),0 0 0 4px var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .p6-c .h6-l em{font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .p6-c .h6-l .hv em{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p6-lv .s6-bar{margin:12px 0 0;height:8px;border-radius:4px;background:var(--c-soft)}:is(#app#app#app#app#app#app,body) .p6-lv .s6-bar i{background:var(--p6-on);border-radius:4px}
+:is(#app#app#app#app#app#app,body) .p6-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;margin:22px 0 0;padding:0;list-style:none}
+:is(#app#app#app#app#app#app,body) .p6-b li{display:block;margin:0;padding:0;text-align:center}
+:is(#app#app#app#app#app#app,body) .p6-b i{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin:0 auto 8px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--s-line);font-style:normal;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-b .on i{background:var(--p6-1);box-shadow:none;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p6-b b{display:block;font-size:14px;line-height:1.35}
+:is(#app#app#app#app#app#app,body) .p6-b small{display:block;margin-top:1px;font-size:13.5px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-w p{margin:6px 0 0;font-size:17px;line-height:1.6}
+:is(#app#app#app#app#app#app,body) .p6-pd{display:flex;align-items:flex-end;gap:6px;margin:0;padding:12px 0 0;list-style:none}
+:is(#app#app#app#app#app#app,body) .p6-pd li{flex:1;min-width:0;margin:0;padding:0;text-align:center}
+:is(#app#app#app#app#app#app,body) .p6-pd button{display:block;width:100%;margin:0;padding:0 2px 10px;border:0;background:none;box-shadow:none;font:inherit;color:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p6-pd img{display:block;width:72px;height:72px;margin:0 auto 8px;border-radius:50%;object-fit:cover}
+:is(#app#app#app#app#app#app,body) .p6-pd .r1 img{width:92px;height:92px}
+:is(#app#app#app#app#app#app,body) .p6-pd .me img{box-shadow:0 0 0 3px var(--s-bg,var(--h6-top)),0 0 0 6px var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .p6-pd b{display:block;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#app#app#app#app#app#app,body) .p6-pd small{display:block;font-size:14px;line-height:1.4;color:var(--s-mut);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .p6-pd i{display:flex;align-items:center;justify-content:center;height:62px;border-radius:16px 16px 0 0;background:var(--p6-2);font-style:normal;font-size:30px;font-weight:800;letter-spacing:-.03em}
+:is(#app#app#app#app#app#app,body) .p6-pd .r1 i{height:92px;font-size:40px;background:var(--p6-1)}:is(#app#app#app#app#app#app,body) .p6-pd .r3 i{height:46px;background:var(--p6-3)}
+:is(#app#app#app#app#app#app,body) .p6-pd+.p6-top{margin-top:0;border-radius:0 0 24px 24px}
+:is(#app#app#app#app#app#app,body) .p6-l{margin:4px 0 0;padding:0;list-style:none}
+:is(#app#app#app#app#app#app,body) .p6-l li{display:flex;align-items:center;gap:8px;margin:0;padding:0;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .p6-l li:first-child{border-top:0}
+:is(#app#app#app#app#app#app,body) .p6-l .k{flex:none;width:26px;font-size:16px;font-weight:700;color:var(--s-mut);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .p6-l .p{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:68px;margin:0;padding:10px 0;border:0;background:none;box-shadow:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p6-l img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
+:is(#app#app#app#app#app#app,body) .p6-l .p span{min-width:0}
+:is(#app#app#app#app#app#app,body) .p6-l b{display:block;font-size:16.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#app#app#app#app#app#app,body) .p6-l small{display:block;font-size:14px;line-height:1.4;color:var(--s-mut);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .p6-l .f{flex:none;min-height:44px;margin:0;padding:0 0 0 8px;border:0;background:none;box-shadow:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p6-l .f[aria-pressed="true"]{font-weight:500;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p6-l .me{margin:0 -18px;padding:0 18px;background:var(--c-soft);border-radius:12px;border-color:transparent}:is(#app#app#app#app#app#app,body) .p6-l .me+li{border-color:transparent}
+:is(#app#app#app#app#app#app,body) .p6-tb{display:flex;gap:18px}
+:is(#app#app#app#app#app#app,body) .p6-tb button{min-height:44px;margin:-6px 0 0;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:600;color:var(--s-mut);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p6-tb [aria-pressed="true"]{font-size:20px;font-weight:700;letter-spacing:-.015em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p6-lv2{display:block;min-height:44px;margin:12px auto 0!important;padding:0 12px;border:0;background:none;box-shadow:none;font:inherit;font-size:15px;color:var(--s-mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p6-ld{padding:32px 6px;text-align:center}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .p6-pd img{width:62px;height:62px}:is(#app#app#app#app#app#app,body) .p6-pd .r1 img{width:80px;height:80px}:is(#app#app#app#app#app#app,body) .p6-c{padding-left:14px;padding-right:14px}:is(#app#app#app#app#app#app,body) .p6-l .me{margin:0 -14px;padding:0 14px}:is(#app#app#app#app#app#app,body) .p6-d i{width:32px;height:32px}}
+@media(min-width:1024px){
+:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb)>*{margin-top:0}:is(#app#app#app#app#app#app,body) .p6-top:only-child{grid-column:1/-1}
+:is(#app#app#app#app#app#app,body) .p6-lb{max-width:640px;margin-left:auto;margin-right:auto}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb)>:nth-child(1){grid-column:1;grid-row:1/span 2}:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb)>:nth-child(2){grid-column:2;grid-row:1}:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb)>:nth-child(3){grid-column:2;grid-row:2/span 2}:is(#app#app#app#app#app#app,body) .p6:not(.p6-lb)>:nth-child(4){grid-column:1;grid-row:3}:is(#app#app#app#app#app#app,body) .p6-top:only-child{grid-column:1/-1!important}}
 
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
