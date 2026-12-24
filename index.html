@@ -3812,6 +3812,26 @@ html #app#app#app#app .c2-row button.chip.on,html[data-theme] #app#app#app#app .
 #app#app#app#app .s2-kt.a,#app#app#app#app .g3-k.a{background:#FFDD8A!important}#app#app#app#app .s2-kt.b,#app#app#app#app .g3-k.b{background:#FFC2D5!important}
 #app#app#app#app .g3-d{background:#FFF0CC!important;box-shadow:none!important;border:0!important}#app#app#app#app .g3-d+.g3-d{background:#FCDDE7!important}
 #app#app#app#app .c2-th{box-shadow:none!important}#app#app#app#app .c2-th .fb.l1{background:#E0527D!important}#app#app#app#app .c2-th .fb.l2{background:#B9771A!important}#app#app#app#app .c2-th .fb.l3{background:#3F6FB8!important}#app#app#app#app .c2-th .fb.l4{background:#B03263!important}
+/* notebook: keep the paper, drop the glow; times stay left of the red margin line */
+#app#app#app#app .pl-nbc,#app#app#app#app .tpk-quick,#app#app#app#app .ib-hero,#app#app#app#app .bk-hero{background:var(--c-card)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#app#app#app#app .pl-nbc .pl-em{color:var(--c-ink2)}
+#app#app#app#app .nb-back,#app#app#app#app .nb-tab,#app#app#app#app .tpk-c,#app#app#app#app .tpk-c .pv,#app#app#app#app .mi .mb,#app#app#app#app .bk-ic{box-shadow:none!important}
+#app#app#app#app .nb-book{box-shadow:0 0 0 1px var(--c-line)!important}
+#app#app#app#app .nb-book .nb-n .nb-time{left:-45px;width:32px;font:600 10.5px/1.3 'Atkinson Hyperlegible',sans-serif;transform:none;letter-spacing:-.02em}
+#app#app#app#app .nb-empty .pen{color:var(--c-ink2);transform:none}
+/* library: one quiet intro card, a small set of cover colours */
+#app#app#app#app .ib-hero::after,#app#app#app#app .bk-hero::after,#app#app#app#app .bk-ic::after{display:none!important}
+#app#app#app#app .ib-hero,#app#app#app#app .bk-hero{color:var(--c-ink2)!important}#app#app#app#app .ib-hero>div:first-child{padding-right:0!important}
+#app#app#app#app .ib-hero>div>span,#app#app#app#app .bk-hero .tx span{color:var(--mut)!important}
+#app#app#app#app .ib-hero .ib-subs span{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important}
+#app#app#app#app .bk-lib{background:var(--c-soft)!important}#app#app#app#app .bk-lib button.on{box-shadow:none!important;background:var(--c-card)!important}
+#app#app#app#app .bk-lib button span svg{display:block;margin:auto}
+#app#app#app#app .ib-bk{--bk:#8A1F47}#app#app#app#app .ib-bk:nth-child(5n+2){--bk:#2F6B55}#app#app#app#app .ib-bk:nth-child(5n+3){--bk:#A0621A}#app#app#app#app .ib-bk:nth-child(5n+4){--bk:#2F5487}#app#app#app#app .ib-bk:nth-child(5n+5){--bk:#6B3A63}
+#app#app#app#app .ib-bk .cv.cv{background:var(--bk)!important;box-shadow:none!important}
+#app#app#app#app .ib-bk .sp{background:rgba(0,0,0,.22)!important;box-shadow:none!important}
+#app#app#app#app .ib-bk .cv::before{display:none}
+#app#app#app#app .ib-bk .cv small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#app#app#app#app .bk-shelf .plank{background:#D9B48C!important;box-shadow:none!important}
 /* tutor card */
 #app#app#app#app .jf-card{background:#7A1744!important;box-shadow:none!important}
 #app#app#app#app .jf-cb button svg{vertical-align:-3px}
@@ -3827,6 +3847,19 @@ html[data-theme="dark"] #app#app#app#app .g3-d .xp{color:#FFC98A!important}
 html[data-theme="dark"] #app#app#app#app .vl-add b,html[data-theme="dark"] #app#app#app#app .vl-add .vl-et b{color:#FFE9F2!important}html[data-theme="dark"] #app#app#app#app .vl-add{color:#DDB9C7!important}html[data-theme="dark"] #app#app#app#app .vl-add small,html[data-theme="dark"] #app#app#app#app .vl-add span:not(.vl-ep):not(.vl-eic){color:#DDB9C7!important}
 html[data-theme="dark"] #app#app#app#app .p3w .p3-r>:last-child{background:var(--c-soft)!important;color:#FFD9E5!important}
 html[data-theme="dark"] #app#app#app#app .s2h>:first-child{color:#DDB9C7!important}
+#app#app#app#app .vb-entry{background:var(--c-card)!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#app#app#app#app .vb-entry .bk3d{background:#8A1F47!important;box-shadow:inset 6px 0 0 rgba(0,0,0,.2)!important}#app#app#app#app .vb-entry .bk3d em{color:#FFE3EC!important}
+#app#app#app#app .vb-entry .go{background:var(--c-act)!important;box-shadow:none!important}
+#app#app#app#app .nb-fab{background:var(--c-act)!important;box-shadow:none!important}
+html[data-theme="dark"] #app#app#app#app .vb-entry small,html[data-theme="dark"] #app#app#app#app .vb-entry .tx>b{color:#FFD9E5!important}html[data-theme="dark"] #app#app#app#app .vb-entry .tx>span,html[data-theme="dark"] #app#app#app#app .vb-entry .tx em{color:#DDB9C7!important}
+html[data-theme="dark"] #app#app#app#app .nb-head b,html[data-theme="dark"] #app#app#app#app .nb-empty b,html[data-theme="dark"] #app#app#app#app .nb-day{color:#FFD9E5!important}
+html[data-theme="dark"] #app#app#app#app .nb-tag{color:#3E0D21!important}
+html[data-theme="dark"] #app#app#app#app .nb-n>.nb-tx+*:not(.nb-act):not(.nb-send){color:#FF9DBB!important}
+html[data-theme="dark"] #app#app#app#app .nb-n .nb-time{color:#F2A3BD!important}
+html[data-theme="dark"] #app#app#app#app .tpk-quick small,html[data-theme="dark"] #app#app#app#app .tpk-quick em{color:#DDB9C7!important}
+html[data-theme="dark"] #app#app#app#app .pl-em{color:var(--c-ink2)}
+#app#app#app#app .wc-entry .go{color:var(--c-act)!important}
+@media(min-width:1024px){#app#app#app#app .bk-top{padding-left:56px!important;position:relative!important}#app#app#app#app .bk-top>button.bk-ic:first-child{position:absolute!important;left:0!important;top:4px!important;right:auto!important;margin:0!important;transform:none!important}}
 </style>
 </body></html>
 
@@ -7679,11 +7712,11 @@ function vList(){var all=NL(),f=S.f||'all',PG=(window.NTP?NTP.pages():[]),c={all
   if(n.__pg){body+=window.NTPcard(n.__pg);return}
   body+='<div class="nb-n '+e2(n.type)+'"><span class="nb-time">'+hm(d)+'</span><span class="nb-tag '+e2(n.type)+'">'+(TY[n.type]?O(TY[n.type][0],TY[n.type][1]):e2(n.type))+'</span><div class="nb-tx">'+words(n.text)+'</div>'+(n.meaning?'<div class="nb-lo">'+e2(n.meaning)+'</div>':'')+(n.ex?'<div class="nb-ex">“'+e2(n.ex)+'”</div>':'')+(n.tip?'<div class="nb-tip">💡 '+e2(n.tip)+'</div>':'')+(n.src==='jf'?'<div class="nb-jf">🐰 '+O('From Teacher Jollytakie','ຈາກ ຄູ Jollytakie')+'</div>':'')+(n.src==='vb'?'<div class="nb-jf">📘 '+O('From 1000 IELTS Words','ຈາກປຶ້ມ 1000 ຄຳສັບ IELTS')+'</div>':'')
   +'<div class="nb-act">'+(n.audio?'<button class="pl" data-a="nplay" data-id="'+e2(n.id)+'" aria-label="'+O('Play','ຟັງ')+'">'+PLY+'</button>':'')+'<button class="del" data-a="ndel" data-id="'+e2(n.id)+'" aria-label="'+O('Delete','ລຶບ')+'">'+DEL+'</button></div>'+(i%4===2?'<span class="nb-heart" aria-hidden="true">'+DOOD[i%DOOD.length]+'</span>':'')+'</div>'});
- var tabs=['all','tpl','word','phrase','sentence'].map(function(k){return '<button class="nb-tab '+k+(f===k?' on':'')+'" data-a="filter" data-f="'+k+'">'+(k==='all'?O('All','ທັງໝົດ'):k==='tpl'?'📒 '+O('Pages','ໜ້າແມ່ແບບ'):O(TY[k][0],TY[k][1]))+'<small>'+c[k]+'</small></button>'}).join('');
+ var tabs=['all','tpl','word','phrase','sentence'].map(function(k){return '<button class="nb-tab '+k+(f===k?' on':'')+'" data-a="filter" data-f="'+k+'">'+(k==='all'?O('All','ທັງໝົດ'):k==='tpl'?O('Pages','ໜ້າແມ່ແບບ'):O(TY[k][0],TY[k][1]))+'<small>'+c[k]+'</small></button>'}).join('');
  return '<div class="nb"><div class="nb-top"><button class="nb-back" data-a="nbback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="nbt"><b>'+O('My notes','ບັນທຶກຂອງຂ້ອຍ')+'</b><small>my little notebook ✿</small></span></div>'
  +'<div class="nb-tabs" role="group">'+tabs+'</div>'
  +'<div class="nb-book"><div class="nb-head"><b>'+O('Notes','ບັນທຶກ')+' ✎</b><span>'+a.length+' '+O('notes','ລາຍການ')+'</span></div>'
- +(a.length?body:'<div class="nb-empty"><span class="pen">✏️</span><b>'+O('A fresh page!','ໜ້າໃໝ່ ວ່າງເປົ່າ!')+'</b><small>'+O('Save words while you study, or tap “Write” for a quick note or a cute template page.','ບັນທຶກຄຳສັບໃນຂະນະຮຽນ ຫຼື ແຕະ “ຂຽນ” ເພື່ອຂຽນບັນທຶກ ຫຼື ເລືອກໜ້າແມ່ແບບ.')+'</small></div>')+'</div>'
+ +(a.length?body:'<div class="nb-empty"><span class="pen">'+window.ic('pen',40)+'</span><b>'+O('A fresh page!','ໜ້າໃໝ່ ວ່າງເປົ່າ!')+'</b><small>'+O('Save words while you study, or tap “Write” for a quick note or a cute template page.','ບັນທຶກຄຳສັບໃນຂະນະຮຽນ ຫຼື ແຕະ “ຂຽນ” ເພື່ອຂຽນບັນທຶກ ຫຼື ເລືອກໜ້າແມ່ແບບ.')+'</small></div>')+'</div>'
  +'<button class="nb-fab" data-a="ntnew"><span>✎</span>'+O('Write','ຂຽນ')+'</button></div>'}
 function vNew(src){var d=new Date(),ty=(src.querySelector('[data-a="ftype"].on')||{}).dataset,t=ty?ty.t:'word',ft=src.querySelector('#ft'),fm=src.querySelector('#fm'),rb=src.querySelector('[data-a="rec"]');
  var lb=dlab(d);
@@ -7908,7 +7941,7 @@ function vPick(){var all=pages();
  return '<div class="nb tpk"><div class="nb-top"><button class="nb-back" data-a="nbback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="nbt"><b>'+O('New page','ໜ້າໃໝ່')+'</b><small>pick a page you like ✿</small></span></div>'
  +'<button class="tpk-quick" data-a="new"><span>✎</span><span><b>'+O('Quick note','ບັນທຶກດ່ວນ')+'</b><small>'+O('A word, phrase or sentence','ຄຳສັບ, ວະລີ ຫຼື ປະໂຫຍກ')+'</small></span><em>›</em></button>'
  +'<div class="nb-day">'+O('Templates','ແມ່ແບບ')+' <small>'+ORDER.length+'</small></div>'
- +'<div class="tpk-grid">'+ORDER.map(function(k,i){var t=T[k];return '<button class="tpk-c '+t.cls+(i===0?' first':'')+'" data-a="tpuse" data-t="'+k+'"><span class="pv">'+(k==='plan'&&IMG.thumb?'<img src="'+IMG.thumb+'" alt="">':mini(t))+'</span><span class="nm"><b>'+t.ic+' '+O(t.en,t.lo)+'</b><small>'+O(t.den,t.dlo)+'</small></span></button>'}).join('')+'</div></div>'}
+ +'<div class="tpk-grid">'+ORDER.map(function(k,i){var t=T[k];return '<button class="tpk-c '+t.cls+(i===0?' first':'')+'" data-a="tpuse" data-t="'+k+'"><span class="pv">'+(k==='plan'&&IMG.thumb?'<img src="'+IMG.thumb+'" alt="">':mini(t))+'</span><span class="nm"><b>'+O(t.en,t.lo)+'</b><small>'+O(t.den,t.dlo)+'</small></span></button>'}).join('')+'</div></div>'}
 function mini(t){return '<span class="mi"><span class="mh">'+e2(t.title)+'</span>'+t.s.slice(0,5).map(function(s){return '<span class="mb sp'+(s.sp||2)+'"><i>'+s.ic+'</i><u></u><u></u></span>'}).join('')+'</span>'}
 function vPage(id){var p=pg(id);if(!p)return vPick();var t=T[p.tpl]||T.plan,d=new Date(+p.id),pr=prog(p);
  return '<div class="nb tpp"><div class="nb-top"><button class="nb-back" data-a="nbback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="nbt"><b>'+t.ic+' '+O(t.en,t.lo)+'</b><small>'+e2(dfull(d))+' · '+hm(d)+'</small></span><button class="tp-del" data-a="tpdel" data-id="'+e2(p.id)+'" aria-label="'+O('Delete page','ລຶບໜ້ານີ້')+'">🗑</button></div>'
@@ -9836,7 +9869,7 @@ var r0=render;render=function(){
   if(S.tab==='home'&&S.view==='hub'&&!app.querySelector('.pl-sec')){var hp=app.querySelector('.hp-l'),sec=hp&&hp.closest('section');
    if(sec)sec.insertAdjacentHTML('afterend',homeSec());else{var w=app.querySelector('.h2w')||app;var nv=w.querySelector('nav');var h=homeSec();if(nv&&nv.parentNode===w)nv.insertAdjacentHTML('beforebegin',h);else w.insertAdjacentHTML('beforeend',h)}}
   if(S.tab==='study'&&S.view==='list'&&!app.querySelector('.pl-nbc')){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
-   var c='<button class="pl-w pl-nbc" data-a="plopen"><span class="pl-em" aria-hidden="true">🗓️</span><span><b>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</b><small>'+(L.length?left+' '+O('to do today','ລາຍການຕ້ອງເຮັດມື້ນີ້')+' · '+(L.length-left)+' '+O('done','ສຳເລັດ'):O('Plan what to learn and get reminders','ວາງແຜນການຮຽນ ແລະ ຮັບການແຈ້ງເຕືອນ'))+'</small></span><em aria-hidden="true">›</em></button>';
+   var c='<button class="pl-w pl-nbc" data-a="plopen"><span class="pl-em" aria-hidden="true">'+window.ic('pen',20)+'</span><span><b>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</b><small>'+(L.length?left+' '+O('to do today','ລາຍການຕ້ອງເຮັດມື້ນີ້')+' · '+(L.length-left)+' '+O('done','ສຳເລັດ'):O('Plan what to learn and get reminders','ວາງແຜນການຮຽນ ແລະ ຮັບການແຈ້ງເຕືອນ'))+'</small></span><em aria-hidden="true">›</em></button>';
    var bk=app.querySelector('.nb-tabs')||app.querySelector('.nb-book');
    if(bk)bk.insertAdjacentHTML('beforebegin',c);else{var h1=app.querySelector('h1');var hd=h1&&h1.closest('div');if(hd)hd.insertAdjacentHTML('afterend',c)}}
  }catch(e){}};
@@ -16331,7 +16364,7 @@ function aiWrite(style){var c=cur();if(!c)return;var base=c.base||c.lines;B.busy
 function cover(o){return '<button class="bk-book'+(o.done?' done':'')+'" data-a="bkopen" data-k="'+o.k+'" data-id="'+E(o.id)+'" style="--c:'+o.c+';--c2:'+o.c2+'" aria-label="'+E(o.t)+'"><span class="sp"></span><span class="cv"><span class="em">'+o.e+'</span><b>'+E(o.t)+'</b><small>'+E(o.s)+'</small>'+(o.tag?'<em>'+o.tag+'</em>':'')+'</span>'+(o.done?'<i class="ok">✓</i>':'')+'</button>'}
 function shelfV(){var d=done(),wb=B.lib==='words'&&window.wbShelf,sb=B.lib==='stories'&&window.sbShelf,ie=B.lib==='ielts'&&window.ibShelf,la=B.lib==='lao'&&window.lbShelf,h='<div class="bk"><header class="bk-top"><button class="bk-ic" data-a="back" aria-label="'+O('Back','ກັບຄືນ')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>'+O('Book library','ຫ້ອງສະໝຸດປຶ້ມ')+'</h1><p>'+O('Pick a book and start reading','ເລືອກປຶ້ມ ແລ້ວເລີ່ມອ່ານ')+'</p></div></header>';
  var cur=wb?'words':sb?'stories':ie?'ielts':la?'lao':'talk',TB=[['words','📖',O('Word books','ປຶ້ມຄຳສັບ'),O('Meaning, example & Lao','ຄວາມໝາຍ ຕົວຢ່າງ ແລະ ຄຳແປ')],['stories','📚',O('Story books','ປຶ້ມນິທານ'),O('Read easy stories','ອ່ານເລື່ອງງ່າຍໆ')],['ielts','🎓',O('IELTS books','ປຶ້ມ IELTS'),O('4 skills for the test','4 ທັກສະສຳລັບການສອບ')],['talk','💬',O('Talk books','ປຶ້ມສົນທະນາ'),O('Speak in daily life','ເວົ້າໃນຊີວິດປະຈຳວັນ')],['lao','🇱🇦',O('Learn Lao','ຮຽນພາສາລາວ'),O('Read & write Lao','ອ່ານ ແລະ ຂຽນລາວ')]];
- h+='<div class="bk-lib" role="tablist">'+TB.map(function(t){var on=t[0]===cur;return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="bklib" data-l="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'}).join('')+'</div>';
+ h+='<div class="bk-lib" role="tablist">'+TB.map(function(t){var on=t[0]===cur;return '<button role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-a="bklib" data-l="'+t[0]+'"><span>'+window.ic({stories:'note',ielts:'pen',talk:'chat',lao:'mic'}[t[0]]||'book',22)+'</span><b>'+t[2]+'</b><small>'+t[3]+'</small></button>'}).join('')+'</div>';
  if(wb)return h+wbShelf()+'</div>';
  if(sb)return h+sbShelf()+'</div>';
  if(ie)return h+ibShelf()+'</div>';
@@ -16339,9 +16372,9 @@ function shelfV(){var d=done(),wb=B.lib==='words'&&window.wbShelf,sb=B.lib==='st
  h+=(window.wcCard?wcCard():'');
  h+='<section class="bk-hero"><div class="tx"><b>'+O('One message, three ways','ຂໍ້ຄວາມດຽວ, ເວົ້າໄດ້ 3 ແບບ')+'</b><span>'+O('Learn when to sound normal, formal, or relaxed with friends.','ຮຽນຮູ້ວ່າເວລາໃດຄວນເວົ້າແບບທຳມະດາ, ທາງການ ຫຼື ກັນເອງກັບໝູ່.')+'</span></div><div class="bk-chips">'+['n','f','i'].map(function(k){return '<span class="'+k+'">'+STY[k].e+' '+O(STY[k].en,STY[k].lo)+'</span>'}).join('')+'</div></section>';
  var b3=(window.BK3||[]).map(function(b){return cover({k:'3',id:b.id,e:b.e,c:b.c,c2:b.c2,t:lo()?b.lo:b.en,s:lo()?b.en:b.lo,tag:'3 '+O('styles','ແບບ'),done:d['3:'+b.id]})});
- h+='<h2 class="bk-h">✨ '+O('Speak in 3 styles','ເວົ້າໄດ້ 3 ແບບ')+'<small>'+b3.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+b3.join('')+'</div><i class="plank"></i></div>';
+ h+='<h2 class="bk-h">'+O('Speak in 3 styles','ເວົ້າໄດ້ 3 ແບບ')+'<small>'+b3.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+b3.join('')+'</div><i class="plank"></i></div>';
  topics().forEach(function(t,ti){var cc=COL[ti%COL.length];var bs=t.d.map(function(x,j){return cover({k:'d',id:t.id+':'+j,e:EMO[t.id]||'💬',c:cc[0],c2:cc[1],t:lo()?(x.lo||x.t):x.t,s:lo()?x.t:(x.lo||''),done:d['d:'+t.id+':'+j]})});
-  h+='<h2 class="bk-h">'+(EMO[t.id]||'📘')+' '+E(lo()?t.lo:t.en)+'<small>'+bs.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+bs.join('')+'</div><i class="plank"></i></div>'});
+  h+='<h2 class="bk-h">'+E(lo()?t.lo:t.en)+'<small>'+bs.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf"><div class="row">'+bs.join('')+'</div><i class="plank"></i></div>'});
  return h+'</div>'}
 function lineV(l,i,c){var lt=l[2]&&B.lo?'<small class="lo">'+E(l[2])+'</small>':'';
  return '<div class="bk-ln '+(l[0]==='B'?'b':'a')+'"><span class="who">'+(l[0]==='B'?'🧑🏻':'👩🏻')+'</span><div class="bb" '+(B.k==='3'?'data-a="bkcmp" data-i="'+i+'" role="button" tabindex="0"':'')+'><p>'+E(l[1])+'</p>'+lt+'</div><button class="sp" data-a="bksay" data-i="'+i+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'}
@@ -16732,7 +16765,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* ---------- shelf ---------- */
 window.lbShelf=function(){var lo=window.S&&S.lang!=='en',pos={};try{pos=ld('ib_pos',{})||{}}catch(e){}
  var h='<section class="lb-hero"><div class="tx"><b>'+O('Learn to read & write Lao','ຮຽນອ່ານ ແລະ ຂຽນພາສາລາວ')+'</b><span>'+O('Five small books — from the first letter to reading a short story. Tap letters to hear them, trace them with your finger.','5 ເຫຼັ້ມ — ແຕ່ຕົວອັກສອນທຳອິດ ຈົນອ່ານເລື່ອງສັ້ນໄດ້. ແຕະເພື່ອຟັງ, ລາກນິ້ວເພື່ອຝຶກຂຽນ.')+'</span></div><div class="lb-path">'+B.map(function(b,i){return '<span style="--c2:'+b.sb.c2+'">'+(i+1)+'</span>'}).join('<i></i>')+'</div></section>';
- h+='<h2 class="bk-h">🇱🇦 '+O('From zero to reading','ແຕ່ເລີ່ມຕົ້ນ ຈົນອ່ານໄດ້')+'<small>'+B.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+B.map(function(b,i){var s=b.sb,n=0;try{n=Math.min(1,(pos[b.id]||0)/20)}catch(e){}
+ h+='<h2 class="bk-h">'+O('From zero to reading','ແຕ່ເລີ່ມຕົ້ນ ຈົນອ່ານໄດ້')+'<small>'+B.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+B.map(function(b,i){var s=b.sb,n=0;try{n=Math.min(1,(pos[b.id]||0)/20)}catch(e){}
   return '<button class="ib-bk lb-bk" data-a="ibopen" data-id="'+b.id+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" aria-label="'+E(b.en)+'"><span class="sp"><i>'+(i+1)+'</i></span><span class="cv"><span class="tg">'+O('Book','ເຫຼັ້ມ')+' '+(i+1)+'</span><span class="em lao">'+E(b.big==='້'?'ກ້':b.big)+'</span><b>'+E(lo?b.lo:b.en)+'</b><small>'+E(lo?b.en:b.sub_en)+'</small>'+(n>0?'<span class="pg"><i style="width:'+Math.round(n*100)+'%"></i></span>':'')+'</span></button>'}).join('')+'</div><i class="plank"></i></div>';
  return h};
 })();
@@ -16794,11 +16827,11 @@ function readerV(){var b=book(R.id);if(!b)return'';var P=pages(b),i=Math.max(0,M
 
 /* ---------- library shelf (used by the books page) ---------- */
 function cover(b){var s=sub(b),pr=progress(b);return '<button class="ib-bk" data-a="ibopen" data-id="'+b.id+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" aria-label="'+E(b.en)+'"><span class="sp"><i>IELTS</i></span><span class="cv"><span class="tg">IELTS</span><span class="em">'+s.e+'</span><b>'+E(lo()?b.lo:b.en)+'</b><small>'+E(lo()?b.en:b.sub_en)+'</small><span class="bd">'+E(b.band)+'</span>'+(pr>0?'<span class="pg"><i style="width:'+Math.round(pr*100)+'%"></i></span>':'')+'</span>'+(pr>=1?'<i class="ok">✓</i>':'')+'</button>'}
-window.ibShelf=function(){var h='<section class="ib-hero"><div><b>'+O('IELTS prep library','ຫ້ອງສະໝຸດກຽມສອບ IELTS')+'</b><span>'+O('Real books for the 4 skills — read page by page, listen, and answer as you go.','ປຶ້ມແທ້ສຳລັບ 4 ທັກສະ — ອ່ານເທື່ອລະໜ້າ, ຟັງ ແລະ ຕອບຄຳຖາມໄປພ້ອມ.')+'</span></div><div class="ib-subs">'+Object.keys(IBSUB).map(function(k){var s=IBSUB[k];return '<span style="--c:'+s.c+'">'+s.e+' '+E(lo()?s.lo:s.en)+'</span>'}).join('')+'</div></section>';
+window.ibShelf=function(){var h='<section class="ib-hero"><div><b>'+O('IELTS prep library','ຫ້ອງສະໝຸດກຽມສອບ IELTS')+'</b><span>'+O('Real books for the 4 skills — read page by page, listen, and answer as you go.','ປຶ້ມແທ້ສຳລັບ 4 ທັກສະ — ອ່ານເທື່ອລະໜ້າ, ຟັງ ແລະ ຕອບຄຳຖາມໄປພ້ອມ.')+'</span></div><div class="ib-subs">'+Object.keys(IBSUB).map(function(k){var s=IBSUB[k];return '<span style="--c:'+s.c+'">'+E(lo()?s.lo:s.en)+'</span>'}).join('')+'</div></section>';
  var p=pos(),last=p._last&&book(p._last);
  if(last&&progress(last)<1){var s=sub(last);h+='<button class="ib-cont" data-a="ibopen" data-id="'+last.id+'" style="--c:'+s.c+';--c2:'+s.c2+'"><span class="em">'+s.e+'</span><span class="tx"><small>'+O('Continue reading','ອ່ານຕໍ່')+'</small><b>'+E(lo()?last.lo:last.en)+'</b><i><u style="width:'+Math.round(progress(last)*100)+'%"></u></i></span><span class="go">›</span></button>'}
  Object.keys(IBSUB).forEach(function(k){var s=IBSUB[k],bs=IBK.filter(function(b){return b.sub===k});
-  h+='<h2 class="bk-h">'+s.e+' '+E(lo()?s.lo:s.en)+'<small>'+bs.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+bs.map(cover).join('')+'</div><i class="plank"></i></div>'});
+  h+='<h2 class="bk-h">'+E(lo()?s.lo:s.en)+'<small>'+bs.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+bs.map(cover).join('')+'</div><i class="plank"></i></div>'});
  return h};
 
 /* ---------- actions ---------- */
@@ -17015,12 +17048,12 @@ function progress(b){var n=3;b.ch.forEach(function(c){n+=1+c.pg.length});var p=0
 function cover(b,tag){var s=b.sb,pr=progress(b);return '<button class="ib-bk xb-bk" data-a="ibopen" data-id="'+b.id+'" style="--c:'+s.c+';--c2:'+s.c2+';--ink:'+s.ink+'" aria-label="'+E(b.en)+'"><span class="sp"><i>'+E(tag)+'</i></span><span class="cv"><span class="tg">'+E(tag)+'</span><span class="em">'+E(b.e)+'</span><b>'+E(lo()?b.lo:b.en)+'</b><small>'+E(lo()?b.en:b.sub_en)+'</small><span class="bd">'+E(b.kind==='w'?b.n+' '+O('words','ຄຳ'):b.coll?b.n+' '+O('stories','ເລື່ອງ'):b.lv)+'</span>'+(pr>0?'<span class="pg"><i style="width:'+Math.round(pr*100)+'%"></i></span>':'')+'</span>'+(pr>=1?'<i class="ok">✓</i>':'')+'</button>'}
 function shelf(title,list,tag){return '<h2 class="bk-h">'+title+'<small>'+list.length+' '+O('books','ເຫຼັ້ມ')+'</small></h2><div class="bk-shelf ib-sh"><div class="row">'+list.map(function(b){return cover(b,tag)}).join('')+'</div><i class="plank"></i></div>'}
 window.wbShelf=function(){var ie=['wb_trend','wb_link','wb_phv','wb_idiom'],top=WBK.filter(function(b){return ie.indexOf(b.id)<0}),pw=WBK.filter(function(b){return ie.indexOf(b.id)>=0}),tot=WBK.reduce(function(n,b){return n+b.n},0);
- return '<section class="ib-hero xb-hero"><div><b>'+O('Word books','ປຶ້ມຄຳສັບ')+'</b><span>'+O('Every word has a simple English meaning, an example sentence and the Lao translation. Tap 🔊 to hear it.','ທຸກຄຳມີຄວາມໝາຍພາສາອັງກິດແບບງ່າຍ ປະໂຫຍກຕົວຢ່າງ ແລະ ຄຳແປພາສາລາວ. ແຕະ 🔊 ເພື່ອຟັງ.')+'</span></div><div class="ib-subs"><span style="--c:#C2185B">📖 '+WBK.length+' '+O('books','ເຫຼັ້ມ')+'</span><span style="--c:#2E7D32">🔤 '+tot+' '+O('words','ຄຳ')+'</span><span style="--c:#1565A8">🇱🇦 '+O('Lao translation','ຄຳແປລາວ')+'</span></div></section>'
-  +shelf('🗂️ '+O('Words by topic','ຄຳສັບຕາມຫົວຂໍ້'),top,O('Words','ຄຳສັບ'))+shelf('🎯 '+O('IELTS power words','ຄຳສັບພະລັງ IELTS'),pw,'IELTS')};
+ return '<section class="ib-hero xb-hero"><div><b>'+O('Word books','ປຶ້ມຄຳສັບ')+'</b><span>'+O('Every word has a simple English meaning, an example sentence and the Lao translation. Tap 🔊 to hear it.','ທຸກຄຳມີຄວາມໝາຍພາສາອັງກິດແບບງ່າຍ ປະໂຫຍກຕົວຢ່າງ ແລະ ຄຳແປພາສາລາວ. ແຕະ 🔊 ເພື່ອຟັງ.')+'</span></div><div class="ib-subs"><span style="--c:#C2185B">'+WBK.length+' '+O('books','ເຫຼັ້ມ')+'</span><span style="--c:#2E7D32">'+tot+' '+O('words','ຄຳ')+'</span><span style="--c:#1565A8">'+O('Lao translation','ຄຳແປລາວ')+'</span></div></section>'
+  +shelf(O('Words by topic','ຄຳສັບຕາມຫົວຂໍ້'),top,O('Words','ຄຳສັບ'))+shelf(O('IELTS power words','ຄຳສັບພະລັງ IELTS'),pw,'IELTS')};
 window.sbShelf=function(){var lv=function(k){return SBK.filter(function(b){return b.lv.indexOf(k)===0})};
  var col=SBK.filter(function(b){return b.coll}),one=SBK.filter(function(b){return !b.coll}),tot=one.length+col.reduce(function(n,b){return n+b.n},0);var a=one.filter(function(b){return /^A1/.test(b.lv)}),m=one.filter(function(b){return /^A2/.test(b.lv)}),c=one.filter(function(b){return /^B/.test(b.lv)});
- return '<section class="ib-hero xb-hero s"><div><b>'+O('Story books','ປຶ້ມນິທານ')+'</b><span>'+O('Short stories in easy English — Lao folk tales, fables and modern stories. Each page has Lao translation, then new words and questions.','ເລື່ອງສັ້ນພາສາອັງກິດແບບງ່າຍ — ນິທານພື້ນເມືອງລາວ ນິທານສອນໃຈ ແລະ ເລື່ອງສະໄໝໃໝ່. ທຸກໜ້າມີຄຳແປລາວ ຕາມດ້ວຍຄຳສັບໃໝ່ ແລະ ຄຳຖາມ.')+'</span></div><div class="ib-subs"><span style="--c:#C2185B">📚 '+tot+' '+O('stories','ເລື່ອງ')+'</span><span style="--c:#2E7D32">🌱 A1–A2</span><span style="--c:#C98A12">🌿 A2–B1</span><span style="--c:#7C3AED">🌳 B1</span></div></section>'
-  +(col.length?shelf('📚 '+O('Story collections','ຊຸດນິທານ'),col,O('Stories','ນິທານ')):'')+(a.length?shelf('🌱 '+O('Easy start','ເລີ່ມຕົ້ນງ່າຍໆ'),a,'A1'):'')+(m.length?shelf('🌿 '+O('Growing reader','ຜູ້ອ່ານທີ່ກຳລັງເຕີບໂຕ'),m,'A2'):'')+(c.length?shelf('🌳 '+O('Confident reader','ຜູ້ອ່ານທີ່ໝັ້ນໃຈ'),c,'B1'):'')};
+ return '<section class="ib-hero xb-hero s"><div><b>'+O('Story books','ປຶ້ມນິທານ')+'</b><span>'+O('Short stories in easy English — Lao folk tales, fables and modern stories. Each page has Lao translation, then new words and questions.','ເລື່ອງສັ້ນພາສາອັງກິດແບບງ່າຍ — ນິທານພື້ນເມືອງລາວ ນິທານສອນໃຈ ແລະ ເລື່ອງສະໄໝໃໝ່. ທຸກໜ້າມີຄຳແປລາວ ຕາມດ້ວຍຄຳສັບໃໝ່ ແລະ ຄຳຖາມ.')+'</span></div><div class="ib-subs"><span style="--c:#C2185B">'+tot+' '+O('stories','ເລື່ອງ')+'</span><span style="--c:#2E7D32">A1–A2</span><span style="--c:#C98A12">A2–B1</span><span style="--c:#7C3AED">B1</span></div></section>'
+  +(col.length?shelf(O('Story collections','ຊຸດນິທານ'),col,O('Stories','ນິທານ')):'')+(a.length?shelf(O('Easy start','ເລີ່ມຕົ້ນງ່າຍໆ'),a,'A1'):'')+(m.length?shelf(O('Growing reader','ຜູ້ອ່ານທີ່ກຳລັງເຕີບໂຕ'),m,'A2'):'')+(c.length?shelf(O('Confident reader','ຜູ້ອ່ານທີ່ໝັ້ນໃຈ'),c,'B1'):'')};
 window.bookCount=function(){var n=(window.WBK||[]).length+(window.SBK||[]).length+(window.IBK||[]).length+(window.LBK||[]).length+(window.BK3||[]).length;return n};
 
 /* ---------- styles ---------- */
