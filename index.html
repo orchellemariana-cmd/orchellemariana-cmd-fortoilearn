@@ -11309,6 +11309,12 @@ function ic(k,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="
 function chev(){return '<svg class="cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}
 
 function fc(k){try{return window.__pf3fc?window.__pf3fc(k):'–'}catch(e){return'–'}}
+A.p8bg=function(){S.p8bg=!S.p8bg};
+function p8fit(){var b=document.getElementById('pbio');if(b){b.style.height='auto';b.style.height=b.scrollHeight+'px'}}
+document.addEventListener('input',function(e){if(e.target.id==='pbio'){if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\n+/g,' ');p8fit()}else if(e.target.id==='pn')e.target.size=Math.max(4,Math.min(20,(e.target.value||e.target.placeholder).length))},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.id==='pbio'||e.target.id==='pn')&&!e.isComposing){e.preventDefault();e.target.blur()}});
+document.addEventListener('click',function(e){if(e.target.id==='pd'&&e.target.showPicker)try{e.target.showPicker()}catch(_){}});
+window.addEventListener('resize',p8fit);
 function build(app){
  var q=function(s){return app.querySelector(s)},qa=function(s){return[].slice.call(app.querySelectorAll(s))};
  /* --- read current values from the original page --- */
@@ -11335,60 +11341,68 @@ function build(app){
   var hit=used.some(function(u){return u&&(u===ch||ch.contains(u))});if(!hit&&txt(ch))keep.push(ch)});
  /* --- countdown --- */
  var dl='';if(td){var d=new Date(td+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);var k=Math.round((d-n)/864e5);dl=k>0?k:k===0?0:null;var ds=lo()?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear():d.getDate()+' '+MOE[d.getMonth()]+' '+d.getFullYear()}
- var h='';
- /* ===== v4: compact cover + identity card ===== */
- var bgStyle=curBg&&curBg.i!=='0'&&curBg.url?' style="background:url(\''+curBg.url+'\') center/cover no-repeat"':'';
+ /* ===== profile page: one card for you, your goal, settings, account ===== */
+ var ST=S,tx=function(e){return txt(e)},n2=function(v){return (+v||0).toLocaleString('en-US')};
+ var SI=null,CS='',HP=null;
+ keep=keep.filter(function(el){var s=tx(el);
+  if(el.querySelector('[data-a="presetq"]')){HP=el;return false}
+  if(/^(Signed in as|ເຂົ້າສູ່ລະບົບດ້ວຍ)/.test(s)&&el.querySelector('b')){SI={id:tx(el.querySelector('b')),g:/Google/.test(tx(el.querySelector('.s')))};return false}
+  if(/^☁|^Offline — |^ອອບລາຍ — /.test(s)){CS=s;return false}
+  return true});
+ if(CS==='☁ …'&&(ST.p8w=(ST.p8w||0)+1)<4)setTimeout(function(){var a=document.activeElement;if(ST.tab==='profile'&&(ST.view==='hub'||!ST.view)&&!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))render()},2500);
+ var guest=!SI,CH='<svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',PEN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/></svg>';
+ var go=function(a,b,s){return '<button class="h6-go" '+a+'><span><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'};
+ var li=function(tag,at,b,s,v,x){return '<'+tag+' class="p8-r"'+(at?' '+at:'')+'><span class="lb"><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</span>'+(v?'<span class="vl">'+v+'</span>':'')+(x==null?CH:x)+'</'+tag+'>'};
+ var sg=function(lb,arr,cls){return '<div class="p8-sg'+(cls?' '+cls:'')+'" role="group" aria-label="'+lb+'">'+arr.map(function(b){return '<button '+b[0]+' aria-pressed="'+!!b[1]+'">'+b[2]+'</button>'}).join('')+'</div>'};
+ var pt=payCard?{b:tx(payCard.querySelector('b')),s:tx(payCard.querySelector('.s')),go:tx(upg)}:null;
  var nf=fc('f'),ng=fc('g');if(nf==='–')nf=0;if(ng==='–')ng=0;
- h+='<section class="pf4-cv'+(bgStyle?' img':'')+'"'+bgStyle+'><div class="pf4-tb"><h1>'+O('Profile','ໂປຣໄຟລ໌')+'</h1><div class="r">'
-  +'<span class="pf4-plan'+(pro?' pro':'')+'">'+ic('crown',13)+(pro?'Pro':O('Free','ຟຣີ'))+'</span>'
-  +(bgs.length?'<button class="pf4-ib" data-pf4="bg" aria-label="'+O('Change background','ປ່ຽນພື້ນຫຼັງ')+'">'+ic('pal',17)+'</button>':'')+'</div></div></section>';
- h+='<section class="pf5-id">'
-  +'<button class="pf5-av" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'" style="--p:'+pc+'"><span class="rg"><img src="'+E(avSrc)+'" alt=""></span><span class="cm">'+ic('cam',14)+'</span><span class="lv">'+O('Lv','ເລເວວ')+' '+L+'</span></button>'
-  +'<label class="pf5-nm"><input id="pn" value="'+E(nm)+'" placeholder="'+O('Add your name','ໃສ່ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'"><i aria-hidden="true">✎</i></label>'
-  +'<label class="pf5-bio"><input id="pbio" value="'+E(bio)+'" placeholder="'+O('Say something about you','ຂຽນກ່ຽວກັບຕົວເຈົ້າ')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'"></label>'
-  +(pro?'<span class="pf5-pro">'+ic('crown',13)+' Pro</span>':'')
-  +'<div class="pf5-fw"><button data-fl="open" data-t="f"><b id="pf3-nf">'+nf+'</b><span>'+O('Followers','ຜູ້ຕິດຕາມ')+'</span></button><button data-fl="open" data-t="g"><b id="pf3-ng">'+ng+'</b><span>'+O('Following','ກຳລັງຕິດຕາມ')+'</span></button></div>'
-  +'<div class="pf5-xp"><div class="t"><b>'+ic('star',14)+O('Level','ເລເວວ')+' '+L+'</b><span><b>'+x+'</b> / '+hi+' XP</span></div><i><u style="width:'+pc+'%"></u></i><small>'+(hi-x)+' XP '+O('to level','ຈົນຮອດເລເວວ')+' '+(L+1)+'</small></div>'
-  +'<div class="pf5-st">'
-   +'<div class="f"><span>'+ic('fire',18)+'</span><b>'+E(tv(0))+'</b><small>'+O('Day streak','ມື້ຕິດຕໍ່ກັນ')+'</small></div>'
-   +'<div class="c"><span>'+ic('film',18)+'</span><b>'+E(tv(1))+'</b><small>'+O('Clips','ຄລິບ')+'</small></div>'
-   +'<div class="n"><span>'+ic('note',18)+'</span><b>'+E(tv(2))+'</b><small>'+O('Notes','ບັນທຶກ')+'</small></div></div></section>';
- h+='<div class="pf3-slot" data-k="pick"></div>';
- if(!pro)h+='<div class="pf3-slot" data-k="pay"></div>';
- /* ===== goals ===== */
- h+='<h2 class="pf3-h">'+O('My IELTS goal','ເປົ້າໝາຍ IELTS ຂອງຂ້ອຍ')+'</h2><section class="pf4-goal">'
-  +'<div class="pf4-gt"><div class="big"><small>'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'</small><b>'+(band?(+band).toFixed(1):'–')+'</b></div>'
-  +(td&&dl!==null?'<div class="cd"><b>'+(dl===0?'🎯':dl)+'</b><small>'+(dl===0?O('Exam today!','ສອບມື້ນີ້!'):O('days to exam','ມື້ ກ່ອນສອບ'))+'</small></div>':'<div class="cd off"><b>?</b><small>'+O('Set exam date','ຕັ້ງວັນສອບ')+'</small></div>')+'</div>'
-  +'<div class="pf4-seg5" role="group" aria-label="'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'">'+['5.5','6','6.5','7','7.5'].map(function(b){return '<button data-a="tgt" data-b="'+b+'" aria-pressed="'+(band===b)+'">'+(+b).toFixed(1)+'</button>'}).join('')+'</div>'
-  +'<div class="pf4-rows"><label class="pf4-row">'+'<span class="ti" style="--c:#E5174F">'+ic('cal',17)+'</span><span class="lb"><b>'+O('Exam date','ວັນສອບ')+'</b><small>'+(td?ds:O('Not set yet','ຍັງບໍ່ໄດ້ຕັ້ງ'))+'</small></span>'+chev()+'<input type="date" id="pd" value="'+E(td)+'" aria-label="'+O('Exam date','ວັນສອບ')+'"></label>'
-  +'<button class="pf4-row" data-a="retake"><span class="ti" style="--c:#7C3AED">'+ic('test',17)+'</span><span class="lb"><b>'+O('Level test','ທົດສອບລະດັບ')+'</b><small>'+(lvlTxt&&lvlTxt!=='–'?E(lvlTxt):O('Find your level in 10 minutes','ຮູ້ລະດັບຂອງເຈົ້າໃນ 10 ນາທີ'))+'</small></span><span class="vl">'+O('Take it','ເຮັດ')+'</span>'+chev()+'</button></div>'
-  +'<div class="pf4-daily"><span>'+ic('clock',15)+O('Daily study goal','ເປົ້າໝາຍປະຈຳວັນ')+'</span><div class="pf4-seg4">'+[10,20,30,45].map(function(m){return '<button data-a="goal" data-m="'+m+'" aria-pressed="'+(goal===m)+'">'+m+'<small>'+O('min','ນາທີ')+'</small></button>'}).join('')+'</div></div></section>';
- /* ===== settings ===== */
- var row=function(ico,col,label,sub,ctl,a,extra){return '<'+(a?'button data-a="'+a+'"'+(extra||''):'div')+' class="pf3-r"><span class="ti" style="--c:'+col+'">'+ic(ico,18)+'</span><span class="lb"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+ctl+'</'+(a?'button':'div')+'>'};
- h+='<h2 class="pf3-h">'+O('Settings','ການຕັ້ງຄ່າ')+'</h2><section class="pf3-list">'
-  +row('globe','#3B82F6',O('Language','ພາສາ'),'','<span class="pf3-seg"><button data-a="lang" data-l="lo" aria-pressed="'+lo()+'">ລາວ</button><button data-a="lang" data-l="en" aria-pressed="'+!lo()+'">EN</button></span>')
-  +row('moon','#7C3AED',O('Appearance','ຮູບລັກສະນະ'),'','<span class="pf3-seg"><button data-a="ptheme" data-t="light" aria-pressed="'+(theme!=='dark')+'">☀️</button><button data-a="ptheme" data-t="dark" aria-pressed="'+(theme==='dark')+'">🌙</button></span>')
-  +row('wifi','#0EA5A4',O('Download on Wi-Fi only','ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ'),'','<span class="pf3-sw" aria-hidden="true"></span>','owifi',' role="switch" aria-checked="'+wifi+'"')
-  +row('bell','#E5174F',O('Reminders','ການແຈ້ງເຕືອນ'),O('Daily word and study times','ຄຳສັບປະຈຳວັນ ແລະ ເວລາຮຽນ'),'<span class="vl">'+E(rmTxt)+'</span>'+chev(),'rmopen')
-  +row('down','#E8A317',O('Downloads','ດາວໂຫຼດ'),O('Clips saved for offline','ຄລິບທີ່ບັນທຶກໄວ້ໃຊ້ອອບລາຍ'),'<span class="vl">'+E(offN)+'</span>'+chev(),'poff')
-  +'</section>';
- h+='<section class="pf4-bgs" id="pf4-bgs"><div class="hd"><span class="ti" style="--c:#EC4899">'+ic('pal',17)+'</span><b>'+O('Profile background','ພື້ນຫຼັງໂປຣໄຟລ໌')+'</b></div><div class="sc">'
-  +'<label class="pf4-up"><span>'+ic('up',20)+'<b>'+O('Upload','ອັບໂຫຼດ')+'</b></span><small>'+O('Your photo','ຮູບຂອງເຈົ້າ')+'</small><input id="pbgfile" type="file" accept="image/*" aria-label="'+O('Upload a background photo','ອັບໂຫຼດຮູບພື້ນຫຼັງ')+'"></label>'
-  +bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'" aria-label="'+E(b.nm)+(b.pro?' (Pro)':'')+'"'+(b.pro?' class="pro'+(pro?'':' lock')+'"':'')+'>'+(b.pro?'<em class="pf5-crown">'+ic('crown',12)+(pro?'':'<b>Pro</b>')+'</em>':'')+'<span style="background:'+(b.i==='0'?'linear-gradient(150deg,#7A1E3E,#4A1027)':'url(\''+b.url+'\') center/cover no-repeat')+'"></span><small>'+E(b.nm)+'</small></button>'}).join('')+'</div></section>';
- /* ===== account ===== */
- h+='<h2 class="pf3-h">'+O('Account & data','ບັນຊີ ແລະ ຂໍ້ມູນ')+'</h2><section class="pf3-acc"><p>'+O('Your notes, stats and progress are kept on this phone. Save a backup so you never lose them.','ບັນທຶກ, ສະຖິຕິ ແລະ ຄວາມຄືບໜ້າ ເກັບໄວ້ໃນໂທລະສັບນີ້. ສຳຮອງໄວ້ ເພື່ອບໍ່ໃຫ້ເສຍ.')+'</p>'
-  +'<div class="pf3-two"><button class="pf3-bk" data-a="bkp">'+ic('save',20)+'<b>'+O('Back up','ສຳຮອງຂໍ້ມູນ')+'</b><small>'+O('Save a file','ບັນທຶກເປັນໄຟລ໌')+'</small></button>'
-  +'<label class="pf3-bk">'+ic('up',20)+'<b>'+O('Restore','ກູ້ຄືນ')+'</b><small>'+O('From a backup file','ຈາກໄຟລ໌ສຳຮອງ')+'</small><input id="rfile" type="file" accept="application/json" aria-label="'+O('Restore','ກູ້ຄືນ')+'"></label></div>'
-  +'<div class="pf3-slot" data-k="keep"></div></section>';
- if(pro)h+='<div class="pf3-slot" data-k="pay"></div>';
- h+='<div class="pf3-ft"><button data-a="phelp">'+ic('help',18)+O('Help & feedback','ຄວາມຊ່ວຍເຫຼືອ')+'</button><button data-a="pout" class="out">'+ic('out',18)+O('Sign out','ອອກຈາກລະບົບ')+'</button></div>';
+ var bu=curBg&&curBg.i!=='0'?curBg.url:'',stk=+tv(0)||0;
+ /* you */
+ var h='<h1 class="p8-h1">'+O('Profile','ໂປຣໄຟລ໌')+'</h1><div class="p8"><div class="p8-a">'
+ +'<section class="p8-id"><div class="p8-cv"'+(bu?' style="background-image:url(\''+bu+'\')"':'')+'>'+(bgs.length?'<button data-a="p8bg" aria-expanded="'+!!ST.p8bg+'">'+(ST.p8bg?O('Done','ສຳເລັດ'):O('Change background','ປ່ຽນພື້ນຫຼັງ'))+'</button>':'')+'</div>'
+ +(ST.p8bg?'<div class="p8-bg" id="pf4-bgs"><label><span class="up">'+O('Use my photo','ໃຊ້ຮູບຂອງຂ້ອຍ')+'</span><input id="pbgfile" type="file" accept="image/*" aria-label="'+O('Upload a background photo','ອັບໂຫຼດຮູບພື້ນຫຼັງ')+'"></label>'+bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'"><span'+(b.i==='0'?'':' style="background-image:url(\''+b.url+'\')"')+'></span>'+E(b.nm)+(b.pro&&!pro?' (Pro)':'')+'</button>'}).join('')+'</div>':'')
+ +'<button class="p8-ph" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'"><img src="'+E(avSrc)+'" alt=""><i>'+ic('cam',18)+'</i></button>'
+ +'<label class="p8-nm"><input id="pn" value="'+E(nm)+'" size="'+Math.max(4,Math.min(20,(nm||O('Add your name','ໃສ່ຊື່ຂອງເຈົ້າ')).length))+'" placeholder="'+O('Add your name','ໃສ່ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'">'+PEN+'</label>'
+ +'<textarea id="pbio" class="p8-bio" rows="1" placeholder="'+O('Write a few words about yourself','ຂຽນແນະນຳຕົວເອງ')+'" maxlength="80" autocomplete="off" aria-label="'+O('About me','ກ່ຽວກັບຂ້ອຍ')+'">'+E(bio)+'</textarea>'
+ +'<div class="p8-n"><button data-fl="open" data-t="f"><b id="pf3-nf">'+nf+'</b>'+O('followers','ຜູ້ຕິດຕາມ')+'</button><button data-fl="open" data-t="g"><b id="pf3-ng">'+ng+'</b>'+O('following','ກຳລັງຕິດຕາມ')+'</button><span><b>'+stk+'</b>'+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div>'
+ +'<button class="p8-lv" data-a="tab" data-t="progress"><span class="t"><b>'+O('Level ','ເລເວວ ')+L+'</b><span>'+n2(x)+' XP</span></span><span class="s6-bar"><i style="width:'+Math.max(2,pc)+'%"></i></span><span class="t"><small>'+O(n2(hi-x)+' XP to level '+(L+1),'ອີກ '+n2(hi-x)+' XP ຮອດເລເວວ '+(L+1))+'</small><u>'+O('See my progress','ເບິ່ງຄວາມຄືບໜ້າ')+'</u></span></button></section>'
+ +(pt&&!pro?'<section class="p8-pro"><h2>'+E(pt.b)+'</h2><p>'+E(pt.s)+'</p>'+go('data-a="upg"',E(pt.go))+'</section>':'')
+ +'</div><div class="p8-b">'
+ /* goal */
+ +'<section class="p8-c"><h2>'+O('My IELTS goal','ເປົ້າໝາຍ IELTS ຂອງຂ້ອຍ')+'</h2><h3>'+O('Target band','ຄະແນນເປົ້າໝາຍ')+'</h3>'
+ +sg(O('Target band','ຄະແນນເປົ້າໝາຍ'),['5.5','6','6.5','7','7.5'].map(function(b){return ['data-a="tgt" data-b="'+b+'"',band===b,(+b).toFixed(1)]}))
+ +'<h3>'+O('Study time each day','ເວລາຮຽນແຕ່ລະມື້')+'</h3>'
+ +sg(O('Study time each day','ເວລາຮຽນແຕ່ລະມື້'),[10,20,30,45].map(function(m){return ['data-a="goal" data-m="'+m+'"',goal===m,m+' '+O('min','ນາທີ')]}))
+ +'<div class="p8-l">'+li('label','',O('Exam date','ວັນສອບ'),td?(dl===0?O('Your exam is today','ສອບມື້ນີ້'):dl===null?O('This day has passed. Choose a new one.','ວັນນີ້ຜ່ານໄປແລ້ວ. ເລືອກວັນໃໝ່.'):O(dl+(dl===1?' day to go':' days to go'),'ອີກ '+dl+' ມື້')):'',td?ds:O('Choose a date','ເລືອກວັນ'),CH+'<input type="date" id="pd" value="'+E(td)+'" aria-label="'+O('Exam date','ວັນສອບ')+'">')
+ +li('button','data-a="retake"',O('Level test','ທົດສອບລະດັບ'),O('About 10 minutes','ປະມານ 10 ນາທີ'),lvlTxt&&lvlTxt!=='–'?O('Band ','ຄະແນນ ')+E(lvlTxt):O('Start','ເລີ່ມ'))+'</div></section>'
+ /* settings */
+ +'<section class="p8-c"><h2>'+O('Settings','ການຕັ້ງຄ່າ')+'</h2><div class="p8-l">'
+ +'<div class="p8-r"><span class="lb"><b>'+O('Language','ພາສາ')+'</b></span>'+sg(O('Language','ພາສາ'),[['data-a="lang" data-l="lo"',lo(),'ລາວ'],['data-a="lang" data-l="en"',!lo(),'English']],'sm')+'</div>'
+ +'<div class="p8-r"><span class="lb"><b>'+O('Colours','ສີໜ້າຈໍ')+'</b></span>'+sg(O('Colours','ສີໜ້າຈໍ'),[['data-a="ptheme" data-t="light"',theme!=='dark',O('Light','ແຈ້ງ')],['data-a="ptheme" data-t="dark"',theme==='dark',O('Dark','ມືດ')]],'sm')+'</div>'
+ +li('button','data-a="rmopen"',O('Reminders','ການແຈ້ງເຕືອນ'),O('Daily word and study times','ຄຳສັບປະຈຳວັນ ແລະ ເວລາຮຽນ'),E(rmTxt))
+ +li('button','data-a="poff"',O('Downloads','ດາວໂຫຼດ'),O('Clips you can watch offline','ຄລິບທີ່ເບິ່ງໄດ້ໂດຍບໍ່ມີອິນເຕີເນັດ'),E(offN))
+ +li('button','data-a="owifi" role="switch" aria-checked="'+wifi+'"',O('Download on Wi-Fi only','ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ'),'','','<i class="p8-sw" aria-hidden="true"></i>')
+ +'</div></section>'
+ +'</div><div class="p8-a2">'
+ /* account */
+ +'<section class="p8-c"><h2>'+O('Account','ບັນຊີ')+'</h2>'
+ +(guest?'<p class="p8-p">'+O('You’re not signed in, so your progress is only on this phone.','ເຈົ້າຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ, ຄວາມຄືບໜ້າຈຶ່ງຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ.')+'</p>'+go('data-a="pout"',O('Sign in','ເຂົ້າສູ່ລະບົບ'))
+  :'<p class="p8-p"><b>'+E(SI.id)+'</b>'+(/^Offline|^ອອບລາຍ/.test(CS)?O('You’re offline. We’ll save your progress when you’re back online.','ບໍ່ມີອິນເຕີເນັດ. ຈະບັນທຶກໃຫ້ເມື່ອເຊື່ອມຕໍ່ໄດ້ອີກ.'):CS==='☁ …'?O('Saving your progress…','ກຳລັງບັນທຶກຄວາມຄືບໜ້າ…'):CS?O('Your notes, finished lessons and streak are saved to this account.','ບັນທຶກ, ບົດຮຽນທີ່ຈົບ ແລະ ມື້ຕິດຕໍ່ກັນ ຖືກເກັບໄວ້ໃນບັນຊີນີ້.'):O('Your progress is only on this phone.','ຄວາມຄືບໜ້າຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ.'))+'</p>')
+ +'<div class="pf3-slot" data-k="keep"></div><div class="p8-l">'
+ +(pt&&pro?li('button','data-a="upg"','Pro',E(pt.s.replace(/^Pro (until|ເຖິງ) /,O('Until ','ເຖິງ '))),E(pt.go)):'')
+ +li('button','data-a="bkp"',O('Save a backup','ສຳຮອງຂໍ້ມູນ'),O('A file with everything on this phone','ໄຟລ໌ທີ່ມີຂໍ້ມູນທັງໝົດໃນໂທລະສັບນີ້'),'')
+ +li('label','',O('Restore a backup','ກູ້ຄືນຂໍ້ມູນ'),O('Choose a backup file','ເລືອກໄຟລ໌ສຳຮອງ'),'',CH+'<input id="rfile" type="file" accept="application/json" aria-label="'+O('Restore a backup','ກູ້ຄືນຂໍ້ມູນ')+'">')
+ +li('button','data-a="phelp" aria-expanded="'+!!HP+'"',O('Help and feedback','ຄວາມຊ່ວຍເຫຼືອ'),'','')
+ +(HP?'<div class="p8-hp"><p>'+E(tx(HP.querySelector('.s')))+'</p><button data-a="presetq">'+E(tx(HP.querySelector('[data-a="presetq"]')))+'</button></div>':'')
+ +(guest?'':li('button','data-a="pout"',O('Sign out','ອອກຈາກລະບົບ'),'','',''))
+ +'</div></section><p class="p8-lg"><a href="privacy.html" target="_blank" rel="noopener">'+O('Privacy Policy','ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ')+'</a><a href="terms.html" target="_blank" rel="noopener">'+O('Terms of Use','ເງື່ອນໄຂການໃຊ້')+'</a></p></div></div>';
  var nav=app.querySelector('nav');
  var w=document.createElement('div');w.className='pf3';w.innerHTML=h;
  var put=function(k,el){var s=w.querySelector('.pf3-slot[data-k="'+k+'"]');if(!s)return;if(el){s.replaceWith(el)}else s.remove()};
  put('pick');
  if(payCard){payCard.classList.add('pf3-pay');if(!payCard.querySelector('.pf3-pic'))payCard.insertAdjacentHTML('afterbegin','<span class="pf3-pic">'+ic('crown',22)+'</span>');put('pay',payCard)}else put('pay');
  var ks=w.querySelector('.pf3-slot[data-k="keep"]');keep.forEach(function(el){el.classList.add('pf3-kp');ks.parentNode.insertBefore(el,ks)});ks.remove();
- app.innerHTML='';app.appendChild(w);if(nav)app.appendChild(nav);
+ app.innerHTML='';app.appendChild(w);if(nav)app.appendChild(nav);p8fit();
  var bgb=w.querySelector('[data-pf4="bg"]');if(bgb)bgb.addEventListener('click',function(){var t=document.getElementById('pf4-bgs');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
  try{var ft=w.querySelector('.pf3-ft');if(ft&&!w.querySelector('.pf5-legal'))ft.insertAdjacentHTML('afterend','<div class="pf5-legal"><a href="privacy.html" target="_blank" rel="noopener">'+O('Privacy Policy','ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ')+'</a><span>·</span><a href="terms.html" target="_blank" rel="noopener">'+O('Terms of Use','ເງື່ອນໄຂການໃຊ້')+'</a></div>')}catch(e){}
  app.setAttribute('data-pf3','1');document.body.dataset.pg='profile/me'}
@@ -11472,7 +11486,7 @@ function pick(){var el=document.getElementById('pf3pk');var on=S.tab==='profile'
  if(!on){if(el)el.remove();return}
  var A_=window.AVS||[],P=window.PAV,cur='';try{cur=LBX.avu({id:LB.id,name:''})}catch(e){}
  var h='<div class="pf3-sheet" role="dialog" aria-modal="true" aria-label="'+O('Profile photo','ຮູບໂປຣໄຟລ໌')+'"><div class="pf3-grab"></div><div class="pf3-shd"><h3>'+O('Profile photo','ຮູບໂປຣໄຟລ໌')+'</h3><button class="x" data-a="pav" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
-  +'<div class="pf3-pv"><span class="rg"><img src="'+E(cur)+'" alt=""></span><div><b>'+O('Looking good!','ງາມຫຼາຍ!')+'</b><small>'+O('Everyone on the leaderboard sees this photo.','ທຸກຄົນໃນກະດານຜູ້ນຳຈະເຫັນຮູບນີ້.')+'</small></div></div>'
+  +'<div class="pf3-pv"><span class="rg"><img src="'+E(cur)+'" alt=""></span><div><b>'+O('Your photo','ຮູບຂອງເຈົ້າ')+'</b><small>'+O('Everyone on the leaderboard sees this photo.','ທຸກຄົນໃນກະດານຜູ້ນຳຈະເຫັນຮູບນີ້.')+'</small></div></div>'
   +'<label class="pf3-up"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'+O('Upload my own photo','ອັບໂຫຼດຮູບຂອງຂ້ອຍ')+'<input id="pfile" type="file" accept="image/*" aria-label="'+O('Upload my own photo','ອັບໂຫຼດຮູບຂອງຂ້ອຍ')+'"></label>'
   +'<p class="pf3-or">'+O('or choose a character','ຫຼື ເລືອກຕົວລະຄອນ')+'</p><div class="pf3-avg">'+A_.map(function(u,k){var sel=P&&P.k==='p'&&P.i===k;return '<button data-a="pset" data-i="'+k+'" aria-pressed="'+sel+'" aria-label="'+O('Character','ຕົວລະຄອນ')+' '+(k+1)+'"><img src="'+u+'" alt="">'+(sel?'<i>✓</i>':'')+'</button>'}).join('')+'</div>'
   +'<div class="pf3-two2">'+(P?'<button class="gh" data-a="prm">'+O('Use default','ໃຊ້ຮູບເລີ່ມຕົ້ນ')+'</button>':'')+'<button class="ok" data-a="pav">'+O('Done','ສຳເລັດ')+'</button></div></div>';
@@ -20832,6 +20846,81 @@ html[data-theme="dark"]{--p6-1:#6A5316;--pd1:#E9BC45;--pd2:#BDBACF;--pd3:#D8976C
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .p7-b{padding-left:16px;padding-right:16px}:is(#app#app#app#app#app#app,body) .p7-c{padding-left:10px;padding-right:10px;gap:4px}:is(#app#app#app#app#app#app,body) .p7-c button{padding:0 8px;font-size:15px}}
 @media(min-width:900px){:is(#app#app#app#app#app#app,body) .pvov{align-items:center;justify-content:center}:is(#app#app#app#app#app#app,body) .pvsh.p7{width:440px;height:auto;margin:0 auto;border-radius:28px}:is(#app#app#app#app#app#app,body) .p7-g{display:none}}
 @media(min-width:600px){:is(#app#app#app#app#app#app,body) .pvsh.p7{left:0!important;transform:none!important}}
+
+:is(#app#app#app#app#app#app,body) .p8-h1{margin:0 0 16px;font:700 30px/1.3 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;letter-spacing:-.025em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pf3{padding:0;font-family:'Atkinson Hyperlegible','Noto Sans Lao',sans-serif}
+:is(#app#app#app#app#app#app,body) .p8{display:flex;flex-direction:column;gap:16px;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p8-a,:is(#app#app#app#app#app#app,body) .p8-b,:is(#app#app#app#app#app#app,body) .p8-a2{display:flex;flex-direction:column;gap:16px;min-width:0}
+:is(#app#app#app#app#app#app,body) .p8 button,:is(#app#app#app#app#app#app,body) .p8 label{-webkit-tap-highlight-color:transparent}
+:is(#app#app#app#app#app#app,body) .p8 section{margin:0;border:0;border-radius:24px;box-shadow:none}
+:is(#app#app#app#app#app#app,body) .p8-id{position:relative;overflow:hidden;padding:0 20px 20px;background:var(--h6-card);text-align:center}
+:is(#app#app#app#app#app#app,body) .p8-cv{position:relative;height:136px;margin:0 -20px;background:var(--h6-top) center 40%/cover no-repeat}
+:is(#app#app#app#app#app#app,body) .p8-cv button{position:absolute;right:12px;top:12px;min-height:44px;margin:0;padding:0 16px;border:0;border-radius:14px;background:var(--h6-card);box-shadow:none;font:inherit;font-size:14px;font-weight:700;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-ph{position:relative;display:block;width:120px;height:120px;margin:-68px auto 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-ph img{display:block;width:120px;height:120px;box-sizing:border-box;border:5px solid var(--h6-card);border-radius:50%;object-fit:cover;background:var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .p8-ph i{position:absolute;right:-4px;bottom:2px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;border:4px solid var(--h6-card);border-radius:50%;background:var(--h6-top);color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p8-bg{display:flex;gap:10px;margin:0 -20px 84px;padding:14px 20px 0;overflow-x:auto;scrollbar-width:none}:is(#app#app#app#app#app#app,body) .p8-bg::-webkit-scrollbar{display:none}
+:is(#app#app#app#app#app#app,body) .p8-bg>*{position:relative;flex:none;width:104px;margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:14px;line-height:1.35;color:var(--s-ink);text-align:center;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-bg span{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:68px;margin-bottom:6px;padding:0 8px;border-radius:14px;background:var(--h6-top) center/cover no-repeat;font-weight:700}
+:is(#app#app#app#app#app#app,body) .p8-bg .up{background:none;border:2px dashed var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p8-bg [aria-pressed="true"]{font-weight:700}:is(#app#app#app#app#app#app,body) .p8-bg [aria-pressed="true"] span{box-shadow:inset 0 0 0 3px var(--c-act),inset 0 0 0 5px var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .p8 input[type=file],:is(#app#app#app#app#app#app,body) .p8 input[type=date]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px}
+:is(#app#app#app#app#app#app,body) .p8-nm{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;padding-left:23px;color:var(--s-mut);cursor:text}
+:is(#app#app#app#app#app#app,body) .p8-nm svg{flex:none}
+:is(#app#app#app#app#app#app,body) .p8-nm input{field-sizing:content;min-width:3ch;max-width:100%;min-height:44px;margin:0;padding:0 4px;border:0;border-radius:10px;background:none;box-shadow:none;font:700 26px/1.3 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;letter-spacing:-.025em;text-align:center;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p8-bio{display:block;width:100%;max-width:32ch;min-height:44px;margin:0 auto;padding:9px 8px;box-sizing:border-box;border:0;border-radius:10px;background:none;box-shadow:none;resize:none;overflow:hidden;font:400 16px/1.55 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;text-align:center;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p8-nm input::placeholder,:is(#app#app#app#app#app#app,body) .p8-bio::placeholder{color:var(--s-mut);opacity:1}
+:is(#app#app#app#app#app#app,body) .p8-nm input:focus,:is(#app#app#app#app#app#app,body) .p8-bio:focus{outline:2px solid var(--c-act);outline-offset:0;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .p8-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0}
+:is(#app#app#app#app#app#app,body) .p8-n>*{display:block;min-height:54px;margin:0;padding:4px 0;border:0;border-radius:12px;background:none;box-shadow:none;font:inherit;font-size:14px;line-height:1.45;color:var(--s-mut);text-align:center}:is(#app#app#app#app#app#app,body) .p8-n button{cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-n b{display:block;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .p8-lv{display:block;width:100%;margin:16px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none;font:inherit;text-align:left;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-lv .t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:16px;line-height:1.4}:is(#app#app#app#app#app#app,body) .p8-lv b{font-size:18px}
+:is(#app#app#app#app#app#app,body) .p8-lv .s6-bar{display:block;margin:10px 0 8px;height:8px;border-radius:4px;background:var(--c-soft);overflow:hidden}:is(#app#app#app#app#app#app,body) .p8-lv .s6-bar i{display:block;height:100%;border-radius:4px;background:var(--p6-on)}
+:is(#app#app#app#app#app#app,body) .p8-lv small{font-size:14px;color:var(--s-mut)}:is(#app#app#app#app#app#app,body) .p8-lv u{font-size:14px;font-weight:700;text-underline-offset:3px}
+:is(#app#app#app#app#app#app,body) .p8-pro{padding:20px 14px 14px;background:var(--h6-top)}
+:is(#app#app#app#app#app#app,body) .p8 h2{margin:0;font:700 20px/1.35 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;letter-spacing:-.015em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .p8-pro h2,:is(#app#app#app#app#app#app,body) .p8-pro p{padding:0 6px}:is(#app#app#app#app#app#app,body) .p8-pro p{margin:4px 0 16px;font-size:16px;line-height:1.5}
+:is(#app#app#app#app#app#app,body) .p8-c{padding:20px 18px 8px;background:var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .p8 h3{margin:16px 0 8px;font:400 15px/1.4 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p8-sg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .p8-sg button{flex:1;min-width:0;min-height:44px;margin:0;padding:0 4px;border:0;border-radius:12px;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:500;color:var(--s-ink);white-space:nowrap;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-sg button[aria-pressed="true"]{background:var(--c-act);color:#fff;font-weight:700}
+:is(#app#app#app#app#app#app,body) .p8-sg.sm{flex:none;width:176px}:is(#app#app#app#app#app#app,body) .p8-sg.sm button{font-size:15px}
+:is(#app#app#app#app#app#app,body) .p8-sg+.p8-l{margin-top:12px}
+:is(#app#app#app#app#app#app,body) .p8-r{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:62px;box-sizing:border-box;margin:0;padding:9px 0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;text-align:left;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) button.p8-r,:is(#app#app#app#app#app#app,body) label.p8-r{cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8-l>*+*{border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .p8-r .lb{flex:1;min-width:0}:is(#app#app#app#app#app#app,body) .p8-r .lb b{display:block;font-size:16px;line-height:1.4;font-weight:700}
+:is(#app#app#app#app#app#app,body) .p8-r .lb small{display:block;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p8-r .vl{flex:none;max-width:50%;font-size:15px;color:var(--s-mut)}:is(#app#app#app#app#app#app,body) .p8-r .ch{flex:none;margin-right:-4px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p8-sw{flex:none;position:relative;width:52px;height:32px;border-radius:16px;background:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .p8-sw::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .16s}
+:is(#app#app#app#app#app#app,body) [aria-checked="true"]>.p8-sw{background:var(--c-act)}:is(#app#app#app#app#app#app,body) [aria-checked="true"]>.p8-sw::after{transform:translateX(20px)}
+:is(#app#app#app#app#app#app,body) .p8-p{margin:8px 0 10px;font-size:16px;line-height:1.55;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .p8-p b{display:block;overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .p8-p+.h6-go{margin-bottom:8px}
+:is(#app#app#app#app#app#app,body) .p8-hp{padding:12px 0 16px}:is(#app#app#app#app#app#app,body) .p8-hp p{margin:0 0 12px;font-size:16px;line-height:1.55}
+:is(#app#app#app#app#app#app,body) .p8-hp button{width:100%;min-height:50px;margin:0;border:0;border-radius:14px;background:var(--h6-top);box-shadow:none;font:inherit;font-size:16px;font-weight:700;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .p8 .pf3-kp{margin:8px 0!important;padding:12px 14px!important;border:0!important;border-radius:14px!important;background:var(--c-soft)!important;box-shadow:none!important;font-size:15px!important;color:var(--s-ink)!important}
+:is(#app#app#app#app#app#app,body) .p8-lg{display:flex;justify-content:center;gap:20px;margin:0}:is(#app#app#app#app#app#app,body) .p8-lg a{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--s-mut);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .p8-c{padding-left:14px;padding-right:14px}:is(#app#app#app#app#app#app,body) .p8-sg{gap:2px;padding:3px}:is(#app#app#app#app#app#app,body) .p8-sg button{font-size:15px;padding:0 1px}:is(#app#app#app#app#app#app,body) .p8-sg.sm{width:150px}:is(#app#app#app#app#app#app,body) .p8-n>*{font-size:13px}:is(#app#app#app#app#app#app,body) .p8-lv small,:is(#app#app#app#app#app#app,body) .p8-lv u{font-size:13px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .p8{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:start}:is(#app#app#app#app#app#app,body) .p8-b{grid-column:2;grid-row:1/span 2}:is(#app#app#app#app#app#app,body) .p8-a,:is(#app#app#app#app#app#app,body) .p8-a2{grid-column:1}:is(#app#app#app#app#app#app,body) .p8-cv{height:160px}}
+/* photo picker and followers sheet */
+:is(#app#app#app#app#app#app,body) .pf3-sheet{background:var(--h6-card);color:var(--s-ink);font-family:'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;box-shadow:none}
+:is(#app#app#app#app#app#app,body) .pf3-shd h3{font:700 22px/1.35 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;letter-spacing:-.02em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pf3-shd .x{width:44px;height:44px;background:var(--c-soft);color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pf3-pv{padding:0;background:none}:is(#app#app#app#app#app#app,body) .pf3-pv .rg{padding:0;background:none}:is(#app#app#app#app#app#app,body) .pf3-pv img{border:0}:is(#app#app#app#app#app#app,body) .pf3-pv b{font-size:18px;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .pf3-pv small,:is(#app#app#app#app#app#app,body) .pf3-or{font-size:14px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .pf3-up{border-radius:16px;background:var(--c-act);box-shadow:none;color:#fff;font-size:16px}
+:is(#app#app#app#app#app#app,body) .pf3-two2 button{min-height:54px;border-radius:16px;font-size:16px;box-shadow:none}:is(#app#app#app#app#app#app,body) .pf3-two2 .ok,:is(#app#app#app#app#app#app,body) .pf3-two2 .gh{background:var(--h6-top);color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pf3-avg button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--h6-card),0 0 0 6px var(--c-act)}:is(#app#app#app#app#app#app,body) .pf3-avg i{background:var(--c-act);border-color:var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .pf3-tabs{gap:4px;border-radius:16px;background:var(--c-soft)}:is(#app#app#app#app#app#app,body) .pf3-tabs button{min-height:44px;border-radius:12px;font-size:16px;color:var(--s-ink);box-shadow:none}:is(#app#app#app#app#app#app,body) .pf3-tabs button[aria-selected="true"]{background:var(--c-act);color:#fff;box-shadow:none}
+:is(#app#app#app#app#app#app,body) .pf3-tabs button i,:is(#app#app#app#app#app#app,body) .pf3-tabs button[aria-selected="true"] i{padding:0;background:none;font-size:15px;color:inherit}
+:is(#app#app#app#app#app#app,body) .pf3-fll img{width:48px;height:48px;box-shadow:none}:is(#app#app#app#app#app#app,body) .pf3-fll .who b{color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .pf3-fll .who small{font-size:14px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .pf3-fll .fb{min-height:44px;padding:0 12px;border-radius:14px;background:none;box-shadow:none;font-size:15px;color:var(--c-ink2)}:is(#app#app#app#app#app#app,body) .pf3-fll .fb.on{background:none;font-weight:500;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .pf3-fe>span{display:none}:is(#app#app#app#app#app#app,body) .pf3-fe b{font-size:18px;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .pf3-fe p{font-size:16px;color:var(--s-mut)}:is(#app#app#app#app#app#app,body) .pf3-fe button{border-radius:16px;background:var(--c-act)}
+:is(#app#app#app#app#app#app,body) .p8 .p8-nm input{width:auto!important;flex:0 1 auto!important;font:700 26px/1.3 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;color:var(--s-ink)!important}
+:is(#app#app#app#app#app#app,body) .p8 .p8-bio{font:400 16px/1.55 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;color:var(--s-ink)!important}
+:is(#app#app#app#app#app#app,body) .p8 .p8-nm{min-height:46px}:is(#app#app#app#app#app#app,body) .p8 .p8-nm input{min-height:46px!important}
 
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
