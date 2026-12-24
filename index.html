@@ -2782,7 +2782,7 @@ return '<button data-a="fopen" data-i="'+id+'" style="display:flex;align-items:c
 +'<span style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:44px"><span style="font-size:12px;color:'+(u?'var(--ac)':'var(--mut)')+'">'+(c?tm(c.ts):'')+'</span>'+(u?'<span style="min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:var(--ac);color:var(--on);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">'+u+'</span>':'<span style="height:22px"></span>')+'</span></button>'},
 sec=function(ti,arr){return arr.length?'<div class="s" style="margin:18px 4px 6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:12px">'+ti+'</div><div class="g" style="padding:2px 14px">'+arr.map(function(x,i){return row(x,i===arr.length-1)}).join('')+'</div>':''},
 rc=L.filter(function(x){return F.cv[x.user_id]}),fr=L.filter(function(x){return !F.cv[x.user_id]});
-return head(t('fr'))+(L.length?sec(o('Messages','ຂໍ້ຄວາມ'),rc)+sec(rc.length?o('Friends','ໝູ່'):o('Start a chat','ເລີ່ມສົນທະນາ'),fr):(F.ld?fxSk():box(o('No friends yet. Learners who join the leaderboard appear here.','ຍັງບໍ່ມີໝູ່. ຜູ້ຮຽນທີ່ເຂົ້າຮ່ວມອັນດັບຈະສະແດງຢູ່ນີ້.'))))+callSec()}
+return head(t('fr'))+(L.length?sec(o('Messages','ຂໍ້ຄວາມ'),rc)+sec(rc.length?o('Friends','ໝູ່'):o('Start a chat','ເລີ່ມສົນທະນາ'),fr):(F.ld?fxSk():'<section class="nofr"><h3>'+o('Friends','ໝູ່')+'</h3><p>'+o('Nobody here yet. Learners on the leaderboard show up here, and you can write to them.','ຍັງບໍ່ມີໃຜ. ຜູ້ຮຽນທີ່ຢູ່ໃນຕາຕະລາງອັນດັບຈະຂຶ້ນຢູ່ນີ້ ແລ້ວເຈົ້າຂຽນຫາເຂົາເຈົ້າໄດ້.')+'</p><button data-a="frlb">'+o('Open the leaderboard','ເປີດຕາຕະລາງອັນດັບ')+'</button></section>'))+callSec()}
 var rec=F.rec,mine=me();F.room=1;
 F.names[mine]=F.names[mine]||myName();F.sn=F.sn||{};if(F.plus==null)F.plus=1;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -4447,7 +4447,7 @@ st.querySelector('.gw-g').onclick=function(){unlock();var oi=st.querySelector('.
 var sb=st.querySelector('.gw-snd');if(sb)sb.onclick=function(){var v=!gwSnd();window.__gwSnd=v;try{localStorage.setItem('gwsnd',v?'1':'0')}catch(e){}if(!v){try{window.VOICE_STOP&&VOICE_STOP()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}sb.innerHTML=gwIc(v)}}
 function gxPage(){var app=$('#app'),pg=app.querySelector('.pgb'),hh=app.querySelector('.nb.hh'),tb=S.tab;
 if(tb==='progress'){document.documentElement.classList.remove('cloud');var lbk=!!S.lbv,ph=app.firstElementChild;if(ph&&!ph.classList.contains('gx')&&/padding:34px 0 4px/.test(ph.getAttribute('style')||'')){ph.outerHTML='<div class="gx gx-pg"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><header class="gx-top gx-sm"><button class="round gx-back" data-a="tab" data-t="home" aria-label="'+esc(t('back'))+'">'+ic('back',20)+'</button><div class="gx-ttl"><span class="gx-badge">'+ic(lbk?'tr':'chart',22)+'</span><h1 class="w">'+esc(t(lbk?'lb':'progress'))+'</h1></div><p class="gx-sub">'+esc(other(lbk?'lb':'progress'))+'<i></i></p><div class="gx-girl" aria-hidden="true"><img src="'+IMG.grad+'" alt="">'+SP('-6px','30px',16,'#FFC83D')+'</div></header></div>'}return}
-if(hh&&tb==='home'){var h=hh.querySelector('h1'),sb=hh.querySelector('.s');hh.innerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><div class="gx-home">'+walkStage(h?h.textContent:'')+'</div></div>';hh.insertAdjacentHTML('afterend',cont('all'));walkGo(hh);return}
+if(hh&&tb==='home'){var h=hh.querySelector('h1'),sb=hh.querySelector('.s');hh.innerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><div class="gx-home h6-hero w-bunny">'+(window.H6?H6.hi():'')+walkStage(h?h.textContent:'')+(window.H6?H6.go():'')+'</div></div>';hh.insertAdjacentHTML('afterend',cont('all'));walkGo(hh);return}
 if(pg&&!pg.querySelector('button,[data-a]')){var h1=pg.querySelector('h1'),c=pg.querySelector('.cap'),m=pg.querySelector('.med'),im={study:IMG.hub,practice:IMG.map,profile:IMG.grad,chat:IMG.map,fr:IMG.hub}[tb];if(!h1||im===undefined)return;
 pg.outerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><header class="gx-top gx-sm"><div class="gx-ttl"><span class="gx-badge">'+(m?m.innerHTML:ic('chat',24))+'</span><h1 class="w">'+esc(h1.textContent)+'</h1></div><p class="gx-sub">'+(c?esc(c.textContent):'')+'<i></i></p>'+(im?'<div class="gx-girl" aria-hidden="true"><img src="'+im+'" alt="">'+SP('-6px','30px',16,'#FFC83D')+'</div>':'')+'</header></div>';if(tb==='practice'){var gw=app.querySelector('.gx');if(gw)gw.insertAdjacentHTML('afterend',cont(S.view==='clips'?'clip':'compact'))}}}
 function gx(){var on=!(S.tab==='game'&&S.view==='g'),h=document.documentElement;h.classList.toggle('gmh',on);if(!on)return;if(S.tab!=='game'){gxPage();return}if(S.view==='map'){gxMap();return}
@@ -6132,35 +6132,36 @@ function dateLbl(){var d=new Date();return L()?'ວັນ'+WD[d.getDay()]+' '+d.
 var ARW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var PLY='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 var BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
+var SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function hi(){var nm='',h=new Date().getHours();try{nm=ld('name','')||''}catch(_){}
+ return '<div class="h6-hi"><p>'+dateLbl()+'</p><h2>'+(L()?'ສະບາຍດີ':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?',<br>'+esc(nm):'')+'</h2></div>'}
+function go(){var e=window.est||0;
+ return e?'<button class="h6-go" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Listening first, 15 min','ເລີ່ມດ້ວຍການຟັງ 15 ນາທີ')+'</small></span>'+ARW+'</button>'
+  :'<button class="h6-go" data-a="retake"><span><b>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</b><small>'+O('10 questions, about 2 min','10 ຂໍ້, ປະມານ 2 ນາທີ')+'</small></span>'+ARW+'</button>'}
+window.H6={hi:hi,go:go};
 function band(){var e=window.est||0,tg=window.tgt||6.5,lo=4,hi=9,pc=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1)+'%'};
  var x=0,lv=0,sk=0;try{sk=streak()}catch(_){}try{x=LBX.xp();lv=LBX.lv(x)}catch(_){}
- var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="hx-rem">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
- var num=e?'<b>'+e.toFixed(1)+'</b><span>'+(e<tg?'<strong>'+(tg-e).toFixed(1)+' '+O('to go','ອີກ')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>'
-  :'<b>?</b><span><strong>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</strong>'+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>';
- var cta=e?'<button class="hx-cta" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Step 1 of 3 · Listening, 15 min','ຂັ້ນ 1 ຈາກ 3 · ການຟັງ 15 ນາທີ')+'</small></span><i>'+ARW+'</i></button>'
-  :'<button class="hx-cta" data-a="retake"><span><b>'+O('Take the level test','ເຮັດແບບທົດສອບລະດັບ')+'</b><small>'+O('10 questions · about 2 min','10 ຂໍ້ · ປະມານ 2 ນາທີ')+'</small></span><i>'+ARW+'</i></button>';
- return '<section class="hx" aria-label="'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'"><div class="hx-top"><span class="hx-lab">'+O('Estimated band','ລະດັບຂອງເຈົ້າຕອນນີ້')+'</span><button class="hx-lnk" data-a="tab" data-t="progress">'+O('Progress','ຄວາມຄືບໜ້າ')+' ›</button></div>'
- +'<div class="hx-num">'+num+'</div>'
- +'<div class="hx-sc" role="img" aria-label="'+(e?e.toFixed(1):'–')+' / '+tg.toFixed(1)+'"><i class="tr"></i>'+(e?'<i class="fl" style="width:'+pc(e)+'"></i><i class="me" style="left:'+pc(e)+'"></i>':'')+'<i class="tg" style="left:'+pc(tg)+'"></i></div>'
- +'<div class="hx-tk" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>'+(window.bxRow?bxRow():'')
- +'<div class="hx-st"><div><b>'+sk+'</b><span>'+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div><div><b>'+x+'</b><span>XP</span></div><div><b>'+(lv||1)+'</b><span>'+O('level','ເລເວວ')+'</span></div></div>'
- +rem+cta+'</section>'}
-function plan(){var n=0;try{n=S.q.length}catch(_){}
- var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation — type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),n+' '+O('words to review','ຄຳ ລໍຖ້າທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 & 3','ພາກ 1, 2 ແລະ 3'),5]];
+ return '<section class="h6-lv" aria-label="'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'"><div class="h6-hd"><h2>'+O('Your level','ລະດັບຂອງເຈົ້າ')+'</h2><button class="h6-lk" data-a="tab" data-t="progress">'+O('Progress','ຄວາມຄືບໜ້າ')+'</button></div>'
+ +(e?'<div class="h6-n"><b>'+e.toFixed(1)+'</b><p>'+(e<tg?'<strong>'+(L()?'ອີກ '+(tg-e).toFixed(1):(tg-e).toFixed(1)+' to go')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Your target is ','ເປົ້າໝາຍ ')+tg.toFixed(1)+'</p></div>'
+  +'<div class="h6-sc" role="img" aria-label="'+e.toFixed(1)+' / '+tg.toFixed(1)+'"><i style="width:'+pc(e)+'"></i><u style="left:'+pc(tg)+'"></u></div><div class="h6-tk" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>'
+  :'<p class="h6-p">'+O('Your target is ','ເປົ້າໝາຍ ')+tg.toFixed(1)+'. '+O('Take the level test and we’ll show how far you have to go.','ເຮັດແບບທົດສອບລະດັບ ເພື່ອເບິ່ງວ່າຍັງຂາດອີກເທົ່າໃດ.')+'</p>')
+ +(window.bxRow?bxRow():'')
+ +(x||sk?'<p class="h6-st"><span><b>'+sk+'</b> '+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span><span><b>'+x+'</b> XP</span><span>'+O('Level','ເລເວວ')+' <b>'+(lv||1)+'</b></span></p>':'')+'</section>'}
+function plan(){var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="h6-p">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
+ var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation: type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),O('Learn and review','ຮຽນ ແລະ ທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 and 3','ພາກ 1, 2 ແລະ 3'),5]];
  var tot=R.reduce(function(a,r){return a+r[4]},0);
- return '<section><div class="h2-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span class="h2-meta">'+dateLbl()+' · '+tot+' '+O('min','ນາທີ')+'</span></div><ol class="hp-l">'
- +R.map(function(r,i){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><i class="hp-n">'+(i+1)+'</i><span class="hp-t"><b>'+r[2]+'</b><small>'+r[3]+'</small></span><span class="hp-m">'+r[4]+' '+O('min','ນາທີ')+'</span></button></li>'}).join('')+'</ol></section>'}
+ return '<section class="h6-pl"><div class="h6-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span>'+tot+' '+O('min','ນາທີ')+'</span></div>'+rem+'<ol class="hp-l h6-l">'
+ +R.map(function(r){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><span><b>'+r[2]+'</b><small>'+r[3]+'</small></span><em>'+r[4]+' '+O('min','ນາທີ')+'</em></button></li>'}).join('')+'</ol></section>'}
 function daily(){var T;try{T=today()}catch(_){return ''}var k=window.__hdT||'word',x=k==='word'?T.w:k==='phrase'?T.p:T.s,sv=false;try{sv=saved(x.en)}catch(_){}
  var tips=window.TIPS||[],tip=tips.length?tips[new Date().getDate()%tips.length]:'';
  var tb=[['word',O('Word','ຄຳສັບ')],['phrase',O('Phrase','ວະລີ')],['sentence',O('Sentence','ປະໂຫຍກ')]];
- return '<section><div class="h2-hd"><h2>'+O('Learn one thing today','ຮຽນມື້ລະໜ່ອຍ')+'</h2><button class="hd-bell" data-a="rmopen" aria-label="'+O('Reminders','ການແຈ້ງເຕືອນ')+'">'+BELL+O('Reminders','ແຈ້ງເຕືອນ')+'</button></div>'
- +'<div class="hd-tabs" role="tablist">'+tb.map(function(b){return '<button role="tab" data-a="hdt" data-t="'+b[0]+'" aria-selected="'+(b[0]===k)+'">'+b[1]+'</button>'}).join('')+'</div>'
- +'<div class="hd-c" role="tabpanel"><div class="hd-en'+(x.en.length>22?' long':'')+'">'+esc(x.en)+'</div><div class="hd-lo">'+esc(x.lo)+'</div>'+(x.ex?'<p class="hd-ex">'+esc(x.ex)+'</p>':'')
- +'<div class="hd-a"><button class="pl" data-a="rmsay" data-t="'+k+'">'+PLY+O('Listen','ຟັງສຽງ')+'</button><button class="sv'+(sv?' on':'')+'" data-a="rmsave" data-t="'+k+'">'+(sv?'✓ '+O('Saved','ບັນທຶກແລ້ວ'):'+ '+O('Save','ບັນທຶກ'))+'</button></div></div>'
- +(tip?'<p class="hd-tip"><b>Tip</b><span>'+esc(tip)+'</span></p>':'')+'</section>'}
+ return '<section class="h6-w"><div class="h6-tb" role="tablist" aria-label="'+O('Learn one thing today','ຮຽນມື້ລະໜ່ອຍ')+'">'+tb.map(function(b){return '<button role="tab" data-a="hdt" data-t="'+b[0]+'" aria-selected="'+(b[0]===k)+'">'+b[1]+(b[0]===k?O(' of the day','ປະຈຳມື້'):'')+'</button>'}).join('')+'</div>'
+ +'<div role="tabpanel"><div class="h6-en'+(x.en.length>22?' long':'')+'"><b lang="en">'+esc(x.en)+'</b><button data-a="rmsay" data-t="'+k+'" aria-label="'+O('Listen','ຟັງສຽງ')+'">'+SPK+'</button></div><p class="h6-lo" lang="lo">'+esc(x.lo)+'</p>'+(x.ex?'<p class="h6-ex" lang="en">'+esc(x.ex)+'</p>':'')
+ +'<div class="h6-a"><button data-a="rmsave" data-t="'+k+'">'+(sv?O('Saved','ບັນທຶກແລ້ວ'):O('Save to my notes','ບັນທຶກໄວ້'))+'</button><button data-a="rmopen">'+O('Reminders','ແຈ້ງເຕືອນ')+'</button></div></div>'
+ +(tip?'<p class="h6-tip"><b>'+O('Tip','ເຄັດລັບ')+'</b> '+esc(tip)+'</p>':'')+'</section>'}
 A.hdt=function(d){window.__hdT=d.t};
 homeV=function(){var nm='';try{nm=ld('name','')}catch(_){}
- return head(t('todo'),0,other('hello')+(nm?', '+nm:''))+'<div class="h2w">'+band()+plan()+daily()+'</div>'};
+ return head(t('todo'),0,other('hello')+(nm?', '+nm:''))+'<div class="h2w h6">'+plan()+band()+daily()+'</div>'};
 try{if(S.tab==='home')render()}catch(_){}
 })();
 </script>
@@ -7829,7 +7830,7 @@ function vList(){var all=NL(),f=S.f||'all',PG=(window.NTP?NTP.pages():[]),c={all
  var a=f==='tpl'?[]:f==='all'?all.slice():all.filter(function(n){return n.type===f});if(f==='all'||f==='tpl')PG.forEach(function(p){a.push({id:+p.id,__pg:p})});a=a.slice().sort(function(x,y){return y.id-x.id});
  var body='',last='';a.forEach(function(n,i){var d=new Date(+n.id||Date.now()),k=dkey(d);if(k!==last){last=k;var lb=dlab(d);body+='<div class="nb-day">'+e2(lb[0])+(lb[1]&&lb[1]!==lb[0]?'<small>'+e2(lb[1])+'</small>':'')+'</div>'}
   if(n.__pg){body+=window.NTPcard(n.__pg);return}
-  body+='<div class="nb-n '+e2(n.type)+'"><span class="nb-time">'+hm(d)+'</span><span class="nb-tag '+e2(n.type)+'">'+(TY[n.type]?O(TY[n.type][0],TY[n.type][1]):e2(n.type))+'</span><div class="nb-tx">'+words(n.text)+'</div>'+(n.meaning?'<div class="nb-lo">'+e2(n.meaning)+'</div>':'')+(n.ex?'<div class="nb-ex">“'+e2(n.ex)+'”</div>':'')+(n.tip?'<div class="nb-tip">💡 '+e2(n.tip)+'</div>':'')+(n.src==='jf'?'<div class="nb-jf">🐰 '+O('From Teacher Jollytakie','ຈາກ ຄູ Jollytakie')+'</div>':'')+(n.src==='vb'?'<div class="nb-jf">📘 '+O('From 1000 IELTS Words','ຈາກປຶ້ມ 1000 ຄຳສັບ IELTS')+'</div>':'')
+  body+='<div class="nb-n '+e2(n.type)+'"><span class="nb-time">'+hm(d)+'</span><span class="nb-tag '+e2(n.type)+'">'+(TY[n.type]?O(TY[n.type][0],TY[n.type][1]):e2(n.type))+'</span><div class="nb-tx">'+words(n.text)+'</div>'+(n.meaning?'<div class="nb-lo">'+e2(n.meaning)+'</div>':'')+(n.ex?'<div class="nb-ex">“'+e2(n.ex)+'”</div>':'')+(n.tip?'<div class="nb-tip">💡 '+e2(n.tip)+'</div>':'')+(n.src==='jf'?'<div class="nb-jf">'+(n.by==='mina'?'🌸 '+O('From Teacher Mina','ຈາກ ຄູ Mina'):'🐰 '+O('From Teacher Jollytakie','ຈາກ ຄູ Jollytakie'))+'</div>':'')+(n.src==='vb'?'<div class="nb-jf">📘 '+O('From 1000 IELTS Words','ຈາກປຶ້ມ 1000 ຄຳສັບ IELTS')+'</div>':'')
   +'<div class="nb-act">'+(n.audio?'<button class="pl" data-a="nplay" data-id="'+e2(n.id)+'" aria-label="'+O('Play','ຟັງ')+'">'+PLY+'</button>':'')+'<button class="del" data-a="ndel" data-id="'+e2(n.id)+'" aria-label="'+O('Delete','ລຶບ')+'">'+DEL+'</button></div>'+(i%4===2?'<span class="nb-heart" aria-hidden="true">'+DOOD[i%DOOD.length]+'</span>':'')+'</div>'});
  var tabs=['all','tpl','word','phrase','sentence'].map(function(k){return '<button class="nb-tab '+k+(f===k?' on':'')+'" data-a="filter" data-f="'+k+'">'+(k==='all'?O('All','ທັງໝົດ'):k==='tpl'?O('Pages','ໜ້າແມ່ແບບ'):O(TY[k][0],TY[k][1]))+'<small>'+c[k]+'</small></button>'}).join('');
  return '<div class="nb"><div class="nb-top"><button class="nb-back" data-a="nbback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="nbt"><b>'+O('My notes','ບັນທຶກຂອງຂ້ອຍ')+'</b><small>my little notebook ✿</small></span></div>'
@@ -9845,7 +9846,7 @@ function askDone(){var a=S.plAct;if(!a||Date.now()-a.t<45000)return'';var it=all
 /* ---------- home section ---------- */
 function homeSec(){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
  var h='<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'"><div class="pl-hd"><h2>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h2><button class="pl-add" data-a="pladd">+ '+O('Add','ເພີ່ມ')+'</button></div>'+askDone();
- if(!L.length)return h+'<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">'+window.ic('pen',22)+'</span><span><b>'+O('What will you learn today?','ມື້ນີ້ຈະຮຽນຫຍັງ?')+'</b><span>'+O('Write your plan, choose a time and how important it is. We remind you on time.','ຂຽນແຜນ, ເລືອກເວລາ ແລະ ຄວາມສຳຄັນ. ແອັບຈະແຈ້ງເຕືອນເມື່ອຮອດເວລາ.')+'</span></span></button></section>';
+ if(!L.length)return '<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'">'+askDone()+'<button class="h6-own" data-a="pladd"><b>'+O('Add your own lesson','ເພີ່ມບົດຮຽນຂອງເຈົ້າເອງ')+'</b><small>'+O('Pick a time and we remind you.','ເລືອກເວລາ ແລ້ວແອັບຈະແຈ້ງເຕືອນ.')+'</small></button></section>';
  return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length+' ›':(left?left+' '+O('left today','ລາຍການທີ່ຍັງເຫຼືອ'):'🎉 '+O('All done today','ມື້ນີ້ຮຽນຄົບແລ້ວ'))+' · '+O('Open plan ›','ເປີດແຜນ ›'))+'</button></section>'}
 
 /* ---------- full page ---------- */
@@ -14390,7 +14391,7 @@ var J={who:window.JFG&&get('jf_who','')==='girl'?'girl':'bunny',mi:get('jf_m','f
 J.ml='en';J.voLo=0;
 function ck(id){return (J.who==='girl'?'jfcg_':'jfc_')+id}
 function spicy(){return J.spicy&&J.who!=='girl'}
-function load(){var d=get(ck(J.mi),null);J.msgs=d&&d.msgs||[];J.goals=d&&d.goals||[];J.turns=d&&d.turns||0}
+function load(){var d=get(ck(J.mi),null);J.msgs=d&&d.msgs||[];if(J.who==='girl')J.msgs.forEach(function(m){if(m&&m.r!=='u')['t','lo'].forEach(function(k){if(typeof m[k]==='string')m[k]=m[k].replace(/Jollytakie/g,'Mina')})});J.goals=d&&d.goals||[];J.turns=d&&d.turns||0}
 function save(){put(ck(J.mi),{msgs:J.msgs.slice(-40),goals:J.goals,turns:J.turns||0})}
 /* ---------- "talk about this video" (opened from a clip page) ---------- */
 function vidMission(v){var L=v.lines||[],st=Math.max(0,(v.i||0)-12),tx='';for(var k=st;k<L.length&&tx.length<1900;k++)tx+=L[k]+'\n';if(st>0)tx='…\n'+tx;if(st+1<L.length&&tx.length>=1900)tx+='…';
@@ -14441,7 +14442,7 @@ function talk(text,done,extraLo){stopTalk();var list=segs(text,'');if(list[0]&&l
  var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
 function playSeg(said,lang,k,next,tries){tries=tries||0;var en=true;
  fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;if(a.src!==url){next();return}try{a.pause()}catch(e){}if(en){if(tries<1)playSeg(said,lang,k,next,tries+1);else next();return}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},7000);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
-  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(IOS&&!gone&&k===TK){gone=1;J.tapPlay={url:url,next:next,k:k};J.callErr=O('🔊 Tap Jollytakie to hear her answer','🔊 ແຕະ Jollytakie ເພື່ອຟັງຄຳຕອບ');try{render()}catch(e){}return}fb()});
+  var pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(IOS&&!gone&&k===TK){gone=1;J.tapPlay={url:url,next:next,k:k};J.callErr=O('🔊 Tap '+NAME+' to hear her answer','🔊 ແຕະ '+NAME+' ເພື່ອຟັງຄຳຕອບ');try{render()}catch(e){}return}fb()});
   (function(){var flat=0,me=a.src;(function lip(){if(k!==TK||a.src!==me)return;var v=-1;if(AN&&ABUF){AN.getByteTimeDomainData(ABUF);var m=0;for(var j=0;j<ABUF.length;j++)m=Math.max(m,Math.abs(ABUF[j]-128));v=Math.min(1,m/42);if(v<.04&&!a.paused)flat++;else if(v>.1)flat=0}
   if(v<0||flat>12){var tt=performance.now()/1000;v=a.paused?0:Math.max(0,.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3+Math.sin(tt*5.1))))}if(V3)V3.level(v);requestAnimationFrame(lip)})()})()})
  .catch(function(){if(k!==TK)return;if(en){if(tries<1)setTimeout(function(){playSeg(said,lang,k,next,tries+1)},400);else next();return}J.laoBad=1;deviceTalk(said,next,k,lang)})}
@@ -14509,7 +14510,7 @@ window.TKIT={
 function listen(){if(J.busy)return;unlock();stopTalk();if(!srOK()){J.kb=1;J.err=O('Voice input isn’t available here — type your answer instead. (iPhone: turn on Siri & Dictation.)','ໃຊ້ສຽງບໍ່ໄດ້ຢູ່ນີ້ — ພິມແທນ. (iPhone: ເປີດ Siri & Dictation)');render();return}
  J.rec=1;J.live='';J.err='';setSt('listen');render();
  window.HS_LANG='en-US';MIC.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}if(!J.rec)return;J.rec=0;var t=(alts&&alts[0]||J.live||'').trim();
-  if(!t){setSt('idle');J.err=err==='not-allowed'?O('Please allow the microphone to talk with Jollytakie.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ.'):O('I didn’t catch that. Tap the mic and try again.','ບໍ່ໄດ້ຍິນ. ກົດໄມ ແລ້ວລອງໃໝ່.');render();return}
+  if(!t){setSt('idle');J.err=err==='not-allowed'?O('Please allow the microphone to talk with '+NAME+'.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ.'):O('I didn’t catch that. Tap the mic and try again.','ບໍ່ໄດ້ຍິນ. ກົດໄມ ແລ້ວລອງໃໝ່.');render();return}
   ask(t)},function(l){J.live=l||'';var e=document.getElementById('jf-live');if(e){e.textContent=J.live||'…';e.parentNode.classList.toggle('on',!!J.live)}var c=document.getElementById('jf-scroll');if(c)c.scrollTop=c.scrollHeight},false)}
 function stopListen(){if(!J.rec)return;try{MIC.stop()}catch(e){}}
 
@@ -14521,10 +14522,10 @@ function toNotes(items){var done=[];if(!items||!items.length)return done;items=i
  items.forEach(function(it){var tx=String(it.t||'').trim();if(!tx)return;var ty=it.ty==='phrase'||it.ty==='sentence'?it.ty:'word';
   try{var L=(window.notes||[]),ex=L.filter(function(n){return n.text===tx})[0];
    if(!ex&&add){add(ty,tx,fixLao(it.m||''));L=(window.notes||[]);ex=L.filter(function(n){return n.text===tx})[0]}
-   if(ex){if(it.m&&!ex.meaning)ex.meaning=fixLao(it.m);if(it.ex)ex.ex=it.ex;if(it.tip)ex.tip=fixLao(it.tip);ex.src='jf';done.push(tx)}}catch(e){}
+   if(ex){if(it.m&&!ex.meaning)ex.meaning=fixLao(it.m);if(it.ex)ex.ex=it.ex;if(it.tip)ex.tip=fixLao(it.tip);ex.src='jf';ex.by=J.who==='girl'?'mina':'';done.push(tx)}}catch(e){}
   var nt=get('jf_notes',[]);if(!nt.some(function(x){return x.t===tx})){nt.push({t:tx+(it.m?' – '+fixLao(it.m):''),at:Date.now()});put('jf_notes',nt.slice(-200))}});
  try{if(done.length&&typeof sv==='function')sv('notes',window.notes)}catch(e){}
- if(done.length){try{FXS.toast(O('🐰 Teacher Jollytakie saved '+done.length+' to your notes','🐰 ຄູ Jollytakie ບັນທຶກ '+done.length+' ລາຍການໃສ່ໂນ້ດໃຫ້ແລ້ວ'))}catch(e){}}
+ if(done.length){try{FXS.toast(O(''+(J.who==='girl'?'🌸':'🐰')+' Teacher '+NAME+' saved '+done.length+' to your notes',''+(J.who==='girl'?'🌸':'🐰')+' ຄູ '+NAME+' ບັນທຶກ '+done.length+' ລາຍການໃສ່ໂນ້ດໃຫ້ແລ້ວ'))}catch(e){}}
  return done}
 function noteItem(n){var p=String(n||'').split(/\s+[–—-]\s+/);return{t:p[0]||n,m:p[1]||'',ex:p.slice(2).join(' – '),ty:''}}
 A.jfnsave=function(d){var m=J.msgs[+d.i];if(!m||!m.note)return;var it=noteItem(m.note);it.ty=it.t.split(/\s+/).length>3?'sentence':it.t.indexOf(' ')>0?'phrase':'word';var r=toNotes([it]);if(r.length){m.saved=(m.saved||[]).concat(r.filter(function(x){return (m.saved||[]).indexOf(x)<0}));save()}};
@@ -14594,10 +14595,10 @@ function callListen(){if(!J.call||J.mute||J.busy||J.rec||J.st==='speak')return;i
  window.HS_LANG='en-US';MIC.listen(new Array(40).join('word '),function(alts,err){window.HS_LANG=null;if(J.ml==='lo'&&(err==='language-not-supported'||err==='service-not-allowed'||err==='start-failed'||(err==='nosr'))){J.ml='en';put('jf_ml','en');J.callErr=J.err=O('This phone can’t hear Lao speech yet — switched to English. You can type in Lao instead.','ໂທລະສັບນີ້ຍັງຟັງສຽງລາວບໍ່ໄດ້ — ປ່ຽນເປັນອັງກິດແລ້ວ. ພິມເປັນລາວແທນໄດ້.');J.rec=0;J.mute=1;setSt('idle');render();return}var was=J.rec;J.rec=0;if(!J.call||!was)return;var t=(alts&&alts[0]||J.live||'').trim();J.live='';
   if(t){J.empty=0;J.sttN=0;J.callErr='';ask(t);return}
   if(err==='stt-retry'){J.sttN=(J.sttN||0)+1;J.qs=Date.now();setSt('idle');J.callErr=J.sttN>1?O('My hearing is slow right now. Please say it again, or open the chat and type.','ຕອນນີ້ຂ້ອຍຟັງຊ້າ. ເວົ້າອີກຄັ້ງ ຫຼື ເປີດແຊັດແລ້ວພິມເດີ້.'):O('Sorry, I didn’t hear that. Please say it again.','ຂໍໂທດ ຂ້ອຍບໍ່ໄດ້ຍິນ. ເວົ້າອີກຄັ້ງເດີ້.');render();setTimeout(callListen,500);return}
-  if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){J.callErr=err==='not-allowed'?O('Please allow the microphone, then tap the mic.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ແລ້ວກົດໄມ.'):O('Tap the mic to speak.','ກົດໄມເພື່ອເວົ້າ.');J.mute=1;setSt('idle');render();return}
+  if(err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'||err==='start-failed'){J.callErr=err==='not-allowed'?O('Please allow the microphone, then tap the mic.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ ແລ້ວກົດໄມ.'):'';J.mute=1;setSt('idle');render();return}
   J.sttN=0;J.empty=(J.empty||0)+1;if(J.qs&&(J.nudged||0)<2&&Date.now()-J.qs>(J.nudged?18000:9000)){J.nudged=(J.nudged||0)+1;J.qs=Date.now();setSt('idle');talk(nudge(),function(){J.qs=Date.now();if(J.call&&!J.mute)setTimeout(callListen,350)});return}setSt('idle');capUp();setTimeout(callListen,J.empty>6?1500:250)},
  function(l){J.live=l||'';capUp();var r=document.querySelector('.jfc-orb');if(r){r.classList.remove('hit');void r.offsetWidth;r.classList.add('hit')}},false)}
-function capUp(){var s=document.getElementById('jfc-state');if(s)s.innerHTML=callState();var u=document.getElementById('jf-cap-u');if(u){var last=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='u'){last=J.msgs[i];break}u.textContent=J.rec?(J.live||O('…','…')):(last?last.t:'');u.parentNode.classList.toggle('live',!!J.rec)}var w=document.querySelector('.jfc');if(w){var keep=['tcv','cv4','cv5','cam-live','cam-none','tc-swap','has-tip'].filter(function(c){return w.classList.contains(c)}).join(' ');w.className='jfc tc '+keep+' '+J.st+(J.mute?' muted':'')+(J.capX?' tc-capx':'')}var pl=document.querySelector('.cv-state');if(pl)pl.className='cv-state'+(pl.classList.contains('cv-pill')?' cv-pill':'')+' s-'+(J.mute?'mute':J.st)}
+function capUp(){var s=document.getElementById('jfc-state');if(s)s.innerHTML=callState();var u=document.getElementById('jf-cap-u');if(u){var last=null;for(var i=J.msgs.length-1;i>=0;i--)if(J.msgs[i].r==='u'){last=J.msgs[i];break}u.textContent=J.rec?(J.live||O('…','…')):(last?last.t:'');u.parentNode.classList.toggle('live',!!J.rec)}var w=document.querySelector('.jfc');if(w){var keep=['tcv','cv4','cv5','cv6','cam-live','cam-none','tc-swap','has-tip'].filter(function(c){return w.classList.contains(c)}).join(' ');w.className='jfc tc '+keep+' '+J.st+(J.mute?' muted':'')+(J.capX?' tc-capx':'')}var pl=document.querySelector('.cv-state');if(pl)pl.className='cv-state'+(pl.classList.contains('cv-pill')?' cv-pill':'')+' s-'+(J.mute?'mute':J.st)}
 function callState(){if(document.querySelector('.tc')){var b=document.querySelector('.tc-mic');if(b){var s2=J.mute?'mute':J.st;b.className='jfx-mic tc-mic cv-mic s-'+s2;b.innerHTML=cvMic(s2)}}return callState0()}
 function callState0(){return J.mute?O('Tap to talk','ແຕະເພື່ອເວົ້າ'):J.st==='listen'?(J.live?O('Listening…','ກຳລັງຟັງ…'):O('Your turn — just speak','ຕາເຈົ້າ — ເວົ້າໄດ້ເລີຍ')):J.st==='think'?O('Thinking…','ກຳລັງຄິດ…'):J.st==='speak'?O('Tap to interrupt','ແຕະເພື່ອຂັດ'):J.st==='cheer'?O('Great job!','ເກັ່ງຫຼາຍ!'):O('Your turn','ຕາເຈົ້າ')}
 function startCall(){unlock();J.call=1;J.tip=null;setTimeout(camStart,400);J.callN0=J.msgs.length;J.recap=null;J.mute=0;J.callErr='';J.empty=0;J.callT0=Date.now();J.pick=0;J.sum=0;J.hint=0;clearInterval(CIV);CIV=setInterval(function(){if(!J.call){clearInterval(CIV);return}var e=document.getElementById('jfc-tm');if(e)e.textContent=mmss((Date.now()-J.callT0)/1000)},1000);
@@ -14633,16 +14634,22 @@ function mount3d(){camMount();var h=document.getElementById('jf-stage');if(!h||!
  V3=JF3D.mount(h,{data:J.who==='girl'?window.JFG:undefined,cam:{e:[0,.72,1.15],c:[0,.66,0],f:.6},neck:.6});if(V3){v3cam();V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null,MING=null;
 function mountMinG(){var h=document.getElementById('jf-ming');if(!h||!window.JF3D||!window.JFG){if(MING){MING.kill();MING=null}return}if(MING){if(MING.cv.parentNode!==h)h.appendChild(MING.cv);return}
- var v=MING=JF3D.mount(h,{data:JFG,cam:{fit:{h:.6,w:.46,cy:.86},f:.6},yaw:.15});if(!v)return;var q=['happy','wave','excited'],qi=0;clearInterval(J.mwg);J.mwg=setInterval(function(){if(MING!==v||!v.cv.isConnected){clearInterval(J.mwg);return}v.set(q[qi++%3])},9000);setTimeout(function(){if(MING===v)v.set('wave')},900)}
+ var v=MING=JF3D.mount(h,{data:JFG,cam:{fit:{h:.62,w:.46,cy:.8},f:.6},yaw:.15});if(!v)return;var q=['happy','wave','excited'],qi=0;clearInterval(J.mwg);J.mwg=setInterval(function(){if(MING!==v||!v.cv.isConnected){clearInterval(J.mwg);return}v.set(q[qi++%3])},9000);setTimeout(function(){if(MING===v)v.set('wave')},900)}
 function mountMini(){mountMinG();var h=document.getElementById('jf-mini');var mg=S.view==='jfpro'&&J.who==='girl'&&!!window.JFG;if(MINI&&MINI.gl!==mg){MINI.kill();MINI=null}if(!h||!window.JF3D)return;if(MINI){if(MINI.cv.parentNode!==h)h.appendChild(MINI.cv);return}
- MINI=JF3D.mount(h,{data:mg?JFG:undefined,cam:mg?{fit:{h:.6,w:.46,cy:.86},f:.6}:window.JF_MCAM||{fit:{h:.8,w:.62,cy:.8},f:.6},neck:.6,yaw:window.JF_MYAW!=null?JF_MYAW:.22});if(MINI)MINI.gl=mg;clearInterval(J.mw);J.mw=setInterval(function(){if(MINI&&document.getElementById('jf-mini'))MINI.set(Math.random()<.7?'greet':'clap');else clearInterval(J.mw)},22000);setTimeout(function(){if(MINI)MINI.set('wave')},600)}
+ MINI=JF3D.mount(h,{data:mg?JFG:undefined,cam:mg?{fit:{h:.6,w:.46,cy:.86},f:.6}:window.JF_MCAM||{fit:{h:.86,w:.62,cy:.735},f:.6},neck:.6,yaw:window.JF_MYAW!=null?JF_MYAW:.22});if(MINI)MINI.gl=mg;clearInterval(J.mw);J.mw=setInterval(function(){if(MINI&&document.getElementById('jf-mini'))MINI.set(Math.random()<.7?'greet':'clap');else clearInterval(J.mw)},22000);setTimeout(function(){if(MINI)MINI.set('wave')},600)}
 
 /* ---------- views ---------- */
-function card(){var m=msn(J.mi),n=J.msgs.filter(function(x){return x.r==='u'}).length;
- return '<div class="jf-card"><div class="jf-mini" id="jf-mini"></div><div class="jf-ct"><span class="jf-tag"><i></i>'+O('AI tutor · online','ຄູ AI · ອອນລາຍ')+'</span><b>'+NAME+'</b><small>'+(n?O('Continue: ','ຕໍ່: ')+E(lo()?m.lo:m.en):O('Your AI English tutor — talk, learn and get corrected by voice.','ຄູ AI ສອນພາສາອັງກິດ — ລົມ, ຮຽນ ແລະ ແກ້ໄຂດ້ວຍສຽງ.'))+'</small><div class="jf-cb"><button class="call" data-a="jfcall" data-w="bunny">'+window.ic('phone',17)+' '+O('Live call','ໂທສົດ')+'</button><button data-a="jfopen" data-w="bunny" aria-label="'+O('Chat with '+NAME,'ແຊັດກັບ '+NAME)+'">'+window.ic('chat',17)+' '+O('Chat','ແຊັດ')+'</button></div></div></div>'}
-function cardG(){if(!window.JFG)return '';return '<div class="jf-card jf-girl"><div class="jf-mini" id="jf-ming"></div><div class="jf-ct"><span class="jf-tag"><i></i>'+O('New AI tutor','ຄູ AI ຄົນໃໝ່')+'</span><b>'+NAME+'</b><small>'+O('A sweet, patient friend to practise English with.','ໝູ່ທີ່ໃຈດີ ແລະ ໃຈເຢັນ ມາຝຶກພາສາອັງກິດນຳກັນ.')+'</small><div class="jf-cb"><button class="call" data-a="jfcall" data-w="girl">'+window.ic('phone',17)+' '+O('Live call','ໂທສົດ')+'</button><button data-a="jfopen" data-w="girl" aria-label="'+O('Chat with '+NAME,'ແຊັດກັບ '+NAME)+'">'+window.ic('chat',17)+' '+O('Chat','ແຊັດ')+'</button></div></div></div>'}
-function whoRow(){if(!window.JFG||J.call)return '';return '<h4 class="jf-wh">'+O('Your tutor','ຄູຂອງເຈົ້າ')+'</h4><div class="jf-lv jf-who" role="radiogroup">'+[['girl',O('Girl','ເດັກຍິງ')],['bunny',O('Bunny','ກະຕ່າຍ')]].map(function(w){var on=J.who===w[0];return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="jfwho" data-w="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div>'}
-window.JFwho=function(w){w=w==='girl'&&window.JFG?'girl':'bunny';if(w===J.who)return;dropAsk();try{stopTalk();stopListen()}catch(e){}if(V3){V3.kill();V3=null}J.rec=0;J.who=w;put('jf_who',w);load();J.lastFix=null;J.greeted=0;J.said=0;J.sum=0;J.mood='happy';J.st='idle';J.doneShown=J.goals.length>=msn(J.mi).goals.length};
+/* the two tutors: one person per tile, her own colour, the same colour fills her call screen */
+var HEAD={"girl": "data:image/webp;base64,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", "bunny": "data:image/webp;base64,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"};
+function tile(w){var g=w==='girl',n=g?'Mina':'Jollytakie',m=msn(J.mi),d=get((g?'jfcg_':'jfc_')+J.mi,null),c=d&&d.msgs&&d.msgs.some(function(x){return x.r==='u'});
+ return '<article class="tt w-'+w+'"><button class="tt-p" data-a="jfopen" data-w="'+w+'" aria-label="'+O('Chat with '+n,'ແຊັດກັບ '+n)+'"><span class="tt-cv" id="'+(g?'jf-ming':'jf-mini')+'"></span></button>'
+ +'<div class="tt-n"><b>'+n+'</b></div><p>'+(c?O('Go on: ','ຕໍ່: ')+E(lo()?m.lo:m.en):g?O('Gentle and patient','ໃຈດີ ແລະ ໃຈເຢັນ'):O('Cheeky and direct','ມັກຢອກ ແລະ ເວົ້າກົງໆ'))+'</p>'
+ +'<div class="tt-b"><button class="go" data-a="jfcall" data-w="'+w+'" aria-label="'+O('Call '+n,'ໂທຫາ '+n)+'">'+window.ic('phone',17)+O('Call','ໂທ')+'</button><button data-a="jfopen" data-w="'+w+'" aria-label="'+O('Write to '+n,'ຂຽນຫາ '+n)+'">'+window.ic('chat',19)+'</button></div></article>'}
+A.frlb=function(){S.tab='progress';S.view='hub';if(A.lbseg)A.lbseg({v:'1'})};
+function nm(){NAME=J.who==='girl'?'Mina':'Jollytakie'}
+nm();
+function whoRow(){if(!window.JFG||J.call)return '';return '<div class="ls6-who" role="radiogroup" aria-label="'+O('Your tutor','ຄູຂອງເຈົ້າ')+'">'+[['girl','Mina',O('Gentle','ໃຈດີ')],['bunny','Jollytakie',O('Cheeky','ມັກຢອກ')]].map(function(w){var on=J.who===w[0];return '<button role="radio" aria-checked="'+on+'" class="w-'+w[0]+(on?' on':'')+'" data-a="jfwho" data-w="'+w[0]+'"><img src="'+HEAD[w[0]]+'" alt=""><span><b>'+w[1]+'</b><small>'+w[2]+'</small></span></button>'}).join('')+'</div>'}
+window.JFwho=function(w){w=w==='girl'&&window.JFG?'girl':'bunny';if(w===J.who)return;dropAsk();try{stopTalk();stopListen()}catch(e){}if(V3){V3.kill();V3=null}J.rec=0;J.who=w;nm();put('jf_who',w);load();J.lastFix=null;J.greeted=0;J.said=0;J.sum=0;J.mood='happy';J.st='idle';J.doneShown=J.goals.length>=msn(J.mi).goals.length};
 A.jfwho=function(d){JFwho(d.w);J.pick=0};
 function bubA(m,i,last){return '<div class="jf-msg a"><div class="jf-b">'+(m.off?'<span class="jf-off">'+O('Practice mode','ໂໝດຝຶກ')+'</span>':'')+'<p>'+TW(m.t)+'</p>'+(m.lo&&(J.showLo||m.slo)?'<p class="jf-lo">'+E(m.lo)+'</p>':'')+(m.note?'<div class="jf-note">📌 '+E(m.note)+(m.saved&&m.saved.length?'':'<button class="jf-nsv" data-a="jfnsave" data-i="'+i+'">+ '+O('Save','ບັນທຶກ')+'</button>')+'</div>':'')+(m.saved&&m.saved.length?'<div class="jf-saved">'+'📒 '+O('Saved to your notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ')+': <b>'+E(m.saved.join(', '))+'</b>'+'<button data-a="jfopennotes">'+O('Open notes','ເປີດໂນ້ດ')+' →</button></div>':'')+'<div class="jf-bt"><button data-a="jfsay" data-i="'+i+'" aria-label="'+O('Listen again','ຟັງອີກ')+'">'+I.spk+'</button>'+(m.lo&&!J.showLo?'<button data-a="jflo1" data-i="'+i+'">'+(m.slo?O('Hide Lao','ເຊື່ອງລາວ'):'ລາວ')+'</button>':'')+'</div></div></div>'}
 function bubU(m){return '<div class="jf-msg u"><div class="jf-b">'+E(m.t)+'</div>'+(m.fix?'<div class="jf-fix"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><b>'+E(m.fix)+'</b>'+(m.why?'<span>'+E(m.why)+'</span>':'')+'<button data-a="jfhear" data-t="'+E(m.fix)+'">'+I.spk+'</button></div>':m.ok&&!/[\u0E80-\u0EFF]/.test(m.t||'')?'<div class="jf-ok">✓ '+O('Perfect sentence!','ປະໂຫຍກດີເລີດ!')+'</div>':'')+'</div>'}
@@ -14700,24 +14707,23 @@ function cvMic(s2){return s2==='mute'?CVI.micoff:s2==='speak'?CVI.pause:s2==='th
 function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1;i>=0;i--){if(!lastA&&J.msgs[i].r==='a')lastA=J.msgs[i];if(!lastU&&J.msgs[i].r==='u')lastU=J.msgs[i]}if(lastU&&!/[\w຀-໿]/.test(lastU.t))lastU=null;
  var aI=lastA?J.msgs.indexOf(lastA):-1,aT=lastA?fixLao(lastA.t):(J.callHi||m.open[0]),aL=fixLao(lastA?lastA.lo:m.open[1]),note=lastA&&lastA.note,tr=lastTry(),st=J.mute?'mute':J.st;
  var lbl=callState0(),think=st==='think',camOnNow=camOn(),live=camOnNow&&CAMS,t=J.tip,showLo=J.showLo&&aL&&String(aL).replace(/\s/g,'')!==String(aT).replace(/\s/g,''),long=String(aT).length>110;
- var h='<div class="jfc tc tcv cv4 cv5 '+J.st+(J.mute?' muted':'')+(J.swap&&live?' tc-swap':'')+(J.capX?' tc-capx':'')+(live?' cam-live':' cam-none')+(!J.rec&&t&&t.t?' has-tip':'')+'">'
+ var h='<div class="jfc tc tcv cv4 cv5 cv6 '+J.st+(J.mute?' muted':'')+(J.swap&&live?' tc-swap':'')+(J.capX?' tc-capx':'')+(live?' cam-live':' cam-none')+(!J.rec&&t&&t.t?' has-tip':'')+'">'
  /* header: minimise · who and what you practise · call timer */
  +'<header class="cv-top"><button class="cv-ib" data-a="jfmin" aria-label="'+O('Show chat','ເບິ່ງແຊັດ')+'">'+CVI.chat+'</button>'
- +'<button class="cv-who" data-a="jfpick" aria-label="'+O('Change topic','ປ່ຽນຫົວຂໍ້')+'"><b>'+NAME+'</b><span><i class="cv-rec"></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em><s>\u00b7</s>'+E(lo()?m.lo:m.en)+CVI.chev+'</span></button><span class="cv-tsp"></span></header>'
+ +'<button class="cv-who" data-a="jfpick" aria-label="'+O('Change topic','ປ່ຽນຫົວຂໍ້')+'"><b>'+NAME+'</b><span><i class="cv-rec"></i><em id="jfc-tm">'+mmss(J.callT0?(Date.now()-J.callT0)/1000:0)+'</em><s>\u00b7</s>'+E(lo()?m.lo:m.en)+CVI.chev+'</span></button><button class="cv-ib'+(live?' on':'')+'" data-a="jfcam" aria-pressed="'+camOnNow+'" aria-label="'+(J.camErr==='denied'?O('Allow camera','ອະນຸຍາດກ້ອງ'):camOnNow?O('Turn off your camera','ປິດກ້ອງຂອງເຈົ້າ'):O('Turn on your camera','ເປີດກ້ອງຂອງເຈົ້າ'))+'">'+(camOnNow&&!live&&!J.camErr?'<span class="tc-spin"></span>':live?CVI.cam:CVI.camoff)+'</button></header>'
  /* the video */
- +'<section class="cv-frame tc-stage" data-a="jfint" aria-label="'+O('Video call','ວິດີໂອຄໍ')+'"><div class="cv-room" aria-hidden="true"><i></i></div><div class="jf-stage" id="jf-stage"'+(J.swap&&live?' data-a="jfswap" role="button" aria-label="'+O('Show '+NAME+' big','ສະແດງ '+NAME+' ໃຫຍ່')+'"':'')+'></div>'
- +(live?meTile():'<button class="cv-meb" data-a="jfcam" aria-label="'+(J.camErr==='denied'?O('Allow camera','ອະນຸຍາດກ້ອງ'):O('Turn on your camera','ເປີດກ້ອງຂອງເຈົ້າ'))+'">'+(camOnNow&&!J.camErr?'<span class="tc-spin"></span>':IC_CAMOFF)+'<span>'+O('You','ເຈົ້າ')+'</span></button>')
- +'<div class="cv-state cv-pill s-'+st+'"><span class="cv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="jfc-state">'+lbl+'</span></div>'
+ +'<section class="cv-frame tc-stage w-'+(J.who==='girl'?'girl':'bunny')+'" data-a="jfint" aria-label="'+O('Video call','ວິດີໂອຄໍ')+'"><div class="cv-room" aria-hidden="true"><i></i></div><div class="jf-stage" id="jf-stage"'+(J.swap&&live?' data-a="jfswap" role="button" aria-label="'+O('Show '+NAME+' big','ສະແດງ '+NAME+' ໃຫຍ່')+'"':'')+'></div>'
+ +(live?meTile():'')
  +'</section>'
  /* the sheet: words + controls */
- +'<div class="cv-sheet"><section class="cv-say'+(think?' wait':'')+'" aria-live="polite"><div class="cv-sayh">'
- +(!think&&lastA?'<button class="cv-again" data-a="jfhear" data-t="'+E(aT)+'" aria-label="'+O('Replay','ຟັງອີກ')+'">'+CVI.spk+'</button>':'')+'</div>'
- +(think?'<p class="cv-capt cv-thinking">'+O('Thinking','ກຳລັງຄິດ')+'<span class="cv-dots"><i></i><i></i><i></i></span></p>'
-   :'<p class="cv-capt" id="jf-cap-a"'+(long?' data-a="jfcapx" role="button"':'')+'>'+E(aT)+'</p>'+(showLo?'<p class="cv-caplo">'+E(aL)+'</p>':'')+(long?'<button class="cv-more" data-a="jfcapx">'+(J.capX?O('Show less','ຫຍໍ້'):O('Show all','ສະແດງທັງໝົດ'))+'</button>':''))
+ +'<div class="cv-sheet"><section class="cv-say'+(think?' wait':'')+'" aria-live="polite">'
+ +(think?'<p class="cv-capt cv-thinking"><span class="cv-dots"><i></i><i></i><i></i></span></p>'
+   :'<p class="cv-capt" id="jf-cap-a"'+(long?' data-a="jfcapx" role="button"':'')+'>'+E(aT)+'</p>'+(showLo?'<p class="cv-caplo">'+E(aL)+'</p>':''))
+ +'<div class="c6-t">'+(!think&&lastA?'<button data-a="jfhear" data-t="'+E(aT)+'">'+CVI.spk+O('Again','ຟັງອີກ')+'</button>':'')+(think?'':'<button data-a="jfclo" aria-pressed="'+!!J.showLo+'">'+(J.showLo?O('Hide Lao','ເຊື່ອງລາວ'):O('Show Lao','ສະແດງລາວ'))+'</button>')+(long&&!think?'<button data-a="jfcapx">'+(J.capX?O('Less','ຫຍໍ້'):O('Read all','ອ່ານທັງໝົດ'))+'</button>':'')+'</div>'
  +'</section>'
  /* your turn: what you said, a better way, words to keep */
  +'<section class="cv-coach" id="jfx-mid">'
- +((J.rec||lastU)?'<div class="cv-you'+(J.rec?' live':'')+'"><small>'+(J.rec?O('You’re saying','ເຈົ້າກຳລັງເວົ້າ'):O('You said','ເຈົ້າເວົ້າວ່າ'))+'</small><p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>':'<p class="cv-hello">'+O('Answer out loud — Jollytakie is listening. Tap the lightbulb if you need ideas.','ຕອບອອກສຽງ — Jollytakie ກຳລັງຟັງ. ແຕະຫຼອດໄຟ ຖ້າຕ້ອງການຄຳແນະນຳ.')+'</p>')
+ +((J.rec||lastU)?'<div class="cv-you'+(J.rec?' live':'')+'"><small>'+(J.rec?O('You’re saying','ເຈົ້າກຳລັງເວົ້າ'):O('You said','ເຈົ້າເວົ້າວ່າ'))+'</small><p id="jf-cap-u">'+E(J.rec?(J.live||O('Listening…','ກຳລັງຟັງ…')):lastU.t)+'</p></div>':J.callErr||J.hint?'':'<p class="cv-hello">'+O('Answer in English or Lao.','ຕອບເປັນພາສາອັງກິດ ຫຼື ລາວກໍໄດ້.')+'</p>')
  +(!J.rec&&t&&t.t?'<div class="cv-fix"><small>'+O('Try saying','ລອງເວົ້າວ່າ')+'</small><div class="cv-fixl"><p><mark>'+E(t.t)+'</mark></p><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+CVI.spk+'</button></div>'+(t.why?'<span>'+E(t.why)+'</span>':'')+'</div>'
    :!J.rec&&t&&t.ok?'<div class="cv-good">'+CVI.ok+O('Correct and natural','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ')+'</div>':'')
  +(!think&&note&&!(lastA.saved&&lastA.saved.length)?'<div class="cv-keep"><span class="ic">'+CVI.keep+'</span><p>'+E(note)+'</p><button data-a="jfnsave" data-i="'+aI+'">'+O('Keep','ເກັບ')+'</button></div>':'')
@@ -14727,21 +14733,33 @@ function callV(){var m=msn(J.mi),lastA=null,lastU=null;for(var i=J.msgs.length-1
  +'</section>'
  /* call controls */
  +'<nav class="cv-dock" aria-label="'+O('Call controls','ປຸ່ມຄວບຄຸມ')+'">'
- +'<button class="cv-btn'+(J.showLo?' on':'')+'" data-a="jfclo" aria-pressed="'+!!J.showLo+'"><span class="cv-ic">'+CVI.cc+'</span><small>'+O('Lao','ລາວ')+'</small></button>'
- +'<button class="cv-btn'+(J.hint?' on':'')+'" data-a="jfhint" aria-pressed="'+!!J.hint+'"><span class="cv-ic">'+CVI.bulb+'</span><small>'+O('Ideas','ແນະນຳ')+'</small></button>'
- +'<button class="jfx-mic tc-mic cv-mic s-'+st+'" data-a="jfmicx" aria-label="'+lbl+'">'+cvMic(st)+'</button>'
- +'<button class="cv-btn'+(camOnNow?' on':'')+'" data-a="jfcam" aria-pressed="'+camOnNow+'"><span class="cv-ic">'+(camOnNow?CVI.cam:CVI.camoff)+'</span><small>'+O('Camera','ກ້ອງ')+'</small></button>'
- +'<button class="cv-btn cv-end" data-a="jfhang"><span class="cv-ic">'+CVI.end+'</span><small>'+O('End','ວາງສາຍ')+'</small></button></nav></div>';
+ +'<button class="c6-b'+(J.hint?' on':'')+'" data-a="jfhint" aria-pressed="'+!!J.hint+'">'+CVI.bulb+'<small>'+O('Ideas','ແນະນຳ')+'</small></button>'
+ +'<div class="c6-m"><button class="jfx-mic tc-mic cv-mic s-'+st+'" data-a="jfmicx" aria-label="'+lbl+'">'+cvMic(st)+'</button></div>'
+ +'<button class="c6-b end" data-a="jfhang">'+CVI.end+'<small>'+O('End','ວາງສາຍ')+'</small></button>'
+ +'<div class="cv-state s-'+st+'"><span id="jfc-state">'+lbl+'</span></div></nav></div>';
  if(J.pick)h+=pickSheet();if(J.rev)h+=revSheet();
  return h+'</div>'}
-function pickSheet(){return '<div class="jf-sheet" role="dialog" aria-modal="true" aria-label="'+O('Choose a conversation','ເລືອກບົດສົນທະນາ')+'"><div class="jf-sb" data-a="jfpick"></div><div class="jf-sp"><i class="jf-grab"></i><h3>'+O('What do you want to learn?','ຢາກຮຽນຫຍັງ?')+'</h3>'+whoRow()+(lesList().length?'<button class="jfr-entry" data-a="jfrlist"><span>'+fic('book',18)+'</span><b>'+O('My lesson reviews','ການທົບທວນບົດຮຽນ')+'</b><em>'+lesList().length+'</em><i>›</i></button>':'')
- +'<div class="jf-lv" role="radiogroup">'+LV.map(function(l){var on=J.lv===l[0];return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="jflv" data-l="'+l[0]+'">'+O(l[1][0],l[1][1])+'</button>'}).join('')+'</div>'
- +'<div class="jf-ms">'+MS.filter(function(m){return !m.hide||m.id===J.mi}).map(function(m){var d=get(ck(m.id),null),g=d&&d.msgs?d.msgs.filter(function(x){return x.r==='u'}).length:0,on=m.id===J.mi;return '<button class="'+(on?'on':'')+'" data-a="jfmis" data-m="'+m.id+'"><span class="e">'+mfic(m.id,22)+'</span><b>'+E(lo()?m.lo:m.en)+'</b><small>'+E(lo()?m.sub[1]:m.sub[0])+'</small><em>'+(g?O(g+' replies · continue','ຕອບ '+g+' ຄັ້ງ · ຕໍ່'):'')+'</em></button>'}).join('')+'</div>'
- +'<div class="jf-opt"><label><input type="checkbox" data-jfopt="lo"'+(J.showLo?' checked':'')+'> '+O('Show Lao translation','ສະແດງຄຳແປລາວ')+'</label><label><input type="checkbox" data-jfopt="slow"'+(J.slow?' checked':'')+'> '+O('Speak slowly','ເວົ້າຊ້າໆ')+'</label>'+(J.who==='girl'?'':'<label class="jf-spicy"><input type="checkbox" data-jfopt="spicy"'+(J.spicy?' checked':'')+'> '+O('Rude words (18+): '+NAME+' may swear','ຄຳຫຍາບ (18+): '+NAME+' ເວົ້າຄຳຫຍາບໄດ້')+'</label>')+'</div>'+styleBox()+'</div></div>'}
-function styleBox(){var row=function(k,lab,opts){var cur=+J[k]||2;return '<div class="jf-stl"><b>'+lab+'</b><div class="jf-lv" role="radiogroup">'+opts.map(function(o,i){var v=i+1,on=cur===v;return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="jfsty" data-k="'+k+'" data-v="'+v+'">'+o+'</button>'}).join('')+'</div></div>'};
- return '<div class="jf-sty"><h4>'+O('Teacher style','ແບບຂອງຄູ')+'</h4>'+row('talk',O('How much she talks','ລົມຫຼາຍປານໃດ'),[O('Short','ສັ້ນໆ'),O('Normal','ປົກກະຕິ'),O('Chatty','ລົມຫຼາຍ')])
-  +row('harsh',O('How strict','ເຂັ້ມງວດປານໃດ'),[O('Gentle','ອ່ອນໂຍນ'),O('Honest','ກົງໄປກົງມາ'),O('Savage','ດຸ / ດ່າໄດ້')])
-  +'<p class="jf-sty-n">'+(+J.harsh===3?O('Savage: she scolds and roasts your mistakes (only your English, never you as a person).','ໂໝດດຸ: ນາງຈະດ່າ ແລະ ຕຳໜິຄວາມຜິດຂອງເຈົ້າ (ສະເພາະພາສາອັງກິດ ບໍ່ດ່າຕົວເຈົ້າ).'):+J.harsh===1?O('Gentle: soft corrections and lots of encouragement.','ອ່ອນໂຍນ: ແກ້ຄຳຜິດແບບນຸ້ມນວນ ແລະ ໃຫ້ກຳລັງໃຈຫຼາຍ.'):O('Honest: friendly, teasing and direct.','ກົງໄປກົງມາ: ເປັນກັນເອງ ຢອກຫຼິ້ນ ແລະ ເວົ້າກົງໆ.'))+'</p></div>'}
+function seg6(act,attr,cur,opts,lab){return '<div class="ls6-seg" role="radiogroup" aria-label="'+lab+'">'+opts.map(function(o){var on=String(cur)===String(o[0]);return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="'+act+'" '+attr+'="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function pickSheet(){
+ var row=function(id){var m=MS.filter(function(x){return x.id===id})[0];if(!m)return '';var d=get(ck(id),null),g=d&&d.msgs?d.msgs.filter(function(x){return x.r==='u'}).length:0,on=id===J.mi;
+  return '<button class="ls6-r'+(on?' on':'')+'" data-a="jfmis" data-m="'+id+'"'+(on?' aria-current="true"':'')+'><span><b>'+E(lo()?m.lo:m.en)+'</b><small>'+E(lo()?m.sub[1]:m.sub[0])+'</small></span>'+(on?'<em>'+O('Now','ຕອນນີ້')+'</em>':g?'<em class="g">'+O(g+(g===1?' reply':' replies'),'ຕອບ '+g+' ຄັ້ງ')+'</em>':'')+'</button>'};
+ var grp=function(h,ids){return '<h4>'+h+'</h4><div class="ls6-l">'+ids.map(row).join('')+'</div>'};
+ var tg=function(k,on,b,s){return '<label class="ls6-t"><span><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</span><input type="checkbox" role="switch" data-jfopt="'+k+'"'+(on?' checked':'')+'></label>'};
+ var tu=msn('tutor'),on=J.mi==='tutor',lvN=O('Your level','ລະດັບຂອງເຈົ້າ');
+ return '<div class="jf-sheet s6" role="dialog" aria-modal="true" aria-label="'+O('Choose a conversation','ເລືອກບົດສົນທະນາ')+'"><div class="jf-sb" data-a="jfpick"></div><div class="jf-sp"><div class="ls6-h"><h3>'+O('What do you want to learn?','ຢາກຮຽນຫຍັງ?')+'</h3><button data-a="jfpick" aria-label="'+O('Close','ປິດ')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+ +whoRow()
+ +'<button class="ls6-main w-'+(J.who==='girl'?'girl':'bunny')+'" data-a="jfmis" data-m="tutor"'+(on?' aria-current="true"':'')+'><span><b>'+E(lo()?tu.lo:tu.en)+'</b><small>'+O(NAME+' plans the lesson and leads the way.',NAME+' ວາງແຜນບົດຮຽນ ແລະ ພາເຈົ້າຮຽນ.')+'</small></span><em>'+(on?O('Now','ຕອນນີ້'):O('Start','ເລີ່ມ'))+'</em></button>'
+ +'<div class="ls6-lv"><h4>'+lvN+'</h4>'+seg6('jflv','data-l',J.lv,LV.map(function(l){return [l[0],O(l[1][0],l[1][1])]}),lvN)+'</div>'
+ +(J.mi==='video'?grp(O('From your video','ຈາກວິດີໂອ'),['video']):'')
+ +grp(O('Talk','ລົມກັນ'),['talk','role'])+grp(O('Practise one thing','ຝຶກເທື່ອລະຢ່າງ'),['words','grammar','pron'])+grp(O('For the test','ສຳລັບການສອບ'),['ielts'])
+ +(lesList().length?'<button class="ls6-rev" data-a="jfrlist"><b>'+O('Past lessons','ບົດຮຽນທີ່ຜ່ານມາ')+'</b><em>'+lesList().length+'</em></button>':'')
+ +'<h4 class="ls6-h4">'+O('How '+NAME+' teaches',NAME+' ສອນແນວໃດ')+'</h4>'
+ +'<div class="ls6-set">'+sty6('talk',O('Talks','ລົມ'),[O('Little','ໜ້ອຍ'),O('Normal','ປົກກະຕິ'),O('A lot','ຫຼາຍ')])+sty6('harsh',O('Corrects','ແກ້ຄຳຜິດ'),[O('Gently','ອ່ອນໂຍນ'),O('Honestly','ກົງໆ'),O('Harshly','ດຸ')])
+ +'<p>'+(+J.harsh===3?O('She scolds and roasts your English, never you.','ນາງດຸ ແລະ ຕຳໜິພາສາອັງກິດຂອງເຈົ້າ ບໍ່ແມ່ນຕົວເຈົ້າ.'):+J.harsh===1?O('Soft corrections and plenty of encouragement.','ແກ້ຄຳຜິດແບບນຸ້ມນວນ ແລະ ໃຫ້ກຳລັງໃຈຫຼາຍ.'):O('Friendly, teasing and direct.','ເປັນກັນເອງ ຢອກຫຼິ້ນ ແລະ ເວົ້າກົງໆ.'))+'</p>'
+ +tg('lo',J.showLo,O('Show Lao under the English','ສະແດງຄຳແປລາວ'))+tg('slow',J.slow,O('Speak slowly','ເວົ້າຊ້າໆ'))
+ +(J.who==='girl'?'':tg('spicy',J.spicy,O('Swear words (18+)','ຄຳຫຍາບ (18+)'),O(NAME+' may swear like a friend would.',NAME+' ອາດເວົ້າຄຳຫຍາບແບບເພື່ອນ.')))
+ +'</div></div></div>'}
+function sty6(k,lab,o){return '<div class="ls6-s"><b>'+lab+'</b><div class="ls6-seg" role="radiogroup" aria-label="'+lab+'">'+o.map(function(x,i){var v=i+1,on=(+J[k]||2)===v;return '<button role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-a="jfsty" data-k="'+k+'" data-v="'+v+'">'+x+'</button>'}).join('')+'</div></div>'}
 
 /* ---------- lesson review: short summary after each call, saved for later ---------- */
 function aiText(sys,user){return gemini(sys,[{role:'user',content:user}]).catch(function(e){if(e&&e.code!=='not_setup')throw e;var p=typeof getSm==='function'?getSm():Promise.resolve(null);return p.then(function(sm){if(!sm)throw e;return sm([{role:'user',content:sys+'\n\n'+user}],{cache:false,modelTier:'quick'})})}).then(function(r){if(!r||!r.text)throw 0;return r.text})}
@@ -14765,7 +14783,7 @@ function lesHTML(L,ix){var hb=function(t){return '<button class="jfr-hear" data-
  +(L.next&&L.next.length?'<section class="jfr-sec jfr-next"><h4>'+O('Next time','ຄັ້ງໜ້າ')+'</h4><p><b>'+E(L.next[0])+'</b>'+(L.next[1]?'<span>'+E(L.next[1])+'</span>':'')+'</p></section>':'')
  +(L.words&&L.words.length?'<button class="jfr-save'+(L.saved?' done':'')+'" data-a="jfrsave" data-i="'+ix+'">'+(L.saved?'✓ '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):O('Save these words to My notes','ບັນທຶກຄຳສັບເຫຼົ່ານີ້ໃສ່ໂນ້ດ'))+'</button>':'')}
 function sumSheet(){var R=J.recap,n=lesList().length,body;
- if(R&&R.st==='load')body='<div class="jfr-load"><span class="jfr-bun">🐰</span><b>'+O(NAME+' is writing your lesson review…','ຄູ '+NAME+' ກຳລັງສະຫຼຸບບົດຮຽນໃຫ້…')+'</b><span class="jfx-dots"><i></i><i></i><i></i></span></div>';
+ if(R&&R.st==='load')body='<div class="jfr-load"><span class="jfr-bun">'+(J.who==='girl'?'🌸':'🐰')+'</span><b>'+O(NAME+' is writing your lesson review…','ຄູ '+NAME+' ກຳລັງສະຫຼຸບບົດຮຽນໃຫ້…')+'</b><span class="jfx-dots"><i></i><i></i><i></i></span></div>';
  else if(R&&R.L)body=lesHTML(R.L,0);
  else{var m=msn(J.mi),u=J.msgs.filter(function(x){return x.r==='u'});body=lesHTML(Object.assign({e:m.e,at:Date.now(),turns:u.length},lesLocal(J.msgs.slice(-24))),-1)}
  return '<div class="jf-sheet jfr" role="dialog" aria-modal="true"><div class="jf-sb" data-a="jfend"></div><div class="jf-sp"><i class="jf-grab"></i>'+body
@@ -14774,7 +14792,7 @@ function revSheet(){var a=lesList(),L=J.revI!=null?a[J.revI]:null;
  var body=L?'<button class="jfr-back" data-a="jfrback">‹ '+O('All lessons','ບົດຮຽນທັງໝົດ')+'</button>'+lesHTML(L,J.revI)
   :'<div class="jfr-lh"><h3>'+O('My lesson reviews','ການທົບທວນບົດຮຽນຂອງຂ້ອຍ')+'</h3><p>'+O('A short summary of every lesson with '+NAME+'. Tap one to review it.','ສະຫຼຸບສັ້ນໆຂອງທຸກບົດຮຽນກັບ '+NAME+'. ແຕະເພື່ອທົບທວນ.')+'</p></div>'
   +(a.length?'<div class="jfr-list">'+a.map(function(x,i){return '<button data-a="jfropen" data-i="'+i+'"><span class="e">'+mfic(x.mi,20)+'</span><div><b>'+E(lo()&&x.title[1]?x.title[1]:x.title[0])+'</b><small>'+dt(x.at)+' · '+((x.words||[]).length)+' '+O('words','ຄຳ')+' · '+((x.fix||[]).length)+' '+O('fixes','ແກ້ໄຂ')+'</small></div><i>›</i></button>'}).join('')+'</div>'
-  :'<p class="jfr-empty">🐰 '+O('No lessons yet. Call '+NAME+' and your first review will appear here.','ຍັງບໍ່ມີບົດຮຽນ. ໂທຫາ '+NAME+' ແລ້ວການທົບທວນຈະຂຶ້ນຢູ່ນີ້.')+'</p>');
+  :'<p class="jfr-empty">'+(J.who==='girl'?'🌸 ':'🐰 ')+O('No lessons yet. Call '+NAME+' and your first review will appear here.','ຍັງບໍ່ມີບົດຮຽນ. ໂທຫາ '+NAME+' ແລ້ວການທົບທວນຈະຂຶ້ນຢູ່ນີ້.')+'</p>');
  return '<div class="jf-sheet jfr" role="dialog" aria-modal="true"><div class="jf-sb" data-a="jfrclose"></div><div class="jf-sp"><i class="jf-grab"></i>'+body+'<div class="jf-sbtn"><button class="pri" data-a="jfrclose">'+O('Close','ປິດ')+'</button></div></div></div>'}
 A.jfrlist=function(){J.sum=0;J.pick=0;J.rev=1;J.revI=null};A.jfropen=function(d){J.revI=+d.i};A.jfrback=function(){J.revI=null};A.jfrclose=function(){J.rev=0;J.revI=null};
 A.jfrsave=function(d){var i=+d.i,a=lesList(),L=i<0?null:(J.rev?a[i]:(J.recap&&J.recap.L));if(!L||!L.words)return;var r=toNotes(L.words.map(function(x){return{t:x.w,m:x.m,ex:x.ex,ty:x.w.split(/\s+/).length>3?'sentence':x.w.indexOf(' ')>0?'phrase':'word'}}));L.saved=1;for(var k=0;k<a.length;k++)if(a[k].id===L.id){a[k].saved=1}put('jf_les',a);if(!r.length){try{FXS.toast(O('Already in your notes','ມີໃນໂນ້ດແລ້ວ'))}catch(e){}}};
@@ -14812,7 +14830,7 @@ var r0=render;render=function(){r0.apply(this,arguments);try{var a=document.getE
  if(S.tab==='fr'&&S.view==='jf'){if(MINI){MINI.kill();MINI=null}if(MING){MING.kill();MING=null}var keep=V3&&V3.cv,y=0,sc=document.getElementById('jf-scroll');if(sc)y=sc.scrollTop;a.innerHTML=J.call?callV():talkV();document.body.dataset.pg='fr/jf';mount3d();if(V3){V3.cam.fit=J.who==='girl'?(J.call?{h:.84,w:.66,cy:.8,top:1.24,waist:.42}:{h:.33,w:.33,cy:.905}):J.call?{h:.9,w:.74,cy:.8,top:1.2,waist:.28}:{h:.36,w:.36,cy:.74};if(!V3.cam.f)V3.cam.f=.6}var s2=document.getElementById('jf-scroll');if(s2)s2.scrollTop=J.keepY?y:s2.scrollHeight;J.keepY=0;
   if(!J.call&&!J.said&&!J.msgs.length){J.said=1;setTimeout(function(){if(S.view==='jf'&&!J.msgs.length&&!J.busy)talk(msn(J.mi).open[0])},700)}return}
  if(V3){V3.kill();V3=null}if(J.rec){stopListen();J.rec=0}if(J.st==='speak')stopTalk();J.said=0;
- if(S.tab==='fr'&&!a.querySelector('.fx-chatroom')&&!a.querySelector('.jf-card')){var hd=a.firstElementChild;var box=document.createElement('div');box.innerHTML='<div class="jf-two">'+cardG()+card()+'</div>';var c=box.firstChild;if(hd&&hd.nextSibling)a.insertBefore(c,hd.nextSibling);else a.insertBefore(c,a.firstChild);mountMini()}
+ if(S.tab==='fr'&&!a.querySelector('.fx-chatroom')&&!a.querySelector('.tts')){var hd=a.firstElementChild;var box=document.createElement('div');box.innerHTML='<section class="tts" aria-label="'+O('Your tutors','ຄູຂອງເຈົ້າ')+'">'+(window.JFG?tile('girl'):'')+tile('bunny')+'</section>';var c=box.firstChild;if(hd&&hd.nextSibling)a.insertBefore(c,hd.nextSibling);else a.insertBefore(c,a.firstChild);mountMini()}
  else{if(MINI&&!document.getElementById('jf-mini')){MINI.kill();MINI=null}if(MING&&!document.getElementById('jf-ming')){MING.kill();MING=null}}
 }catch(e){if(window.console)console.error(e)}};
 ['jfsay','jflo1','jfhear','jfhint','jfpick','jflv','jfsty','jfend'].forEach(function(k){var f=A[k];A[k]=function(d){J.keepY=k!=='jfhint';return f(d)}});
@@ -14830,9 +14848,10 @@ A.jfpgo=function(){if(typeof A.upg==='function')A.upg();else if(window.payOpen)p
 var LOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var BK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 function price(){try{var m=window.PAY&&PAY.plans.filter(function(p){return p.id==='m'})[0];return (m?m.price:49000).toLocaleString('en-US')+' ₭'}catch(e){return '49,000 ₭'}}
+function TN(){return window.JF&&JF.who==='girl'?'Mina':'Jollytakie'}
 function lockV(){var pr=price(),call=P.from==='jfcall';
  return '<div class="jfp"><div class="jfp-top"><button class="jfp-bk" data-a="jfpback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BK+'</button><span class="jfp-chip">'+LOCK+'PRO</span></div>'
- +'<section class="jfp-hero"><div class="jf-mini" id="jf-mini"></div><div class="jfp-ht"><small>'+O('Pro feature','ຄຸນສົມບັດ Pro')+'</small><h1>'+(call?O('Video-call Jollytakie','ໂທວິດີໂອຫາ Jollytakie'):O('Chat with Jollytakie','ແຊັດກັບ Jollytakie'))+'</h1><p>'+O('Your AI English tutor who listens, answers and fixes your mistakes as you speak.','ຄູ AI ທີ່ຟັງ, ຕອບ ແລະ ແກ້ຄວາມຜິດຂອງເຈົ້າໃນຂະນະທີ່ເຈົ້າເວົ້າ.')+'</p></div></section>'
+ +'<section class="jfp-hero"><div class="jf-mini" id="jf-mini"></div><div class="jfp-ht"><small>'+O('Pro feature','ຄຸນສົມບັດ Pro')+'</small><h1>'+(call?O('Video-call '+TN(),'ໂທວິດີໂອຫາ '+TN()):O('Chat with '+TN(),'ແຊັດກັບ '+TN()))+'</h1><p>'+O('Your AI English tutor who listens, answers and fixes your mistakes as you speak.','ຄູ AI ທີ່ຟັງ, ຕອບ ແລະ ແກ້ຄວາມຜິດຂອງເຈົ້າໃນຂະນະທີ່ເຈົ້າເວົ້າ.')+'</p></div></section>'
  +'<ul class="jfp-list">'
  +'<li><i>'+fic('phone',20)+'</i><div><b>'+O('Live video calls','ໂທວິດີໂອສົດ')+'</b><span>'+O('Speak English face to face and hear a natural reply right away.','ເວົ້າພາສາອັງກິດແບບເຫັນໜ້າ ແລະ ໄດ້ຍິນຄຳຕອບທັນທີ.')+'</span></div></li>'
  +'<li><i>'+fic('pen',20)+'</i><div><b>'+O('“Say it better” corrections','ແກ້ໄຂ “ເວົ້າໃຫ້ດີກວ່າ”')+'</b><span>'+O('Every sentence you say gets a more natural version, explained in Lao.','ທຸກປະໂຫຍກທີ່ເວົ້າ ໄດ້ຮັບແບບທີ່ເປັນທຳມະຊາດກວ່າ ພ້ອມຄຳອະທິບາຍເປັນລາວ.')+'</span></div></li>'
@@ -14845,7 +14864,7 @@ var r0=render;render=function(){
  var out=r0.apply(this,arguments);
  try{var a=document.getElementById('app');if(!a)return out;
   if(S.tab==='fr'&&S.view==='jfpro'){var nv=a.querySelector('nav'),nh=nv?nv.outerHTML:'';a.innerHTML=lockV()+nh;document.body.dataset.pg='fr/jfpro';if(window.JFmini)JFmini()}
-  else if(S.tab==='fr'&&!pro()){[].forEach.call(a.querySelectorAll('.jf-card'),function(c){if(c.querySelector('.jfp-pb'))return;c.classList.add('jfp-locked');var tg=c.querySelector('.jf-tag');if(tg)tg.insertAdjacentHTML('afterend','<span class="jfp-pb">'+LOCK+'PRO</span>')})}
+  else if(S.tab==='fr'&&!pro()){[].forEach.call(a.querySelectorAll('.tt'),function(c){if(c.querySelector('.jfp-pb'))return;c.classList.add('jfp-locked');var tg=c.querySelector('.tt-n b');if(tg)tg.insertAdjacentHTML('afterend','<span class="jfp-pb">'+LOCK+'PRO</span>')})}
  }catch(e){if(window.console)console.error(e)}
  return out};
 })();
@@ -18196,7 +18215,7 @@ function cols(s){var a=[],m;var re=/rgba?\(([^)]+)\)/g,t=s.backgroundColor+' '+(
 function isMaroon(e){var s=getComputedStyle(e);if(s.display==='none')return false;var c=cols(s);if(!c.length)return false;
  return c.every(function(p){var l=(0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;return Math.max(p[0],p[1],p[2])<185&&l<0.3&&p[0]>=p[1]&&p[0]>=p[2]*0.75&&p[0]>40})}
 function run(){busy=0;try{var ap=document.getElementById('app');if(ap)ap.classList.toggle('kxpg',!!ap.querySelector('.kxaa'))}catch(e){}var h=document.documentElement;if(h.getAttribute('data-theme')==='dark')return;var a=document.body;if(!a)return;
- a.querySelectorAll('button,a,span,label,em,b,i,div').forEach(function(e){if(e.classList.contains('soft-pk')||e.closest('nav.g,.jf-card,.jfx,.jfc,#ypmini,.yt,iframe,.soft-pk'))return;var r=e.getBoundingClientRect(),A=r.width*r.height;if(A<900||A>26000)return;if(isMaroon(e))e.classList.add('soft-pk')})}
+ a.querySelectorAll('button,a,span,label,em,b,i,div').forEach(function(e){if(e.classList.contains('soft-pk')||e.closest('nav.g,.tts,.jf-sheet,.jfx,.jfc,#ypmini,.yt,iframe,.soft-pk'))return;var r=e.getBoundingClientRect(),A=r.width*r.height;if(A<900||A>26000)return;if(isMaroon(e))e.classList.add('soft-pk')})}
 function q(){if(!busy){busy=1;requestAnimationFrame(run)}}
 var r0=render;render=function(){r0.apply(this,arguments);q()};
 try{new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','data-on']})}catch(e){}
@@ -20251,6 +20270,301 @@ window.WBB={scene:scene};
 .jf-sym{position:absolute;z-index:2;pointer-events:none;animation:jfsy .35s cubic-bezier(.3,1.6,.6,1)}@keyframes jfsy{from{transform:scale(.3);opacity:0}}
 .jf-wh{margin:0 0 6px!important}.jf-lv.jf-who{grid-template-columns:1fr 1fr!important}
 @media(prefers-reduced-motion:reduce){.jf-sym{animation:none}}
+/* ===== Chat page, lesson sheet, call screen: each tutor owns one flat colour ===== */
+html{--t-girl:#C9D3F3;--t-bunny:#F6CF7C;--s-ink:#2E1019;--s-mut:#7A5462;--s-line:#EBD0D9}
+html[data-theme="dark"]{--t-girl:#434C78;--t-bunny:#7A5722;--s-ink:#FFECF2;--s-mut:#CFA9B8;--s-line:#46303A}
+:is(#app#app#app#app#app#app,body) .w-girl{--t:var(--t-girl)}
+:is(#app#app#app#app#app#app,body) .w-bunny{--t:var(--t-bunny)}
+/* 1. Chat page */
+:is(#app#app#app#app#app#app,body) .tts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 30px;max-width:620px}
+:is(#app#app#app#app#app#app,body) .tt{min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;display:flex;flex-direction:column;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .tt-p{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/6;padding:0;border:0;border-radius:22px;background:var(--t);box-shadow:none;overflow:hidden;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .tt-cv{position:absolute;inset:0;display:block}
+:is(#app#app#app#app#app#app,body) .tt-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+:is(#app#app#app#app#app#app,body) .tt-n{display:flex;align-items:center;gap:8px;margin:12px 2px 0}
+:is(#app#app#app#app#app#app,body) .tt-n b{font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .tt-n .jfp-pb{display:inline-flex;align-items:center;gap:3px;margin:0;padding:2px 7px 2px 5px;border-radius:7px;background:var(--c-soft);color:var(--c-ink2);font-size:11px;font-weight:800;line-height:1.4}
+:is(#app#app#app#app#app#app,body) .tt-n .jfp-pb svg{width:11px;height:11px}
+:is(#app#app#app#app#app#app,body) .tt p{margin:2px 2px 12px;font-size:14px;line-height:1.4;color:var(--s-mut);flex:1}
+:is(#app#app#app#app#app#app,body) .tt-b{display:flex;gap:8px}
+:is(#app#app#app#app#app#app,body) .tt-b button{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:16px;font-weight:700;background:var(--c-soft);color:var(--c-ink2);box-shadow:none;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .tt-b button.go{flex:1;width:auto;background:var(--c-act);color:#fff}
+:is(#app#app#app#app#app#app,body) .tt-b button.go svg{color:#fff}
+:is(#app#app#app#app#app#app,body) .nofr{margin:0;padding:22px 0 0;border-top:1px solid var(--s-line);background:none;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .nofr h3{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .nofr p{margin:0 0 10px;max-width:44ch;font-size:15px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .nofr button{padding:10px 0;border:0;background:none;box-shadow:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-act);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .nofr button{color:#FF9DBB}
+/* 2. lesson sheet */
+:is(#app#app#app#app#app#app,body) .s6 .jf-sp{padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 28px);max-height:90%;border-radius:24px 24px 0 0;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-h{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
+:is(#app#app#app#app#app#app,body) .ls6-h h3{flex:1;margin:0;padding-top:6px;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.015em;color:var(--s-ink);text-wrap:balance}
+:is(#app#app#app#app#app#app,body) .ls6-h button{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--c-soft);color:var(--c-ink2);box-shadow:none}
+:is(#app#app#app#app#app#app,body) .ls6-who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+:is(#app#app#app#app#app#app,body) .ls6-who button{display:flex;align-items:center;gap:10px;height:auto;min-width:0;padding:6px;border:0;border-radius:18px;background:none;box-shadow:inset 0 0 0 1px var(--s-line);font:inherit;text-align:left;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-who button.on{box-shadow:inset 0 0 0 2px var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-who img{flex:none;width:48px;height:48px;border-radius:13px;background:var(--t);object-fit:cover}
+:is(#app#app#app#app#app#app,body) .ls6-who span{min-width:0}
+:is(#app#app#app#app#app#app,body) .ls6-who b{display:block;font-size:15.5px;line-height:1.3;font-weight:800;color:var(--s-ink);overflow:hidden;text-overflow:ellipsis}
+:is(#app#app#app#app#app#app,body) .ls6-who small{display:block;font-size:13px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .ls6-main{display:flex;align-items:center;gap:14px;width:100%;height:auto;margin:0;padding:18px;border:0;border-radius:18px;background:var(--t);box-shadow:none;font:inherit;text-align:left;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-main span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .ls6-main b{display:block;font-size:18px;line-height:1.3;font-weight:800;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-main small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--s-ink);opacity:.8}
+:is(#app#app#app#app#app#app,body) .ls6-main em{flex:none;padding:9px 14px;border-radius:12px;background:var(--s-ink);color:var(--c-page);font-style:normal;font-size:14px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .s6 h4{margin:24px 0 2px;font-size:14px;font-weight:700;color:var(--s-mut);letter-spacing:0;text-transform:none}
+:is(#app#app#app#app#app#app,body) .s6 h4.ls6-h4{margin:30px 0 8px;font-size:19px;font-weight:800;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-lv h4{margin:20px 0 8px}
+:is(#app#app#app#app#app#app,body) .ls6-seg{display:flex;gap:0;padding:0;border-radius:13px;background:var(--c-soft);box-shadow:none}
+:is(#app#app#app#app#app#app,body) .ls6-seg button{flex:1 1 auto;min-width:0;height:44px;padding:0 6px;border:0;border-radius:13px;background:none;box-shadow:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-seg button.on{background:var(--s-ink);color:var(--c-page);font-weight:700}
+:is(#app#app#app#app#app#app,body) .ls6-l{display:block}
+:is(#app#app#app#app#app#app,body) .ls6-r{display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:62px;padding:10px 0;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none;font:inherit;text-align:left;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-l .ls6-r:last-child{border-bottom:0}
+:is(#app#app#app#app#app#app,body) .ls6-r span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .ls6-r b{display:block;font-size:16.5px;line-height:1.35;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-r small{display:block;margin-top:1px;font-size:14px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .ls6-r em{flex:none;padding:5px 10px;border-radius:9px;background:var(--s-ink);color:var(--c-page);font-style:normal;font-size:13px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .ls6-r em.g{padding:0;background:none;color:var(--s-mut);font-weight:500}
+:is(#app#app#app#app#app#app,body) .ls6-rev{display:flex;align-items:center;justify-content:space-between;width:100%;height:auto;margin:22px 0 0;padding:15px 16px;border:0;border-radius:14px;background:var(--c-soft);box-shadow:none;font:inherit;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-rev b{font-size:16px;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-rev em{font-style:normal;font-size:15px;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .ls6-s{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;margin:0 0 10px}
+:is(#app#app#app#app#app#app,body) .ls6-s>b{font-size:15.5px;font-weight:600;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-s .ls6-seg button{height:42px;font-size:14px}
+:is(#app#app#app#app#app#app,body) .ls6-set>p{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .ls6-t{display:flex;align-items:center;gap:14px;min-height:56px;margin:0;padding:8px 0;border-top:1px solid var(--s-line);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-t span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .ls6-t b{display:block;font-size:15.5px;font-weight:600;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .ls6-t small{display:block;font-size:13.5px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .ls6-t input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:48px;height:29px;min-height:0;margin:0;padding:0;border:0;border-radius:15px;background:color-mix(in srgb,var(--s-ink) 24%,transparent);box-shadow:none;transition:background .16s;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .ls6-t input::after{content:"";position:absolute;left:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff;transition:transform .16s}
+:is(#app#app#app#app#app#app,body) .ls6-t input:checked{background:var(--c-act)}
+:is(#app#app#app#app#app#app,body) .ls6-t input:checked::after{transform:translateX(19px)}
+/* 3. call: her colour fills the screen, one sheet of paper for the words */
+:is(#app#app#app#app#app#app,body) .cv6{--cv-sheet:var(--c-page);--cv-ink2:var(--s-ink);--cv-mut:var(--s-mut);--cv-soft:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-frame.tc-stage{background:var(--t)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-room{display:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-top{background:none;padding-bottom:10px}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-top .cv-ib{width:44px;height:44px;padding:0;display:grid;place-items:center;background:color-mix(in srgb,var(--c-page) 62%,transparent);color:var(--s-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-top .cv-ib.on{background:var(--s-ink);color:var(--c-page)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-top .cv-ib svg{color:inherit}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-who,:is(#app#app#app#app#app#app,body) .cv6 .cv-who b,:is(#app#app#app#app#app#app,body) .cv6 .cv-who span,:is(#app#app#app#app#app#app,body) .cv6 .cv-who em{color:var(--s-ink);text-shadow:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-who b{font-size:19px;font-weight:800}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-who span{font-size:13.5px;font-weight:600}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-rec{background:var(--c-act);animation:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-sheet{margin-top:-22px;padding:20px 0 calc(env(safe-area-inset-bottom,0px) + 14px);border-radius:24px 24px 0 0;background:var(--c-page);box-shadow:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-sheet::before{display:none}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-say{padding:0 22px;max-height:34vh}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-capt{margin:0;padding:0;font-size:21px;line-height:1.38;font-weight:700;letter-spacing:-.012em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-caplo{margin-top:6px;font-size:15.5px;line-height:1.55;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-thinking{min-height:29px;display:flex;align-items:center}
+:is(#app#app#app#app#app#app,body) .c6-t{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 0}
+:is(#app#app#app#app#app#app,body) .c6-t button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:14px;font-weight:700;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-coach{gap:10px;padding:6px 22px 0}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-hello{margin:0;font-size:15px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-you{padding-top:12px;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-you small,:is(#app#app#app#app#app#app,body) .cv6 .cv-fix small,:is(#app#app#app#app#app#app,body) .cv6 .cv-tries small{font-size:13px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-you p{color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-err{margin:0;padding:0;background:none;border:0;font-size:15px;line-height:1.45;font-weight:600;text-align:left;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries{display:flex;flex-direction:column;gap:0;align-items:stretch}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries button{width:100%;height:auto;min-height:46px;padding:10px 0;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries button:last-child{border-bottom:0}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:0;margin:12px 22px 0;padding:0}
+:is(#app#app#app#app#app#app,body) .c6-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:72px;height:64px;padding:0;border:0;border-radius:18px;background:none;box-shadow:none;font:inherit;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .c6-b small{font-size:13px;font-weight:600;color:inherit}
+:is(#app#app#app#app#app#app,body) .c6-b.on{background:var(--c-soft);color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .c6-b.end{color:var(--c-act)}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .c6-b.end{color:#FF8FAB}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic{width:76px;height:76px;margin:0;border-radius:50%;box-shadow:none!important;background:var(--c-act)!important;color:#fff!important}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic.s-speak,:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic.s-think{background:var(--s-ink)!important;color:var(--c-page)!important}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic.s-mute{background:var(--c-page)!important;color:var(--c-act)!important;box-shadow:inset 0 0 0 2.5px var(--c-act)!important}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic.s-mute{color:#FF8FAB!important;box-shadow:inset 0 0 0 2.5px #FF8FAB!important}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-state{position:static;grid-column:1/-1;width:auto;height:auto;margin:8px 0 0;padding:0;background:none;box-shadow:none;transform:none;font-size:14.5px;font-weight:600;color:var(--s-mut);text-align:center}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-state.s-listen{color:var(--c-act)}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-state.s-listen{color:#FF9DBB}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .cv6 .cv-capt{font-size:18px}:is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-mic{width:64px;height:64px}:is(#app#app#app#app#app#app,body) .cv6 .cv-say{max-height:28vh}}
+@media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .ls6-t input,:is(#app#app#app#app#app#app,body) .ls6-t input::after{transition:none}}
+:is(#app#app#app#app#app#app,body) .cv6 .jf-stage{top:calc(env(safe-area-inset-top,0px) + 62px)!important}
+:is(#app#app#app#app#app#app,body) .cv6.tc-swap .cv-frame .jf-stage{top:calc(env(safe-area-inset-top,0px) + 70px)!important}
+:is(#app#app#app#app#app#app,body) .s6 .ls6-main em,:is(#app#app#app#app#app#app,body) .s6 .ls6-r em:not(.g){color:var(--c-page)!important}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-fixl button{width:42px;height:42px}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .ls6-who img{width:36px;height:36px;border-radius:11px}:is(#app#app#app#app#app#app,body) .ls6-who button{gap:7px}:is(#app#app#app#app#app#app,body) .ls6-who b{font-size:14.5px;letter-spacing:-.01em}}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries{display:grid!important;grid-template-columns:minmax(0,1fr);flex-wrap:nowrap}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries small{display:block;width:auto;margin:0;padding:0;letter-spacing:0;text-transform:none;font-weight:600}
+:is(#app#app#app#app#app#app,body) .cv6 .cv-tries button{max-width:none;margin:0;white-space:normal}
+:is(#app#app#app#app#app#app,body) .tts{margin-bottom:10px}
+:is(#app#app#app#app#app#app,body) .nofr{margin-top:22px}
+
+/* Home: one coloured block for "now", the rest is open page */
+:is(#app#app#app#app#app#app,body) .gx-bg{}
+:is(#app#app#app#app#app#app,body) .h6-hero{position:relative;padding:18px 14px 14px!important;border-radius:24px;background:var(--t);text-align:left;overflow:hidden}
+:is(#app#app#app#app#app#app,body) .nb.hh .gx{margin:0;padding:0}
+:is(#app#app#app#app#app#app,body) .nb.hh .gx-bg{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hi{position:absolute;left:20px;top:22px;z-index:2;width:58%;pointer-events:none}
+:is(#app#app#app#app#app#app,body) .h6-hi p{margin:0 0 6px;font-size:14px;line-height:1.4;font-weight:600;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hi h2{margin:0;font-size:27px;line-height:1.22;font-weight:800;letter-spacing:-.02em;color:var(--s-ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw{margin:0!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-w{height:206px!important;overflow:visible}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{left:auto!important;right:2px;bottom:-6px;width:150px;margin:0;animation-name:h6in!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3{width:150px;height:200px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:210px;height:210px;margin-left:-105px;bottom:-4px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-sh{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-ti{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{left:6px!important;top:auto!important;bottom:16px;width:52%!important;max-width:none;padding:0!important;border:0;border-radius:0!important;background:none;box-shadow:none;text-align:left;opacity:1!important;transform:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx::after,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx::before{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r2,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r3{font-size:15px!important;line-height:1.45!important;font-weight:500;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r1{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-tx .r2{display:block!important;opacity:1}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-tx .r2 i{opacity:1;animation:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{left:-6px;right:auto!important;top:auto!important;bottom:-2px!important;width:40px;height:40px;display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{display:flex;left:auto;right:-4px!important;top:-8px!important;bottom:auto!important;border:0;background:none;box-shadow:none;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-go{position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 18px;border:0;border-radius:16px;background:var(--c-act);box-shadow:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-go span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .h6-go b{display:block;font-size:17.5px;line-height:1.35;font-weight:700;color:#fff}
+:is(#app#app#app#app#app#app,body) .h6-go small{display:block;font-size:14px;line-height:1.4;color:#fff;opacity:1}
+:is(#app#app#app#app#app#app,body) .h6-go svg{flex:none;width:20px;height:20px;color:#fff}
+:is(#app#app#app#app#app#app,body) .h2w.h6{display:block;margin-top:0!important;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h2w.h6>section{margin:0;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-pl{margin-top:28px}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv,:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{margin-top:36px}
+:is(#app#app#app#app#app#app,body) .h6-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}
+:is(#app#app#app#app#app#app,body) .h6 h2{margin:0;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.012em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hd span{font-size:14px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-lk,:is(#app#app#app#app#app#app,body) .h6-a button{min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-l{display:block;margin:0;padding:0;list-style:none}
+:is(#app#app#app#app#app#app,body) .h6-l li{margin:0;padding:0;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6-l li:first-child{border-top:0}
+:is(#app#app#app#app#app#app,body) .h6-l li::before,:is(#app#app#app#app#app#app,body) .h6-l li::after,:is(#app#app#app#app#app#app,body) .h6-l button::before,:is(#app#app#app#app#app#app,body) .h6-l button::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6-l li button{display:flex!important;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 0!important;border:0;border-radius:0;background:none!important;box-shadow:none!important;font:inherit;text-align:left;color:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-l span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .h6-l b{display:block;font-size:17px;line-height:1.4;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-l small{display:block;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-l em{flex:none;font-style:normal;font-size:14.5px;color:var(--s-mut);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-own{display:block;width:100%;min-height:62px;padding:10px 0;border:0;border-top:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none;font:inherit;text-align:left;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-own b{display:block;font-size:16px;line-height:1.4;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-own small{display:block;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-hd{margin:20px 0 0;padding:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-hd h2{font-size:17px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-add{min-height:44px;padding:0;background:none;box-shadow:none;font-size:15px;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-list{gap:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it{padding:12px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it::before,:is(#app#app#app#app#app#app,body) .h6 .pl-it .pl-em{display:none}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it .pl-ck{margin-left:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-go{min-height:44px;border-radius:14px;background:var(--c-soft);box-shadow:none;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-more{margin:4px 0 0;min-height:44px;padding:0;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--s-mut);max-width:52ch}
+:is(#app#app#app#app#app#app,body) .h6-n{display:flex;align-items:flex-end;gap:14px;margin:0 0 16px}
+:is(#app#app#app#app#app#app,body) .h6-n>b{font-size:60px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-n p{margin:0 0 4px;font-size:14.5px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-n strong{display:block;font-size:16px;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-sc{position:relative;height:10px;border-radius:5px;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .h6-sc i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c-act)}
+:is(#app#app#app#app#app#app,body) .h6-sc u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-tk{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 0;padding:0;border:0;border-top:1px solid var(--s-line);border-bottom:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk{display:block;min-height:64px;margin:0;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk small{display:block;margin:0;font-size:13.5px;line-height:1.4;font-weight:500;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk b{display:block;margin:1px 0 0;font-family:inherit;font-size:18px;line-height:1.35;font-weight:800;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk.none b{font-size:15px;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-note{margin:8px 0 0;padding:0;border:0;text-align:left;font-size:13.5px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-st{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0;font-size:15px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-st b{font-weight:800;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-tb{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+:is(#app#app#app#app#app#app,body) .h6-tb button{min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:600;color:var(--s-mut);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:21px;font-weight:800;letter-spacing:-.012em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-tb span{display:none}
+:is(#app#app#app#app#app#app,body) .h6-en{display:flex;align-items:center;gap:14px;margin:6px 0 0}
+:is(#app#app#app#app#app#app,body) .h6-en b{flex:1;min-width:0;font-family:var(--c-disp,Georgia,serif);font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--s-ink);overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .h6-en.long b{font-size:23px;line-height:1.35}
+:is(#app#app#app#app#app#app,body) .h6-en button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--c-soft);box-shadow:none;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-lo{margin:4px 0 0;font-size:18px;line-height:1.6;font-weight:600;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-ex{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-a{display:flex;gap:24px;margin-top:4px}
+:is(#app#app#app#app#app#app,body) .h6-tip{margin:12px 0 0;padding:14px 0 0;border-top:1px solid var(--s-line);font-size:15px;line-height:1.55;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-tip b{color:var(--s-ink)}
+/* continue where you left off: a row like the others */
+body.o3home #app .gx-cw{margin:18px 0 0}
+@keyframes h6in{0%{transform:translate(-46px,-34px) scale(.6)}100%{transform:none}}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:23px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-14px}:is(#app#app#app#app#app#app,body) .h6 .bx-sk small{font-size:12.5px}}
+@media(min-width:1024px){
+:is(#app#app#app#app#app#app,body) .h2w.h6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:56px;row-gap:0;align-items:start}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-pl{grid-column:1;grid-row:1}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.pl-sec{grid-column:1;grid-row:2}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv{grid-column:2;grid-row:1/span 3;margin-top:28px}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{grid-column:1;grid-row:3}
+:is(#app#app#app#app#app#app,body) .h6-hi{left:32px;top:30px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:36px}
+:is(#app#app#app#app#app#app,body) .h6-hero{padding:18px 18px 18px!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{left:14px!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}
+}
+:is(#app#app#app#app#app#app,body) .h6-l::before,:is(#app#app#app#app#app#app,body) .h6-l::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk,:is(#app#app#app#app#app#app,body) .h6 .bx-sk *,:is(#app#app#app#app#app#app,body) .h6 .bx-note{opacity:1!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-g{animation:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{width:44px!important;height:44px!important;min-height:0;border:0!important;outline-offset:-4px;animation:none}
+:is(#app#app#app#app#app#app,body) .h6-hd{min-height:44px;align-items:center}
+:is(#app#app#app#app#app#app,body) .h6-tb button{min-width:40px;text-align:left}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:228px;height:228px;margin-left:-114px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-4px}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-26px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:21px}:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:18px}:is(#app#app#app#app#app#app,body) .h6-tb button{font-size:15px}:is(#app#app#app#app#app#app,body) .h6-tb{gap:0 12px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw,:is(#app#app#app#app#app#app,body) .nb.hh .gx-cw{margin:24px 0 0;padding:0}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .sec{margin:0;padding:0;font-family:inherit;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0;padding:8px 0 14px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none!important;box-shadow:none!important;text-align:left}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-th{width:72px;height:52px;border-radius:12px;box-shadow:none;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-th.ic{display:none}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cb b{font-family:inherit;font-size:17px;line-height:1.4;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-kd,:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-sb{font-size:14px;line-height:1.45;font-weight:400;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw~.h6>.h6-pl{margin-top:20px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck{position:relative}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck::after{content:"";position:absolute;inset:-9px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it{overflow:visible;padding:4px 0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-tx{min-height:48px;padding:6px 0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-more{font-size:15px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck svg{color:#fff}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{right:-10px!important;top:-14px!important}:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:204px;height:204px;margin-left:-102px}:is(#app#app#app#app#app#app,body) nav.g button{white-space:nowrap;letter-spacing:-.02em}}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cb{padding-left:0;margin-left:0}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont{padding-left:0;padding-right:0}
+/* ---- second pass: the app's own pink, her words under the greeting, white cards ---- */
+html{--h6-top:#FFD3DF;--h6-card:#fff}
+html[data-theme="dark"]{--h6-top:#4B2234;--h6-card:#2A1D24}
+:is(#app#app#app#app#app#app,body) .h6-hero{display:flex;flex-direction:column;min-height:272px;background:var(--h6-top)!important;padding:20px 14px 14px!important}
+:is(#app#app#app#app#app#app,body) .h6-hi{position:static;width:auto;max-width:58%;padding:0 0 0 6px}
+:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:28px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw,:is(#app#app#app#app#app#app,body) .h6-hero .gw-w{position:static!important;height:auto!important;overflow:visible}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{position:static!important;width:54%!important;min-height:48px;margin:8px 0 0 6px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r2,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r3{font-size:16px!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{bottom:78px;right:6px;z-index:3}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{bottom:-10px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{right:4px!important;top:4px!important;z-index:4}
+:is(#app#app#app#app#app#app,body) .h6-go{margin-top:auto}
+:is(#app#app#app#app#app#app,body) .h2w.h6>section,:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw{background:var(--h6-card)!important;border-radius:20px!important;padding:12px 18px!important;box-shadow:none!important}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-pl{margin-top:16px;border-radius:20px 20px 0 0!important;padding-bottom:0!important}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.pl-sec{margin-top:0;border-radius:0 0 20px 20px!important;padding-top:0!important;padding-bottom:6px!important}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv,:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{margin-top:16px}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv,:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{padding-bottom:18px!important}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw{margin-top:16px!important}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont{border-bottom:0;padding-bottom:6px}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw~.h6>.h6-pl{margin-top:16px}
+:is(#app#app#app#app#app#app,body) .h6 .bx-row{border-bottom:0}
+:is(#app#app#app#app#app#app,body) .h6 .bx-note{margin-top:2px}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-18px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:22px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{right:0!important;top:0!important}:is(#app#app#app#app#app#app,body) .h2w.h6>section{padding-left:14px!important;padding-right:14px!important}}
+@media(min-width:1024px){
+:is(#app#app#app#app#app#app,body) .h6-hero{min-height:286px;padding:28px 18px 18px!important}:is(#app#app#app#app#app#app,body) .h6-hi,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{padding-left:0;margin-left:14px!important}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:36px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px;bottom:82px}
+:is(#app#app#app#app#app#app,body) .h2w.h6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px;grid-template-rows:auto auto 1fr}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv{margin-top:16px;grid-column:2;grid-row:1/span 2}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{grid-column:1/-1;grid-row:3}}
+:is(#app#app#app#app#app#app,body) .h6-hero{min-height:290px}
+:is(#app#app#app#app#app#app,body) .h6-hi{max-width:64%}
+:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:25px;letter-spacing:-.025em}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-hd{margin:0!important;padding:14px 0 0!important}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont,:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cb{padding-left:0!important;margin-left:0!important}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:21px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-20px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .h6-hero{min-height:300px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:36px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-tb{gap:0 9px}:is(#app#app#app#app#app#app,body) .h6-tb button{font-size:13.5px;min-width:0}:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:16.5px}}
+
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
 (function(){
@@ -20283,9 +20597,9 @@ window.BANDX=function(){var h=g('lrwh',{}),out={};
  out.n=bs.length;out.o=bs.length?ir(bs.reduce(function(a,b){return a+b},0)/bs.length):null;return out};
 /* the four skills under the Home band */
 window.bxRow=function(){var X=BANDX(),sk=[['listen',window.ic('head',18),O('Listening','ຟັງ'),'xlisten'],['read',window.ic('book',18),O('Reading','ອ່ານ'),'xread'],['write',window.ic('pen',18),O('Writing','ຂຽນ'),'write'],['speak',window.ic('mic',18),O('Speaking','ເວົ້າ'),'speak']];
- var note=X.n===0?O('From your level test. Do a practice test to get your real band.','ຈາກແບບທົດສອບລະດັບ. ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.')
+ var note=X.n===0&&!window.est?O('Do a practice test to get your real band.','ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.'):X.n===0?O('From your level test. Do a practice test to get your real band.','ຈາກແບບທົດສອບລະດັບ. ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.')
   :X.n<4?O('From your practice results · '+X.n+' of 4 skills','ຈາກຜົນການຝຶກ · '+X.n+' ໃນ 4 ທັກສະ'):O('From your latest practice in all 4 skills','ຈາກການຝຶກລ່າສຸດທັງ 4 ທັກສະ');
- return '<div class="bx-row">'+sk.map(function(s){var v=X[s[0]];return '<button class="bx-sk'+(v?'':' none')+'" data-a="jump" data-t="practice" data-v="'+s[3]+'" aria-label="'+s[2]+' '+(v?v.b.toFixed(1):O('not tested','ຍັງບໍ່ໄດ້ທົດສອບ'))+'"><i aria-hidden="true">'+s[1]+'</i><b>'+(v?v.b.toFixed(1):'–')+'</b><small>'+s[2]+'</small></button>'}).join('')+'</div><p class="bx-note">'+note+'</p>'};
+ return '<div class="bx-row">'+sk.map(function(s){var v=X[s[0]];return '<button class="bx-sk'+(v?'':' none')+'" data-a="jump" data-t="practice" data-v="'+s[3]+'" aria-label="'+s[2]+' '+(v?v.b.toFixed(1):O('not tested','ຍັງບໍ່ໄດ້ທົດສອບ'))+'"><small>'+s[2]+'</small><b>'+(v?v.b.toFixed(1):O('Test','ທົດສອບ'))+'</b></button>'}).join('')+'</div><p class="bx-note">'+note+'</p>'};
 /* keep the band everywhere in the app in sync with real results */
 var EST0=undefined;
 function sync(){if(EST0===undefined)EST0=g('est',null);var X=BANDX();window.est=X.o!=null?X.o:g('est',EST0)}
@@ -20751,7 +21065,7 @@ function jtBtn(app){var h=app.querySelector('.zqh');if(!h)return;if(h.querySelec
  JT.api=api;JT.host=bt;
  var say=function(){if(!bt.isConnected)return;bub.classList.add('on');try{api&&api.force('greet')}catch(e){}clearTimeout(JT.t);JT.t=setTimeout(function(){bub.classList.remove('on')},3200)};
  setTimeout(say,900);var n=0;JT.iv=setInterval(function(){if(!bt.isConnected){jtKill();return}if(++n%4===0)say()},4000)}
-A.vljt=function(){var c=CL[sh.c];if(!c)return;try{YP.p&&YP.p.pauseVideo()}catch(e){}
+A.vljt=function(){var c=CL[sh.c];if(!c)return;try{window.JFwho&&JFwho('bunny')}catch(e){} /* the button shows the bunny */try{YP.p&&YP.p.pauseVideo()}catch(e){}
  var cur=sh.seg!=null?sh.seg:(window.YP&&YP.i>=0?YP.i:(sh.i||0));
  if(window.JFvideo)JFvideo({id:c.yt||c.id,t:c.t,lines:(c.s||[]).slice(0,220),i:cur,cur:(c.s||[])[cur]||''});return false};
 
