@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
+<script>/* line icons for places that used emoji */
+(function(){var P={map:'<path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.300a4.300 4.300 0 017.500 2.700C19.500 15.400 12 20 12 20z"/>',cards:'<rect x="4" y="6" width="10" height="14" rx="2"/><path d="M9 3.500h8a2 2 0 012 2V16"/>',ear:'<path d="M7 9a5 5 0 1110 0c0 4-4 4.500-4 8a3 3 0 01-5.500 1.500M10 9.500a2 2 0 114 0c0 1.500-1.500 1.500-1.500 3"/>',abc:'<path d="M3 17l4-10 4 10M4.500 13.500h5M15 7v10M15 12.500a2.500 2.500 0 110 3.500"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1.500M15 13v1.500"/>',kb:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',cup:'<path d="M8 4h8v5a4 4 0 01-8 0V4zM8 5H5a3 3 0 003 4M16 5h3a3 3 0 01-3 4M12 13v4M8.500 20h7M12 17v3"/>',swap:'<path d="M4 9h13l-3-3M20 15H7l3 3"/>',vol:'<path d="M4 10v4h3l5 4V6L7 10H4zM16 9a4 4 0 010 6"/>',eye:'<path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.500"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',bulb:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 117 0v1h-7v-1z"/>'};
+window.fic=function(k,s){return P[k]?'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>':window.ic(k,s)}})();</script>
 <script>/* media registry: lets a friend call free the microphone from anything else in the app (recorders, speech recognition, AI tutor) */
 (function(){var MS=[],SRS=[];window.__MS=MS;window.__SRS=SRS;
 try{var md=navigator.mediaDevices;if(md&&md.getUserMedia){var g=md.getUserMedia.bind(md);md.getUserMedia=function(c){return g(c).then(function(st){MS.push(st);if(MS.length>30)MS.splice(0,MS.length-30);return st})}}}catch(e){}
@@ -3860,6 +3863,51 @@ html[data-theme="dark"] #app#app#app#app .tpk-quick small,html[data-theme="dark"
 html[data-theme="dark"] #app#app#app#app .pl-em{color:var(--c-ink2)}
 #app#app#app#app .wc-entry .go{color:var(--c-act)!important}
 @media(min-width:1024px){#app#app#app#app .bk-top{padding-left:56px!important;position:relative!important}#app#app#app#app .bk-top>button.bk-ic:first-child{position:absolute!important;left:0!important;top:4px!important;right:auto!important;margin:0!important;transform:none!important}}
+/* games */
+#app#app#app#app .bz-hero,#app#app#app#app .bz-m,#app#app#app#app .bz-m.duel,#app#app#app#app .sy-hero:not(.res),#app#app#app#app .hs-hero,#app#app#app#app .lw-prompt,#app#app#app#app .sxm-entry,#app#app#app#app .spk-qc,#app#app#app#app .bz-list,#app#app#app#app .wbp-steps li,#app#app#app#app .wbp-vs .p{background:var(--c-card)!important;box-shadow:inset 0 0 0 1px var(--c-line)!important;border-color:transparent!important}
+#app#app#app#app .bz-m .ic,#app#app#app#app .bz-m.duel .ic{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important}
+#app#app#app#app .bz-m .go,#app#app#app#app .bz-m.duel .go{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important}
+#app#app#app#app .bz-hero .k,#app#app#app#app .sy-hero .k{background:var(--c-soft)!important;color:var(--c-ink2)!important}
+#app#app#app#app .bz-chips i,#app#app#app#app .bz-chips .l{background:var(--c-soft)!important;color:var(--c-ink2)!important}
+#app#app#app#app .sy-cta,#app#app#app#app .sy-two .pr,#app#app#app#app .wb-cta,#app#app#app#app .lw-go:not([disabled]),#app#app#app#app .jfp-go{background:var(--c-act)!important;color:#fff!important;box-shadow:none!important}
+#app#app#app#app .sy-hero .sy-orb .m,#app#app#app#app .sy-mic,#app#app#app#app .spk-mic button,#app#app#app#app .pk-say.go{background:var(--c-act)!important;color:#fff!important;box-shadow:none!important}
+#app#app#app#app .wbp-vs .p.me .av{background:var(--c-act)!important;box-shadow:none!important}#app#app#app#app .wbp-vs .p.op .av{background:#2F5E9E!important;color:#fff!important;box-shadow:none!important}
+#app#app#app#app .wbp-steps li span{color:var(--c-ink2);display:grid;place-items:center}#app#app#app#app .wbp-hero{background:none!important;box-shadow:none!important}
+#app#app#app#app .mm-c .f{background:#B01F56!important;box-shadow:none!important;color:#FFD9E5!important}
+#app#app#app#app .pk-ask{background:var(--c-card)!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#app#app#app#app .ps2-cats button.on{background:var(--c-act)!important;box-shadow:none!important}
+#app#app#app#app .wm-n,#app#app#app#app .wm-ql,#app#app#app#app .wm-o .lt{background:#A3163F!important;box-shadow:none!important}#app#app#app#app .wm-o,#app#app#app#app .wm-q,#app#app#app#app .wm-prog{box-shadow:0 0 0 1px rgba(163,22,63,.14)!important}
+#app#app#app#app .bz-back,#app#app#app#app .wb-back,#app#app#app#app .bz-stats>*,#app#app#app#app .pk-c{box-shadow:inset 0 0 0 1px var(--c-line)!important}
+/* tests and lessons */
+#app#app#app#app .hs-hero::before,#app#app#app#app .hs-hero::after{display:none!important}
+#app#app#app#app .pl-sum{background:#5B1530!important;box-shadow:none!important}
+#app#app#app#app .jfp-hero{background:#8A1F47!important;box-shadow:none!important}#app#app#app#app .jfp-hero::before,#app#app#app#app .jfp-hero::after{display:none!important}
+#app#app#app#app .jfp-chip{background:var(--c-soft)!important;color:var(--c-ink2)!important;box-shadow:none!important}
+#app#app#app#app .jfp-list{box-shadow:inset 0 0 0 1px var(--c-line)!important}#app#app#app#app .jfp-list li i{color:var(--c-ink2);background:var(--c-soft)!important}
+#app#app#app#app .jfp-go small{color:#FFE3EC!important}
+/* teachers: Jfortoi blue, Alina rose; flat */
+.lsx.lsx.lsx.t-boy{--a:#2F5E9E;--a2:#C98A12;--ad:#1E3A66;--ink:#14233A;--mut:#56677F;--bg1:#EAF1FA;--bg2:#EAF1FA;--soft:#EAF1FA;--g1:#2F5E9E;--g2:#2F5E9E}
+.lsx.lsx.lsx.t-girl{--a:#B01F56;--a2:#7A4B8C;--ad:#6B1236;--bg1:#FFF1F4;--bg2:#FFF1F4;--soft:#FCE8EE;--g1:#B01F56;--g2:#B01F56}
+html[data-theme="dark"] .lsx.lsx.lsx.t-boy{--a:#8DB4E8;--ink:#EEF4FC;--mut:#AFBFD4;--card:#1C2433;--bg1:#121824;--bg2:#121824;--soft:#263249}
+html[data-theme="dark"] .lsx.lsx.lsx.t-girl{--a:#FF9DBB;--ink:#FDEFF4;--mut:#D3A9C0;--card:#2A1722;--bg1:#1B1015;--bg2:#1B1015;--soft:#3A2430}
+html[data-theme="dark"] .lsx .ls-line .lz-who{color:#14181F}
+.ls-root .ls-glow{display:none}.ls-root .ls-mean{background:var(--soft)!important}.ls-root .ls-card,.ls-root .ls-mic,.ls-root .ls-btn{box-shadow:none!important}
+/* 1000-word book */
+#vb-root#vb-root.on{background:var(--c-page)}#vb-root#vb-root .vb-top{background:var(--c-page)!important}
+#vb-root#vb-root .vb-hero,#vb-root#vb-root .vb-two button,#vb-root#vb-root .vb-plan,#vb-root#vb-root .vb-how,#vb-root#vb-root .vb-topics button,#vb-root#vb-root .vb-card:not(.ok){background:var(--c-card)!important;box-shadow:inset 0 0 0 1px var(--c-line)!important}
+#vb-root#vb-root .vb-cta,#vb-root#vb-root .vb-plan .ch button.on{background:var(--c-act)!important;color:#fff!important;box-shadow:none!important}
+#vb-root#vb-root .vb-plan .ch button:not(.on){background:var(--c-soft)!important;box-shadow:none!important}
+#vb-root#vb-root .vb-how li span{background:var(--c-soft)!important;color:var(--c-ink2)}
+/* reading a book: flat desk, same cover colour as the shelf */
+.ib-ov.ib-ov.ib-ov{background:#3F2A20}
+html[data-theme="dark"] #app#app#app#app .pk-ask b{color:#FFE9F2!important}html[data-theme="dark"] #app#app#app#app .pk-ask small{color:#DDB9C7!important}
+html[data-theme="dark"] #vb-root#vb-root .vb-plan .ch button:not(.on)>*{color:#FFD9E5!important}
+html[data-theme="dark"] #app#app#app#app .lv-o .k{color:#FFD9E5!important;background:var(--c-soft)!important}
+html[data-theme="dark"] #app#app#app#app .gmcur .gx-start,html[data-theme="dark"] #app#app#app#app .gmch button.on,html[data-theme="dark"] #app#app#app#app .gmchs button.on,html[data-theme="dark"] #app#app#app#app .gx-ch button.on,html[data-theme="dark"] #app#app#app#app .gmcur .gmtag,html[data-theme="dark"] #paysh#paysh#paysh .btn.pri{background:var(--c-act)!important;color:#fff!important}
+html[data-theme="dark"] #app#app#app#app .sy-lis button,html[data-theme="dark"] #app#app#app#app .wbp-vs .p.me b{color:#FF9DBB!important}html[data-theme="dark"] #app#app#app#app .wbp-vs .p.op b{color:#8DB4E8!important}
+html[data-theme="dark"] #app#app#app#app .sy-steps i,html[data-theme="dark"] #app#app#app#app .sy-how i{color:#FF9DBB!important}
+/* wide screens: back button sits beside the title, not on it */
+@media(min-width:1024px){#app#app#app#app .hs-top>.hs-rb:first-child,#app#app#app#app button.round[data-a="back"]{position:static!important;flex:none!important}#app#app#app#app .hs-top{display:flex!important;align-items:center!important;gap:12px!important}}
 </style>
 </body></html>
 
@@ -6923,11 +6971,11 @@ function vHome(){var inb=get('bzin',{}),done=get('bzdone',{}),outs=get('bzout',{
  Object.keys(outs).forEach(function(k){var o=outs[k];hist.push({at:o.at||0,n:o.name||O('Friend','ໝູ່'),me:{s:o.s,t:o.t},op:o.r?{s:o.r.s,t:o.r.t}:null})});
  hist.sort(function(a,b){return b.at-a.at});hist=hist.slice(0,6);
  return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="bzback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Spelling Bee','ສະກົດຄຳ')+'</b><small>Spelling Bee</small></span></div>'
- +'<div class="bz-hero"><span class="hx" aria-hidden="true"></span><span class="k">🐝 '+O('Hear it. Spell it. Fast.','ຟັງ · ສະກົດ · ໃຫ້ໄວ')+'</span><h2>'+O('How do you want to play?','ຢາກຫຼິ້ນແບບໃດ?')+'</h2><p>'+O('Spell 10 words you hear. Every correct letter counts, and the clock is running.','ຟັງແລ້ວສະກົດ 10 ຄຳ. ຖືກຫຼາຍ ແລະ ໄວກວ່າ ຊະນະ.')+'</p></div>'
+ +'<div class="bz-hero"><span class="hx" aria-hidden="true"></span><span class="k">'+O('Hear it. Spell it. Fast.','ຟັງ · ສະກົດ · ໃຫ້ໄວ')+'</span><h2>'+O('How do you want to play?','ຢາກຫຼິ້ນແບບໃດ?')+'</h2><p>'+O('Spell 10 words you hear. Every correct letter counts, and the clock is running.','ຟັງແລ້ວສະກົດ 10 ຄຳ. ຖືກຫຼາຍ ແລະ ໄວກວ່າ ຊະນະ.')+'</p></div>'
  +'<div class="bz-modes">'
- +'<button class="bz-m duel" data-a="bzduel"><span class="ic">⚔️</span><span class="bzt"><b>'+O('Challenge a friend','ທ້າທາຍໝູ່')+'</b><small>'+O('You both spell the same 10 words. More correct wins; if tied, the faster one wins.','ສະກົດ 10 ຄຳດຽວກັນ. ຖືກຫຼາຍກວ່າຊະນະ, ຖ້າເທົ່າກັນ ໃຜໄວກວ່າຊະນະ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
- +'<button class="bz-m" data-a="bzsolo"><span class="ic">🐝</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('Race your own best time','ແຂ່ງກັບສະຖິຕິຂອງຕົນເອງ')+(best?' · '+O('Best','ດີສຸດ')+' '+best.s+'/10 · '+fmt(best.t):'')+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
- +'<button class="bz-m" data-a="bzlevels"><span class="ic">🗺️</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Learn words topic by topic, no timer','ຮຽນຕາມຫົວຂໍ້ ບໍ່ຈັບເວລາ')+'</small></span><span class="go">›</span></button>'
+ +'<button class="bz-m duel" data-a="bzduel"><span class="ic">'+fic('user',24)+'</span><span class="bzt"><b>'+O('Challenge a friend','ທ້າທາຍໝູ່')+'</b><small>'+O('You both spell the same 10 words. More correct wins; if tied, the faster one wins.','ສະກົດ 10 ຄຳດຽວກັນ. ຖືກຫຼາຍກວ່າຊະນະ, ຖ້າເທົ່າກັນ ໃຜໄວກວ່າຊະນະ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="bzsolo"><span class="ic">'+fic('abc',24)+'</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('Race your own best time','ແຂ່ງກັບສະຖິຕິຂອງຕົນເອງ')+(best?' · '+O('Best','ດີສຸດ')+' '+best.s+'/10 · '+fmt(best.t):'')+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="bzlevels"><span class="ic">'+fic('map',24)+'</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Learn words topic by topic, no timer','ຮຽນຕາມຫົວຂໍ້ ບໍ່ຈັບເວລາ')+'</small></span><span class="go">›</span></button>'
  +'</div>'
  +'<div class="bz-sec"><b>'+O('Waiting for you','ຄຳທ້າທີ່ລໍຖ້າເຈົ້າ')+'</b><span>'+pend.length+'</span></div><div class="bz-list">'
  +(pend.length?pend.map(function(c){return '<div class="bz-row"><span class="bzt"><b>'+e2(c.name||O('Friend','ໝູ່'))+'</b><small>'+O('Score to beat','ຄະແນນທີ່ຕ້ອງເອົາຊະນະ')+': '+c.s+'/10 · '+fmt(c.t)+'</small></span><button data-a="bzgo" data-k="'+e2(c.k)+'">'+O('Accept','ຮັບຄຳທ້າ')+'</button></div>'}).join(''):'<div class="bz-empty">'+O('No challenges yet. Challenges from friends appear here and in your chat.','ຍັງບໍ່ມີຄຳທ້າ. ຄຳທ້າຈາກໝູ່ຈະສະແດງຢູ່ນີ້ ແລະ ໃນແຊັດ.')+'</div>')+'</div>'
@@ -7109,11 +7157,11 @@ function vHome(){var inb=get('rzin',{}),done=get('rzdone',{}),outs=get('rzout',{
  Object.keys(outs).forEach(function(k){var o=outs[k];hist.push({at:o.at||0,n:o.name||O('Friend','ໝູ່'),me:{s:o.s},op:o.r?{s:o.r.s}:null})});
  hist.sort(function(a,b){return b.at-a.at});hist=hist.slice(0,6);
  return '<div class="bz"><div class="bz-top"><button class="bz-back" data-a="rzback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BACK+'</button><span class="bzt"><b>'+O('Word Rush','ແຂ່ງຄຳສັບ')+'</b><small>Word Rush</small></span></div>'
- +'<div class="bz-hero"><span class="k">⚡ '+O('60 seconds · answer fast · build combos','60 ວິນາທີ · ຕອບໃຫ້ໄວ · ສະສົມຄອມໂບ')+'</span><h2>'+O('How many can you get?','ເຈົ້າຈະໄດ້ຈັກຄະແນນ?')+'</h2><p>'+O('Each right answer scores 10. Get 3 in a row for ×2, 6 in a row for ×3. One mistake resets your combo.','ຕອບຖືກ = 10 ຄະແນນ. ຖືກຕິດກັນ 3 ຂໍ້ ×2, 6 ຂໍ້ ×3. ຜິດຄັ້ງດຽວ ຄອມໂບຫາຍ.')+'</p></div>'
+ +'<div class="bz-hero"><span class="k">'+O('60 seconds · answer fast · build combos','60 ວິນາທີ · ຕອບໃຫ້ໄວ · ສະສົມຄອມໂບ')+'</span><h2>'+O('How many can you get?','ເຈົ້າຈະໄດ້ຈັກຄະແນນ?')+'</h2><p>'+O('Each right answer scores 10. Get 3 in a row for ×2, 6 in a row for ×3. One mistake resets your combo.','ຕອບຖືກ = 10 ຄະແນນ. ຖືກຕິດກັນ 3 ຂໍ້ ×2, 6 ຂໍ້ ×3. ຜິດຄັ້ງດຽວ ຄອມໂບຫາຍ.')+'</p></div>'
  +'<div class="bz-modes">'
- +'<button class="bz-m duel" data-a="rzduel"><span class="ic">⚔️</span><span class="bzt"><b>'+O('Beat my score','ທ້າໝູ່ເອົາຊະນະຄະແນນ')+'</b><small>'+O('Play, then send your score. Your friend gets the same questions.','ຫຼິ້ນ ແລ້ວສົ່ງຄະແນນໃຫ້ໝູ່. ໝູ່ຈະໄດ້ຄຳຖາມຊຸດດຽວກັນ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
- +'<button class="bz-m" data-a="rzsolo"><span class="ic">⚡</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('This week’s best','ດີສຸດອາທິດນີ້')+': '+myBest+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
- +'<button class="bz-m" data-a="rzlevels"><span class="ic">🗺️</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້')+'</small></span><span class="go">›</span></button>'
+ +'<button class="bz-m duel" data-a="rzduel"><span class="ic">'+fic('user',24)+'</span><span class="bzt"><b>'+O('Beat my score','ທ້າໝູ່ເອົາຊະນະຄະແນນ')+'</b><small>'+O('Play, then send your score. Your friend gets the same questions.','ຫຼິ້ນ ແລ້ວສົ່ງຄະແນນໃຫ້ໝູ່. ໝູ່ຈະໄດ້ຄຳຖາມຊຸດດຽວກັນ.')+'</small><span class="bz-chips"><i>+10 XP '+O('each','ທັງສອງຄົນ')+'</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="rzsolo"><span class="ic">'+fic('bolt',24)+'</span><span class="bzt"><b>'+O('Play alone','ຫຼິ້ນຄົນດຽວ')+'</b><small>'+O('This week’s best','ດີສຸດອາທິດນີ້')+': '+myBest+'</small><span class="bz-chips"><i class="l">+10 XP</i></span></span><span class="go">›</span></button>'
+ +'<button class="bz-m" data-a="rzlevels"><span class="ic">'+fic('map',24)+'</span><span class="bzt"><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້')+'</small></span><span class="go">›</span></button>'
  +'</div>'
  +'<div class="bz-sec"><b>'+O('This week','ອາທິດນີ້')+'</b><span>'+O('You and friends','ເຈົ້າ ແລະ ໝູ່')+'</span></div><div class="rz-wk">'+board.map(function(x,i){return '<div class="bz-row'+(x.me?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="bzt"><b>'+e2(x.n)+'</b></span><strong>'+x.s+'</strong></div>'}).join('')+(board.length<2?'<div class="bz-empty">'+O('Challenge friends to see their scores here.','ທ້າໝູ່ ເພື່ອເຫັນຄະແນນຂອງເຂົາຢູ່ນີ້.')+'</div>':'')+'</div>'
  +'<div class="bz-sec"><b>'+O('Waiting for you','ຄຳທ້າທີ່ລໍຖ້າເຈົ້າ')+'</b><span>'+pend.length+'</span></div><div class="bz-list">'
@@ -7353,9 +7401,9 @@ function lvNew(){var a=pool(),c,guard=0;do{c=rnd(a.length)}while(V.used.indexOf(
  var o=[c];guard=0;while(o.length<4&&guard++<300){var k=rnd(a.length);if(o.indexOf(k)<0&&a[k].w!==a[c].w)o.push(k)}V.w=c;V.o=shuf(o);V.pk=-1;V.lock=0;V.n++}
 function lvSay(r){try{say(pool()[V.w].w,r||1)}catch(e){}V.play=1;var st=document.querySelector('.lv-stage');if(st){st.classList.add('playing');clearTimeout(V.pt);V.pt=setTimeout(function(){var s2=document.querySelector('.lv-stage');if(s2)s2.classList.remove('playing')},1400)}}
 function lvHome(){var b=get('lvbest',0);return '<div class="bz">'+top(O('Listen & Pick','ຟັງແລ້ວເລືອກ'),'Listen & Pick','lvback')
- +'<div class="bz-hero"><span class="k">❤️❤️❤️ '+O('Three lives','3 ຊີວິດ')+'</span><h2>'+O('How long can you last?','ເຈົ້າຈະຢູ່ລອດໄດ້ດົນປານໃດ?')+'</h2><p>'+O('Listen to a word and pick it. Every right answer grows your streak. Three mistakes and the game is over.','ຟັງຄຳແລ້ວເລືອກໃຫ້ຖືກ. ຕອບຖືກ ຕິດຕໍ່ກັນໄປເລື້ອຍໆ. ຜິດ 3 ເທື່ອ ເກມຈົບ.')+'</p></div>'
- +'<div class="bz-modes">'+modeCard('lvgo','❤️',O('Survival','ເອົາຊີວິດລອດ'),O('Your best streak','ສະຖິຕິດີສຸດ')+': '+b,'<i class="l">+10 XP</i><i class="l">+10 XP '+O('at 10 in a row','ເມື່ອຖືກ 10 ຂໍ້ຕິດ')+'</i>','duel')
- +modeCard('lvlevels','🗺️',O('Level map','ແຜນທີ່ບົດ'),O('Practise topic by topic, no lives','ຝຶກຕາມຫົວຂໍ້ ບໍ່ມີຊີວິດ'))+'</div></div>'}
+ +'<div class="bz-hero"><span class="k">'+O('Three lives','3 ຊີວິດ')+'</span><h2>'+O('How long can you last?','ເຈົ້າຈະຢູ່ລອດໄດ້ດົນປານໃດ?')+'</h2><p>'+O('Listen to a word and pick it. Every right answer grows your streak. Three mistakes and the game is over.','ຟັງຄຳແລ້ວເລືອກໃຫ້ຖືກ. ຕອບຖືກ ຕິດຕໍ່ກັນໄປເລື້ອຍໆ. ຜິດ 3 ເທື່ອ ເກມຈົບ.')+'</p></div>'
+ +'<div class="bz-modes">'+modeCard('lvgo',fic('heart',24),O('Survival','ເອົາຊີວິດລອດ'),O('Your best streak','ສະຖິຕິດີສຸດ')+': '+b,'<i class="l">+10 XP</i><i class="l">+10 XP '+O('at 10 in a row','ເມື່ອຖືກ 10 ຂໍ້ຕິດ')+'</i>','duel')
+ +modeCard('lvlevels',fic('map',24),O('Level map','ແຜນທີ່ບົດ'),O('Practise topic by topic, no lives','ຝຶກຕາມຫົວຂໍ້ ບໍ່ມີຊີວິດ'))+'</div></div>'}
 function lvPlay(){var a=pool(),hearts='';for(var i=0;i<3;i++)hearts+='<i class="'+(i>=V.lives?'off':'')+(V.hit&&i===V.lives?' hit':'')+'">❤️</i>';V.hit=0;
  var wave='';for(i=0;i<14;i++)wave+='<i></i>';
  return '<div class="bz">'+top(O('Survival','ເອົາຊີວິດລອດ'),O('Question','ຂໍ້ທີ')+' '+V.n,'lvquit')
@@ -7383,9 +7431,9 @@ function mmDeal(){var a=pool(),ph=shuf(a.filter(function(x){return / /.test(x.w)
 function mmStars(mv){return mv<=9?3:mv<=13?2:1}
 function fmt(ms){var s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60}
 function mmHome(){var b=get('mmbest',null);return '<div class="bz">'+top(O('Phrase Pairs','ຈັບຄູ່ວະລີ'),'Phrase Pairs','mmback')
- +'<div class="bz-hero"><span class="k">🃏 '+O('Memory game','ເກມຄວາມຈຳ')+'</span><h2>'+O('Find every English–Lao pair','ຊອກຫາຄູ່ອັງກິດ–ລາວໃຫ້ຄົບ')+'</h2><p>'+O('12 cards face down. Flip two at a time and remember where things are. Fewer moves, more stars.','ບັດ 12 ໃບຄວ່ຳໄວ້. ເປີດເທື່ອລະ 2 ໃບ ແລ້ວຈື່ໃຫ້ໄດ້. ໃຊ້ຄັ້ງໜ້ອຍ ໄດ້ດາວຫຼາຍ.')+'</p></div>'
- +'<div class="bz-modes">'+modeCard('mmgo','🃏',O('Memory match','ເປີດບັດຈັບຄູ່'),b?O('Best','ດີສຸດ')+': '+b.mv+' '+O('moves','ຄັ້ງ')+' · '+'★'.repeat(mmStars(b.mv)):O('6 pairs · 3 stars to win','6 ຄູ່ · ເກັບ 3 ດາວ'),'<i class="l">+10 XP</i><i class="l">+10 XP '+O('for 3 stars','ເມື່ອໄດ້ 3 ດາວ')+'</i>','duel')
- +modeCard('mmlevels','🗺️',O('Level map','ແຜນທີ່ບົດ'),O('Classic tap-to-match, topic by topic','ຈັບຄູ່ແບບເດີມ ຕາມຫົວຂໍ້'))+'</div></div>'}
+ +'<div class="bz-hero"><span class="k">'+O('Memory game','ເກມຄວາມຈຳ')+'</span><h2>'+O('Find every English–Lao pair','ຊອກຫາຄູ່ອັງກິດ–ລາວໃຫ້ຄົບ')+'</h2><p>'+O('12 cards face down. Flip two at a time and remember where things are. Fewer moves, more stars.','ບັດ 12 ໃບຄວ່ຳໄວ້. ເປີດເທື່ອລະ 2 ໃບ ແລ້ວຈື່ໃຫ້ໄດ້. ໃຊ້ຄັ້ງໜ້ອຍ ໄດ້ດາວຫຼາຍ.')+'</p></div>'
+ +'<div class="bz-modes">'+modeCard('mmgo',fic('cards',24),O('Memory match','ເປີດບັດຈັບຄູ່'),b?O('Best','ດີສຸດ')+': '+b.mv+' '+O('moves','ຄັ້ງ')+' · '+'★'.repeat(mmStars(b.mv)):O('6 pairs · 3 stars to win','6 ຄູ່ · ເກັບ 3 ດາວ'),'<i class="l">+10 XP</i><i class="l">+10 XP '+O('for 3 stars','ເມື່ອໄດ້ 3 ດາວ')+'</i>','duel')
+ +modeCard('mmlevels',fic('map',24),O('Level map','ແຜນທີ່ບົດ'),O('Classic tap-to-match, topic by topic','ຈັບຄູ່ແບບເດີມ ຕາມຫົວຂໍ້'))+'</div></div>'}
 function mmPlay(){var el=M.t0?Date.now()-M.t0:0;
  return '<div class="bz">'+top(O('Phrase Pairs','ຈັບຄູ່ວະລີ'),O('Memory match','ເປີດບັດຈັບຄູ່'),'mmquit')
  +'<div class="mm-hud"><div><b>'+M.mv+'</b><small>'+O('moves','ຄັ້ງ')+'</small></div><div><b>'+(M.done.length/2)+'/6</b><small>'+O('pairs','ຄູ່')+'</small></div><div><b id="mmclk">'+fmt(el)+'</b><small>'+O('time','ເວລາ')+'</small></div></div>'
@@ -7488,9 +7536,9 @@ var SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 var Y=window.SYZ={w:[],i:0,sc:[],rec:0,res:null,xp:0};
 function syWords(){var a=(window.W||[]).filter(function(x){return x&&x.w&&x.lo&&!/ /.test(x.w)});return shuf(a.slice()).slice(0,10)}
 function syHome(){var b=get('sybest',0);return '<div class="bz">'+top(O('Say It!','ເວົ້າຕາມ'),'Say It!','syback')
- +'<div class="bz-hero"><span class="k">🎤 '+O('Pronunciation coach','ຄູຝຶກອອກສຽງ')+'</span><h2>'+O('Say it, get a score','ເວົ້າແລ້ວໄດ້ຄະແນນ')+'</h2><p>'+O('Listen, then say each word. You get a score from 0 to 100 and up to 3 stars. Try again as many times as you like.','ຟັງແລ້ວເວົ້າຕາມ. ໄດ້ຄະແນນ 0–100 ແລະ ສູງສຸດ 3 ດາວ ຕໍ່ຄຳ. ລອງໃໝ່ໄດ້ຫຼາຍເທື່ອ.')+'</p></div>'
+ +'<div class="bz-hero"><span class="k">'+O('Pronunciation coach','ຄູຝຶກອອກສຽງ')+'</span><h2>'+O('Say it, get a score','ເວົ້າແລ້ວໄດ້ຄະແນນ')+'</h2><p>'+O('Listen, then say each word. You get a score from 0 to 100 and up to 3 stars. Try again as many times as you like.','ຟັງແລ້ວເວົ້າຕາມ. ໄດ້ຄະແນນ 0–100 ແລະ ສູງສຸດ 3 ດາວ ຕໍ່ຄຳ. ລອງໃໝ່ໄດ້ຫຼາຍເທື່ອ.')+'</p></div>'
  +'<div class="bz-modes">'+modeCard('sygo','🎤',O('10-word session','ຝຶກ 10 ຄຳ'),O('Best','ດີສຸດ')+': '+b+' / 30 ⭐','<i class="l">+10 XP</i><i class="l">+10 XP '+O('for 25+ stars','ເມື່ອໄດ້ 25+ ດາວ')+'</i>','duel')
- +modeCard('sylevels','🗺️',O('Level map','ແຜນທີ່ບົດ'),O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້'))+'</div>'
+ +modeCard('sylevels',fic('map',24),O('Level map','ແຜນທີ່ບົດ'),O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້'))+'</div>'
  +(SRC?'':'<div class="bz-list"><div class="bz-empty">'+O('This browser can’t listen to your voice, so you’ll rate yourself after each word.','ບຣາວເຊີນີ້ຟັງສຽງບໍ່ໄດ້ ເຈົ້າຈະໃຫ້ຄະແນນຕົນເອງຫຼັງແຕ່ລະຄຳ.')+'</div></div>')+'</div>'}
 function syPlay(){var x=Y.w[Y.i]||{},r=Y.res,p=r?r.p:0,st=r?stars(p):0,col=p>=85?'#1F9D61':p>=70?'#F2A51A':p>=50?'#E0A800':'#D9344F',C=2*Math.PI*36;
  var dots='';for(var i=0;i<10;i++){var s=Y.sc[i];dots+='<i class="'+(s!=null?'s'+Math.max(1,s):'')+(i===Y.i?' cur':'')+'"></i>'}
@@ -7529,8 +7577,8 @@ function pkNew(){var a=pics(),c=K.q[K.i],o=[c],g=0;while(o.length<4&&g++<200){va
 function pkSay(){try{say(pics()[K.q[K.i]].w,.85)}catch(e){}}
 function pkHome(){var b=get('pkbest',0);return '<div class="bz">'+top(O('Animals & Fruits','ສັດ ແລະ ໝາກໄມ້'),'Animals & Fruits','pkback')
  +'<div class="pk-ask" style="margin-top:2px"><span style="font-size:52px;line-height:1">🐒</span><span><b>'+O('Hear it, tap it!','ຟັງແລ້ວແຕະຮູບ!')+'</b><small>'+O('Listen to the word and tap the right picture. Great for little learners.','ຟັງຄຳ ແລ້ວແຕະຮູບທີ່ຖືກ. ເໝາະສຳລັບເດັກນ້ອຍ.')+'</small></span></div>'
- +'<div class="bz-modes">'+modeCard('pkgo','👂',O('Hear & tap','ຟັງແລ້ວແຕະ'),O('10 pictures','10 ຮູບ')+(b?' · '+O('Best','ດີສຸດ')+' '+b+'/10 ⭐':''),'<i class="l">+10 XP</i>','duel')
- +modeCard('pklevels','🔤',O('Match words','ຈັບຄູ່ຄຳສັບ'),O('See a picture, pick the word','ເບິ່ງຮູບ ແລ້ວເລືອກຄຳ'))+'</div></div>'}
+ +'<div class="bz-modes">'+modeCard('pkgo',fic('ear',24),O('Hear & tap','ຟັງແລ້ວແຕະ'),O('10 pictures','10 ຮູບ')+(b?' · '+O('Best','ດີສຸດ')+' '+b+'/10 ⭐':''),'<i class="l">+10 XP</i>','duel')
+ +modeCard('pklevels',fic('abc',24),O('Match words','ຈັບຄູ່ຄຳສັບ'),O('See a picture, pick the word','ເບິ່ງຮູບ ແລ້ວເລືອກຄຳ'))+'</div></div>'}
 function pkPlay(){var a=pics(),c=a[K.q[K.i]]||{},prog='';for(var i=0;i<10;i++)prog+='<i class="'+(K.got&&K.got[i]?'on':'')+'">⭐</i>';
  return '<div class="bz">'+top(O('Hear & tap','ຟັງແລ້ວແຕະ'),(K.i+1)+' / 10','pkquit')+'<div class="pk-prog" aria-label="'+K.first+' '+O('stars','ດາວ')+'">'+prog+'</div>'
  +'<div class="pk-ask"><button class="pk-say'+(K.done?'':' go')+'" data-a="pksay" aria-label="'+O('Hear the word','ຟັງຄຳ')+'">🔊</button><span><b>'+(K.done?e2(c.w):O('Which one?','ອັນໃດ?'))+'</b><small>'+(K.done?e2(c.lo):O('Tap 🔊 to hear it again','ແຕະ 🔊 ເພື່ອຟັງອີກ'))+'</small></span></div>'
@@ -9296,8 +9344,8 @@ function vPick(){var flow=M.flow,live=flow==='live',lv=lvGet();
   +'<span class="wbp-pen"><svg viewBox="0 0 132 30"><path d="M1 15 L9 11.2 L9 18.8 Z" fill="#E5174F"/><path d="M9 9.5 L24 6.5 L24 23.5 L9 20.5 Z" fill="#3B3F48"/><rect x="23" y="5" width="70" height="20" rx="5" fill="#fff" stroke="#B8BEC9" stroke-width=".8"/><rect x="36" y="9" width="34" height="12" rx="3" fill="#E5174F"/><rect x="90" y="3.5" width="40" height="23" rx="7" fill="#E5174F"/></svg></span>'
   +'<span class="wbp-bee">🐝</span></div></div>';
  var vs='<div class="wbp-vs"><div class="p me"><span class="av">'+ini(myName())+'</span><b>'+e2(myName())+'</b><small>'+O('Pink marker','ປາກກາສີບົວ')+'</small></div><span class="x">VS</span>'
-  +'<div class="p op"><span class="av">'+(live?'⚡':'🤖')+'</span><b>'+(live?O('A friend','ໝູ່'):CPUN())+'</b><small>'+(live?O('Blue marker','ປາກກາສີຟ້າ'):O('Level','ເລເວວ')+' '+lv+' <span class="lvd">'+[1,2,3,4,5].map(function(k){return '<i class="'+(k<=lv?'on':'')+'"></i>'}).join('')+'</span>')+'</small></div></div>';
- var steps='<ol class="wbp-steps"><li><span>🔊</span><b>'+O('Listen','ຟັງ')+'</b><small>'+(M.kids?O('Hear a letter','ຟັງຕົວອັກສອນ'):O('Hear the word','ຟັງຄຳສັບ'))+'</small></li><li><span>⌨️</span><b>'+O('Spell','ສະກົດ')+'</b><small>'+O('Type it fast','ພິມໃຫ້ໄວ')+'</small></li><li><span>🏆</span><b>'+O('Win','ຊະນະ')+'</b><small>'+O('Most correct','ຖືກຫຼາຍສຸດ')+'</small></li></ol>';
+  +'<div class="p op"><span class="av">'+fic(live?'user':'bot',22)+'</span><b>'+(live?O('A friend','ໝູ່'):CPUN())+'</b><small>'+(live?O('Blue marker','ປາກກາສີຟ້າ'):O('Level','ເລເວວ')+' '+lv+' <span class="lvd">'+[1,2,3,4,5].map(function(k){return '<i class="'+(k<=lv?'on':'')+'"></i>'}).join('')+'</span>')+'</small></div></div>';
+ var steps='<ol class="wbp-steps"><li><span>'+fic('vol',22)+'</span><b>'+O('Listen','ຟັງ')+'</b><small>'+(M.kids?O('Hear a letter','ຟັງຕົວອັກສອນ'):O('Hear the word','ຟັງຄຳສັບ'))+'</small></li><li><span>'+fic('kb',22)+'</span><b>'+O('Spell','ສະກົດ')+'</b><small>'+O('Type it fast','ພິມໃຫ້ໄວ')+'</small></li><li><span>'+fic('cup',22)+'</span><b>'+O('Win','ຊະນະ')+'</b><small>'+O('Most correct','ຖືກຫຼາຍສຸດ')+'</small></li></ol>';
  return '<div class="wbx wb-pick wbp'+(M.kids?' kids':'')+'">'+top('wbhome',M.kids?O('Spelling Bee for Kids','ສະກົດຄຳສຳລັບເດັກ'):O('Spelling Bee','ສະກົດຄຳ'),M.kids?O('Letters A–Z · 10 rounds','ຕົວອັກສອນ A–Z · 10 ຮອບ'):live?O('Live match · 10 words','ແຂ່ງສົດ · 10 ຄຳ'):O('Whiteboard match · 10 words','ແຂ່ງຂຽນກະດານ · 10 ຄຳ'))
  +hero+vs+(M.kids?kidsPick():steps)
  +'<button class="wb-cta" data-a="'+(live?'wbfriends':'wbcpu')+'">'+(live?'⚡ '+O('Choose a friend','ເລືອກໝູ່'):O('Start the match','ເລີ່ມແຂ່ງ'))+'</button>'
@@ -9480,8 +9528,8 @@ document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='wbin
 /* ---------- render hook ---------- */
 function homeCards(a){var m=a.querySelector('.bz-modes');if(!m)return;
  var d=m.querySelector('[data-a=bzduel]'),s=m.querySelector('[data-a=bzsolo]');
- if(d){d.querySelector('.ic').textContent='⚡';d.querySelector('b').textContent=O('Live match with a friend','ແຂ່ງສົດກັບໝູ່');d.querySelector('small').textContent=O('Stand at the whiteboard together and write the same words at the same time.','ຢືນຢູ່ໜ້າກະດານນຳກັນ ແລ້ວຂຽນຄຳດຽວກັນພ້ອມກັນ.')}
- if(s){s.querySelector('.ic').textContent='🤖';s.querySelector('b').textContent=O('Race '+CPUN(),'ແຂ່ງກັບ '+CPUN());var lv=get('wbcpu',2);s.querySelector('small').textContent=O('A computer rival at the whiteboard · level ','ຄູ່ແຂ່ງຄອມພິວເຕີ · ລະດັບ ')+lv+'/5';
+ if(d){d.querySelector('.ic').innerHTML=fic('bolt',24);d.querySelector('b').textContent=O('Live match with a friend','ແຂ່ງສົດກັບໝູ່');d.querySelector('small').textContent=O('Stand at the whiteboard together and write the same words at the same time.','ຢືນຢູ່ໜ້າກະດານນຳກັນ ແລ້ວຂຽນຄຳດຽວກັນພ້ອມກັນ.')}
+ if(s){s.querySelector('.ic').innerHTML=fic('bot',24);s.querySelector('b').textContent=O('Race '+CPUN(),'ແຂ່ງກັບ '+CPUN());var lv=get('wbcpu',2);s.querySelector('small').textContent=O('A computer rival at the whiteboard · level ','ຄູ່ແຂ່ງຄອມພິວເຕີ · ລະດັບ ')+lv+'/5';
   var chp=s.querySelector('.bz-chips');if(chp)chp.innerHTML='<i>+10 XP</i><i>+20 XP '+O('winner','ຜູ້ຊະນະ')+'</i>'}}
 /* English for Kids hub: Spelling Bee entry */
 function kidsRow(a){if(!a||a.querySelector('.wbk-row'))return;var q=a.querySelector('[data-kx="md"][data-m="quiz"]');if(!q)return;var lv=get('wbcpuk',1);
@@ -11453,12 +11501,12 @@ function home(){var b=get('sybest',0),n=get('syn',0);
  return '<div class="sy">'
   +'<div class="sy-top"><button class="sy-rb" data-a="syback" aria-label="'+O('Back','ກັບຄືນ')+'">'+IC.back+'</button><h1>'+O('Say It!','ເວົ້າຕາມ')+'</h1></div>'
   +'<section class="sy-hero"><div class="sy-orb" aria-hidden="true"><span class="w w1"></span><span class="w w2"></span><span class="w w3"></span><span class="m">'+IC.mic+'</span></div>'
-  +'<span class="k">🎤 '+O('Pronunciation coach','ຄູຝຶກອອກສຽງ')+'</span><h2>'+O('Say it. Get a score.','ເວົ້າ ແລ້ວໄດ້ຄະແນນ')+'</h2><p>'+O('Hear each word, say it, and get a 0–100 score with up to 3 stars.','ຟັງແຕ່ລະຄຳ, ເວົ້າຕາມ ແລ້ວໄດ້ຄະແນນ 0–100 ແລະ ສູງສຸດ 3 ດາວ.')+'</p>'
+  +'<span class="k">'+O('Pronunciation coach','ຄູຝຶກອອກສຽງ')+'</span><h2>'+O('Say it. Get a score.','ເວົ້າ ແລ້ວໄດ້ຄະແນນ')+'</h2><p>'+O('Hear each word, say it, and get a 0–100 score with up to 3 stars.','ຟັງແຕ່ລະຄຳ, ເວົ້າຕາມ ແລ້ວໄດ້ຄະແນນ 0–100 ແລະ ສູງສຸດ 3 ດາວ.')+'</p>'
   +'<div class="sy-hs"><div class="sy-best">'+ring(b/30,'#F2B83B',84,8)+'<b>'+b+'<small>/30</small></b></div><div><span>'+O('Best session','ຮອບທີ່ດີສຸດ')+'</span><b>'+b+' ★</b><small>'+n+' '+O('sessions played','ຮອບທີ່ຫຼິ້ນແລ້ວ')+'</small></div></div></section>'
   +'<button class="sy-cta" data-a="sygo">'+IC.mic.replace(/40/g,'22')+O('Start 10 words','ເລີ່ມ 10 ຄຳ')+'<em>+10 XP</em></button>'
   +'<ol class="sy-how"><li><i>1</i>'+O('Listen','ຟັງ')+'</li><li><i>2</i>'+O('Tap the mic','ແຕະໄມ')+'</li><li><i>3</i>'+O('Say the word','ເວົ້າຄຳ')+'</li><li><i>4</i>'+O('Get stars','ໄດ້ດາວ')+'</li></ol>'
   +'<button class="sy-sec" data-a="sylevels"><span class="ic">'+IC.map+'</span><span><b>'+O('Level map','ແຜນທີ່ບົດ')+'</b><small>'+O('Practise topic by topic','ຝຶກຕາມຫົວຂໍ້')+'</small></span><em aria-hidden="true">›</em></button>'
-  +'<p class="sy-bonus">🏆 '+O('Get 25 stars or more in a session for +10 bonus XP','ໄດ້ 25 ດາວຂຶ້ນໄປໃນຮອບດຽວ ຮັບໂບນັດ +10 XP')+'</p>'
+  +'<p class="sy-bonus">'+O('Get 25 stars or more in a session for +10 bonus XP','ໄດ້ 25 ດາວຂຶ້ນໄປໃນຮອບດຽວ ຮັບໂບນັດ +10 XP')+'</p>'
   +(SRC?'':'<p class="sy-note">'+O('This browser can’t score your voice. You will record yourself, listen back and rate yourself.','ບຣາວເຊີນີ້ໃຫ້ຄະແນນສຽງບໍ່ໄດ້. ເຈົ້າຈະອັດສຽງ, ຟັງຄືນ ແລະ ໃຫ້ຄະແນນຕົນເອງ.')+'</p>')+'</div>'}
 
 function play(){var x=Y.w[Y.i]||{},r=Y.res,n=Y.w.length,segs='';
@@ -12199,10 +12247,10 @@ function vQ(){var c=cur(),P=bank(SK.p),rec=SK.ph==='rec',h=get('spkh',{})[c.q];
   +'<div class="spk-mic"><svg class="spk-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="spk-arc" cx="60" cy="60" r="54" style="stroke-dashoffset:339.3"/></svg><button data-a="'+(rec?'spkstop':'spkrec')+'" aria-label="'+(rec?O('Finish answer','ຈົບຄຳຕອບ'):O('Start answering','ເລີ່ມຕອບ'))+'">'+(rec?I.stop:I.mic)+'</button></div>'
   +(rec?'<div class="spk-tm"><b id="spk-tm">0:00</b> / '+mmss(LIM[SK.p])+'</div><div class="spk-bars" aria-hidden="true">'+new Array(16).join('<i></i>')+'</div><p class="spk-h">'+O('Tap the square when you finish','ກົດສີ່ຫຼ່ຽມເມື່ອເວົ້າຈົບ')+'</p>'
    :'<p class="spk-h"><b>'+O('Tap and answer out loud','ກົດ ແລ້ວຕອບອອກສຽງ')+'</b>'+O('You get your score, mistakes and a better answer.','ຈະໄດ້ຄະແນນ, ຂໍ້ຜິດ ແລະ ຄຳຕອບທີ່ດີກວ່າ.')+'</p>'+(SK.msg?'<p class="spk-msg">'+esc(SK.msg)+'</p>':'')
-   +'<div class="spk-alt">'+(SK.p===2&&!SK.prep?'<button data-a="spkprep">⏳ '+O('1-min prep first','ກະກຽມ 1 ນາທີກ່ອນ')+'</button>':'')+'<button data-a="spktype">'+I.kb+O('Type instead','ພິມແທນ')+'</button></div>')
+   +'<div class="spk-alt">'+(SK.p===2&&!SK.prep?'<button data-a="spkprep">'+O('1-min prep first','ກະກຽມ 1 ນາທີກ່ອນ')+'</button>':'')+'<button data-a="spktype">'+I.kb+O('Type instead','ພິມແທນ')+'</button></div>')
   +'</div>'}
  if(!rec&&h&&h.r)out+='<button class="spk-last" data-a="spklast"><span><small>'+O('Your last try','ຄັ້ງກ່ອນ')+'</small><b>'+O('Band ','ແບນ ')+h.o.toFixed(1)+'</b></span><em>'+O('See feedback','ເບິ່ງຄຳແນະນຳ')+' ›</em></button>';
- {if(c.sample)out+='<div class="spk-sa'+(SK.sa?' on':'')+'"><button class="spk-sah" data-a="spksa" aria-expanded="'+!!SK.sa+'"><span>💡 '+O('Sample answer','ຄຳຕອບຕົວຢ່າງ')+'</span>'+I.chev+'</button>'+(SK.sa?'<p>'+esc(c.sample).replace(/\n\s*\n/g,'</p><p>')+'</p><div class="spk-sab">'+(rec?'':'<button data-a="spksasay">'+I.spk+O('Listen','ຟັງ')+'</button>')+'<small>'+O('Use it as a guide — answer in your own words.','ໃຊ້ເປັນແນວທາງ — ຕອບດ້ວຍຄຳຂອງເຈົ້າເອງ.')+'</small></div>':'')+'</div>'}
+ {if(c.sample)out+='<div class="spk-sa'+(SK.sa?' on':'')+'"><button class="spk-sah" data-a="spksa" aria-expanded="'+!!SK.sa+'"><span>'+O('Sample answer','ຄຳຕອບຕົວຢ່າງ')+'</span>'+I.chev+'</button>'+(SK.sa?'<p>'+esc(c.sample).replace(/\n\s*\n/g,'</p><p>')+'</p><div class="spk-sab">'+(rec?'':'<button data-a="spksasay">'+I.spk+O('Listen','ຟັງ')+'</button>')+'<small>'+O('Use it as a guide — answer in your own words.','ໃຊ້ເປັນແນວທາງ — ຕອບດ້ວຍຄຳຂອງເຈົ້າເອງ.')+'</small></div>':'')+'</div>'}
  return '<div class="spk">'+out+'</div>'}
 
 function ring(v){var p=Math.max(0,Math.min(1,v/9)),C=2*Math.PI*46;return '<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="46" class="bg"/><circle cx="55" cy="55" r="46" class="fg" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-p)).toFixed(1)+'"/></svg>'}
@@ -12806,7 +12854,7 @@ A.lwwt=function(d){wtGo(+d.t)};
 function writeV(){var CP=curP(),p=CP.text,t1=isT1(p),pr=t1?p.slice(7).trim():p,dr=ld(dkey(),''),s=wstats(dr),goal=t1?150:250,el=LW.wt0?Math.round((Date.now()-LW.wt0)/1000):0;
  var h=top(O('Writing','ການຂຽນ'),t1?(CP.c&&CP.c.gt?O('Task 1 · letter (General Training)','ວຽກ 1 · ຈົດໝາຍ (GT)'):O('Task 1 · describe a visual','ວຽກ 1 · ອະທິບາຍຮູບ')):O('Task 2 · essay','ວຽກ 2 · ບົດຄວາມ'),null)+wtSwitch()
  +'<section class="lw-prompt"><div class="lw-pk"><span>'+(t1?'Task 1':'Task 2')+'</span><em>'+goal+'+ '+O('words','ຄຳ')+' · '+(t1?20:40)+' '+O('min','ນາທີ')+'</em></div><p>'+TW(pr)+'</p>'+(t1&&CP.c&&CP.c.k!=='letter'?'<figure class="t1-fig"><figcaption>'+E(CP.c.title)+'</figcaption>'+t1Chart(CP.c)+'</figure>':'')
- +'<button class="lw-plan" data-a="lwplan" aria-expanded="'+!!LW.plan+'">🧭 '+O('Plan & useful phrases','ແຜນ ແລະ ປະໂຫຍກທີ່ມີປະໂຫຍດ')+I.chev+'</button>'
+ +'<button class="lw-plan" data-a="lwplan" aria-expanded="'+!!LW.plan+'">'+O('Plan & useful phrases','ແຜນ ແລະ ປະໂຫຍກທີ່ມີປະໂຫຍດ')+I.chev+'</button>'
  +(LW.plan?'<div class="lw-plb">'+(t1&&CP.c&&CP.c.gt?'<ol><li>'+O('Greeting + why you are writing','ທັກທາຍ + ຈຸດປະສົງ')+'</li><li>'+O('One paragraph for each bullet point','ໜຶ່ງຫຍໍ້ໜ້າຕໍ່ແຕ່ລະຂໍ້')+'</li><li>'+O('Closing line + sign-off that matches the tone','ປະໂຫຍກປິດ + ລົງທ້າຍໃຫ້ເໝາະກັບລະດັບ')+'</li></ol>':t1?'<ol><li>'+O('Paraphrase what the chart shows','ຂຽນຄືນວ່າແຜນພູມສະແດງຫຍັງ')+'</li><li>'+O('Overview: the main trend or biggest difference','ພາບລວມ: ແນວໂນ້ມຫຼັກ')+'</li><li>'+O('Details with numbers','ລາຍລະອຽດ ພ້ອມຕົວເລກ')+'</li></ol>':'<ol><li>'+O('Introduction: paraphrase the question + your opinion','ບົດນຳ: ຂຽນຄຳຖາມຄືນ + ຄວາມເຫັນ')+'</li><li>'+O('Body 1: first idea + reason + example','ເນື້ອໃນ 1: ແນວຄິດ + ເຫດຜົນ + ຕົວຢ່າງ')+'</li><li>'+O('Body 2: second idea + reason + example','ເນື້ອໃນ 2: ແນວຄິດ + ເຫດຜົນ + ຕົວຢ່າງ')+'</li><li>'+O('Conclusion: repeat your opinion','ສະຫຼຸບ: ຢືນຢັນຄວາມເຫັນ')+'</li></ol>')
   +(t1?PHR1(CP.c):PHR()).map(function(g){return '<div class="lw-phr"><small>'+g[1]+'</small><div>'+g[2].map(function(x){return '<button data-a="lwins" data-t="'+E(x)+'">+ '+E(x)+'</button>'}).join('')+'</div></div>'}).join('')+'</div>':'')+'</section>'
  +(window.IPW?IPW.extra(CP):'')+'<section class="lw-ed"><textarea id="wt" rows="12" aria-label="'+O('Your essay','ບົດຂຽນຂອງເຈົ້າ')+'" placeholder="'+O('Start writing here… Leave an empty line between paragraphs.','ເລີ່ມຂຽນທີ່ນີ້… ເວັ້ນແຖວລະຫວ່າງຫຍໍ້ໜ້າ.')+'">'+E(dr)+'</textarea>'
@@ -14678,10 +14726,10 @@ function lockV(){var pr=price(),call=P.from==='jfcall';
  return '<div class="jfp"><div class="jfp-top"><button class="jfp-bk" data-a="jfpback" aria-label="'+O('Back','ກັບຄືນ')+'">'+BK+'</button><span class="jfp-chip">'+LOCK+'PRO</span></div>'
  +'<section class="jfp-hero"><div class="jf-mini" id="jf-mini"></div><div class="jfp-ht"><small>'+O('Pro feature','ຄຸນສົມບັດ Pro')+'</small><h1>'+(call?O('Video-call Jollytakie','ໂທວິດີໂອຫາ Jollytakie'):O('Chat with Jollytakie','ແຊັດກັບ Jollytakie'))+'</h1><p>'+O('Your AI English tutor who listens, answers and fixes your mistakes as you speak.','ຄູ AI ທີ່ຟັງ, ຕອບ ແລະ ແກ້ຄວາມຜິດຂອງເຈົ້າໃນຂະນະທີ່ເຈົ້າເວົ້າ.')+'</p></div></section>'
  +'<ul class="jfp-list">'
- +'<li><i>📞</i><div><b>'+O('Live video calls','ໂທວິດີໂອສົດ')+'</b><span>'+O('Speak English face to face and hear a natural reply right away.','ເວົ້າພາສາອັງກິດແບບເຫັນໜ້າ ແລະ ໄດ້ຍິນຄຳຕອບທັນທີ.')+'</span></div></li>'
- +'<li><i>✨</i><div><b>'+O('“Say it better” corrections','ແກ້ໄຂ “ເວົ້າໃຫ້ດີກວ່າ”')+'</b><span>'+O('Every sentence you say gets a more natural version, explained in Lao.','ທຸກປະໂຫຍກທີ່ເວົ້າ ໄດ້ຮັບແບບທີ່ເປັນທຳມະຊາດກວ່າ ພ້ອມຄຳອະທິບາຍເປັນລາວ.')+'</span></div></li>'
- +'<li><i>💬</i><div><b>'+O('Chat any time','ແຊັດໄດ້ທຸກເວລາ')+'</b><span>'+O('Type or speak about any topic: travel, work, IELTS speaking.','ພິມ ຫຼື ເວົ້າທຸກຫົວຂໍ້: ທ່ອງທ່ຽວ, ວຽກ, IELTS speaking.')+'</span></div></li>'
- +'<li><i>📒</i><div><b>'+O('Saved to your notes','ບັນທຶກໃສ່ໂນ້ດ')+'</b><span>'+O('Useful phrases from each talk go straight into your notes.','ປະໂຫຍກທີ່ມີປະໂຫຍດ ຖືກບັນທຶກໃສ່ໂນ້ດອັດຕະໂນມັດ.')+'</span></div></li></ul>'
+ +'<li><i>'+fic('phone',20)+'</i><div><b>'+O('Live video calls','ໂທວິດີໂອສົດ')+'</b><span>'+O('Speak English face to face and hear a natural reply right away.','ເວົ້າພາສາອັງກິດແບບເຫັນໜ້າ ແລະ ໄດ້ຍິນຄຳຕອບທັນທີ.')+'</span></div></li>'
+ +'<li><i>'+fic('pen',20)+'</i><div><b>'+O('“Say it better” corrections','ແກ້ໄຂ “ເວົ້າໃຫ້ດີກວ່າ”')+'</b><span>'+O('Every sentence you say gets a more natural version, explained in Lao.','ທຸກປະໂຫຍກທີ່ເວົ້າ ໄດ້ຮັບແບບທີ່ເປັນທຳມະຊາດກວ່າ ພ້ອມຄຳອະທິບາຍເປັນລາວ.')+'</span></div></li>'
+ +'<li><i>'+fic('chat',20)+'</i><div><b>'+O('Chat any time','ແຊັດໄດ້ທຸກເວລາ')+'</b><span>'+O('Type or speak about any topic: travel, work, IELTS speaking.','ພິມ ຫຼື ເວົ້າທຸກຫົວຂໍ້: ທ່ອງທ່ຽວ, ວຽກ, IELTS speaking.')+'</span></div></li>'
+ +'<li><i>'+fic('note',20)+'</i><div><b>'+O('Saved to your notes','ບັນທຶກໃສ່ໂນ້ດ')+'</b><span>'+O('Useful phrases from each talk go straight into your notes.','ປະໂຫຍກທີ່ມີປະໂຫຍດ ຖືກບັນທຶກໃສ່ໂນ້ດອັດຕະໂນມັດ.')+'</span></div></li></ul>'
  +'<div class="jfp-cta"><button class="jfp-go" data-a="jfpgo">'+O('Get Pro','ອັບເກຣດເປັນ Pro')+(pr?'<small>'+O('from ','ເລີ່ມ ')+pr+O(' / month',' / ເດືອນ')+'</small>':'')+'</button><button class="jfp-no" data-a="jfpback">'+O('Not now','ບໍ່ແມ່ນຕອນນີ້')+'</button><p>'+O('Lessons, games, mock tests and your other practice stay free.','ບົດຮຽນ, ເກມ, ການສອບຈຳລອງ ແລະ ການຝຶກອື່ນໆ ຍັງໃຊ້ຟຣີ.')+'</p></div></div>'}
 var r0=render;render=function(){
  if(S.tab==='fr'&&S.view==='jf'&&!pro()){if(window.JF&&JF.call){try{A.jfhang()}catch(e){}}S.view='jfpro';P.from=P.from||'jfopen'}
@@ -17100,14 +17148,14 @@ function hl(ex,w){var base=w.replace(/^(to )/,'').split(' ')[0].replace(/[^A-Za-
 /* ---------- views ---------- */
 function head(title,sub,back){return '<header class="vb-top"><button class="vb-ic" data-vb="'+(back||'close')+'" aria-label="'+O('Back','ກັບຄືນ')+'">'+(back?'‹':'✕')+'</button><div><b>'+title+'</b><small>'+sub+'</small></div></header>'}
 function homeV(){var L=nLearned(),td=todayDone(),per=st.per,days=Math.ceil((TOTAL-L)/per),sk=streak();
- var h=head('📘 '+O('1000 IELTS Words','1000 ຄຳສັບ IELTS'),O('with Lao meaning & explanation','ພ້ອມຄວາມໝາຍ ແລະ ຄຳອະທິບາຍພາສາລາວ'));
+ var h=head(O('1000 IELTS Words','1000 ຄຳສັບ IELTS'),O('with Lao meaning & explanation','ພ້ອມຄວາມໝາຍ ແລະ ຄຳອະທິບາຍພາສາລາວ'));
  h+='<section class="vb-hero"><div class="rg">'+ring(L/TOTAL)+'<div><b>'+L+'</b><small>/ '+TOTAL+'</small></div></div><div class="tx"><span class="k">'+O('Today','ມື້ນີ້')+'</span><b>'+Math.min(td,per)+' / '+per+' '+O('new words','ຄຳໃໝ່')+'</b><i class="bar"><u style="width:'+Math.min(100,td/per*100)+'%"></u></i><small>'+(sk?'🔥 '+sk+' '+O('day streak','ມື້ຕິດຕໍ່ກັນ')+' · ':'')+O('Finish in about '+days+' days','ຈົບໃນປະມານ '+days+' ມື້')+'</small></div></section>';
  h+='<button class="vb-cta" data-vb="today">'+(td>=per?'✅ '+O('Today’s goal done — review today’s words','ຮຽນຄົບແລ້ວມື້ນີ້ — ທົບທວນຄຳມື້ນີ້'):'▶ '+O('Learn today’s '+per+' words','ຮຽນ '+per+' ຄຳຂອງມື້ນີ້'))+'</button>';
- h+='<div class="vb-two"><button data-vb="quiz">🧩 '+O('Review quiz','ແບບທົດສອບທົບທວນ')+'<small>'+O('10 questions','10 ຂໍ້')+'</small></button><button data-vb="saved">📒 '+O('Saved words','ຄຳທີ່ບັນທຶກ')+'<small>'+Object.keys(st.saved).length+' '+O('in notes','ໃນບັນທຶກ')+'</small></button></div>';
- h+='<section class="vb-plan"><h3>📅 '+O('How many words a day?','ຄວນຮຽນມື້ລະຈັກຄຳ?')+'</h3><div class="ch">'+[[10,O('Easy','ສະບາຍໆ'),O('100 days','100 ມື້')],[20,O('Recommended','ແນະນຳ'),O('50 days','50 ມື້')],[30,O('Intensive','ເຂັ້ມຂຸ້ນ'),O('34 days','34 ມື້')]].map(function(o){return '<button class="'+(st.per===o[0]?'on':'')+'" data-vb="per" data-n="'+o[0]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span><small>'+o[2]+'</small></button>'}).join('')+'</div>'
+ h+='<div class="vb-two"><button data-vb="quiz">'+O('Review quiz','ແບບທົດສອບທົບທວນ')+'<small>'+O('10 questions','10 ຂໍ້')+'</small></button><button data-vb="saved">'+O('Saved words','ຄຳທີ່ບັນທຶກ')+'<small>'+Object.keys(st.saved).length+' '+O('in notes','ໃນບັນທຶກ')+'</small></button></div>';
+ h+='<section class="vb-plan"><h3>'+O('How many words a day?','ຄວນຮຽນມື້ລະຈັກຄຳ?')+'</h3><div class="ch">'+[[10,O('Easy','ສະບາຍໆ'),O('100 days','100 ມື້')],[20,O('Recommended','ແນະນຳ'),O('50 days','50 ມື້')],[30,O('Intensive','ເຂັ້ມຂຸ້ນ'),O('34 days','34 ມື້')]].map(function(o){return '<button class="'+(st.per===o[0]?'on':'')+'" data-vb="per" data-n="'+o[0]+'"><b>'+o[0]+'</b><span>'+o[1]+'</span><small>'+o[2]+'</small></button>'}).join('')+'</div>'
   +'<p>'+O('20 new words a day is the sweet spot for most learners: about 25 minutes, and you finish all 1000 words in 50 days. Spend 5 more minutes reviewing old words — memory needs repetition.','ແນະນຳ 20 ຄຳຕໍ່ມື້ ເໝາະສຳລັບຜູ້ຮຽນສ່ວນຫຼາຍ: ໃຊ້ເວລາປະມານ 25 ນາທີ ແລະ ຈົບ 1000 ຄຳໃນ 50 ມື້. ໃຊ້ອີກ 5 ນາທີທົບທວນຄຳເກົ່າ — ສະໝອງຕ້ອງການການທວນຊ້ຳ.')+'</p></section>';
- h+='<section class="vb-how"><h3>🧠 '+O('How to learn a word so it stays','ຮຽນແນວໃດໃຫ້ຈື່ໄດ້ດົນ')+'</h3><ol>'+[[O('Read the word and its Lao meaning','ອ່ານຄຳ ແລະ ຄວາມໝາຍພາສາລາວ'),'👀'],[O('Tap 🔊 and say it out loud 3 times','ແຕະ 🔊 ແລ້ວອອກສຽງຕາມ 3 ເທື່ອ'),'🔊'],[O('Read the example — see HOW it is used','ອ່ານຕົວຢ່າງ — ເບິ່ງວ່າໃຊ້ແນວໃດ'),'📖'],[O('Write your own sentence with it','ແຕ່ງປະໂຫຍກຂອງເຈົ້າເອງ'),'✍️'],[O('Review on day 1, 3 and 7','ທົບທວນໃນມື້ທີ 1, 3 ແລະ 7'),'🔁']].map(function(x){return '<li><span>'+x[1]+'</span>'+x[0]+'</li>'}).join('')+'</ol></section>';
- h+='<h3 class="vb-h">📚 '+O('20 IELTS topics','20 ຫົວຂໍ້ IELTS')+'</h3><div class="vb-topics">'+VBW.map(function(t,i){var n=ALL.filter(function(w){return w.t===i&&st.learned[w.w]}).length;return '<button data-vb="topic" data-i="'+i+'"><span class="e">'+t.e+'</span><b>'+E(lo()?t.lo:t.en)+'</b><small>'+E(lo()?t.en:t.lo)+'</small><i class="bar"><u style="width:'+(n*2)+'%"></u></i><em>'+n+'/50</em></button>'}).join('')+'</div>';
+ h+='<section class="vb-how"><h3>'+O('How to learn a word so it stays','ຮຽນແນວໃດໃຫ້ຈື່ໄດ້ດົນ')+'</h3><ol>'+[[O('Read the word and its Lao meaning','ອ່ານຄຳ ແລະ ຄວາມໝາຍພາສາລາວ'),fic('eye',17)],[O('Tap 🔊 and say it out loud 3 times','ແຕະ 🔊 ແລ້ວອອກສຽງຕາມ 3 ເທື່ອ'),fic('vol',17)],[O('Read the example — see HOW it is used','ອ່ານຕົວຢ່າງ — ເບິ່ງວ່າໃຊ້ແນວໃດ'),fic('book',17)],[O('Write your own sentence with it','ແຕ່ງປະໂຫຍກຂອງເຈົ້າເອງ'),fic('pen',17)],[O('Review on day 1, 3 and 7','ທົບທວນໃນມື້ທີ 1, 3 ແລະ 7'),fic('swap',17)]].map(function(x){return '<li><span>'+x[1]+'</span>'+x[0]+'</li>'}).join('')+'</ol></section>';
+ h+='<h3 class="vb-h">'+O('20 IELTS topics','20 ຫົວຂໍ້ IELTS')+'</h3><div class="vb-topics">'+VBW.map(function(t,i){var n=ALL.filter(function(w){return w.t===i&&st.learned[w.w]}).length;return '<button data-vb="topic" data-i="'+i+'"><span class="e">'+t.e+'</span><b>'+E(lo()?t.lo:t.en)+'</b><small>'+E(lo()?t.en:t.lo)+'</small><i class="bar"><u style="width:'+(n*2)+'%"></u></i><em>'+n+'/50</em></button>'}).join('')+'</div>';
  return h}
 function card(w){var L=!!st.learned[w.w],Sv=!!st.saved[w.w],P=POS[w.pos]||[w.pos,w.pos];
  return '<article class="vb-card'+(L?' ok':'')+'"><div class="hd"><div><b class="w">'+E(w.w)+'</b><span class="pos">'+E(O(P[0],P[1]))+'</span></div><button class="snd" data-vb="say" data-t="'+E(w.w)+'" aria-label="'+O('Listen','ຟັງ')+'">🔊</button></div>'
@@ -17142,7 +17190,7 @@ function act(a,d,btn){
  if(a==='home'){V.v='home';V.list=null;V.q=null}
  else if(a==='today'){V.v='list';V.list={title:'▶ '+O('Today’s words','ຄຳສັບມື້ນີ້'),sub:O('Goal: ','ເປົ້າໝາຍ: ')+st.per+' '+O('words','ຄຳ'),items:todaySet()}}
  else if(a==='topic'){var t=VBW[+d.i];V.v='list';V.list={title:t.e+' '+(lo()?t.lo:t.en),sub:(lo()?t.en:t.lo)+' · 50 '+O('words','ຄຳ'),items:ALL.filter(function(w){return w.t===+d.i})}}
- else if(a==='saved'){V.v='list';V.list={title:'📒 '+O('Saved words','ຄຳທີ່ບັນທຶກ'),sub:O('Also in My notes','ຢູ່ໃນບັນທຶກຂອງຂ້ອຍນຳ'),items:ALL.filter(function(w){return st.saved[w.w]})}}
+ else if(a==='saved'){V.v='list';V.list={title:O('Saved words','ຄຳທີ່ບັນທຶກ'),sub:O('Also in My notes','ຢູ່ໃນບັນທຶກຂອງຂ້ອຍນຳ'),items:ALL.filter(function(w){return st.saved[w.w]})}}
  else if(a==='per'){st.per=+d.n;save()}
  else if(a==='say'){say(d.t);return}
  else if(a==='learn'){var w=find(d.w);if(!w)return;if(st.learned[w.w]){var dd=st.learned[w.w].d;delete st.learned[w.w];if(st.days[dd])st.days[dd]--}else{st.learned[w.w]={d:today()};st.days[today()]=(st.days[today()]||0)+1}save()}
@@ -19811,9 +19859,9 @@ function paras(t){return String(t).split(/\n\s*\n/).map(function(p){return '<p>'
 window.IPW={extra:function(CP){var key=CP.t1?CP.c&&CP.c.title:CP.text,m=model(key),gt=CP.c&&CP.c.gt,bd=WD.BD[CP.t1?(gt?'gt':'t1'):'t2']||[];
  var ty=!CP.t1&&WD.etype?WD.etype(CP.text):null;
  var h='<div class="ip-wx">'+(ty?'<span class="ip-ty">'+O('Essay type: ','ປະເພດ: ')+'<b>'+(lo()?ty[2]:ty[1])+'</b></span>':'')
-  +'<div class="ip-wxb"><button data-a="ipwl" data-t="'+(CP.t1?(gt?'g':'1'):'2')+'">🔁 '+O('Change question','ປ່ຽນໂຈດ')+'</button>'
-  +(m?'<button data-a="ipmd" aria-expanded="'+!!IP.md+'" class="'+(IP.md?'on':'')+'">📝 '+O('Model answer','ຄຳຕອບຕົວຢ່າງ')+'</button>':'')
-  +'<button data-a="ipbd" aria-expanded="'+!!IP.bd+'" class="'+(IP.bd?'on':'')+'">📊 '+O('How it’s marked','ວິທີໃຫ້ຄະແນນ')+'</button></div>';
+  +'<div class="ip-wxb"><button data-a="ipwl" data-t="'+(CP.t1?(gt?'g':'1'):'2')+'">'+O('Change question','ປ່ຽນໂຈດ')+'</button>'
+  +(m?'<button data-a="ipmd" aria-expanded="'+!!IP.md+'" class="'+(IP.md?'on':'')+'">'+O('Model answer','ຄຳຕອບຕົວຢ່າງ')+'</button>':'')
+  +'<button data-a="ipbd" aria-expanded="'+!!IP.bd+'" class="'+(IP.bd?'on':'')+'">'+O('How it’s marked','ວິທີໃຫ້ຄະແນນ')+'</button></div>';
  if(IP.bd)h+='<div class="ip-bd">'+bd.map(function(b){return '<p><b>'+E(b[0])+'</b><span>'+E(b[1])+'</span></p>'}).join('')+'<small>'+O('Each criterion is worth 25% of the band. Task 2 counts twice as much as Task 1.','ແຕ່ລະເກນມີນ້ຳໜັກ 25%. ວຽກ 2 ມີຄະແນນສອງເທົ່າຂອງວຽກ 1.')+'</small></div>';
  if(IP.md&&m)h+='<article class="ip-md"><header><span>'+O('Band ','ແບນ ')+m.b+' '+O('model','ຕົວຢ່າງ')+'</span><small>'+m.t.split(/\s+/).length+' '+O('words','ຄຳ')+'</small><button data-a="ipmdsay" aria-label="'+O('Listen','ຟັງ')+'">'+IC.spk+'</button></header>'+paras(m.t)
   +(m.n&&m.n.length?'<div class="ip-why"><b>'+O('Why it scores well','ເປັນຫຍັງໄດ້ຄະແນນດີ')+'</b><ul>'+m.n.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div>':'')
