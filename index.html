@@ -3776,6 +3776,26 @@ render();
 .fx-menu{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:20px;min-width:190px}
 .fx-mi{font-size:15px;padding:6px 12px 6px 6px;gap:10px}.fx-mic{width:32px;height:32px}
 </style>
+<script id="nav9js">
+/* ===== bottom bar: fades down when you scroll down, comes back when you scroll up ===== */
+(function(){
+if(!window.S||typeof render!=='function')return;
+var last=0,turn=0,dir=0,key='',hold=0,C=document.body.classList;
+function y(){var m=Math.max(0,document.documentElement.scrollHeight-innerHeight);return Math.max(0,Math.min(m,window.scrollY||0))}
+function show(){C.remove('nav-off')}
+function sync(){last=turn=y();dir=0}
+window.addEventListener('scroll',function(){var n=y(),d=n-last;if(!d)return;
+ if(Date.now()<hold){sync();return}
+ var k=d>0?1:-1;if(k!==dir){dir=k;turn=last}last=n;
+ if(n<24)show();else if(k>0&&n-turn>12&&n>48)C.add('nav-off');else if(k<0&&turn-n>8)show()},{passive:true});
+/* a new page always starts with the bar visible */
+function page(){var k=S.tab+'/'+S.view;if(k!==key){key=k;hold=Date.now()+350;show();sync()}else if(y()<24)show()}
+var r0=render;render=function(){r0.apply(this,arguments);try{page()}catch(e){}};
+document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('nav.g'))show()});
+window.addEventListener('resize',function(){if(y()<24)show()});
+try{page()}catch(e){}
+})();
+</script>
 <style id="calmcss">/* Finishing layer for the main screens: flat colour, thin lines, one accent.
    Keep it last in the file. Colour marks meaning only: pink = action, blue/green/amber/red = the four skills. */
 html{--c-page:#FFF1F4;--c-card:#fff;--c-soft:#FCE8EE;--c-line:#F2D5DE;--c-act:#D3174C;--c-ink2:#8A1538}
@@ -20922,6 +20942,9 @@ html[data-theme="dark"]{--p6-1:#6A5316;--pd1:#E9BC45;--pd2:#BDBACF;--pd3:#D8976C
 :is(#app#app#app#app#app#app,body) .p8 .p8-bio{font:400 16px/1.55 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;color:var(--s-ink)!important}
 :is(#app#app#app#app#app#app,body) .p8 .p8-nm{min-height:46px}:is(#app#app#app#app#app#app,body) .p8 .p8-nm input{min-height:46px!important}
 
+@media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
+body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
+@media(max-width:1023px) and (prefers-reduced-motion:reduce){body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:none}}
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
 (function(){
