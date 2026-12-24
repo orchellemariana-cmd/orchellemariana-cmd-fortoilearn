@@ -4447,7 +4447,7 @@ st.querySelector('.gw-g').onclick=function(){unlock();var oi=st.querySelector('.
 var sb=st.querySelector('.gw-snd');if(sb)sb.onclick=function(){var v=!gwSnd();window.__gwSnd=v;try{localStorage.setItem('gwsnd',v?'1':'0')}catch(e){}if(!v){try{window.VOICE_STOP&&VOICE_STOP()}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel()}sb.innerHTML=gwIc(v)}}
 function gxPage(){var app=$('#app'),pg=app.querySelector('.pgb'),hh=app.querySelector('.nb.hh'),tb=S.tab;
 if(tb==='progress'){document.documentElement.classList.remove('cloud');var lbk=!!S.lbv,ph=app.firstElementChild;if(ph&&!ph.classList.contains('gx')&&/padding:34px 0 4px/.test(ph.getAttribute('style')||'')){ph.outerHTML='<div class="gx gx-pg"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><header class="gx-top gx-sm"><button class="round gx-back" data-a="tab" data-t="home" aria-label="'+esc(t('back'))+'">'+ic('back',20)+'</button><div class="gx-ttl"><span class="gx-badge">'+ic(lbk?'tr':'chart',22)+'</span><h1 class="w">'+esc(t(lbk?'lb':'progress'))+'</h1></div><p class="gx-sub">'+esc(other(lbk?'lb':'progress'))+'<i></i></p><div class="gx-girl" aria-hidden="true"><img src="'+IMG.grad+'" alt="">'+SP('-6px','30px',16,'#FFC83D')+'</div></header></div>'}return}
-if(hh&&tb==='home'){var h=hh.querySelector('h1'),sb=hh.querySelector('.s');hh.innerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><div class="gx-home">'+walkStage(h?h.textContent:'')+'</div></div>';hh.insertAdjacentHTML('afterend',cont('all'));walkGo(hh);return}
+if(hh&&tb==='home'){var h=hh.querySelector('h1'),sb=hh.querySelector('.s');hh.innerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><div class="gx-home h6-hero w-bunny">'+(window.H6?H6.hi():'')+walkStage(h?h.textContent:'')+(window.H6?H6.go():'')+'</div></div>';hh.insertAdjacentHTML('afterend',cont('all'));walkGo(hh);return}
 if(pg&&!pg.querySelector('button,[data-a]')){var h1=pg.querySelector('h1'),c=pg.querySelector('.cap'),m=pg.querySelector('.med'),im={study:IMG.hub,practice:IMG.map,profile:IMG.grad,chat:IMG.map,fr:IMG.hub}[tb];if(!h1||im===undefined)return;
 pg.outerHTML='<div class="gx"><div class="gx-bg" aria-hidden="true">'+WAVES+'</div><header class="gx-top gx-sm"><div class="gx-ttl"><span class="gx-badge">'+(m?m.innerHTML:ic('chat',24))+'</span><h1 class="w">'+esc(h1.textContent)+'</h1></div><p class="gx-sub">'+(c?esc(c.textContent):'')+'<i></i></p>'+(im?'<div class="gx-girl" aria-hidden="true"><img src="'+im+'" alt="">'+SP('-6px','30px',16,'#FFC83D')+'</div>':'')+'</header></div>';if(tb==='practice'){var gw=app.querySelector('.gx');if(gw)gw.insertAdjacentHTML('afterend',cont(S.view==='clips'?'clip':'compact'))}}}
 function gx(){var on=!(S.tab==='game'&&S.view==='g'),h=document.documentElement;h.classList.toggle('gmh',on);if(!on)return;if(S.tab!=='game'){gxPage();return}if(S.view==='map'){gxMap();return}
@@ -6132,35 +6132,36 @@ function dateLbl(){var d=new Date();return L()?'ວັນ'+WD[d.getDay()]+' '+d.
 var ARW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 var PLY='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 var BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
+var SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function hi(){var nm='',h=new Date().getHours();try{nm=ld('name','')||''}catch(_){}
+ return '<div class="h6-hi"><p>'+dateLbl()+'</p><h2>'+(L()?'ສະບາຍດີ':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?',<br>'+esc(nm):'')+'</h2></div>'}
+function go(){var e=window.est||0;
+ return e?'<button class="h6-go" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Listening first, 15 min','ເລີ່ມດ້ວຍການຟັງ 15 ນາທີ')+'</small></span>'+ARW+'</button>'
+  :'<button class="h6-go" data-a="retake"><span><b>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</b><small>'+O('10 questions, about 2 min','10 ຂໍ້, ປະມານ 2 ນາທີ')+'</small></span>'+ARW+'</button>'}
+window.H6={hi:hi,go:go};
 function band(){var e=window.est||0,tg=window.tgt||6.5,lo=4,hi=9,pc=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1)+'%'};
  var x=0,lv=0,sk=0;try{sk=streak()}catch(_){}try{x=LBX.xp();lv=LBX.lv(x)}catch(_){}
- var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="hx-rem">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
- var num=e?'<b>'+e.toFixed(1)+'</b><span>'+(e<tg?'<strong>'+(tg-e).toFixed(1)+' '+O('to go','ອີກ')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>'
-  :'<b>?</b><span><strong>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</strong>'+O('Target','ເປົ້າໝາຍ')+' '+tg.toFixed(1)+'</span>';
- var cta=e?'<button class="hx-cta" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Step 1 of 3 · Listening, 15 min','ຂັ້ນ 1 ຈາກ 3 · ການຟັງ 15 ນາທີ')+'</small></span><i>'+ARW+'</i></button>'
-  :'<button class="hx-cta" data-a="retake"><span><b>'+O('Take the level test','ເຮັດແບບທົດສອບລະດັບ')+'</b><small>'+O('10 questions · about 2 min','10 ຂໍ້ · ປະມານ 2 ນາທີ')+'</small></span><i>'+ARW+'</i></button>';
- return '<section class="hx" aria-label="'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'"><div class="hx-top"><span class="hx-lab">'+O('Estimated band','ລະດັບຂອງເຈົ້າຕອນນີ້')+'</span><button class="hx-lnk" data-a="tab" data-t="progress">'+O('Progress','ຄວາມຄືບໜ້າ')+' ›</button></div>'
- +'<div class="hx-num">'+num+'</div>'
- +'<div class="hx-sc" role="img" aria-label="'+(e?e.toFixed(1):'–')+' / '+tg.toFixed(1)+'"><i class="tr"></i>'+(e?'<i class="fl" style="width:'+pc(e)+'"></i><i class="me" style="left:'+pc(e)+'"></i>':'')+'<i class="tg" style="left:'+pc(tg)+'"></i></div>'
- +'<div class="hx-tk" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>'+(window.bxRow?bxRow():'')
- +'<div class="hx-st"><div><b>'+sk+'</b><span>'+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span></div><div><b>'+x+'</b><span>XP</span></div><div><b>'+(lv||1)+'</b><span>'+O('level','ເລເວວ')+'</span></div></div>'
- +rem+cta+'</section>'}
-function plan(){var n=0;try{n=S.q.length}catch(_){}
- var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation — type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),n+' '+O('words to review','ຄຳ ລໍຖ້າທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 & 3','ພາກ 1, 2 ແລະ 3'),5]];
+ return '<section class="h6-lv" aria-label="'+O('Your IELTS band','ລະດັບ IELTS ຂອງເຈົ້າ')+'"><div class="h6-hd"><h2>'+O('Your level','ລະດັບຂອງເຈົ້າ')+'</h2><button class="h6-lk" data-a="tab" data-t="progress">'+O('Progress','ຄວາມຄືບໜ້າ')+'</button></div>'
+ +(e?'<div class="h6-n"><b>'+e.toFixed(1)+'</b><p>'+(e<tg?'<strong>'+(L()?'ອີກ '+(tg-e).toFixed(1):(tg-e).toFixed(1)+' to go')+'</strong>':'<strong>'+O('Target reached','ຮອດເປົ້າແລ້ວ')+'</strong>')+O('Your target is ','ເປົ້າໝາຍ ')+tg.toFixed(1)+'</p></div>'
+  +'<div class="h6-sc" role="img" aria-label="'+e.toFixed(1)+' / '+tg.toFixed(1)+'"><i style="width:'+pc(e)+'"></i><u style="left:'+pc(tg)+'"></u></div><div class="h6-tk" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>'
+  :'<p class="h6-p">'+O('Your target is ','ເປົ້າໝາຍ ')+tg.toFixed(1)+'. '+O('Take the level test and we’ll show how far you have to go.','ເຮັດແບບທົດສອບລະດັບ ເພື່ອເບິ່ງວ່າຍັງຂາດອີກເທົ່າໃດ.')+'</p>')
+ +(window.bxRow?bxRow():'')
+ +(x||sk?'<p class="h6-st"><span><b>'+sk+'</b> '+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span><span><b>'+x+'</b> XP</span><span>'+O('Level','ເລເວວ')+' <b>'+(lv||1)+'</b></span></p>':'')+'</section>'}
+function plan(){var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="h6-p">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
+ var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation: type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),O('Learn and review','ຮຽນ ແລະ ທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 and 3','ພາກ 1, 2 ແລະ 3'),5]];
  var tot=R.reduce(function(a,r){return a+r[4]},0);
- return '<section><div class="h2-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span class="h2-meta">'+dateLbl()+' · '+tot+' '+O('min','ນາທີ')+'</span></div><ol class="hp-l">'
- +R.map(function(r,i){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><i class="hp-n">'+(i+1)+'</i><span class="hp-t"><b>'+r[2]+'</b><small>'+r[3]+'</small></span><span class="hp-m">'+r[4]+' '+O('min','ນາທີ')+'</span></button></li>'}).join('')+'</ol></section>'}
+ return '<section class="h6-pl"><div class="h6-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span>'+tot+' '+O('min','ນາທີ')+'</span></div>'+rem+'<ol class="hp-l h6-l">'
+ +R.map(function(r){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><span><b>'+r[2]+'</b><small>'+r[3]+'</small></span><em>'+r[4]+' '+O('min','ນາທີ')+'</em></button></li>'}).join('')+'</ol></section>'}
 function daily(){var T;try{T=today()}catch(_){return ''}var k=window.__hdT||'word',x=k==='word'?T.w:k==='phrase'?T.p:T.s,sv=false;try{sv=saved(x.en)}catch(_){}
  var tips=window.TIPS||[],tip=tips.length?tips[new Date().getDate()%tips.length]:'';
  var tb=[['word',O('Word','ຄຳສັບ')],['phrase',O('Phrase','ວະລີ')],['sentence',O('Sentence','ປະໂຫຍກ')]];
- return '<section><div class="h2-hd"><h2>'+O('Learn one thing today','ຮຽນມື້ລະໜ່ອຍ')+'</h2><button class="hd-bell" data-a="rmopen" aria-label="'+O('Reminders','ການແຈ້ງເຕືອນ')+'">'+BELL+O('Reminders','ແຈ້ງເຕືອນ')+'</button></div>'
- +'<div class="hd-tabs" role="tablist">'+tb.map(function(b){return '<button role="tab" data-a="hdt" data-t="'+b[0]+'" aria-selected="'+(b[0]===k)+'">'+b[1]+'</button>'}).join('')+'</div>'
- +'<div class="hd-c" role="tabpanel"><div class="hd-en'+(x.en.length>22?' long':'')+'">'+esc(x.en)+'</div><div class="hd-lo">'+esc(x.lo)+'</div>'+(x.ex?'<p class="hd-ex">'+esc(x.ex)+'</p>':'')
- +'<div class="hd-a"><button class="pl" data-a="rmsay" data-t="'+k+'">'+PLY+O('Listen','ຟັງສຽງ')+'</button><button class="sv'+(sv?' on':'')+'" data-a="rmsave" data-t="'+k+'">'+(sv?'✓ '+O('Saved','ບັນທຶກແລ້ວ'):'+ '+O('Save','ບັນທຶກ'))+'</button></div></div>'
- +(tip?'<p class="hd-tip"><b>Tip</b><span>'+esc(tip)+'</span></p>':'')+'</section>'}
+ return '<section class="h6-w"><div class="h6-tb" role="tablist" aria-label="'+O('Learn one thing today','ຮຽນມື້ລະໜ່ອຍ')+'">'+tb.map(function(b){return '<button role="tab" data-a="hdt" data-t="'+b[0]+'" aria-selected="'+(b[0]===k)+'">'+b[1]+(b[0]===k?O(' of the day','ປະຈຳມື້'):'')+'</button>'}).join('')+'</div>'
+ +'<div role="tabpanel"><div class="h6-en'+(x.en.length>22?' long':'')+'"><b lang="en">'+esc(x.en)+'</b><button data-a="rmsay" data-t="'+k+'" aria-label="'+O('Listen','ຟັງສຽງ')+'">'+SPK+'</button></div><p class="h6-lo" lang="lo">'+esc(x.lo)+'</p>'+(x.ex?'<p class="h6-ex" lang="en">'+esc(x.ex)+'</p>':'')
+ +'<div class="h6-a"><button data-a="rmsave" data-t="'+k+'">'+(sv?O('Saved','ບັນທຶກແລ້ວ'):O('Save to my notes','ບັນທຶກໄວ້'))+'</button><button data-a="rmopen">'+O('Reminders','ແຈ້ງເຕືອນ')+'</button></div></div>'
+ +(tip?'<p class="h6-tip"><b>'+O('Tip','ເຄັດລັບ')+'</b> '+esc(tip)+'</p>':'')+'</section>'}
 A.hdt=function(d){window.__hdT=d.t};
 homeV=function(){var nm='';try{nm=ld('name','')}catch(_){}
- return head(t('todo'),0,other('hello')+(nm?', '+nm:''))+'<div class="h2w">'+band()+plan()+daily()+'</div>'};
+ return head(t('todo'),0,other('hello')+(nm?', '+nm:''))+'<div class="h2w h6">'+plan()+band()+daily()+'</div>'};
 try{if(S.tab==='home')render()}catch(_){}
 })();
 </script>
@@ -9845,7 +9846,7 @@ function askDone(){var a=S.plAct;if(!a||Date.now()-a.t<45000)return'';var it=all
 /* ---------- home section ---------- */
 function homeSec(){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
  var h='<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'"><div class="pl-hd"><h2>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h2><button class="pl-add" data-a="pladd">+ '+O('Add','ເພີ່ມ')+'</button></div>'+askDone();
- if(!L.length)return h+'<button class="pl-emp" data-a="pladd"><span class="pl-em" aria-hidden="true">'+window.ic('pen',22)+'</span><span><b>'+O('What will you learn today?','ມື້ນີ້ຈະຮຽນຫຍັງ?')+'</b><span>'+O('Write your plan, choose a time and how important it is. We remind you on time.','ຂຽນແຜນ, ເລືອກເວລາ ແລະ ຄວາມສຳຄັນ. ແອັບຈະແຈ້ງເຕືອນເມື່ອຮອດເວລາ.')+'</span></span></button></section>';
+ if(!L.length)return '<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'">'+askDone()+'<button class="h6-own" data-a="pladd"><b>'+O('Add your own lesson','ເພີ່ມບົດຮຽນຂອງເຈົ້າເອງ')+'</b><small>'+O('Pick a time and we remind you.','ເລືອກເວລາ ແລ້ວແອັບຈະແຈ້ງເຕືອນ.')+'</small></button></section>';
  return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length+' ›':(left?left+' '+O('left today','ລາຍການທີ່ຍັງເຫຼືອ'):'🎉 '+O('All done today','ມື້ນີ້ຮຽນຄົບແລ້ວ'))+' · '+O('Open plan ›','ເປີດແຜນ ›'))+'</button></section>'}
 
 /* ---------- full page ---------- */
@@ -20395,6 +20396,136 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cv6 .cv-dock .cv-sta
 :is(#app#app#app#app#app#app,body) .tts{margin-bottom:10px}
 :is(#app#app#app#app#app#app,body) .nofr{margin-top:22px}
 
+/* Home: one coloured block for "now", the rest is open page */
+:is(#app#app#app#app#app#app,body) .gx-bg{}
+:is(#app#app#app#app#app#app,body) .h6-hero{position:relative;padding:18px 14px 14px!important;border-radius:24px;background:var(--t);text-align:left;overflow:hidden}
+:is(#app#app#app#app#app#app,body) .nb.hh .gx{margin:0;padding:0}
+:is(#app#app#app#app#app#app,body) .nb.hh .gx-bg{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hi{position:absolute;left:20px;top:22px;z-index:2;width:58%;pointer-events:none}
+:is(#app#app#app#app#app#app,body) .h6-hi p{margin:0 0 6px;font-size:14px;line-height:1.4;font-weight:600;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hi h2{margin:0;font-size:27px;line-height:1.22;font-weight:800;letter-spacing:-.02em;color:var(--s-ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw{margin:0!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-w{height:206px!important;overflow:visible}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{left:auto!important;right:2px;bottom:-6px;width:150px;margin:0;animation-name:h6in!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3{width:150px;height:200px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:210px;height:210px;margin-left:-105px;bottom:-4px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-sh{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-ti{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{left:6px!important;top:auto!important;bottom:16px;width:52%!important;max-width:none;padding:0!important;border:0;border-radius:0!important;background:none;box-shadow:none;text-align:left;opacity:1!important;transform:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx::after,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx::before{display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r2,:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r3{font-size:15px!important;line-height:1.45!important;font-weight:500;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx .r1{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-tx .r2{display:block!important;opacity:1}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-tx .r2 i{opacity:1;animation:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{left:-6px;right:auto!important;top:auto!important;bottom:-2px!important;width:40px;height:40px;display:none}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{display:flex;left:auto;right:-4px!important;top:-8px!important;bottom:auto!important;border:0;background:none;box-shadow:none;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-go{position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 18px;border:0;border-radius:16px;background:var(--c-act);box-shadow:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-go span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .h6-go b{display:block;font-size:17.5px;line-height:1.35;font-weight:700;color:#fff}
+:is(#app#app#app#app#app#app,body) .h6-go small{display:block;font-size:14px;line-height:1.4;color:#fff;opacity:1}
+:is(#app#app#app#app#app#app,body) .h6-go svg{flex:none;width:20px;height:20px;color:#fff}
+:is(#app#app#app#app#app#app,body) .h2w.h6{display:block;margin-top:0!important;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h2w.h6>section{margin:0;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-pl{margin-top:28px}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv,:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{margin-top:36px}
+:is(#app#app#app#app#app#app,body) .h6-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}
+:is(#app#app#app#app#app#app,body) .h6 h2{margin:0;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.012em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-hd span{font-size:14px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-lk,:is(#app#app#app#app#app#app,body) .h6-a button{min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-l{display:block;margin:0;padding:0;list-style:none}
+:is(#app#app#app#app#app#app,body) .h6-l li{margin:0;padding:0;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6-l li:first-child{border-top:0}
+:is(#app#app#app#app#app#app,body) .h6-l li::before,:is(#app#app#app#app#app#app,body) .h6-l li::after,:is(#app#app#app#app#app#app,body) .h6-l button::before,:is(#app#app#app#app#app#app,body) .h6-l button::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6-l li button{display:flex!important;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 0!important;border:0;border-radius:0;background:none!important;box-shadow:none!important;font:inherit;text-align:left;color:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-l span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .h6-l b{display:block;font-size:17px;line-height:1.4;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-l small{display:block;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-l em{flex:none;font-style:normal;font-size:14.5px;color:var(--s-mut);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-own{display:block;width:100%;min-height:62px;padding:10px 0;border:0;border-top:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none;font:inherit;text-align:left;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-own b{display:block;font-size:16px;line-height:1.4;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-own small{display:block;font-size:14px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-hd{margin:20px 0 0;padding:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-hd h2{font-size:17px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-add{min-height:44px;padding:0;background:none;box-shadow:none;font-size:15px;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-list{gap:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it{padding:12px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it::before,:is(#app#app#app#app#app#app,body) .h6 .pl-it .pl-em{display:none}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it .pl-ck{margin-left:0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-go{min-height:44px;border-radius:14px;background:var(--c-soft);box-shadow:none;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .pl-more{margin:4px 0 0;min-height:44px;padding:0;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--s-mut);max-width:52ch}
+:is(#app#app#app#app#app#app,body) .h6-n{display:flex;align-items:flex-end;gap:14px;margin:0 0 16px}
+:is(#app#app#app#app#app#app,body) .h6-n>b{font-size:60px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-n p{margin:0 0 4px;font-size:14.5px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-n strong{display:block;font-size:16px;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-sc{position:relative;height:10px;border-radius:5px;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .h6-sc i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c-act)}
+:is(#app#app#app#app#app#app,body) .h6-sc u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-tk{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0 0;padding:0;border:0;border-top:1px solid var(--s-line);border-bottom:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk{display:block;min-height:64px;margin:0;padding:10px 0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk small{display:block;margin:0;font-size:13.5px;line-height:1.4;font-weight:500;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk b{display:block;margin:1px 0 0;font-family:inherit;font-size:18px;line-height:1.35;font-weight:800;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk.none b{font-size:15px;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6 .bx-note{margin:8px 0 0;padding:0;border:0;text-align:left;font-size:13.5px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-st{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0;font-size:15px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-st b{font-weight:800;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .h6-tb{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+:is(#app#app#app#app#app#app,body) .h6-tb button{min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:600;color:var(--s-mut);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:21px;font-weight:800;letter-spacing:-.012em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-tb span{display:none}
+:is(#app#app#app#app#app#app,body) .h6-en{display:flex;align-items:center;gap:14px;margin:6px 0 0}
+:is(#app#app#app#app#app#app,body) .h6-en b{flex:1;min-width:0;font-family:var(--c-disp,Georgia,serif);font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--s-ink);overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .h6-en.long b{font-size:23px;line-height:1.35}
+:is(#app#app#app#app#app#app,body) .h6-en button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--c-soft);box-shadow:none;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-lo{margin:4px 0 0;font-size:18px;line-height:1.6;font-weight:600;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .h6-ex{margin:6px 0 0;font-size:16px;line-height:1.55;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .h6-a{display:flex;gap:24px;margin-top:4px}
+:is(#app#app#app#app#app#app,body) .h6-tip{margin:12px 0 0;padding:14px 0 0;border-top:1px solid var(--s-line);font-size:15px;line-height:1.55;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .h6-tip b{color:var(--s-ink)}
+/* continue where you left off: a row like the others */
+body.o3home #app .gx-cw{margin:18px 0 0}
+@keyframes h6in{0%{transform:translate(-46px,-34px) scale(.6)}100%{transform:none}}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:23px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-14px}:is(#app#app#app#app#app#app,body) .h6 .bx-sk small{font-size:12.5px}}
+@media(min-width:1024px){
+:is(#app#app#app#app#app#app,body) .h2w.h6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:56px;row-gap:0;align-items:start}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-pl{grid-column:1;grid-row:1}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.pl-sec{grid-column:1;grid-row:2}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-lv{grid-column:2;grid-row:1/span 3;margin-top:28px}
+:is(#app#app#app#app#app#app,body) .h2w.h6>.h6-w{grid-column:1;grid-row:3}
+:is(#app#app#app#app#app#app,body) .h6-hi{left:32px;top:30px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:36px}
+:is(#app#app#app#app#app#app,body) .h6-hero{padding:18px 18px 18px!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{left:14px!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}
+}
+:is(#app#app#app#app#app#app,body) .h6-l::before,:is(#app#app#app#app#app#app,body) .h6-l::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6 .bx-sk,:is(#app#app#app#app#app#app,body) .h6 .bx-sk *,:is(#app#app#app#app#app#app,body) .h6 .bx-note{opacity:1!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw.done .gw-g{animation:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{width:44px!important;height:44px!important;min-height:0;border:0!important;outline-offset:-4px;animation:none}
+:is(#app#app#app#app#app#app,body) .h6-hd{min-height:44px;align-items:center}
+:is(#app#app#app#app#app#app,body) .h6-tb button{min-width:40px;text-align:left}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:228px;height:228px;margin-left:-114px}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-4px}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-26px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:21px}:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:18px}:is(#app#app#app#app#app#app,body) .h6-tb button{font-size:15px}:is(#app#app#app#app#app#app,body) .h6-tb{gap:0 12px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw,:is(#app#app#app#app#app#app,body) .nb.hh .gx-cw{margin:24px 0 0;padding:0}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .sec{margin:0;padding:0;font-family:inherit;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;text-transform:none;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0;padding:8px 0 14px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none!important;box-shadow:none!important;text-align:left}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-th{width:72px;height:52px;border-radius:12px;box-shadow:none;background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-th.ic{display:none}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cb b{font-family:inherit;font-size:17px;line-height:1.4;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-kd,:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-sb{font-size:14px;line-height:1.45;font-weight:400;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw~.h6>.h6-pl{margin-top:20px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck{position:relative}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck::after{content:"";position:absolute;inset:-9px}
+:is(#app#app#app#app#app#app,body) .h6 .pl-it{overflow:visible;padding:4px 0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-tx{min-height:48px;padding:6px 0}
+:is(#app#app#app#app#app#app,body) .h6 .pl-more{font-size:15px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .h6 .pl-ck svg{color:#fff}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{right:-10px!important;top:-14px!important}:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:204px;height:204px;margin-left:-102px}:is(#app#app#app#app#app#app,body) nav.g button{white-space:nowrap;letter-spacing:-.02em}}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cb{padding-left:0;margin-left:0}
+:is(#app#app#app#app#app#app,body) .nb.hh~.gx-cw .gx-cont{padding-left:0;padding-right:0}
+
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
 (function(){
@@ -20427,9 +20558,9 @@ window.BANDX=function(){var h=g('lrwh',{}),out={};
  out.n=bs.length;out.o=bs.length?ir(bs.reduce(function(a,b){return a+b},0)/bs.length):null;return out};
 /* the four skills under the Home band */
 window.bxRow=function(){var X=BANDX(),sk=[['listen',window.ic('head',18),O('Listening','ຟັງ'),'xlisten'],['read',window.ic('book',18),O('Reading','ອ່ານ'),'xread'],['write',window.ic('pen',18),O('Writing','ຂຽນ'),'write'],['speak',window.ic('mic',18),O('Speaking','ເວົ້າ'),'speak']];
- var note=X.n===0?O('From your level test. Do a practice test to get your real band.','ຈາກແບບທົດສອບລະດັບ. ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.')
+ var note=X.n===0&&!window.est?O('Do a practice test to get your real band.','ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.'):X.n===0?O('From your level test. Do a practice test to get your real band.','ຈາກແບບທົດສອບລະດັບ. ເຮັດແບບທົດສອບເພື່ອໄດ້ລະດັບແທ້.')
   :X.n<4?O('From your practice results · '+X.n+' of 4 skills','ຈາກຜົນການຝຶກ · '+X.n+' ໃນ 4 ທັກສະ'):O('From your latest practice in all 4 skills','ຈາກການຝຶກລ່າສຸດທັງ 4 ທັກສະ');
- return '<div class="bx-row">'+sk.map(function(s){var v=X[s[0]];return '<button class="bx-sk'+(v?'':' none')+'" data-a="jump" data-t="practice" data-v="'+s[3]+'" aria-label="'+s[2]+' '+(v?v.b.toFixed(1):O('not tested','ຍັງບໍ່ໄດ້ທົດສອບ'))+'"><i aria-hidden="true">'+s[1]+'</i><b>'+(v?v.b.toFixed(1):'–')+'</b><small>'+s[2]+'</small></button>'}).join('')+'</div><p class="bx-note">'+note+'</p>'};
+ return '<div class="bx-row">'+sk.map(function(s){var v=X[s[0]];return '<button class="bx-sk'+(v?'':' none')+'" data-a="jump" data-t="practice" data-v="'+s[3]+'" aria-label="'+s[2]+' '+(v?v.b.toFixed(1):O('not tested','ຍັງບໍ່ໄດ້ທົດສອບ'))+'"><small>'+s[2]+'</small><b>'+(v?v.b.toFixed(1):O('Test','ທົດສອບ'))+'</b></button>'}).join('')+'</div><p class="bx-note">'+note+'</p>'};
 /* keep the band everywhere in the app in sync with real results */
 var EST0=undefined;
 function sync(){if(EST0===undefined)EST0=g('est',null);var X=BANDX();window.est=X.o!=null?X.o:g('est',EST0)}
