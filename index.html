@@ -4369,7 +4369,7 @@ function hist(){try{return JSON.parse(localStorage.getItem(LK)||'[]')||[]}catch(
 function rec(o){try{var a=hist().filter(function(x){return x.key!==o.key});o.ts=Date.now();a.unshift(o);localStorage.setItem(LK,JSON.stringify(a.slice(0,5)))}catch(e){}}
 var resuming=0;
 function ago(ts){var lo=S.lang==='lo',m=Math.max(0,Math.round((Date.now()-ts)/6e4));if(m<1)return lo?'ເມື່ອກີ້':'just now';if(m<60)return m+(lo?' ນາທີກ່ອນ':' min ago');var h=Math.round(m/60);if(h<24)return h+(lo?' ຊມ ກ່ອນ':' h ago');var d=Math.round(h/24);return d+(lo?' ມື້ກ່ອນ':' d ago')}
-function cont(mode){var a=hist().filter(function(x){if(x.k==='clip'&&!(x.d&&x.d.id&&clipIx(x.d.id)))return false;return mode==='game'?x.k==='game':mode==='clip'?x.k==='clip':mode==='compact'?x.k!=='game':1})[0];if(!a)return '';var lo=S.lang==='lo',kd=KD[a.k]||KD.act,th=a.k==='clip'?'<span class="gx-th" style="position:relative">'+(a.th||'')+'<i class="gx-pl">'+PLAY+'</i></span>':a.k==='game'?'<span class="gx-th gm">'+(ART[a.m]||'')+'</span>':a.th?'<span class="gx-th">'+a.th+'</span>':'<span class="gx-th ic">'+(a.ic||ic('play',26))+'</span>';
+function cont(mode){var a=hist().filter(function(x){if(mode==='all'&&/^jump:(practice:(listen|speak)|study:words)$/.test(x.key))return false;if(x.k==='clip'&&!(x.d&&x.d.id&&clipIx(x.d.id)))return false;return mode==='game'?x.k==='game':mode==='clip'?x.k==='clip':mode==='compact'?x.k!=='game':1})[0];if(!a)return '';var lo=S.lang==='lo',kd=KD[a.k]||KD.act,th=a.k==='clip'?'<span class="gx-th" style="position:relative">'+(a.th||'')+'<i class="gx-pl">'+PLAY+'</i></span>':a.k==='game'?'<span class="gx-th gm">'+(ART[a.m]||'')+'</span>':a.th?'<span class="gx-th">'+a.th+'</span>':'<span class="gx-th ic">'+(a.ic||ic('play',26))+'</span>';
 return '<div class="gx-cw"><div class="sec">'+(lo?'ສືບຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້':'Continue where you left off')+'</div><button class="gx-cont" data-a="gxcont" data-k="'+esc(a.key)+'">'+th+'<span class="gx-cb"><span class="gx-kd">'+kd[lo?1:0]+' · '+ago(a.ts)+'</span><b>'+esc(a.t||'')+'</b><span class="gx-sb">'+esc(a.sb||'')+'</span></span><span class="gx-cgo">'+PLAY+(lo?'ສືບຕໍ່':'Continue')+'</span></button></div>'}
 A.gxcont=function(d){var a=hist().filter(function(x){return x.key===d.k})[0];if(!a)return;if(a.k==='clip'&&a.d){var f=a.d.id?clipIx(a.d.id):null;if(a.d.id&&!f){try{localStorage.setItem(LK,JSON.stringify(hist().filter(function(x){return x.key!==a.key})))}catch(e){}render();return}if(f)a.d.c=f.i;else if(!CL[+a.d.c]){return}
  S.tab='practice';resuming=1;try{A.clip({c:+a.d.c})}finally{resuming=0}rec(a);render();try{scrollTo(0,0)}catch(e){}return}var app=$('#app'),b=document.createElement('button');if(a.k==='game'){S.tab='game';S.gm=a.m;S.gt=a.gt}else if(a.tab)S.tab=a.tab;b.setAttribute('data-a',a.a);Object.keys(a.d||{}).forEach(function(k){b.setAttribute('data-'+k,a.d[k])});b.style.display='none';app.appendChild(b);resuming=1;try{b.click()}finally{resuming=0;b.remove()}rec(a)};
@@ -6135,9 +6135,32 @@ var BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="cu
 var SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hi(){var nm='',h=new Date().getHours();try{nm=ld('name','')||''}catch(_){}
  return '<div class="h6-hi"><p>'+dateLbl()+'</p><h2>'+(L()?'ສະບາຍດີ':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?',<br>'+esc(nm):'')+'</h2></div>'}
+/* today's plan: what is finished today. Dictation and word games are counted here; flashcards, spoken answers and full tests already save their own date */
+var GOAL={l:8,w:10,s:3};
+function same(ts){return !!ts&&new Date(ts).toDateString()===new Date().toDateString()}
+function dayC(){var d={};try{d=ld('pday',null)||{}}catch(_){}var k=new Date().toDateString();return d.d===k?d:{d:k,l:0,w:0}}
+function cntDay(){var c=dayC(),l=c.l||0,w=c.w||0,s=0;
+ try{var rc=ld('rvc',null);if(rc&&rc.d===c.d)w+=rc.n||0}catch(_){}
+ try{var h=ld('lrwh',null);if(h&&(h.listen||[]).some(function(x){return x&&x.n>0&&same(x.at)}))l=GOAL.l}catch(_){}
+ try{var q=ld('spkh',null)||{};s=Object.keys(q).filter(function(k){return q[k]&&same(q[k].at)}).length}catch(_){}
+ try{if((ld('sxh',null)||[]).some(function(x){return x&&same(x.at)}))s=GOAL.s}catch(_){}
+ return {l:Math.min(l,GOAL.l),w:Math.min(w,GOAL.w),s:Math.min(s,GOAL.s)}}
+window.PDAY={add:function(k){try{var c=dayC();c[k]=(c[k]||0)+1;sv('pday',c)}catch(_){}},count:cntDay};
+function steps(){var c=cntDay();return [
+ {k:'l',t:'practice',v:'listen',n:O('Listening','ການຟັງ'),u:O('sentences','ປະໂຫຍກ'),s:O('Type 8 sentences you hear','ຂຽນ 8 ປະໂຫຍກຕາມສຽງທີ່ໄດ້ຍິນ'),m:15},
+ {k:'w',t:'study',v:'words',n:O('Academic words','ຄຳສັບວິຊາການ'),u:O('words','ຄຳ'),s:O('Learn or review 10 words','ຮຽນ ຫຼື ທົບທວນ 10 ຄຳ'),m:10},
+ {k:'s',t:'practice',v:'speak',n:O('Speaking','ການເວົ້າ'),u:O('answers','ຄຳຕອບ'),s:O('Answer 3 questions','ຕອບ 3 ຄຳຖາມ'),m:5}].map(function(x){x.c=c[x.k];x.g=GOAL[x.k];x.ok=x.c>=x.g;return x})}
+/* say it once, on the lesson page, when a lesson is finished */
+var was=null;function tell(){if(S.tab!=='practice'&&S.tab!=='study'){was=null;return}
+ var R=steps(),k=R.map(function(x){return x.ok?1:0}).join('');if(was!==null&&was!==k){var nw=R.filter(function(x,i){return x.ok&&was.charAt(i)==='0'})[0],nx=R.filter(function(x){return !x.ok})[0];
+  if(nw)try{FXS.toast(nx?nw.n+O(' is done for today. Next: ',' ສຳເລັດແລ້ວສຳລັບມື້ນີ້. ຕໍ່ໄປ: ')+nx.n:O('You finished today’s plan!','ເຈົ້າຮຽນຄົບແຜນມື້ນີ້ແລ້ວ!'));var e=document.getElementById('fsoon');if(e){e.setAttribute('role','status');e.style.bottom='auto';e.style.top='calc(env(safe-area-inset-top,0px) + 12px)';e.style.width='max-content';e.style.maxWidth='66vw'}}catch(_){}}was=k}
+var rP=render;render=function(){rP.apply(this,arguments);try{tell()}catch(_){}};
+var lcP=A.lcheck;A.lcheck=function(){var had=ls.res;lcP.apply(this,arguments);if(!had&&ls.res&&String(ls.v||'').trim())PDAY.add('l')};
 function go(){var e=window.est||0;
- return e?'<button class="h6-go" data-a="jump" data-t="practice" data-v="listen"><span><b>'+O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້')+'</b><small>'+O('Listening first, 15 min','ເລີ່ມດ້ວຍການຟັງ 15 ນາທີ')+'</small></span>'+ARW+'</button>'
-  :'<button class="h6-go" data-a="retake"><span><b>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</b><small>'+O('10 questions, about 2 min','10 ຂໍ້, ປະມານ 2 ນາທີ')+'</small></span>'+ARW+'</button>'}
+ if(!e)return '<button class="h6-go" data-a="retake"><span><b>'+O('Find your level','ມາຊອກຫາລະດັບຂອງເຈົ້າ')+'</b><small>'+O('10 questions, about 2 min','10 ຂໍ້, ປະມານ 2 ນາທີ')+'</small></span>'+ARW+'</button>';
+ var R=steps(),nx=R.filter(function(x){return !x.ok})[0],any=R.some(function(x){return x.c>0});
+ if(!nx)return '<button class="h6-go" data-a="tab" data-t="practice"><span><b>'+O('Today’s plan is done','ແຜນມື້ນີ້ສຳເລັດແລ້ວ')+'</b><small>'+O('Practise a little more','ຝຶກຕໍ່ອີກໜ້ອຍໜຶ່ງ')+'</small></span>'+ARW+'</button>';
+ return '<button class="h6-go" data-a="jump" data-t="'+nx.t+'" data-v="'+nx.v+'"><span><b>'+(any?O('Go on with your plan','ສືບຕໍ່ແຜນມື້ນີ້'):O('Start today’s plan','ເລີ່ມແຜນມື້ນີ້'))+'</b><small>'+nx.n+', '+(nx.c?nx.c+'/'+nx.g+' '+nx.u:nx.m+' '+O('min','ນາທີ'))+'</small></span>'+ARW+'</button>'}
 window.H6={hi:hi,go:go};
 function band(){var e=window.est||0,tg=window.tgt||6.5,lo=4,hi=9,pc=function(v){return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1)+'%'};
  var x=0,lv=0,sk=0;try{sk=streak()}catch(_){}try{x=LBX.xp();lv=LBX.lv(x)}catch(_){}
@@ -6148,10 +6171,9 @@ function band(){var e=window.est||0,tg=window.tgt||6.5,lo=4,hi=9,pc=function(v){
  +(window.bxRow?bxRow():'')
  +(x||sk?'<p class="h6-st"><span><b>'+sk+'</b> '+O('day streak','ມື້ຕິດຕໍ່ກັນ')+'</span><span><b>'+x+'</b> XP</span><span>'+O('Level','ເລເວວ')+' <b>'+(lv||1)+'</b></span></p>':'')+'</section>'}
 function plan(){var rem='';try{if(ld('rem',false)&&st.days.indexOf(fd(new Date()))<0)rem='<p class="h6-p">'+O('You haven’t practised today yet','ມື້ນີ້ເຈົ້າຍັງບໍ່ທັນໄດ້ຝຶກເທື່ອ')+'</p>'}catch(_){}
- var R=[['practice','listen',O('Listening','ການຟັງ'),O('Dictation: type what you hear','ຂຽນຕາມສຽງທີ່ໄດ້ຍິນ'),15],['study','words',O('Academic words','ຄຳສັບວິຊາການ'),O('Learn and review','ຮຽນ ແລະ ທົບທວນ'),10],['practice','speak',O('Speaking','ການເວົ້າ'),O('Parts 1, 2 and 3','ພາກ 1, 2 ແລະ 3'),5]];
- var tot=R.reduce(function(a,r){return a+r[4]},0);
- return '<section class="h6-pl"><div class="h6-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span>'+tot+' '+O('min','ນາທີ')+'</span></div>'+rem+'<ol class="hp-l h6-l">'
- +R.map(function(r){return '<li><button data-a="jump" data-t="'+r[0]+'" data-v="'+r[1]+'"><span><b>'+r[2]+'</b><small>'+r[3]+'</small></span><em>'+r[4]+' '+O('min','ນາທີ')+'</em></button></li>'}).join('')+'</ol></section>'}
+ var R=steps(),left=R.reduce(function(a,x){return a+(x.ok?0:x.m)},0);
+ return '<section class="h6-pl"><div class="h6-hd"><h2>'+O('Today’s plan','ແຜນມື້ນີ້')+'</h2><span>'+(left?left+' '+O('min','ນາທີ')+(R.some(function(x){return x.ok})?O(' left','ທີ່ເຫຼືອ'):''):O('All done','ຄົບແລ້ວ'))+'</span></div>'+rem+'<ol class="hp-l h6-l">'
+ +R.map(function(x){return '<li'+(x.ok?' class="dn6"':'')+'><button data-a="jump" data-t="'+x.t+'" data-v="'+x.v+'"><span><b>'+x.n+'</b><small>'+(x.ok||!x.c?x.s:x.c+' '+O('of','/')+' '+x.g+' '+x.u)+'</small></span>'+(x.ok?'<em><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+O('Done','ແລ້ວ')+'</em>':'<em>'+x.m+' '+O('min','ນາທີ')+'</em>')+'</button></li>'}).join('')+'</ol></section>'}
 function daily(){var T;try{T=today()}catch(_){return ''}var k=window.__hdT||'word',x=k==='word'?T.w:k==='phrase'?T.p:T.s,sv=false;try{sv=saved(x.en)}catch(_){}
  var tips=window.TIPS||[],tip=tips.length?tips[new Date().getDate()%tips.length]:'';
  var tb=[['word',O('Word','ຄຳສັບ')],['phrase',O('Phrase','ວະລີ')],['sentence',O('Sentence','ປະໂຫຍກ')]];
@@ -10462,11 +10484,11 @@ A.hsbank=function(d){var q=cur();if(!q||S.hs.a)return;readGaps();var i=S.hs.gf;i
  for(var k2=0;k2<q.bl.length;k2++)if(!q.ans[k2]){S.hs.gf=k2;break}};
 function readGaps(){var q=cur();if(!q||!q.bl)return;[].slice.call(document.querySelectorAll('.hs-gi')).forEach(function(el){q.ans[+el.getAttribute('data-g')]=el.value})}
 A.hsunput=function(d){var q=cur();if(!q||S.hs.a)return;q.ans.splice(+d.p,1)};
-function answer(ok){var s=S.hs,q=cur();s.pts+=s.a.pts;addPts(s.c,s.a.pts);s.res.push({k:q.key||q.it.k,en:q.it.en,lo:q.it.lo,ok:ok,pts:s.a.pts,p:ok?100:0});
+function answer(ok){var s=S.hs,q=cur();if((s.c==='w'||s.c==='p')&&window.PDAY)PDAY.add('w');s.pts+=s.a.pts;addPts(s.c,s.a.pts);s.res.push({k:q.key||q.it.k,en:q.it.en,lo:q.it.lo,ok:ok,pts:s.a.pts,p:ok?100:0});
  try{(ok?ding:buzz)()}catch(e){}try{navigator.vibrate&&navigator.vibrate(ok?30:[60,40,60])}catch(e){}
  if(!ok)setTimeout(function(){play(.85)},700)}
 A.hsnext=function(){var s=S.hs;if(!s)return;
- if(s.m==='s'){var b=s.best||{p:0},q=cur(),pp=ptsFor(b.p)*(q.mult||1);s.pts+=pp;addPts(s.c,pp);s.res.push({k:q.key||q.it.k,sk:q.it.k,en:q.it.en,lo:q.it.lo,p:b.p,ok:b.p>=70,pts:pp,hit:b.hit,heard:b.heard})}
+ if(s.m==='s'){var b=s.best||{p:0},q=cur(),pp=ptsFor(b.p)*(q.mult||1);if(b.p&&(s.c==='w'||s.c==='p')&&window.PDAY)PDAY.add('w');s.pts+=pp;addPts(s.c,pp);s.res.push({k:q.key||q.it.k,sk:q.it.k,en:q.it.en,lo:q.it.lo,p:b.p,ok:b.p>=70,pts:pp,hit:b.hit,heard:b.heard})}
  s.i++;s.a=null;s.best=null;s.tries=0;s.r=null;try{window.scrollTo(0,0)}catch(e){}
  if(s.i>=s.Q.length){finish();return}
  if(s.m==='l')play(1)};
@@ -20564,6 +20586,9 @@ html[data-theme="dark"]{--h6-top:#4B2234;--h6-card:#2A1D24}
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:21px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-20px}}
 @media(min-width:1024px){:is(#app#app#app#app#app#app,body) .h6-hero{min-height:300px}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:36px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:70px}}
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-tb{gap:0 9px}:is(#app#app#app#app#app#app,body) .h6-tb button{font-size:13.5px;min-width:0}:is(#app#app#app#app#app#app,body) .h6-tb button[aria-selected="true"]{font-size:16.5px}}
+html{--h6-ok:#12774A}html[data-theme="dark"]{--h6-ok:#6FD8A4}
+:is(#app#app#app#app#app#app,body) .h6-l .dn6 em{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--h6-ok)}
+:is(#app#app#app#app#app#app,body) .h6-l .dn6 b{color:var(--s-mut)}
 
 </style>
 <script id="bxjs">/* ===== Real estimated band — built from the learner's own practice results, not the placement quiz ===== */
