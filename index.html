@@ -4,6 +4,35 @@
 (function(){var P={map:'<path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4zM9 4v13M15 7v13"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.300a4.300 4.300 0 017.500 2.700C19.500 15.400 12 20 12 20z"/>',cards:'<rect x="4" y="6" width="10" height="14" rx="2"/><path d="M9 3.500h8a2 2 0 012 2V16"/>',ear:'<path d="M7 9a5 5 0 1110 0c0 4-4 4.500-4 8a3 3 0 01-5.500 1.500M10 9.500a2 2 0 114 0c0 1.500-1.500 1.500-1.500 3"/>',abc:'<path d="M3 17l4-10 4 10M4.500 13.500h5M15 7v10M15 12.500a2.500 2.500 0 110 3.500"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1.500M15 13v1.500"/>',kb:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>',cup:'<path d="M8 4h8v5a4 4 0 01-8 0V4zM8 5H5a3 3 0 003 4M16 5h3a3 3 0 01-3 4M12 13v4M8.500 20h7M12 17v3"/>',swap:'<path d="M4 9h13l-3-3M20 15H7l3 3"/>',vol:'<path d="M4 10v4h3l5 4V6L7 10H4zM16 9a4 4 0 010 6"/>',eye:'<path d="M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6z"/><circle cx="12" cy="12" r="2.500"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',bulb:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 117 0v1h-7v-1z"/>'};
 window.fic=function(k,s){return P[k]?'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>':window.ic(k,s)}})();
 window.mfic=function(id,s){return fic(({tutor:'book',talk:'chat',words:'abc',grammar:'note',ielts:'mic',pron:'vol',role:'user',video:'cam'})[id]||'chat',s)};</script>
+<script>
+/* iPhone: the audio mode must allow recording while the microphone is on, and go back to playback (loud speaker) after */
+(function(){var as=null;try{as=navigator.audioSession}catch(e){}var ua=navigator.userAgent||'',md=navigator.mediaDevices,live=0;
+window.__PHONE=/iPhone|iPad|iPod|Android/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function set(x){try{if(as&&as.type!==x)as.type=x}catch(e){}}
+function on(){live++;set('play-and-record')}
+function off(){live=Math.max(0,live-1);if(!live)set('playback')}
+window.__micLive=function(){return live>0};
+if(as&&md&&md.getUserMedia){var g=md.getUserMedia.bind(md);md.getUserMedia=function(c){if(!c||!c.audio)return g(c);on();
+ return g(c).then(function(st){var left=1,ts=st.getAudioTracks(),end=function(){if(left){left=0;off()}};ts.forEach(function(k){var s=k.stop;k.stop=function(){s.call(k);end()};k.addEventListener('ended',end)});return st},function(e){off();throw e})}}
+if(as)['SpeechRecognition','webkitSpeechRecognition'].forEach(function(k){var O=window[k];if(!O)return;try{var W=function(){var r=new O(),s=r.start,up=0;r.addEventListener('end',function(){if(up){up=0;off()}});r.start=function(){if(!up){up=1;on()}try{return s.call(r)}catch(e){if(up){up=0;off()}throw e}};return r};W.prototype=O.prototype;window[k]=W}catch(e){}});
+/* Record-and-score screens: a phone cannot record and run its own speech recognition at the same time.
+   This stands in for speech recognition there: it waits for the finished recording and has the server write down the words. */
+var W=null;
+window.__recDone=function(blob,why){var w=W;W=null;if(w)w._got(blob,why)};
+function RecSR(){}
+RecSR.prototype={start:function(){W=this},stop:function(){},abort:function(){if(W===this)W=null},
+ _end:function(err){try{if(err&&this.onerror)this.onerror({error:err})}catch(e){}try{if(this.onend)this.onend({})}catch(e){}try{if(S.view==='ftest'&&!S.recording)render()}catch(e){}},
+ _got:function(b,why){var me=this;if(!b||!b.size){me._end(why||'audio-capture');return}
+  var cf=window.APP_CONFIG||{},ty=b.type||'audio/mp4',fd=new FormData(),ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},20000);
+  fd.append('file',b,'speech.'+(/webm/.test(ty)?'webm':/ogg/.test(ty)?'ogg':'m4a'));
+  (typeof sbSes==='function'?Promise.resolve(sbSes()).catch(function(){return null}):Promise.resolve(null)).then(function(s){
+   return fetch(cf.supabaseUrl+'/functions/v1/stt',{method:'POST',signal:ac?ac.signal:undefined,headers:{Authorization:'Bearer '+(s&&s.access_token||cf.supabaseKey),apikey:cf.supabaseKey},body:fd})})
+  .then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){clearTimeout(tm);var x=String(j.text||'').replace(/\([^()]*\)|\[[^\[\]]*\]/g,'').trim();
+   if(x&&me.onresult){var a=[{transcript:x,confidence:0}];a.isFinal=true;me.onresult({resultIndex:0,results:[a]})}me._end(x?'':'no-speech')})
+  .catch(function(){clearTimeout(tm);me._end('network')})}};
+window.recSR=function(o){var c=window.APP_CONFIG;return(window.__PHONE||!o)&&md&&md.getUserMedia&&window.MediaRecorder&&c&&c.supabaseUrl?RecSR:o};
+})();
+</script>
 <script>/* media registry: lets a friend call free the microphone from anything else in the app (recorders, speech recognition, AI tutor) */
 (function(){var MS=[],SRS=[];window.__MS=MS;window.__SRS=SRS;
 try{var md=navigator.mediaDevices;if(md&&md.getUserMedia){var g=md.getUserMedia.bind(md);md.getUserMedia=function(c){return g(c).then(function(st){MS.push(st);if(MS.length>30)MS.splice(0,MS.length-30);return st})}}}catch(e){}
@@ -481,7 +510,7 @@ function render(){document.documentElement.lang=S.lang==='lo'?'lo':'en';var v=S.
 $('#app').innerHTML=v+(S.view==='new'?'':'<nav class="g" aria-label="Main">'+[['study','book'],['notes','note']].map(function(x){return '<button data-a="tab" data-t="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'"'+(S.tab===x[0]?' aria-current="page"':'')+'>'+ic(x[1])+t(x[0])+'</button>'}).join('')+'</nav>')}
 function recToggle(){if(S.recording&&mr){mr.stop();return}
 if(!navigator.mediaDevices||!window.MediaRecorder){S.msg=t('nomic');render();return}
-navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=(function(){try{if(S.view==='shadow')return new MediaRecorder(st,{audioBitsPerSecond:32000})}catch(e){}return new MediaRecorder(st)})();var me=mr;me.stop=function(){if(me.state!=='inactive')MediaRecorder.prototype.stop.call(me)};mr.ondataavailable=function(e){chunks.push(e.data)};mr.onstop=function(){st.getTracks().forEach(function(x){x.stop()});S.paused=false;if(me.__discard){S.recording=false;try{render()}catch(e){}return}var r=new FileReader();r.onload=function(){S.audio=r.result;S.recording=false;if(S.view==='spq'||S.view==='speak'||S.view==='ftest'){try{bump('spe')}catch(e){}}keep();render()};r.readAsDataURL(new Blob(chunks,{type:mr.mimeType||(chunks[0]&&chunks[0].type)||'audio/mp4'}))};mr.start();S.recording=true;S.msg='';keep();render()}).catch(function(){S.msg=t('nomic');render()})}
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=(function(){try{if(S.view==='shadow')return new MediaRecorder(st,{audioBitsPerSecond:32000})}catch(e){}return new MediaRecorder(st)})();var me=mr;me.stop=function(){if(me.state!=='inactive')MediaRecorder.prototype.stop.call(me)};mr.ondataavailable=function(e){chunks.push(e.data)};mr.onstop=function(){st.getTracks().forEach(function(x){x.stop()});S.paused=false;if(me.__discard){S.recording=false;try{render()}catch(e){}__recDone(null,'aborted');return}var r=new FileReader();r.onload=function(){S.audio=r.result;S.recording=false;setTimeout(function(){__recDone(bl)});if(S.view==='spq'||S.view==='speak'||S.view==='ftest'){try{bump('spe')}catch(e){}}keep();render()};var bl=new Blob(chunks,{type:me.mimeType||(chunks[0]&&chunks[0].type)||'audio/mp4'});r.readAsDataURL(bl)};mr.start();S.recording=true;S.msg='';keep();render()}).catch(function(){S.msg=t('nomic');render();__recDone(null,'not-allowed')})}
 function keep(){var a=$('#ft'),b=$('#fm');if(a&&S.form)S.form.text=a.value;if(b&&S.form)S.form.meaning=b.value}
 var px={},tk={};
 function startPar(i){px={i:i%PAR.length,ans:[],res:''};var n=PAR[px.i].s.map(function(_,k){return k});px.pool=shuffle(n);if(px.pool.join()===n.join())px.pool.reverse()}
@@ -639,7 +668,7 @@ A.shnext=function(){var c=CL[sh.c];S.audio=null;S.msg='';if(sh.i+1>=c.s.length){
 var bk0=A.back;A.back=function(){var v=S.view;if(v==='xread'||v==='xlisten')S.mock=null;bk0();if(v==='shadow')S.view='detail';if(v==='detail')S.view='clips';if(v==='ytadd')S.view='clips';if(v==='ytexp')S.view='clips';if(v==='compare')S.view='shadow';if(v==='wfb')S.view='write';if(v==='review')S.view='xres'};
 Object.assign(T.en,{dict:'Dictation',hint:'Hint',yans:'Your answer',cspell:'Correct spelling:',sent2:'Sentence',nexts:'Next sentence',st2:'Repeat',st3:'Compare',match:'Match',weakul:'Weak word underlined',noscore:'Scoring is not available in this browser',cmp:'Play your recording to compare by ear.'});
 Object.assign(T.lo,{dict:'ຂຽນຕາມສຽງ',hint:'ຄຳແນະນຳ',yans:'ຄຳຕອບຂອງທ່ານ',cspell:'ສະກົດຖືກ:',sent2:'ປະໂຫຍກ',nexts:'ປະໂຫຍກຕໍ່ໄປ',st2:'ເວົ້າຕາມ',st3:'ປຽບທຽບ',match:'ຄວາມຖືກຕ້ອງ',weakul:'ຄຳທີ່ຍັງອ່ອນຈະຂີດກ້ອງ'});
-var lsp=1,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var lsp=1,SR=window.SpeechRecognition||window.webkitSpeechRecognition,shSR=recSR(SR);
 var nz=function(x){return String(x).toLowerCase().replace(/[^a-z0-9]/g,'')};
 var AM='style="color:var(--no);text-decoration:underline wavy var(--no)"';
 function swave(){return '<svg width="170" height="36" viewBox="0 0 170 36" aria-hidden="true" style="flex:1;min-width:0">'+[8,16,26,18,32,22,12,34,28,16,24,14,30,20,10,18,8].map(function(h,i){return '<rect x="'+i*10+'" y="'+(18-h/2)+'" width="5" height="'+h+'" rx="2.5" fill="var(--ac)"/>'}).join('')+'</svg>'}
@@ -665,7 +694,7 @@ A.clip=function(d){S.view='shadow';sh={c:+d.c,i:0,sp:.75,step:1};S.audio=null;S.
 A.shsay=function(d){say(CL[sh.c].s[sh.i],+d.r);if((sh.step||1)<2)sh.step=2};
 A.shspd=function(){sh.sp=(sh.sp||.75)===.75?1:.75};
 A.shnext=function(){var c=CL[sh.c];S.audio=null;S.msg='';sh.res=null;sh.tx='';sh.step=1;if(sh.i+1>=c.s.length){st.cl=st.cl||[];if(st.cl.indexOf(c.id)<0)st.cl.push(c.id);bump('shad');S.view='clips'}else sh.i++};
-A.shrec=function(){if(S.recording){if(sh.sr){try{sh.sr.stop()}catch(e){}}recToggle();if(!SR){sh.res={na:1};sh.step=3}return}sh.res=null;sh.tx='';S.audio=null;sh.step=2;recToggle();if(SR){try{var r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=false;r.onresult=function(e){var x='';for(var i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';sh.tx=x};r.onend=function(){shScore();render()};r.onerror=function(){};r.start();sh.sr=r}catch(e){sh.sr=null}}};
+A.shrec=function(){if(S.recording){if(sh.sr){try{sh.sr.stop()}catch(e){}}recToggle();if(!shSR){sh.res={na:1};sh.step=3}return}sh.res=null;sh.tx='';S.audio=null;sh.step=2;recToggle();if(shSR){try{var r=new shSR();r.lang='en-GB';r.continuous=true;r.interimResults=false;r.onresult=function(e){var x='';for(var i=0;i<e.results.length;i++)x+=e.results[i][0].transcript+' ';sh.tx=x};r.onend=function(){shScore();render()};r.onerror=function(){};r.start();sh.sr=r}catch(e){sh.sr=null}}};
 Object.assign(T.en,{cdet:'Clip details',trans:'Transcript',gloss:'Glossary',sshad:'Start shadowing',offl:'Offline clips',wifi:'Download on Wi-Fi only',rem:'Remove',savd:'Saved',nsav:'Not saved',onote:'Audio is generated on your device, so clips are tiny. The Wi-Fi setting applies to video clips later.'});
 Object.assign(T.lo,{cdet:'ລາຍລະອຽດຄລິບ',trans:'ຂໍ້ຄວາມ',gloss:'ຄຳສັບ',sshad:'ເລີ່ມຮຽນແບບສຽງ',offl:'ດາວໂຫຼດ',wifi:'ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ',rem:'ລຶບ',savd:'ບັນທຶກແລ້ວ',nsav:'ຍັງບໍ່ບັນທຶກ'});
 P.dl='M12 4v10m-4-4l4 4 4-4M5 20h14';
@@ -697,7 +726,7 @@ function shScore(){var c=CL[sh.c],tg=c.s[sh.i].split(/\s+/),tx=(sh.tx||'').toLow
 if(!tx.length){sh.res={na:1};sh.sc={r:rh};return}
 var bag=tx.slice(),weak=[],ok=0;tg.forEach(function(w,i){var k=bag.indexOf(nz(w));if(k>=0){bag.splice(k,1);ok++}else weak.push(i)});var pct=Math.round(ok/tg.length*100),cf=sh.cf&&sh.cf.length?Math.round(sh.cf.reduce(function(a,b){return a+b},0)/sh.cf.length*100):null;
 sh.res={pct:pct,weak:weak};sh.sc={p:pct,r:rh,c:cf};st.sa=st.sa||[0,0];st.sa[0]+=pct;st.sa[1]++;st.wk=st.wk||{};weak.forEach(function(i){var k=nz(tg[i]);if(k)st.wk[k]=(st.wk[k]||0)+1});sv('st',st)}
-A.shrec=function(){if(S.recording){sh.dur=(Date.now()-sh.t0)/1000;if(sh.sr){try{sh.sr.stop()}catch(e){}}recToggle();if(!SR)shScore();return}sh.res=null;sh.sc=null;sh.tx='';sh.cf=[];sh.dur=0;S.audio=null;sh.step=2;sh.t0=Date.now();recToggle();if(SR){try{var r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=false;r.onresult=function(e){var x='';sh.cf=[];for(var i=0;i<e.results.length;i++){x+=e.results[i][0].transcript+' ';if(e.results[i][0].confidence)sh.cf.push(e.results[i][0].confidence)}sh.tx=x};r.onend=function(){shScore();render()};r.onerror=function(){};r.start();sh.sr=r}catch(e){sh.sr=null}}};
+A.shrec=function(){if(S.recording){sh.dur=(Date.now()-sh.t0)/1000;if(sh.sr){try{sh.sr.stop()}catch(e){}}recToggle();if(!shSR)shScore();return}sh.res=null;sh.sc=null;sh.tx='';sh.cf=[];sh.dur=0;S.audio=null;sh.step=2;sh.t0=Date.now();recToggle();if(shSR){try{var r=new shSR();r.lang='en-GB';r.continuous=true;r.interimResults=false;r.onresult=function(e){var x='';sh.cf=[];for(var i=0;i<e.results.length;i++){x+=e.results[i][0].transcript+' ';if(e.results[i][0].confidence)sh.cf.push(e.results[i][0].confidence)}sh.tx=x};r.onend=function(){shScore();render()};r.onerror=function(){};r.start();sh.sr=r}catch(e){sh.sr=null}}};
 var lane=function(l,col,g,a,on){var hs=l==='spk'?[8,16,26,18,32,22,12,34,28,16,24,14,30,20,10,18,8,14,22,12]:[8,14,22,16,28,20,10,30,26,14,20,12,26,18,8,16,8,12,18,10];return '<div class="g" style="padding:12px 16px;display:flex;align-items:center;gap:12px'+(on?'':';opacity:.6')+'"><button class="round" style="width:44px;height:44px;background:'+g+';border:1px solid var(--bd);color:#fff" data-a="'+a+'" '+(on?'':'disabled ')+'aria-label="'+t('play')+' '+t(l)+'">'+ic('play',20)+'</button><div style="flex:1;min-width:0"><div class="s">'+t(l)+'</div><svg width="100%" height="36" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true">'+hs.map(function(h,i){return '<rect x="'+i*10+'" y="'+(18-h/2)+'" width="5" height="'+h+'" rx="2.5" fill="'+col+'"/>'}).join('')+'</svg></div></div>'};
 function cmpV(){var c=CL[sh.c],tg=c.s[sh.i].split(/\s+/),weak=(sh.res&&sh.res.weak)||[],sc=sh.sc||{},bar=function(l,v){return '<div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:104px">'+t(l)+'</span><div style="flex:1;height:8px;border-radius:4px;background:var(--bd)"><div style="width:'+(v==null?0:v)+'%;height:8px;border-radius:4px;background:var(--ac)"></div></div><b style="width:30px;text-align:right">'+(v==null?'–':v)+'</b></div>'},w0=weak.length?tg[weak[0]].replace(/[.,!?]/g,''):'';
 return head(t('cmp2'),1,other('cmp2'))+'<div class="g" style="padding:16px 18px"><div class="row" style="flex-wrap:wrap;gap:6px">'+tg.map(function(w,i){return '<span style="padding:4px 10px;border-radius:10px;background:var(--gl);font-size:14px;'+(weak.indexOf(i)>=0?'color:var(--no);text-decoration:underline wavy var(--no)':'')+'">'+esc(w)+'</span>'}).join('')+'</div></div>'
@@ -1349,7 +1378,7 @@ var b=sp.ph==='prep'?'<div class="g" style="padding:16px;text-align:center"><div
 return h.slice(0,i)+b+h.slice(i)};
 
 /* ===== Full Speaking Test: examiner voice, Part 1 > 2 > 3, transcript ===== */
-var FT={},ftr,SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+var FT={},ftr,SRC=recSR(window.SpeechRecognition||window.webkitSpeechRecognition);
 var o2=function(a,b){return S.lang==='lo'?b:a};
 var pick=function(a,n){var b=a.slice(),r=[];while(r.length<n&&b.length)r.push(b.splice(Math.floor(Math.random()*b.length),1)[0]);return r};
 function ftBuild(){var st=[];pick(SP1,2).forEach(function(T){T[2].slice(0,3).forEach(function(q){st.push({p:1,q:q})})});var c=pick(CUES,1)[0];st.push({p:2,q:c[0],h:c[1]});pick(SP3,2).forEach(function(T){T[2].slice(0,2).forEach(function(q){st.push({p:3,q:q})})});return st}
@@ -4540,7 +4569,7 @@ var ln=function(s){return s.split('\n').map(function(r){return r.split('|')})},S
 sn.forEach(function(r){SLO[r[0]]=r[1]});pn.forEach(function(r){PLO[r[0]]=r[3]});window.SLO=SLO;window.PLO=PLO;
 try{TOP.push({id:'more1',en:'More practice 1',lo:'ຝຶກເພີ່ມ 1',w:ln(WL).map(function(r){return{w:r[0],lo:r[1],ex:r[2],k:r[0]==='look forward to'?'phrase':'word'}}),s:sn.map(function(r){return r[0]}),p:pn.map(function(r){return{t:r[0],lo:r[1],s:r[2].split('/')}}),d:[]});ALLW=TOP.reduce(function(n,x){return n+x.w.length},0);setTopic(S.topic||'all');startWords()}catch(e){}
 var lk='';
-var gxs={},SRC_=window.SpeechRecognition||window.webkitSpeechRecognition,gx0=null;
+var gxs={},SRC_=recSR(window.SpeechRecognition||window.webkitSpeechRecognition),gx0=null;
 function gxNz(a){var x=String(a||'').toLowerCase().replace(/[\u2019\u2018]/g,"'");
 x=x.replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\blet's\b/g,'let us').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'d\b/g,' would').replace(/'s\b/g,' is');
 return x.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
@@ -4554,20 +4583,21 @@ var used=[],sc=toks.map(function(o){if(!o.t)return 1;var bi=-1,bs=0;sp.forEach(f
 sum=tg.map(function(){return 0}),cnt=tg.map(function(){return 0});toks.forEach(function(o,k){sum[o.w]+=sc[k];cnt[o.w]++});
 var per=sum.map(function(v,k){return cnt[k]?v/cnt[k]:1}),ts=sc.reduce(function(a,b){return a+b},0)/sc.length,extra=Math.max(0,sp.length-used.length),pct=Math.round(100*ts*sc.length/(sc.length+extra*.5));
 return{pct:pct,per:per,tg:tg,heard:heard.trim(),right:per.filter(function(v){return v>=.8}).length}}
-function gxRes(){var r=gxs.res;if(!r||gxs.key!==gxKey())return '';
-if(r.na)return '<div class="gxres s">'+t('noscore')+'</div>';
+function gxRes(){var r=gxs.res,L=S.lang==='lo';if(gxs.key!==gxKey())return '';
+if(!r)return gxs.wait&&!S.recording?'<div class="gxres s" role="status">'+(L?'ກຳລັງກວດສຽງຂອງທ່ານ…':'Checking your voice…')+'</div>':'';
+if(r.na)return '<div class="gxres s" role="status">'+(r.err==='network'?(L?'ບັນທຶກແລ້ວ, ແຕ່ຍັງໃຫ້ຄະແນນບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.':'Recorded, but we could not score it. Check your internet and try again.'):r.err==='not-allowed'||r.err==='audio-capture'?(L?'ໃຊ້ໄມບໍ່ໄດ້. ອະນຸຍາດໄມໂຄຣໂຟນສຳລັບເວັບນີ້ໃນການຕັ້ງຄ່າໂທລະສັບ.':'The microphone is blocked. Allow the microphone for this website in your phone settings.'):t('noscore'))+'</div>';
 if(r.none)return '<div class="gxres" role="status" style="color:#C8123F;font-weight:600">'+t('pr7')+'</div>';
 var col=r.pct>=80?'#1F6B45':r.pct>=60?'#B7791F':'#C8123F',vd=r.pct>=85?'pr3':r.pct>=60?'pr4':'pr5';
 return '<div class="gxres" role="status"><div class="gxpc"><b style="color:'+col+'">'+r.pct+'<small>%</small></b><span style="color:'+col+'">'+t(vd)+'</span></div><div class="gxbar"><i style="width:'+r.pct+'%;background:'+col+'"></i></div><div class="s">'+r.right+' / '+r.tg.length+' '+(S.lang==='lo'?'\u0e84\u0eb3\u0e96\u0eb7\u0e81\u0e95\u0ec9\u0ead\u0e87':'words correct')+'</div><div class="gxw">'+r.tg.map(function(w,i){return window.twS(w,r.per[i]>=.8?'gxo':'gxb')}).join(' ')+'</div><div class="s">'+t('pr6')+': <b>'+esc(r.heard)+'</b></div><div class="s wphint">'+(S.lang==='lo'?'ແຕະທີ່ຄຳເພື່ອຟັງສຽງ ແລະ ເບິ່ງຄວາມໝາຍ':'Tap any word to hear it and see its meaning')+'</div></div>'}
 gx0=function(){S.audio=null;S.msg='';recToggle()};
 A.gxrec=function(){var stopping=S.recording;gx0();
-if(stopping){if(gxs.sr){try{gxs.sr.stop()}catch(e){}}else if(!SRC_&&!gxs.res){gxs.res={na:1};try{render()}catch(e){}}return}
+if(stopping){if(gxs.sr){gxs.wait=1;try{gxs.sr.stop()}catch(e){}}else if(!SRC_&&!gxs.res){gxs.res={na:1};try{render()}catch(e){}}return}
 var g=gxs={key:gxKey(),text:gxTarget(),res:null,txt:'',conf:[],sr:null};if(!SRC_)return;
 try{var r=new SRC_();r.lang='en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
 r.onresult=function(e){var tx='',c=[];for(var i=0;i<e.results.length;i++){tx+=' '+e.results[i][0].transcript;if(e.results[i].isFinal)c.push(e.results[i][0].confidence||0)}g.txt=tx;g.conf=c};
 r.onerror=function(e){g.err=e&&e.error};
-r.onend=function(){g.sr=null;if(g!==gxs)return;if(S.recording)gx0();
-if(!g.txt.trim()&&(g.err==='not-allowed'||g.err==='service-not-allowed'||g.err==='audio-capture'))g.res={na:1};
+r.onend=function(){g.sr=null;g.wait=0;if(g!==gxs)return;if(S.recording)gx0();
+if(!g.txt.trim()&&(g.err==='not-allowed'||g.err==='service-not-allowed'||g.err==='audio-capture'||g.err==='network'))g.res={na:1,err:g.err};
 else{var cf=g.conf.length?g.conf.reduce(function(a,b){return a+b},0)/g.conf.length:0;g.res=gxScore(g.text,g.txt,cf)}
 try{render()}catch(e){}};
 r.start();g.sr=r}catch(e){g.sr=null}};
@@ -4576,7 +4606,7 @@ A.gxsay=function(){var t=S.view==='sent'?SEN[ex.i]:PAR[px.i].s.join(' ');say(t,1
 function panel(){if(S.tab!=='study'||(S.view!=='sent'&&S.view!=='para'))return;var app=document.getElementById('app'),nv=app&&app.querySelector('nav');if(!nv)return;
 var sent=S.view==='sent',txt=sent?SEN[ex.i]:PAR[px.i].t,key=S.view+':'+(sent?ex.i:px.i);if(key!==lk&&!S.recording){S.audio=null;lk=key;gxs={}}
 var lo=S.lang==='lo',tr=sent?SLO[SEN[ex.i]]:(px.res==='ok'?PLO[PAR[px.i].t]:''),
-h='<div class="g gx-mic">'+(tr?'<div class="gx-lo"><small>'+(lo?'ແປເປັນລາວ':'Lao translation')+'</small>'+tr+'</div>':'')+'<div class="gx-mr"><div><b>'+(lo?'ເວົ້າອອກສຽງ':'Say it aloud')+'</b><div class="s">'+(lo?'ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນ':'Record yourself, then listen back')+'</div></div><button class="round" data-a="gxsay" aria-label="'+(lo?'ຟັງຕົ້ນສະບັບ':'Listen to model')+'">'+ic('play',18)+'</button>'+recBtn('gxrec',58)+playBtn()+'</div>'+gxRes()+'</div>';
+h='<div class="g gx-mic">'+(tr?'<div class="gx-lo"><small>'+(lo?'ແປເປັນລາວ':'Lao translation')+'</small>'+tr+'</div>':'')+'<div class="gx-mr"><div><b>'+(lo?'ເວົ້າອອກສຽງ':'Say it aloud')+'</b><div class="s">'+(lo?'ອັດສຽງຕົນເອງ ແລ້ວຟັງຄືນ':'Record yourself, then listen back')+'</div></div><button class="round" data-a="gxsay" aria-label="'+(lo?'ຟັງຕົ້ນສະບັບ':'Listen to model')+'">'+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5v5h3.2L13 18.500V5.500L8.200 9.500z" fill="currentColor"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>'+'</button>'+recBtn('gxrec',58)+'</div>'+(S.audio&&!S.recording?'<button class="gx-mine" data-a="fplay">'+ic('play',16)+(lo?'ຟັງສຽງຂອງຂ້ອຍ':'Listen to my voice')+'</button>':'')+gxRes()+'</div>';
 nv.insertAdjacentHTML('beforebegin',h)}
 
 /* ---- tap a word: pronunciation, definition, Lao ---- */
@@ -14559,9 +14589,9 @@ function stTxt(){var t={idle:O('Online · AI tutor','ອອນລາຍ · ຄ�
 var AU=null,ACX=null,AN=null,ABUF=null,VC={};
 function ttsUrl(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function spk(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+function spk(){try{if(navigator.audioSession&&!__micLive())navigator.audioSession.type='playback'}catch(e){}}
 function micMode(){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}}
-function audioEl(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(window.IOS_AE){AU=IOS_AE();return AU}if(AU)return AU;AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');try{AU.crossOrigin='anonymous'}catch(e){}return AU}
+function audioEl(){try{if(navigator.audioSession&&!__micLive())navigator.audioSession.type='playback'}catch(e){}if(window.IOS_AE){AU=IOS_AE();return AU}if(AU)return AU;AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');try{AU.crossOrigin='anonymous'}catch(e){}return AU}
 function analyser(){if(document.documentElement.classList.contains('jf-ios'))return null;if(AN||!window.AudioContext&&!window.webkitAudioContext)return AN;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();var src=ACX.createMediaElementSource(audioEl());AN=ACX.createAnalyser();AN.fftSize=256;src.connect(AN);AN.connect(ACX.destination);ABUF=new Uint8Array(AN.frequencyBinCount)}catch(e){AN=null}return AN}
 var VP={};function fetchVoice(text,lang){lang=lang||'en-US';var k=(J.slow?'s|':'n|')+lang+'|'+text;if(VC[k])return Promise.resolve(VC[k]);if(VP[k])return VP[k];var u=ttsUrl();if(!u)return Promise.reject(0);
  var p=VP[k]=fetchVoice0(u,text,lang,k);p.then(function(){delete VP[k]},function(){delete VP[k]});return p}
@@ -18381,7 +18411,7 @@ window.addEventListener('load',q)})();
 (function(){var ua=navigator.userAgent||'',IOS=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(!IOS||!window.fetch)return;try{document.documentElement.classList.add('ios-cloud')}catch(e){}
  var AE=null,C={},ks=[],unl=0,seq=0,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
- function el(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!AE){AE=new Audio();AE.setAttribute('playsinline','');AE.preload='auto'}return AE}
+ function el(){try{if(navigator.audioSession&&!__micLive())navigator.audioSession.type='playback'}catch(e){}if(!AE){AE=new Audio();AE.setAttribute('playsinline','');AE.preload='auto'}return AE}
  function unlock(){if(unl)return;unl=1;try{var a=el();if(a.src&&a.src!==SIL&&!a.paused&&!a.ended)return;a.src=SIL;var p=a.play();if(p&&p.catch)p.catch(function(){unl=0})}catch(e){unl=0}}
  window.IOS_AE=el;window.IOS_UNLOCK=function(){unl=0;unlock()};document.addEventListener('touchend',unlock,{capture:true,passive:true});document.addEventListener('click',unlock,{capture:true,passive:true});
  function url(){try{return APP_CONFIG.supabaseUrl+'/functions/v1/tts'}catch(e){return ''}}
@@ -21128,6 +21158,8 @@ html[lang="en"] body[data-pg="study/para"]:not(#x#x#x#x#x#x#x) #app .slot:empty:
 :is(#app#app#app#app#app#app,body) .bc b{-webkit-line-clamp:6}:is(#app#app#app#app#app#app,body) .bc b:lang(en){letter-spacing:-.02em}
 @media(min-width:360px) and (max-width:1023px){:is(#app#app#app#app#app#app,body) .bk-g{gap:14px 8px}}
 :is(#app#app#app#app#app#app,body) .bc.pic svg g:has(>text[font-size="19"]){display:none}:is(#app#app#app#app#app#app,body) .bc.pic svg>rect:last-child{display:none}
+:is(#app#app#app#app#app#app,body) .gx-mine{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:14px 0 4px;border:0;border-radius:16px;background:var(--c-soft)!important;color:var(--c-ink2)!important;font:600 16px/1.3 inherit;font-family:inherit}:is(#app#app#app#app#app#app,body) .gx-mine.plon{outline:2px solid var(--c-act)}
+:is(#app#app#app#app#app#app,body) .gx-mine{font-weight:700!important;font-size:16px!important}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres [style*="1F6B45"],html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres .gxo{color:#7FD9AC!important}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres [style*="C8123F"],html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres[style*="C8123F"],html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres .gxb{color:#FF9DBB!important}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxres [style*="B7791F"]{color:#FFD98A!important}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .gxbar i[style*="1F6B45"]{background:#7FD9AC!important}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
