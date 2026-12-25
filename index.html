@@ -22180,7 +22180,7 @@ function wav(h){var a=0,b=h.len;if(h.v>.3){a=Math.max(0,Math.floor((h.first-.4)*
 function finish(){if(R.st!=='on'&&R.st!=='start')return;var id=n,h=H,early=R.st==='start';H={};clearInterval(h.iv);if(early){n++;free(h);S.recording=false;R.st='idle';render();return}
  R.st='wait';S.recording=false;h.ms=Date.now()-h.t0;
  var next=function(){if(h.did)return;h.did=1;free(h);if(id!==n)return;var b;
-  if(h.len){if(h.peak<.004||h.len<h.rate*.4){fail('quiet');return}b=wav(h)}
+  if(h.len){if(h.peak<.004||h.len<h.rate*.4||h.v<.15){fail('quiet');return}b=wav(h)}
   else{b=h.ch.length?new Blob(h.ch,{type:h.mr&&h.mr.mimeType||h.ch[0].type||'audio/mp4'}):null;h.dur=h.ms/1000;if(!b||b.size<800){fail('nomic');return}}
   var f=new FileReader();f.onload=function(){if(id===n){S.audio=f.result;check(id,b,h.dur)}};f.onerror=function(){if(id===n)fail('nomic')};f.readAsDataURL(b)};
  if(h.mr&&h.mr.state!=='inactive'&&!h.len){h.mr.onstop=next;try{h.mr.stop()}catch(x){next()}setTimeout(next,1500)}else{try{h.mr&&h.mr.state!=='inactive'&&h.mr.stop()}catch(x){}next()}
@@ -22192,6 +22192,8 @@ function check(id,b,dur){var cf=window.APP_CONFIG||{},ty=b.type||'',fd=new FormD
  .then(function(r){if(!r.ok)throw{busy:1};return r.json()}).then(function(j){clearTimeout(tm);if(id!==n)return;
   var x=String(j.text||'').replace(/\([^()]*\)|\[[^\[\]]*\]/g,'').trim();
   if(!/[a-z0-9]/i.test(x)){fail(LAO.test(x)?'unclear':'none');return}
+  /* nothing in common with the sentence: background noise or a wrong guess, not a fair 0% */
+  var got=x.toLowerCase().split(/\s+/).map(nz);if(!clip().s[sh.i].split(/\s+/).some(function(w){w=nz(w);return w&&got.indexOf(w)>=0})){fail('unclear');return}
   sh.tx=x;sh.heard=x;sh.dur=dur;sh.cf=[];R.st='idle';R.err='';shScore();show()})
  .catch(function(x){clearTimeout(tm);if(id===n)fail(x&&x.busy?'busy':'net')})}
 A.shrec=function(){if(R.st==='on'||R.st==='start')finish();else if(R.st!=='wait')start()};
