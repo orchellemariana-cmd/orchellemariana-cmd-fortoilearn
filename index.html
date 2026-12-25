@@ -4466,14 +4466,14 @@ function gwTick(st,cls){if(!gwSnd())return;window.__gwTM=window.__gwTM||[];
  var els=st.querySelectorAll(map[cls]),last=0;
  Array.prototype.forEach.call(els,function(el){var d=(parseFloat(el.style.getPropertyValue('--d'))||0)*1000;last=Math.max(last,d);at(d,'k')});
  if(cls!=='s2')at(last+260,'ret')}
-function walkGo(root){var st=root.querySelector('.gw');if(!st)return;var T=[[3800,'s1',1],[4900,'s2'],[6900,'o1'],[7400,'s3',2],[10000,'o2'],[10500,'s4',3],[12600,'o3'],[12800,'s5',4],[4300,'idle']],END=14000;
+function walkGo(root){var st=root.querySelector('.gw');if(!st)return;var T=[[900,'s1',1],[2000,'s2'],[4000,'o1'],[4500,'s3',2],[7100,'o2'],[7600,'s4',3],[9700,'o3'],[9900,'s5',4],[700,'idle']],END=11100;
 function unlock(){gwAct()}
 function done(){st.className='gw walk idle done'}
 function clr(){(window.__gwTM||[]).forEach(clearTimeout);window.__gwTM=[]}
 function run(){clr();st.className='gw walk';var e=Math.max(0,Date.now()-window.__gwT0);
 if(e>=END){done();return}
-st.querySelector('.gw-g').style.animationDelay='-'+Math.min(e,4300)+'ms';
-T.forEach(function(p){if(p[0]<=e){st.classList.add(p[1]);if(p[2]&&!window.__gwAct&&e-p[0]<4500){window.__gwPend=[st,p[2]];var nb=st.querySelector('.gw-snd');if(nb)nb.classList.add('need')}}else window.__gwTM.push(setTimeout(function(){if(!st.isConnected)return;st.classList.add(p[1]);gwTick(st,p[1]);if(p[2])gwSay(st,p[2])},p[0]-e))});
+st.querySelector('.gw-g').style.animationDelay='-'+Math.min(e,700)+'ms';
+T.forEach(function(p){if(p[0]<=e){st.classList.add(p[1]);if(p[2]&&!window.__gwAct&&e-p[0]<4500){window.__gwPend=[st,p[2]];var nb=st.querySelector('.gw-snd');if(nb)nb.classList.add('need')}}else window.__gwTM.push(setTimeout(function(){if(!st.isConnected)return;st.classList.add(p[1]);if(p[2])gwSay(st,p[2])},p[0]-e))});
 window.__gwTM.push(setTimeout(function(){window.__gwSeen=1},END-e))}
 clr();
 if(window.__gwSeen||matchMedia('(prefers-reduced-motion:reduce)').matches){done()}else{if(!window.__gwT0)window.__gwT0=Date.now();run()}
@@ -6193,7 +6193,7 @@ var PLY='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" ari
 var BELL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>';
 var SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hi(){var nm='',h=new Date().getHours();try{nm=ld('name','')||''}catch(_){}
- return '<div class="h6-hi"><p>'+dateLbl()+'</p><h2>'+(L()?'ສະບາຍດີ':h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?',<br>'+esc(nm):'')+'</h2></div>'}
+ return '<div class="h6-hi"><p>'+dateLbl()+'</p><h2>'+(L()?'ພ້ອມຮຽນກັບຂ້ອຍແລ້ວບໍ່':'Ready to learn with me')+(nm?', '+esc(nm):'')+'?</h2></div>'}
 /* today's plan: what is finished today. Dictation and word games are counted here; flashcards, spoken answers and full tests already save their own date */
 /* the plan: the app's own three steps, or the one Mina made with the learner */
 var SK={listen:{t:'practice',v:'listen',n:['Listening','ການຟັງ'],u:['sentences','ປະໂຫຍກ'],g:function(m){return Math.max(3,Math.round(m*8/15))},s:function(g){return ['Type '+g+' sentences you hear','ຂຽນ '+g+' ປະໂຫຍກຕາມສຽງທີ່ໄດ້ຍິນ']}},
@@ -8597,7 +8597,7 @@ function fly(){var g=document.querySelector('.gx-home .gw');if(!g||!g.classList.
 var seen={},T0=0;
 function tick(api){var g=document.querySelector('.gx-home .gw');if(!g)return;
  if(window.__gwT0!==T0){T0=window.__gwT0;seen={};['s1','s3','s4','s5'].forEach(function(c){if(g.classList.contains(c))seen[c]=1})}
- ['s1','s3','s4','s5'].forEach(function(c){if(!seen[c]&&g.classList.contains(c)){seen[c]=1;api.hop(c==='s5'?.9:.55)}})}
+ ['s1','s3','s4','s5'].forEach(function(c){if(!seen[c]&&g.classList.contains(c)){seen[c]=1;if(c==='s5')api.hop()}})}
 function put(){var f=document.querySelector('.gx-home .gw-f');document.body.classList.toggle('o3home',!!f);if(!f)return;
  if(!f.classList.contains('o3')){f.classList.add('o3');f.parentNode.classList.add('o3g')}
  var a=window.OWL3D.mount(f,{fly:fly,tick:tick});
@@ -14464,16 +14464,15 @@ window.JF3D={mount:mount};
 window.OWL3D={mount:function(host,opt){opt=opt||{};
  if(one&&one.host===host&&one.v&&one.v.cv.isConnected)return one;
  if(one){try{one.v.kill()}catch(e){}clearInterval(one.iv);one=null}
- var v=window.JF3D&&JF3D.mount(host,{cam:{fit:{h:1.27,w:.6,cy:.55},f:.6},yaw:.12});if(!v)return null;
+ var v=window.JF3D&&JF3D.mount(host,{cam:{fit:{h:.505,w:.42,cy:.862},f:.6},yaw:.12});if(!v)return null;
  v.cv.classList.add('o3-cv');host.classList.add('o3-on');
- var api={host:host,v:v,hop:function(x){if(v.state()==='walk')return;v.set(x>.8?'dance':'greet')}};
+ var api={host:host,v:v,hop:function(){v.set('wave')}};
+  /* her face: a smile, brows up; her head leans to one side, then the other */
+ v.pose(function(k,T){var s=Math.sin(T*.42),q=s*s*s*.4+s*.6;v.dbg().fv=[1,0,-.45-.2*s,.14+.18*Math.max(0,Math.sin(T*.63)),0,.35];return{Head:[.02,q*.05,q*.15],Neck:[0,0,q*.05],Spine2:[.03,0,0]}});
  api.iv=setInterval(function(){if(!v.cv.isConnected){clearInterval(api.iv);return}
-  /* while the greeting brings her down the screen she really walks (her own walk clip), then says hello */
-  var f=-1;try{f=opt.fly?opt.fly():-1}catch(e){}
-  if(f>=0&&f<1){if(v.state()!=='walk')v.set('walk');api.walked=1}
-  else{if(v.state()==='walk')v.set('greet');try{opt.tick&&opt.tick(api)}catch(e){}}},120);
- setTimeout(function(){var f=-1;try{f=opt.fly?opt.fly():-1}catch(e){}if(f<0||f>=1)v.set('greet')},400);
- v.cv.addEventListener('click',function(){var a=['greet','clap','dance'];v.set(a[Math.floor(Math.random()*a.length)])});
+  try{opt.tick&&opt.tick(api)}catch(e){}},120);
+ setTimeout(function(){v.set('wave')},500);
+ v.cv.addEventListener('click',function(){v.set('wave')});
  one=api;return api}};
 })();
 /* ===== Mina: 3D AI tutor you can talk to (Chat tab) ===== */
@@ -21753,6 +21752,21 @@ body:has(#mbar) #app{padding-bottom:76px}
 :is(#app#app#app#app#app#app,body) .pl-bd.i{background:#FBEBC8;color:#7A4B00}:is(#app#app#app#app#app#app,body) .pl-bd.u{background:#FBDCE4;color:#A60F38}
 html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-bd.i{background:#4A3714;color:#FFD98A}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-bd.u{background:#55182C;color:#FFB3C9}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-tx small .pl-lt{color:#FF9DBB}
 :is(#app#app#app#app#app#app,body) .pl-it.dn .pl-tx b{opacity:.7}:is(#app#app#app#app#app#app,body) .pl-it.dn .pl-tx small{opacity:1}
+
+:is(#app#app#app#app#app#app,body) .h6-hero{min-height:296px;padding:14px!important}
+:is(#app#app#app#app#app#app,body) .h6-hi{position:relative;left:0;top:0;z-index:4;width:auto;max-width:51%;min-height:188px;padding:34px 0 0;margin:0 0 16px 18px!important;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+:is(#app#app#app#app#app#app,body) .h6-hi p{margin:0 0 8px;font-size:14px;font-weight:600}
+:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:24px;line-height:1.26;letter-spacing:-.02em;-webkit-line-clamp:5}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-tx{display:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-17px;bottom:77px;width:226px;height:214px;margin:0;z-index:1;animation-name:hr25!important;animation-duration:.6s!important;animation-timing-function:cubic-bezier(.2,.8,.3,1)!important;cursor:pointer}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3{width:226px;height:214px;zoom:1;animation:none!important}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{left:0;width:226px;height:214px;margin:0;bottom:0;transform:scaleX(-1)}
+:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{left:4px!important;right:auto!important;top:4px!important;z-index:5}
+:is(#app#app#app#app#app#app,body) .h6-go{z-index:3}
+@keyframes hr25{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:20px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:-36px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .h6-hero{min-height:326px;padding:18px!important}:is(#app#app#app#app#app#app,body) .h6-hi{min-height:210px;margin-left:18px!important}:is(#app#app#app#app#app#app,body) .h6-hi h2{font-size:34px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{right:40px;bottom:81px;width:256px;height:240px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3,:is(#app#app#app#app#app#app,body) .h6-hero .gw-f.o3 .o3-cv{width:256px;height:240px}:is(#app#app#app#app#app#app,body) .h6-hero .gw-snd{left:10px!important;top:10px!important}}
+@media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .h6-hero .gw-g{animation:none!important}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
