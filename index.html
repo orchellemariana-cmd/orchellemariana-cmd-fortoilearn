@@ -11886,20 +11886,19 @@ var IC={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 /* ---------- state ---------- */
 var P=null;
 function newGame(pool){var it=shuf(pool&&pool.length?pool:ALL);
- P={q:it,qi:0,lives:3,score:0,combo:0,maxc:0,live:[],seq:0,caught:[],missed:[],t0:0,last:0,pausedAt:0,paused:0,run:0,raf:0,sr:null,mic:SRC&&!S.psTap?'try':'off',fails:0,heard:'',said:{},sel:null,over:0,practice:!!pool}}
-function speed(){var n=P.caught.length+P.missed.length;return Math.max(6200,11500-n*260)}   /* ms to float to the top */
-function maxLive(){var n=P.caught.length;return n<4?1:n<10?2:3}
+ P={q:it,qi:0,lives:1,score:0,combo:0,maxc:0,live:[],seq:0,caught:[],missed:[],t0:0,last:0,pausedAt:0,paused:0,run:0,raf:0,sr:null,mic:SRC&&!S.psTap?'try':'off',fails:0,heard:'',said:{},sel:null,over:0,practice:!!pool}}
+function speed(){return Math.max(6000,12000-P.caught.length*200)}   /* ms to float to the top */
+function maxLive(){return 1}
 
 /* ---------- screens ---------- */
-var CATS=[['all','All','ທັງໝົດ','✨'],['animals','Animals','ສັດ','🐯'],['food','Food','ອາຫານ','🍉'],['things','Things','ສິ່ງຂອງ','🎒'],['travel','Travel','ການເດີນທາງ','🚗'],['nature','Nature & body','ທຳມະຊາດ ແລະ ຮ່າງກາຍ','🌈']];
-function catPool(){var c=S.ps2c||'all';return c==='all'?ALL:ALL.filter(function(x){return x.c===c})}
-function home(){var Q=GQ,O=Q.O,e=Q.e;var b=get('picbest',0),cc=S.ps2c||'all';
- return Q.pg('psay',Q.hd('ps2back',O('Picture Say','ເບິ່ງຮູບແລ້ວເວົ້າ'))+Q.pan(O('Say what you see','ເຫັນຫຍັງ ເວົ້າອັນນັ້ນ'),O('Pictures float up. Say each word in English before it flies away.','ຮູບຈະລອຍຂຶ້ນ. ເວົ້າຄຳອັງກິດກ່ອນມັນລອຍໜີ.'),'<div class="gq-ee" aria-hidden="true">'+shuf(catPool()).slice(0,4).map(function(x){return x.e}).join(' ')+'</div>'+(b?'<p class="gq-bs">'+O('Your best: ','ດີສຸດ: ')+'<b>'+b+O(' words',' ຄຳ')+'</b></p>':'')+Q.go('ps2start',O('Start','ເລີ່ມ')))
- +'<h3>'+O('Choose pictures','ເລືອກຮູບ')+'</h3><div class="bq-ch two" role="radiogroup" aria-label="'+O('Choose pictures','ເລືອກຮູບ')+'">'+CATS.map(function(c){return '<button role="radio" data-a="ps2cat" data-c="'+c[0]+'" aria-checked="'+(cc===c[0])+'">'+(lo()?c[2]:c[1])+'</button>'}).join('')+'</div>'
- +'<p class="bq-nt">'+(SRC?O('The microphone turns on when you start.','ໄມໂຄຣໂຟນຈະເປີດເມື່ອເຈົ້າເລີ່ມ.'):O('This browser can’t listen, so you will tap a picture and choose the word.','ບຣາວເຊີນີ້ຟັງສຽງບໍ່ໄດ້ ເຈົ້າຈະແຕະຮູບ ແລ້ວເລືອກຄຳ.'))+'</p>')}
-function stage(){var Q=GQ,O=Q.O,e=Q.e;return '<div class="ps2 ps2-play gq c-psay" id="ps2"><div class="bq-hd"><button class="bq-bk" data-a="ps2pause" aria-label="'+O('Pause','ຢຸດຊົ່ວຄາວ')+'">'+Q.I.pause+'</button><h1><b id="ps2s">0</b><span id="ps2u">'+O(' words',' ຄຳ')+'</span></h1>'+Q.lives(3,'ps2l')+'</div><p class="gq-bb"><span class="bub" id="ps2b" role="status"></span></p><div class="ps2-sky" id="ps2sky"><div class="ps2-combo" id="ps2c"></div></div><div class="ps2-bar" id="ps2bar"></div></div>'}
-function result(){var Q=GQ,O=Q.O,e=Q.e;var b=get('picbest',0),n=P.caught.length,ms=uniq(P.missed),ok=uniq(P.caught);
- return Q.pg('psay',Q.hd('ps2home',O('Result','ຜົນ'))+Q.pan(n+O(n===1?' word':' words',' ຄຳ'),(P.newBest?O('That is your new best!','ສະຖິຕິໃໝ່ຂອງເຈົ້າ!'):n>=8?O('Amazing!','ສຸດຍອດ!'):n>=4?O('Nice work.','ເກັ່ງຫຼາຍ.'):O('Good try. Play again!','ພະຍາຍາມດີ. ຫຼິ້ນອີກ!'))+Q.xp(P.xp),Q.go('ps2start',O('Play again','ຫຼິ້ນອີກ'))+(ms.length?Q.go('ps2miss',O('Practise the missed words','ຝຶກຄຳທີ່ພາດ'),'',1):''))+Q.words(O('Practise these','ຝຶກຄຳເຫຼົ່ານີ້'),ms)+Q.words(O('Words you said','ຄຳທີ່ເຈົ້າເວົ້າໄດ້'),ok))}
+function home(){var Q=GQ,O=Q.O,e=Q.e;var b=get('picbest',0),d=shuf(ALL.filter(function(x){return x.w.length<9})).slice(0,3);
+ return Q.pg('psay',Q.hd('ps2back',O('Picture Say','ເບິ່ງຮູບແລ້ວເວົ້າ'))+'<section class="bq-y gq-po"><div class="gq-dm" aria-hidden="true">'+d.map(function(x){return '<div><i>'+x.e+'</i><b lang="en">'+e(x.w)+'</b></div>'}).join('')+'</div>'
+ +'<h2>'+O('Say what you see','ເຫັນຫຍັງ ເວົ້າອັນນັ້ນ')+'</h2><p>'+O('Say each picture in English. Miss one and the game ends.','ເວົ້າຊື່ຮູບເປັນພາສາອັງກິດ. ຕອບບໍ່ໄດ້ຮູບດຽວ ເກມຈົບ.')+(SRC?'':' '+O('Tap a picture to choose its word.','ແຕະຮູບ ເພື່ອເລືອກຄຳ.'))+'</p>'
+ +(b?'<p class="gq-bs">'+O('Your best: ','ດີສຸດ: ')+'<b>'+b+O(b===1?' word':' words',' ຄຳ')+'</b></p>':'')+Q.go('ps2start',O('Start','ເລີ່ມ'))+'</section>')}
+function stage(){var Q=GQ,O=Q.O,e=Q.e;var b=get('picbest',0);return '<div class="ps2 ps2-play gq c-psay" id="ps2"><div class="bq-hd"><button class="bq-bk" data-a="ps2pause" aria-label="'+O('Pause','ຢຸດຊົ່ວຄາວ')+'">'+Q.I.pause+'</button><h1><b id="ps2s">0</b><span id="ps2u">'+O(' words',' ຄຳ')+'</span></h1>'+(b?'<span class="gq-bt">'+O('Best ','ດີສຸດ ')+b+'</span>':'')+'</div><div class="ps2-sky" id="ps2sky"><p class="gq-bb"><span class="bub" id="ps2b" role="status"></span></p></div><div class="ps2-bar" id="ps2bar"></div></div>'}
+function result(){var Q=GQ,O=Q.O,e=Q.e;var b=get('picbest',0),n=P.caught.length,m=P.missed[P.missed.length-1],ok=uniq(P.caught);
+ return Q.pg('psay',Q.hd('ps2home',O('Result','ຜົນ'))+Q.pan(n+O(n===1?' word':' words',' ຄຳ'),(P.newBest?O('That is your new best!','ສະຖິຕິໃໝ່ຂອງເຈົ້າ!'):b>n?O('Your best is '+b+'.','ດີສຸດຂອງເຈົ້າແມ່ນ '+b+'.'):O('You matched your best!','ເທົ່າກັບສະຖິຕິຂອງເຈົ້າ!'))+Q.xp(P.xp),Q.go('ps2start',O('Play again','ຫຼິ້ນອີກ')))
+ +(m?'<h3>'+O('The word you missed','ຄຳທີ່ເຈົ້າພາດ')+'</h3><div class="gq-mw"><i aria-hidden="true">'+m.e+'</i><div><b lang="en">'+e(m.w)+'</b><p>'+e(m.lo)+'</p></div><button class="bq-ic" data-a="gqsay" data-t="'+e(m.w)+'" aria-label="'+O('Listen','ຟັງ')+'">'+Q.I.spk+'</button></div>':'')+Q.words(O('Words you said','ຄຳທີ່ເຈົ້າເວົ້າໄດ້'),ok))}
 
 function uniq(a){var s={};return a.filter(function(x){return s[x.w]?0:(s[x.w]=1)})}
 
@@ -11917,27 +11916,29 @@ function comboFx(){var c=$('ps2c');if(!c)return;if(P.combo>=3){c.textContent=P.c
 
 /* ---------- bubbles ---------- */
 function spawn(now){var sky=$('ps2sky');if(!sky)return;if(P.qi>=P.q.length){P.q=P.q.concat(shuf(P.q.slice(0,P.q.length)));}
- var d=P.q[P.qi++],used=P.live.map(function(x){return x.lane}),lanes=[0,1,2].filter(function(l){return used.indexOf(l)<0}),lane=lanes[Math.floor(Math.random()*lanes.length)];if(lane==null)lane=1;
+ var d=P.q[P.qi++],used=P.live.map(function(x){return x.lane}),lanes=[0,1,2].filter(function(l){return used.indexOf(l)<0}),lane=1;
  var id=++P.seq,el=document.createElement('button');el.className='ps2-b';el.setAttribute('data-a','ps2tap');el.setAttribute('data-id',id);el.setAttribute('aria-label',O('Picture','ຮູບ'));
  el.innerHTML='<svg class="tm" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg><span class="pic">'+d.e+'</span><span class="hint"></span><span class="lab"></span>';
  sky.appendChild(el);var same=ALL.filter(function(x){return x.w!==d.w&&x.c===d.c}),others=shuf(same.length>=2?same:ALL.filter(function(x){return x.w!==d.w})).slice(0,2).map(function(x){return x.w});
  P.live.push({id:id,d:d,el:el,lane:lane,t0:now,dur:speed(),st:'go',ph:Math.random()*6,ops:shuf([d.w].concat(others))})}
-function pop(it,how){if(it.st!=='go')return;it.st='ok';var now=performance.now();it.t1=now;P.combo++;P.maxc=Math.max(P.maxc,P.combo);var pts=1+(P.combo>=5?2:P.combo>=3?1:0);P.score+=pts;P.caught.push(it.d);
+function pop(it,how){if(it.st!=='go')return;it.st='ok';var now=performance.now();it.t1=now;P.combo++;P.maxc=Math.max(P.maxc,P.combo);var pts=1;P.score+=pts;P.caught.push(it.d);
  it.el.classList.add('pop');it.el.querySelector('.lab').innerHTML='<b>'+E(it.d.w)+'</b>'+(pts>1?'<em>+'+pts+'</em>':'');
  burst(it.el);try{bump('psay')}catch(e){}if(!(IOS&&P.mic==='on'))try{window.HS&&HS.ding()}catch(e){}try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
- mascot(P.combo>=3?O('Wow! ','ວ້າວ! ')+it.d.w+'!':['Yes, '+it.d.w+'!',O('Great!','ເກັ່ງ!')+' '+it.d.w,it.d.w+' ✓'][P.caught.length%3],'ok');
+ mascot([O('Yes!','ຖືກຕ້ອງ!'),O('Great!','ເກັ່ງ!'),O('Well done!','ດີຫຼາຍ!')][P.caught.length%3],'ok');
  if(P.sel===it.id){P.sel=null;bar()}hud();comboFx()}
 function miss(it){if(it.st!=='go')return;it.st='miss';it.t1=performance.now();P.combo=0;P.lives--;P.missed.push(it.d);
  it.el.classList.add('miss');it.el.querySelector('.lab').innerHTML='<b>'+E(it.d.w)+'</b><small>'+E(it.d.lo)+'</small>';
  if(!(IOS&&P.mic==='on'))try{window.HS&&HS.buzz()}catch(e){}try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
  var l=$('ps2l');if(l){l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit')}
  mascot(O('It was “','ແມ່ນ “')+it.d.w+'”','no');if(P.sel===it.id){P.sel=null}hud();comboFx();
- if(P.lives<=0)setTimeout(end,900)}
+ if(P.lives<=0){P.over=1;micStop();var me=P;setTimeout(function(){if(P===me){P.paused=0;end()}},2000)}}
 function burst(el){var sky=$('ps2sky');if(!sky)return;var r=el.getBoundingClientRect(),s=sky.getBoundingClientRect(),cx=r.left-s.left+r.width/2,cy=r.top-s.top+r.height/2;
  for(var i=0;i<10;i++){var p=document.createElement('i');p.className='ps2-pt';p.style.left=cx+'px';p.style.top=cy+'px';var a=i/10*Math.PI*2,d=50+Math.random()*30;p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d+'px');p.style.background=['#F2B83B','#E5174F','#FF8FB0','#1F9D61'][i%4];sky.appendChild(p);setTimeout(function(x){return function(){x.remove()}}(p),700)}}
 function tick(now){if(!P||!P.run)return;P.raf=requestAnimationFrame(tick);if(P.paused)return;
- var sky=$('ps2sky');if(!sky){stop();return}var H=sky.clientHeight,W=sky.clientWidth;
- if(!P.last||now-P.last>(P.live.filter(function(x){return x.st==='go'}).length?2600:700)){if(P.live.filter(function(x){return x.st==='go'}).length<maxLive()){spawn(now);P.last=now}}
+ var sky=$('ps2sky');if(!sky){stop();return}var H=sky.clientHeight,W=sky.clientWidth,dt=P.pt?now-P.pt:0;P.pt=now;
+ /* the clock waits while the phone asks for the microphone */
+ if(P.mic==='try'){P.wt=(P.wt||0)+Math.min(dt,100);P.live.forEach(function(x){x.t0+=dt});P.last=P.last?P.last+dt:0;if(P.wt>15000){P.mic='off';P.micErr='wait';P.wt=0;bar()}return}P.wt=0;
+ if(!P.over&&(!P.last||now-P.last>(P.live.filter(function(x){return x.st==='go'}).length?2600:700))){if(P.live.filter(function(x){return x.st==='go'}).length<maxLive()){spawn(now);P.last=now}}
  P.live=P.live.filter(function(it){
   if(it.st!=='go'){if(now-it.t1>1100){it.el.remove();return false}return true}
   var f=(now-it.t0)/it.dur;if(f>=1){it.el.style.setProperty('--f',1);miss(it);return true}
@@ -11987,19 +11988,17 @@ function end(){if(!P||!P.run)return;stop();var n=P.caught.length,b=get('picbest'
  S.view='ps2res';render();try{if(n>=8&&typeof confetti==='function')setTimeout(confetti,200)}catch(e){}}
 function pauseOv(){var o=document.createElement('div');o.className='ps2-ov';o.id='ps2ov';o.innerHTML='<div class="box"><b>'+O('Paused','ຢຸດຊົ່ວຄາວ')+'</b><span>'+P.caught.length+O(P.caught.length===1?' word so far':' words so far',' ຄຳແລ້ວ')+'</span><button class="pr" data-a="ps2resume">'+O('Resume','ຫຼິ້ນຕໍ່')+'</button><button class="gh" data-a="ps2quit">'+O('End game','ຈົບເກມ')+'</button></div>';var s=$('ps2');if(s)s.appendChild(o)}
 
-A.ps2start=function(){begin(S.ps2c&&S.ps2c!=='all'?catPool():null)};
-A.ps2cat=function(d){S.ps2c=d.c};
-A.ps2miss=function(){var m=uniq(P&&P.missed||[]);begin(m.length>=3?m:m.concat(shuf(ALL).slice(0,3)))};
+A.ps2start=function(){begin(null)};
 A.ps2home=function(){stop();S.view='ps2home'};
 A.ps2back=function(){stop();S.view='hub';S.gm=null};
 A.ps2say=function(d){try{window.HS?HS.say(d.t,1):say(d.t,1)}catch(e){}};
-A.ps2pause=function(){if(!P||!P.run)return;P.paused=1;P.pausedAt=performance.now();micStop();pauseOv()};
-A.ps2resume=function(){if(!P)return;var dt=performance.now()-P.pausedAt;P.live.forEach(function(it){it.t0+=dt});P.last+=dt;P.paused=0;var o=$('ps2ov');if(o)o.remove();if(P.mic!=='off')micStart()};
+A.ps2pause=function(){if(!P||!P.run||P.over||P.paused)return;P.paused=1;P.pausedAt=performance.now();micStop();pauseOv()};
+A.ps2resume=function(){if(!P)return;var dt=performance.now()-P.pausedAt;P.live.forEach(function(it){it.t0+=dt});P.last+=dt;P.pt=0;P.paused=0;var o=$('ps2ov');if(o)o.remove();if(P.mic!=='off')micStart()};
 A.ps2quit=function(){if(!P)return;P.paused=0;var o=$('ps2ov');if(o)o.remove();P.run=1;end()};
 A.ps2tap=function(d){if(!P||P.paused)return;var it=P.live.filter(function(x){return String(x.id)===String(d.id)})[0];if(!it||it.st!=='go')return;
  if(P.mic==='on'){try{window.HS?HS.say(it.d.w[0],1):0}catch(e){}mascot(O('Say it! Starts with “','ເວົ້າເລີຍ! ຂຶ້ນຕົ້ນດ້ວຍ “')+it.d.w[0]+'”','idle');return}
  P.sel=it.id;bar()};
-A.ps2pick=function(d){var it=P&&P.live.filter(function(x){return x.id===P.sel})[0];if(!it)return;var w=it.ops[+d.i];if(w===it.d.w)pop(it);else{P.combo=0;comboFx();mascot(O('Not ','ບໍ່ແມ່ນ ')+w+'…','no');try{HS.buzz()}catch(e){}P.sel=null;bar()}};
+A.ps2pick=function(d){var it=P&&P.live.filter(function(x){return x.id===P.sel})[0];if(!it)return;var w=it.ops[+d.i];if(w===it.d.w)pop(it);else miss(it)};
 A.ps2mic=function(){if(!P)return;P.mic='try';P.fails=0;P.micErr='';bar();micStart()};
 
 /* ---------- routing ---------- */
@@ -21219,6 +21218,19 @@ html[data-theme="dark"]{--g-match:#28436A;--g-listen:#1F4D32;--g-say:#6B2438;--g
 :is(#app#app#app#app#app#app,body) .gq .bq-ch button[aria-checked="true"]{background:var(--gc);color:var(--s-ink)}
 :is(#app#app#app#app#app#app,body) :is(.ga.hb i,.ga.mc,.ga.ch i+i,.ga.cd i:nth-child(2)){background:var(--s-ink)!important;color:var(--gc)!important}:is(#app#app#app#app#app#app,body) .gq-ms small{font-size:15px}
 :is(#app#app#app#app#app#app,body) .ps2-play.gq{min-height:0;height:calc(100dvh - 56px - env(safe-area-inset-top,0px))}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-sky{min-height:200px}:is(#app#app#app#app#app#app,body) .ps2-play.gq .bq-hd{margin-bottom:8px}
+/* Picture Say: one big picture */
+:is(#app#app#app#app#app#app,body) .gq-po{display:flex;flex-direction:column;min-height:calc(100dvh - 250px - env(safe-area-inset-top,0px));max-height:720px;box-sizing:border-box}:is(#app#app#app#app#app#app,body) .gq-po .bq-go{flex:none}
+:is(#app#app#app#app#app#app,body) .gq-dm{position:relative;flex:1;min-height:210px;margin:-6px 0 8px;overflow:hidden}:is(#app#app#app#app#app#app,body) .gq-dm div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;animation:gqd 9s linear infinite}:is(#app#app#app#app#app#app,body) .gq-dm div:nth-child(2){animation-delay:3s}:is(#app#app#app#app#app#app,body) .gq-dm div:nth-child(3){animation-delay:6s}
+:is(#app#app#app#app#app#app,body) .gq-dm i,:is(#app#app#app#app#app#app,body) .gq-mw i{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--h6-card);font-style:normal;line-height:1}:is(#app#app#app#app#app#app,body) .gq-dm i{width:min(150px,20dvh);height:min(150px,20dvh);font-size:min(92px,12.5dvh)}:is(#app#app#app#app#app#app,body) .gq-dm i svg{width:92px;height:92px}
+:is(#app#app#app#app#app#app,body) .gq-dm b{padding:3px 18px;border-radius:16px;background:var(--s-ink);font-size:22px;line-height:1.5;color:var(--h6-card);animation:gqe 9s linear infinite;animation-delay:inherit}
+@keyframes gqd{0%{opacity:0;transform:translateY(40px)}4%{opacity:1}12%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-10px)}}@keyframes gqe{0%,13%{opacity:0}16%,100%{opacity:1}}
+:is(#app#app#app#app#app#app,body) .gq-bt{flex:none;font-size:18px;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .gq .ps2-sky .gq-bb{position:absolute;left:0;right:0;top:16px;z-index:2;margin:0;padding:0 16px;font-size:22px;text-align:center}
+:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b{width:min(180px,26dvh);height:min(180px,26dvh)}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b .pic{font-size:min(112px,16dvh)}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b .pic svg{width:112px;height:112px}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b .hint{bottom:-18px;padding:4px 14px;border-radius:14px;font-size:20px}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b .lab b{font-size:28px}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b.miss{background:var(--h6-card);opacity:1}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b.miss .pic{opacity:1}:is(#app#app#app#app#app#app,body) .ps2-play.gq .ps2-b.miss .lab small{font-size:20px}
+:is(#app#app#app#app#app#app,body) .gq-mw{display:flex;align-items:center;gap:16px;padding:16px;border-radius:26px;background:var(--h6-card);color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .gq-mw i{width:92px;height:92px;background:var(--gc);font-size:56px}:is(#app#app#app#app#app#app,body) .gq-mw div{flex:1;min-width:0}:is(#app#app#app#app#app#app,body) .gq-mw b{display:block;font-size:26px;line-height:1.35;overflow-wrap:anywhere}:is(#app#app#app#app#app#app,body) .gq-mw p{margin:0;font-size:19px;line-height:1.5}
+@media(max-height:620px){:is(#app#app#app#app#app#app,body) .gq-po{min-height:0}:is(#app#app#app#app#app#app,body) .gq-dm{min-height:170px}:is(#app#app#app#app#app#app,body) .gq-dm b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .gq-dm :is(div,b){animation:none!important}:is(#app#app#app#app#app#app,body) .gq-dm div:first-child{opacity:1}}
+@media(max-width:345px){:is(#app#app#app#app#app#app,body) .gq-mw{gap:12px;padding:14px}:is(#app#app#app#app#app#app,body) .gq-mw i{width:68px;height:68px;font-size:40px}:is(#app#app#app#app#app#app,body) .gq-mw b{font-size:21px}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
