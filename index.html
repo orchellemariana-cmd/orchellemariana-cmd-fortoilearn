@@ -6410,7 +6410,7 @@ function n(v){return (v||0).toLocaleString('en-US')}
 function img(r,z){return '<img src="'+avu(r)+'" alt="" width="'+z+'" height="'+z+'">'}
 /* crowns: 1 gold, 2 silver, 3 bronze */
 function crown(k){return '<svg class="cw c'+k+'" viewBox="0 0 64 46" aria-hidden="true"><path class="a" d="M9 38 4.5 14.5 19 24 32 7l13 17 14.500-9.500L55 38z"/><path class="b" d="M9 36h46v3.500a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z"/><circle class="a" cx="4.500" cy="13" r="4"/><circle class="a" cx="32" cy="5.500" r="4.800"/><circle class="a" cx="59.500" cy="13" r="4"/><path class="g" d="M32 21.500l4.500 5.500-4.500 5.500-4.500-5.500z"/></svg>'}
-function pod(R){return '<ol class="p6-pd">'+[1,0,2].map(function(i){var r=R[i],k=i+1;return r?'<li class="r'+k+'"><button data-a="pview" data-i="'+esc(r.id)+'"><span class="p6-h">'+crown(k)+img(r,i?72:96)+'</span><span class="bl"><b>'+esc(r.name||'Learner')+'</b><small>'+n(r.xp)+' XP</small><i>'+k+'</i></span></button></li>':'<li class="r'+k+' no"><span class="bl"><small>'+O('Free place','ຍັງຫວ່າງ')+'</small><i>'+k+'</i></span></li>'}).join('')+'</ol>'}
+function pod(R){return '<ol class="p6-pd">'+[1,0,2].map(function(i){var r=R[i],k=i+1,m=r&&r.id===LB.id;return r?'<li class="r'+k+(m?' me':'')+'"><button data-a="pview" data-i="'+esc(r.id)+'"><span class="p6-h">'+crown(k)+img(r,i?72:96)+'</span><span class="bl"><b>'+esc(r.name||'Learner')+'</b><small>'+n(r.xp)+' XP</small>'+(m?'<span class="yo">'+O('You','ເຈົ້າ')+'</span>':'')+'<i>'+k+'</i></span></button></li>':'<li class="r'+k+' no"><span class="bl"><small>'+O('Free place','ຍັງຫວ່າງ')+'</small><i>'+k+'</i></span></li>'}).join('')+'</ol>'}
 /* the profile that opens when you tap a learner */
 window.P7=function(cnt){var id=S.pvw,R=LB.rows||[],m=id===LB.id,r=null,k=0,i;for(i=0;i<R.length;i++)if(R[i].id===id){r=R[i];k=i+1}
  if(!r&&window.__pvx&&__pvx[id])r=__pvx[id];
@@ -6430,14 +6430,24 @@ window.P7=function(cnt){var id=S.pvw,R=LB.rows||[],m=id===LB.id,r=null,k=0,i;for
  +'<div class="p7-l"><p><b>'+O('Level ','ເລເວວ ')+l+'</b><span>'+n(x)+' XP</span></p><div class="s6-bar" role="progressbar" aria-label="XP" aria-valuemin="'+lo+'" aria-valuemax="'+hi+'" aria-valuenow="'+x+'"><i style="width:'+p+'%"></i></div>'+(hi>x?'<small>'+O(n(hi-x)+' XP to level '+(l+1),'ອີກ '+n(hi-x)+' XP ຮອດເລເວວ '+(l+1))+'</small>':'')+'</div>'
  +(B.length?'<h3>'+O('Badges','ຫຼຽນ')+'</h3><ul class="p7-m">'+B.map(function(b){return '<li><i aria-hidden="true">'+b[0]+'</i>'+b[1]+'</li>'}).join('')+'</ul>':'')
  +'</div><div class="p7-c">'+(m?'<button class="m" data-a="pvedit">'+O('Edit profile','ແກ້ໄຂໂປຣໄຟລ໌')+'</button>':on?ct(0,'m')+ct(1,'s')+fo:fo+ct(0,'s'))+'</div></div></div>'};
-function me(R){var k=-1,h,s,x=X().x,g;R.forEach(function(r,i){if(r.id===LB.id)k=i});
- if(!LB.joined&&k<0)return '<section class="p6-top"><h2>'+O('Join the leaderboard','ເຂົ້າຮ່ວມອັນດັບ')+'</h2><p>'+O('Other learners will see your nickname ('+esc(LBX.nm())+'), photo, level and XP.','ຜູ້ຮຽນຄົນອື່ນຈະເຫັນຊື່ຫຼິ້ນ ('+esc(LBX.nm())+'), ຮູບ, ເລເວວ ແລະ XP ຂອງເຈົ້າ.')+'</p>'+go('data-a="lbjoin"',O('Join','ເຂົ້າຮ່ວມ'),O('You can leave at any time','ອອກເມື່ອໃດກໍໄດ້'))+'</section>';
+/* you between the learner behind and the learner ahead, at your real distance */
+function race(R,k){var u=R[k-1],d=R[k+1],m=R[k],p;if(!u&&!d)return '';
+ var hx=u?u.xp||0:m.xp||0,lx=d?d.xp||0:0,mx=m.xp||0;p=!u?100:!d?Math.max(0,Math.min(74,mx/Math.max(1,hx)*100)):Math.max(28,Math.min(72,(mx-lx)/Math.max(1,hx-lx)*100));
+ function w(r,at,c,s){return '<div class="'+c+'" style="left:'+at+'%">'+img(r,54)+'<b>'+(c==='m'?O('You','ເຈົ້າ'):esc(r.name||'Learner'))+'</b>'+(s||'')+'</div>'}
+ return '<div class="lb-rc"><u style="width:'+p.toFixed(0)+'%"></u>'+(d?w(d,0,'','−'+n(Math.max(0,mx-lx))+' XP'):'')+(u?w(u,100,'','+'+n(Math.max(0,hx-mx))+' XP'):'')+w(m,p.toFixed(0),'m')+'</div>'}
+function me(R){var k=-1,h,s,x=X().x,g,rc='',e;R.forEach(function(r,i){if(r.id===LB.id)k=i});
+ if(!LB.joined&&k<0)return '<section class="p6-top"><h2>'+O('Join the leaderboard','ເຂົ້າຮ່ວມອັນດັບ')+'</h2><p>'+O('Other learners will see your nickname ('+esc(LBX.nm())+'), photo, profile text, level, XP and days in a row.','ຜູ້ຮຽນຄົນອື່ນຈະເຫັນຊື່ຫຼິ້ນ ('+esc(LBX.nm())+'), ຮູບ, ຂໍ້ຄວາມໂປຣໄຟລ໌, ເລເວວ, XP ແລະ ຈຳນວນມື້ທີ່ຝຶກຕິດຕໍ່ກັນ.')+'</p>'+go('data-a="lbjoin"',O('Join','ເຂົ້າຮ່ວມ'),O('You can leave at any time','ອອກເມື່ອໃດກໍໄດ້'))+'</section>';
  if(k===0){h=O('You’re number 1','ເຈົ້າຢູ່ອັນດັບ 1');s=O('Keep practising to stay on top.','ຝຶກຕໍ່ເພື່ອຮັກສາອັນດັບ.')}
- else if(k>0){g=Math.max(1,(R[k-1].xp||0)-(R[k].xp||0)+1);h=O('You’re number '+(k+1),'ເຈົ້າຢູ່ອັນດັບ '+(k+1));s=O(n(g)+' XP more to pass '+esc(R[k-1].name||'Learner')+'.','ອີກ '+n(g)+' XP ຈະແຊງ '+esc(R[k-1].name||'Learner')+'.')}
+ else if(k>0){g=Math.max(1,(R[k-1].xp||0)-(R[k].xp||0)+1);e=Math.ceil(g/10);h=O('You’re number '+(k+1),'ເຈົ້າຢູ່ອັນດັບ '+(k+1));s=O('About '+e+(e===1?' exercise':' exercises')+' to pass '+esc(R[k-1].name||'Learner')+'.','ຝຶກອີກປະມານ '+e+' ບົດ ຈະແຊງ '+esc(R[k-1].name||'Learner')+'.')}
  else if(R.length>=20){g=Math.max(1,(R[R.length-1].xp||0)-x+1);h=O('You have '+n(x)+' XP','ເຈົ້າມີ '+n(x)+' XP');s=O(n(g)+' XP more to get into the top 20.','ອີກ '+n(g)+' XP ຈະເຂົ້າ 20 ອັນດັບທຳອິດ.')}
  else{h=O('You’ve joined','ເຈົ້າເຂົ້າຮ່ວມແລ້ວ');s=O('Your name will show here in a moment.','ອີກບຶດໜຶ່ງ ຊື່ຂອງເຈົ້າຈະຂຶ້ນຢູ່ນີ້.')}
- return '<section class="p6-top"><h2>'+h+'</h2><p>'+s+'</p>'+go('data-a="tab" data-t="practice"',O('Earn more XP','ເກັບ XP ເພີ່ມ'),O('10 XP for each exercise','ແຕ່ລະບົດຝຶກໄດ້ 10 XP'))+'</section>'}
-function row(r,k){var m=r.id===LB.id,on=isF(r.id);return '<li'+(m?' class="me"':'')+'><span class="k">'+k+'</span><button class="p" data-a="pview" data-i="'+esc(r.id)+'">'+img(r,44)+'<span><b>'+esc(r.name||'Learner')+(m?O(' (you)',' (ເຈົ້າ)'):'')+'</b><small>'+n(r.xp)+' XP</small></span></button>'+(m?'':'<button class="f" data-a="fol" data-i="'+esc(r.id)+'" aria-pressed="'+on+'">'+(on?O('Following','ຕິດຕາມແລ້ວ'):O('Follow','ຕິດຕາມ'))+'</button>')+'</li>'}
+ return '<section class="p6-top"><h2>'+h+'</h2><p>'+s+'</p>'+(k>=0?race(R,k):'')+go('data-a="tab" data-t="practice"',O('Go and practise','ໄປຝຶກເລີຍ'),O('10 XP for each exercise','ແຕ່ລະບົດຝຶກໄດ້ 10 XP'))+'</section>'}
+var PA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.500" cy="8" r="3.700"/><path d="M2.800 19.500c.700-3.800 3.300-5.800 6.700-5.800s6 2 6.700 5.800',PF=PA+'M18.500 7.500v6M15.500 10.500h6"/></svg>',PO=PA+'M15.500 10.500l2.200 2.300 4-4.600"/></svg>';
+function row(r,k){var m=r.id===LB.id,on=isF(r.id),s=r.streak||0,nm=esc(r.name||'Learner');return '<li'+(m?' class="me"':'')+'><span class="k">'+k+'</span><button class="p" data-a="pview" data-i="'+esc(r.id)+'">'+img(r,44)+'<span><b>'+nm+(m?O(' (you)',' (ເຈົ້າ)'):'')+'</b><small>'+(s>1?O(s+' days in a row','ຕິດຕໍ່ກັນ '+s+' ມື້'):O('Level ','ເລເວວ ')+(r.lvl||1))+'</small></span></button><em>'+n(r.xp)+' <small>XP</small></em>'+(m?'<span class="nf"></span>':'<button class="f" data-a="fol" data-i="'+esc(r.id)+'" aria-pressed="'+on+'" aria-label="'+(on?O('Stop following ','ເຊົາຕິດຕາມ '):O('Follow ','ຕິດຕາມ '))+nm+'">'+(on?PO:PF)+'</button>')+'</li>'}
+function how(){return '<section class="p6-c lb-h"><h2>'+O('How you earn XP','ວິທີເກັບ XP')+'</h2><ul class="lb-xp"><li><b>10</b>'+O('for each exercise','ແຕ່ລະບົດຝຶກ')+'</li><li><b>20</b>'+O('for each new day you practise','ແຕ່ລະມື້ໃໝ່ທີ່ຝຶກ')+'</li><li><b>5</b>'+O('for each day in a row','ແຕ່ລະມື້ທີ່ຝຶກຕິດຕໍ່ກັນ')+'</li></ul></section>'}
+function inv(){return '<section class="p6-c lb-iv"><div><h2>'+O('Learn with a friend','ຮຽນກັບໝູ່')+'</h2><p class="p6-s">'+O('Send them the link to the app.','ສົ່ງລິ້ງແອັບໃຫ້ໝູ່.')+'</p></div><button data-a="lbinv">'+O('Invite','ຊວນໝູ່')+'</button></section>'}
+A.lbinv=function(){var u=location.origin+'/',tx=O('Learn English and IELTS with me on Fortoi Learn','ມາຮຽນພາສາອັງກິດ ແລະ IELTS ນຳກັນໃນ Fortoi Learn'),say=function(m){try{FXS.toast(m)}catch(_){}},cp=function(){try{navigator.clipboard.writeText(u).then(function(){say(O('Link copied. Paste it to your friend.','ກ໋ອບປີ້ລິ້ງແລ້ວ. ວາງສົ່ງໃຫ້ໝູ່ໄດ້ເລີຍ.'))},function(){say(u)})}catch(_){say(u)}};
+ if(navigator.share)navigator.share({title:'Fortoi Learn',text:tx,url:u}).catch(function(e){if(!e||e.name!=='AbortError')cp()});else cp()};
 function note(h,s,b){return '<div class="p6"><section class="p6-top"><h2>'+h+'</h2><p>'+s+'</p>'+(b||'')+'</section></div>'}
 A.lbf=function(d){S.lbf=d.v==='1'};
 window.P6={prog:function(){return '<div class="p6 pg27"><div class="pg-co">'+top()+daily()+weak()+'</div><div class="pg-co">'+days()+skills()+level()+'</div></div>'},
@@ -6446,8 +6456,9 @@ lb:function(){var R=LB.rows||[];
   :note(O('Sign in to see the leaderboard','ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງອັນດັບ'),O('You keep the '+X().x+' XP you have now.','XP '+X().x+' ທີ່ເຈົ້າມີຍັງຢູ່ຄືເກົ່າ.'),'<button class="h6-go" data-a="tab" data-t="profile"><span><b>'+O('Go to my profile','ໄປທີ່ໂປຣໄຟລ໌')+'</b></span>'+ARW+'</button>');
  if(!LB.ready&&!R.length)return '<div class="p6"><p class="p6-s p6-ld" role="status">'+O('Loading the leaderboard…','ກຳລັງໂຫຼດອັນດັບ…')+'</p></div>';
  var fo=R.filter(function(r){return isF(r.id)&&r.id!==LB.id}),F=!!S.lbf&&fo.length>0,rows=R.map(function(r,i){return {r:r,k:i+1}}).filter(function(q){return F?isF(q.r.id)&&q.r.id!==LB.id:q.k>3});
- return '<div class="p6 p6-lb">'+(R.length?pod(R):'')+me(R)+(rows.length||fo.length?'<section class="p6-c">'+(fo.length?'<div class="p6-tb"><button data-a="lbf" data-v="0" aria-pressed="'+!F+'">'+O('All learners','ທຸກຄົນ')+'</button><button data-a="lbf" data-v="1" aria-pressed="'+F+'">'+O('Following','ກຳລັງຕິດຕາມ')+' ('+fo.length+')</button></div>':'<h2>'+(R.length>=20?O('Top 20','20 ອັນດັບທຳອິດ'):O('All learners','ທຸກຄົນ'))+'</h2>')+'<ol class="p6-l">'+rows.map(function(q){return row(q.r,q.k)}).join('')+'</ol></section>':'')
- +(LB.joined?'<button class="p6-lv2" data-a="lbleave">'+O('Leave the leaderboard','ອອກຈາກອັນດັບ')+'</button>':'')+'</div>'}};
+ var none=!rows.length;
+ return '<div class="p6 p6-lb"><div class="lb-g'+(none?'':' two')+'"><div class="lb-s">'+(R.length?'<div>'+pod(R)+me(R)+'</div>':me(R))+(none?'':how())+'</div><div class="lb-s">'+(rows.length?'<section class="p6-c">'+(fo.length?'<div class="p6-tb"><button data-a="lbf" data-v="0" aria-pressed="'+!F+'">'+O('All learners','ທຸກຄົນ')+'</button><button data-a="lbf" data-v="1" aria-pressed="'+F+'">'+O('Following','ກຳລັງຕິດຕາມ')+' ('+fo.length+')</button></div>':'<h2>'+(R.length>=20?O('Top 20','20 ອັນດັບທຳອິດ'):O('All learners','ທຸກຄົນ'))+'</h2>')+'<ol class="p6-l">'+rows.map(function(q){return row(q.r,q.k)}).join('')+'</ol></section>':'')+(rows.length?'':none?how():'')+inv()
+ +(LB.joined?'<button class="p6-lv2" data-a="lbleave">'+O('Leave the leaderboard','ອອກຈາກອັນດັບ')+'</button>':'')+'</div></div></div>'}};
 })();
 </script>
 <script id="prog2js">
@@ -21887,6 +21898,39 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-bd.i{background:#
 :is(#app#app#app#app#app#app,body) .pg-ww svg{flex:none;width:18px;height:18px;color:var(--c-ink2)}
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .pg27 .p6-c{padding-left:14px;padding-right:14px}}
 @media(min-width:1024px){:is(#app#app#app#app#app#app,body) .p6.pg27{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}:is(#app#app#app#app#app#app,body) .p6.pg27>.pg-co{display:flex;flex-direction:column;gap:20px;grid-row:1!important;grid-column:1!important}:is(#app#app#app#app#app#app,body) .p6.pg27>.pg-co~.pg-co{grid-column:2!important}}
+
+html{--pd2:#ECEEF1}
+html[data-theme="dark"]{--pd2:#C8CACE}
+:is(#app#app#app#app#app#app,body) .lb-g>*+*{margin-top:0}
+:is(#app#app#app#app#app#app,body) .lb-g{display:flex;flex-direction:column;gap:16px}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-top{margin:0}
+:is(#app#app#app#app#app#app,body) .p6-pd .me .bl b::after{content:none}
+:is(#app#app#app#app#app#app,body) .p6-pd .yo{display:inline-block;margin:0 auto;padding:1px 9px;border-radius:9px;background:var(--pdk);color:#fff;font-size:13px;line-height:1.45;font-weight:700}
+:is(#app#app#app#app#app#app,body) .p6-pd .r3 .yo,:is(#app#app#app#app#app#app,body) .p6-pd .r2 .yo{margin-top:1px}:is(#app#app#app#app#app#app,body) .p6-pd .me i{font-size:24px;margin-bottom:5px}:is(#app#app#app#app#app#app,body) .p6-pd .r1.me i{font-size:42px}
+:is(#app#app#app#app#app#app,body) .lb-rc{position:relative;height:92px;margin:14px 28px 0!important}
+:is(#app#app#app#app#app#app,body) .lb-rc::before{content:"";position:absolute;left:0;right:0;top:27px;height:6px;border-radius:3px;background:var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .lb-rc>u{position:absolute;left:0;top:27px;height:6px;border-radius:3px;background:var(--c-act)}
+:is(#app#app#app#app#app#app,body) .lb-rc>div{position:absolute;top:0;width:88px;margin-left:-44px;text-align:center;font-size:13.5px;line-height:1.35;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .lb-rc img{display:block;width:40px;height:40px;margin:10px auto 6px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--h6-card);background:var(--h6-card)}
+:is(#app#app#app#app#app#app,body) .lb-rc .m{z-index:1}:is(#app#app#app#app#app#app,body) .lb-rc .m img{width:54px;height:54px;margin:3px auto 6px;box-shadow:0 0 0 3px var(--c-act)}
+:is(#app#app#app#app#app#app,body) .lb-rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l .p{min-height:72px}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l em{flex:none;font-style:normal;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--s-ink);text-align:right}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l em small{font-weight:500;font-size:13px}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l .f{display:grid;place-items:center;width:44px;height:44px;margin:0 -8px 0 0;padding:0;border-radius:50%}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l .f svg{width:24px;height:24px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .f[aria-pressed="true"]{color:var(--h6-ok)}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-l .nf{flex:none;width:36px}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-c:has(.p6-l){overflow:hidden}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .me{border-radius:0}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .me:last-child{margin-bottom:-6px;padding-bottom:6px}
+:is(#app#app#app#app#app#app,body) .lb-xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+:is(#app#app#app#app#app#app,body) .lb-xp li{margin:0;padding:0;font-size:14px;line-height:1.4;color:var(--s-mut)}:is(#app#app#app#app#app#app,body) .lb-xp li::before,:is(#app#app#app#app#app#app,body) .lb-xp li::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .lb-xp b{display:block;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.02em;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .lb-iv{display:flex;align-items:center;gap:16px}:is(#app#app#app#app#app#app,body) .lb-iv>div{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .lb-iv button{flex:none;min-height:48px;margin:0;padding:0 20px;border:0;border-radius:14px;background:var(--c-soft);box-shadow:none;font:inherit;font-size:16px;font-weight:700;color:var(--c-ink2);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .lb-g .p6-lv2{margin:0 auto!important}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .lb-g .p6-c{padding-left:14px;padding-right:14px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .me{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .k{width:20px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l li{gap:6px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l .p{gap:10px}:is(#app#app#app#app#app#app,body) .lb-g .p6-l img{width:40px;height:40px}:is(#app#app#app#app#app#app,body) .lb-rc{margin-left:24px!important;margin-right:24px!important}:is(#app#app#app#app#app#app,body) .lb-rc>div{width:76px;margin-left:-38px}:is(#app#app#app#app#app#app,body) .lb-iv{gap:12px}:is(#app#app#app#app#app#app,body) .lb-iv button{padding:0 14px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .p6.p6-lb{max-width:none}:is(#app#app#app#app#app#app,body) .lb-g.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}:is(#app#app#app#app#app#app,body) .lb-g:not(.two){max-width:640px;margin:0 auto}:is(#app#app#app#app#app#app,body) .lb-g .lb-s{gap:20px}}
+@media(max-width:1023px){:is(#app#app#app#app#app#app,body) .lb-g .lb-s{display:contents}:is(#app#app#app#app#app#app,body) .lb-g .lb-s>*{order:1}:is(#app#app#app#app#app#app,body) .lb-g .lb-s>.lb-h{order:2}:is(#app#app#app#app#app#app,body) .lb-g .lb-s>.lb-iv{order:3}:is(#app#app#app#app#app#app,body) .lb-g .lb-s>.p6-lv2{order:4}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .lb-s{display:flex;flex-direction:column;min-width:0}}:is(#app#app#app#app#app#app,body) .lb-s>*{margin:0!important}:is(#app#app#app#app#app#app,body) .lb-s .p6-lv2{align-self:center}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
