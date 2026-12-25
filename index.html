@@ -6235,7 +6235,7 @@ function steps(){var c=raw();return (MPLAN.now()||DEF).filter(function(p){return
 function goTo(x){return x.act?'data-a="'+x.act+'"':'data-a="jump" data-t="'+x.t+'" data-v="'+x.v+'"'}
 A.plwk=function(){window.__plw=!window.__plw};A.ploff=function(){MPLAN.off();window.__plw=0};
 function weekV(){var w=MPLAN.week(),own=!!MPLAN.now(),h='';
- if(w&&window.__plw)h+='<ol class="pl-w">'+w.days.map(function(d,i){return '<li'+(i===w.i?' aria-current="date"':'')+'><b>'+(i===w.i?O('Today','ມື້ນີ້'):dayN(MPLAN.day(i,w.s)))+'</b><span>'+MPLAN.list(d,L())+'</span></li>'}).join('')+'</ol>';
+ if(w&&window.__plw)h+='<ol class="mpw">'+w.days.map(function(d,i){return '<li'+(i===w.i?' aria-current="date"':'')+'><b>'+(i===w.i?O('Today','ມື້ນີ້'):dayN(MPLAN.day(i,w.s)))+'</b><span>'+MPLAN.list(d,L())+'</span></li>'}).join('')+'</ol>';
  return h+'<div class="pl-a"><button data-a="jfplan">'+(own?O('Change it with Mina','ປ່ຽນແຜນກັບ Mina'):O('Ask Mina to make my plan','ໃຫ້ Mina ວາງແຜນໃຫ້ຂ້ອຍ'))+'</button>'+(w?'<button data-a="plwk" aria-expanded="'+!!window.__plw+'">'+(window.__plw?O('Hide the days','ເຊື່ອງມື້ອື່ນໆ'):O('See all '+w.n+' days','ເບິ່ງທັງ '+w.n+' ມື້'))+'</button>':'')+(own&&(!w||window.__plw)?'<button data-a="ploff">'+O('Remove my plan','ລຶບແຜນຂອງຂ້ອຍ')+'</button>':'')+'</div>'}
 function dayN(d){return L()?'ວັນ'+WD[d.getDay()]:d.toLocaleDateString('en-GB',{weekday:'long'})}
 MPLAN.dayN=dayN;
@@ -9939,16 +9939,14 @@ var BELL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
 var BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
 /* ---------- one row ---------- */
-function row(it,d){var D=dn(it,d),p=it.p||'n',m=[];
+function row(it,d){var D=dn(it,d),p=it.p||'n',m=[],tag=(p!=='n'&&!D)?'<span class="pl-bd '+p+'">'+(lo()?PR[p][1]:PR[p][0])+'</span>':'';
  if(it.tm)m.push(E(it.tm));
- if(p!=='n')m.push('<span class="pl-bd '+p+'">'+(lo()?PR[p][1]:PR[p][0])+'</span>');
- if(late(it,d))m.push('<span class="pl-bd late">'+O('Late','ກາຍເວລາ')+'</span>');
- if(it.nt&&it.tm&&!D)m.push('<span class="pl-bd bell">'+BELL+'</span>');
- if(it.r)m.push(O('Every day','ທຸກມື້'));
+ if(it.r)m.push(it.tm?O('every day','ທຸກມື້'):O('Every day','ທຸກມື້'));
+ m=(m.length?'<span>'+m.join(', ')+'</span>':'')+(late(it,d)?'<span class="pl-lt">'+O('Late','ກາຍເວລາ')+'</span>':'')+(it.nt&&it.tm&&!D&&!late(it,d)?BELL:'');
  var s=sub(it),go=AK[it.k]&&AK[it.k][4];
  return '<li class="pl-it '+p+(D?' dn':'')+'"><button class="pl-ck" data-a="pltog" data-i="'+it.id+'" data-d="'+d+'" role="checkbox" aria-checked="'+D+'" aria-label="'+O('Done','ສຳເລັດ')+'">'+CK+'</button>'
   +'<span class="pl-em" aria-hidden="true">'+icon(it)+'</span>'
-  +'<button class="pl-tx" data-a="pledit" data-i="'+it.id+'"><b>'+E(title(it))+'</b>'+(s?'<span class="nt">'+E(s)+'</span>':'')+(m.length?'<small>'+m.join('<span aria-hidden="true">·</span>')+'</small>':'')+'</button>'
+  +'<button class="pl-tx" data-a="pledit" data-i="'+it.id+'"><span class="t1"><b>'+E(title(it))+'</b>'+tag+'</span>'+(s?'<span class="nt">'+E(s)+'</span>':'')+(m?'<small>'+m+'</small>':'')+'</button>'
   +(go?'<button class="pl-go" data-a="plgo" data-i="'+it.id+'">'+(D?O('Again','ອີກ'):PLAY+O('Start','ເລີ່ມ'))+'</button>':'')+'</li>'}
 
 /* "did you finish?" after the learner pressed Start */
@@ -9960,7 +9958,7 @@ function askDone(){var a=S.plAct;if(!a||Date.now()-a.t<45000)return'';var it=all
 function homeSec(){var d=today(),L=forDay(d),left=L.filter(function(x){return!dn(x,d)}).length;
  var h='<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'"><div class="pl-hd"><h2>'+O('My plan','ແຜນຂອງຂ້ອຍ')+'</h2><button class="pl-add" data-a="pladd">+ '+O('Add','ເພີ່ມ')+'</button></div>'+askDone();
  if(!L.length)return '<section class="pl-w pl-sec" aria-label="'+O('My plan','ແຜນຂອງຂ້ອຍ')+'">'+askDone()+'<button class="h6-own" data-a="pladd"><b>'+O('Add your own lesson','ເພີ່ມບົດຮຽນຂອງເຈົ້າເອງ')+'</b><small>'+O('Pick a time and we remind you.','ເລືອກເວລາ ແລ້ວແອັບຈະແຈ້ງເຕືອນ.')+'</small></button></section>';
- return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length+' ›':(left?left+' '+O('left today','ລາຍການທີ່ຍັງເຫຼືອ'):'🎉 '+O('All done today','ມື້ນີ້ຮຽນຄົບແລ້ວ'))+' · '+O('Open plan ›','ເປີດແຜນ ›'))+'</button></section>'}
+ return h+'<ul class="pl-list">'+L.slice(0,4).map(function(it){return row(it,d)}).join('')+'</ul><button class="pl-more" data-a="plopen">'+(L.length>4?O('See all ','ເບິ່ງທັງໝົດ ')+L.length:O('Open my plan','ເປີດແຜນຂອງຂ້ອຍ'))+'</button></section>'}
 
 /* ---------- full page ---------- */
 function ring(a,b){var r=21,c=2*Math.PI*r,f=b?a/b:0;return '<svg class="pl-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="26" cy="26" r="'+r+'" fill="none" stroke="#F2B83B" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'" transform="rotate(-90 26 26)"/></svg>'}
@@ -21705,13 +21703,13 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .q21 .q-n2 .end{color
 /* ===== the plan Mina makes ===== */
 :is(#app#app#app#app#app#app,body) .pl-a{display:flex;flex-wrap:wrap;gap:0 20px;margin:6px 0 0}
 :is(#app#app#app#app#app#app,body) .pl-a button{min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-ink2);cursor:pointer}
-:is(#app#app#app#app#app#app,body) .pl-w{margin:8px 0 0;padding:4px 16px;border-radius:18px;background:var(--c-soft);list-style:none}
-:is(#app#app#app#app#app#app,body) .pl-w li{display:flex;gap:14px;margin:0;padding:11px 0;border-top:1px solid var(--s-line);font-size:15px;line-height:1.45;color:var(--s-mut)}
-:is(#app#app#app#app#app#app,body) .pl-w li:first-child{border-top:0}
-:is(#app#app#app#app#app#app,body) .pl-w li::before,:is(#app#app#app#app#app#app,body) .pl-c li::before{display:none}
-:is(#app#app#app#app#app#app,body) .pl-w b{flex:0 0 92px;font-weight:700;color:var(--s-ink)}
-:is(#app#app#app#app#app#app,body) .pl-w span{flex:1;min-width:0}
-:is(#app#app#app#app#app#app,body) .pl-w li[aria-current] :is(b,span){color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .mpw{margin:8px 0 0;padding:4px 16px;border-radius:18px;background:var(--c-soft);list-style:none}
+:is(#app#app#app#app#app#app,body) .mpw li{display:flex;gap:14px;margin:0;padding:11px 0;border-top:1px solid var(--s-line);font-size:15px;line-height:1.45;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .mpw li:first-child{border-top:0}
+:is(#app#app#app#app#app#app,body) .mpw li::before,:is(#app#app#app#app#app#app,body) .pl-c li::before{display:none}
+:is(#app#app#app#app#app#app,body) .mpw b{flex:0 0 92px;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .mpw span{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .mpw li[aria-current] :is(b,span){color:var(--c-ink2)}
 :is(#app#app#app#app#app#app,body) .pl-c{margin:12px 0 4px;padding:14px 16px 4px;border-radius:18px;background:var(--c-soft);color:var(--s-ink)}
 :is(#app#app#app#app#app#app,body) .pl-c>p{margin:0 0 10px;font-size:15px;line-height:1.5}
 :is(#app#app#app#app#app#app,body) .pl-c>b{display:block;font-size:16px;font-weight:800}
@@ -21743,6 +21741,18 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .q21 .q-n2 .end{color
 .jfc.q21{z-index:9980!important}
 body:has(#mbar.ch) .tu-scroll{padding-bottom:84px!important}
 body:has(#mbar) #app{padding-bottom:76px}
+
+:is(#app#app#app#app#app#app,body) .pl-tx small>span,:is(#app#app#app#app#app#app,body) .pl-tx .t1>span{flex:none}
+:is(#app#app#app#app#app#app,body) .pl-tx .t1{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+:is(#app#app#app#app#app#app,body) .pl-tx .t1 b{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.3}
+:is(#app#app#app#app#app#app,body) .pl-tx .nt{white-space:normal;overflow:visible}
+:is(#app#app#app#app#app#app,body) .pl-tx small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-top:3px;font-size:14px;line-height:1.4;color:var(--s-mut,var(--pmu))}
+:is(#app#app#app#app#app#app,body) .pl-tx small svg{flex:none;width:14px;height:14px}
+:is(#app#app#app#app#app#app,body) .pl-tx small .pl-lt{font-weight:700;color:#B3123F}
+:is(#app#app#app#app#app#app,body) .pl-bd{padding:2px 9px;border-radius:10px;font-size:12.5px;line-height:1.5}
+:is(#app#app#app#app#app#app,body) .pl-bd.i{background:#FBEBC8;color:#7A4B00}:is(#app#app#app#app#app#app,body) .pl-bd.u{background:#FBDCE4;color:#A60F38}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-bd.i{background:#4A3714;color:#FFD98A}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-bd.u{background:#55182C;color:#FFB3C9}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .pl-tx small .pl-lt{color:#FF9DBB}
+:is(#app#app#app#app#app#app,body) .pl-it.dn .pl-tx b{opacity:.7}:is(#app#app#app#app#app#app,body) .pl-it.dn .pl-tx small{opacity:1}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
