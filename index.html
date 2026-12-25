@@ -17818,6 +17818,26 @@ var IC={
  pen:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'};
 var DAY=864e5,BOX=[.5,1,3,7,16,35];
 
+window.LXI=(function(){var TI={all:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  gen:'<path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"/><path d="M8.500 8.500h7M8.500 11.500h4"/>',
+  personal:'<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9.500" r="2.300"/><path d="M3 19c.500-3.500 2.700-5.300 5.500-5.300S13.500 15.500 14 19M15.500 14.700c3 0 5 1.500 5.500 4.300"/>',
+  study:'<rect x="3.500" y="8" width="17" height="11.500" rx="2"/><path d="M9 8V5.500h6V8M3.500 13h17M12 12v2.500"/>',
+  travel:'<path d="M10.500 13.500 3.500 11l1.500-1.500 7 .500L16.500 5.500c1-1 2.500-1.300 3-.800s.200 2-.800 3L14.500 12l.500 7-1.500 1.500-2.500-7L8 16.500v2.500l-1.200 1.200-1.300-2.700L2.800 16.200 4 15h2.500z"/>',
+  food:'<path d="M4 11.500h16a8 8 0 0 1-5 7.300V20H9v-1.200a8 8 0 0 1-5-7.300zM9 8.500c-1-1.500 1-2 0-4M13.500 8.500c-1-1.500 1-2 0-4"/>',
+  tech:'<rect x="5" y="5" width="14" height="10" rx="1.800"/><path d="M2.500 18.500h19"/>',
+  env:'<path d="M5 19c0-9 5-13.500 15-14 .300 10-4.500 14.500-11.500 13.500M5 19c1.500-4 4-6.500 8-8.500"/>',
+  home:'<path d="M4 11.500 12 4.500l8 7M6 10v9.500h12V10M10 19.500V14h4v5.500"/>',
+  hobby:'<circle cx="12" cy="12" r="8"/><path d="M12 8.200l3.500 2.500-1.300 4.100H9.800l-1.300-4.100zM12 4v4.200M19.600 9.800l-4.100.900M16.700 18.500l-2.500-3.700M7.300 18.500l2.500-3.700M4.400 9.800l4.100.900"/>',
+  shop:'<path d="M5 8.500h14l-1 11H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"/>',
+  culture:'<path d="M12 3v3M12 6c-1 2.500-3.500 4-7.500 4.500M12 6c1 2.500 3.500 4 7.500 4.500M6.500 10.300V14h11v-3.700M4 16.500 6 14h12l2 2.500M6.500 16.500v4M17.500 16.500v4M10.500 20.500V17h3v3.500M3.500 20.500h17"/>',
+  health:'<path d="M12 19.500C7 16 4 13 4 9.300A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 1.800C20 13 17 16 12 19.500z"/><path d="M7.500 12H10l1.500-2.500L13 14l1-2h2.500"/>',
+  weather:'<circle cx="9" cy="8.500" r="3"/><path d="M9 2.800v1M3.500 8.500h1M5 4.500l.700.700M13 4.500l-.700.700"/><path d="M8 19.500a3.200 3.200 0 0 1 .300-6.400 4.500 4.500 0 0 1 8.600.700 2.900 2.900 0 0 1 .200 5.700z"/>',
+  city:'<path d="M4 20V9h6v11M10 20V4h6v16M16 20v-8h4v8M2.500 20h19M12.500 8h1M12.500 12h1M12.500 16h1M6.500 12.500h1M6.500 16h1"/>',
+  edu:'<path d="M12 5 2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c1.500 1.500 3.300 2.300 5.500 2.300s4-.800 5.500-2.300v-4.500M21.500 9.500V15"/>',
+  plus:'<path d="M5 7.500h10v12H5zM9 7.500v-3h10v12h-4"/><path d="M10 11v5M7.500 13.500h5"/>'};
+ TI.crime='<path d="M12 4v16M7.500 20h9M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/>';TI.media='<path d="M4 10v4h3l8 4.500v-13L7 10zM18 9.500a4 4 0 0 1 0 5M7 14l1 5h2.500l-1-3.700"/>';TI.money='<ellipse cx="12" cy="6.500" rx="7" ry="2.800"/><path d="M5 6.500V12c0 1.500 3 2.800 7 2.800s7-1.300 7-2.800V6.500M5 12v5.500c0 1.500 3 2.800 7 2.800s7-1.300 7-2.800V12"/>';TI.sci='<path d="M9.500 4h5M10.500 4v6L5.500 18a1.500 1.500 0 0 0 1.300 2.300h10.400a1.500 1.500 0 0 0 1.300-2.300l-5-8V4M8 15h8"/>';TI.gov='<path d="M3.500 9.500 12 4.500l8.500 5zM5.500 9.500V17M10 9.500V17M14 9.500V17M18.500 9.500V17M3.500 19.500h17M5 17h14"/>';TI.graph='<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>';TI.link='<path d="M10 14a4 4 0 0 0 6 .400l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.400l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>';TI.hi='<path d="M8 12V6.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-5a1.500 1.500 0 0 1 3 0V11M14 11V7a1.500 1.500 0 0 1 3 0v7.500a6 6 0 0 1-6 6c-3 0-4-1.500-6.500-6a1.500 1.500 0 0 1 2.500-1.500l1 1.500V9"/>';TI.cafe='<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8.500 6V4M12.500 6V4"/>';TI.way='<path d="M12 20.500s6.500-5.500 6.500-10.500a6.500 6.500 0 0 0-13 0c0 5 6.500 10.500 6.500 10.500z"/><circle cx="12" cy="10" r="2.400"/>';TI.plan='<rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>';TI.phone='<path d="M5 5.500C5 13 11 19 18.500 19l1.500-3.500-4-2-1.700 1.700a11 11 0 0 1-5.500-5.500L10.500 8l-2-4z"/>';TI.bed='<path d="M3.500 18.500v-12M3.500 15.500h17v3M20.500 15.500V13a3 3 0 0 0-3-3H10v5.500M7 12.500h.010"/>';TI.sorry=TI.health.replace(/<path d="M7\.5 12H10[^>]*>/,'');
+ var M=['edu','study','tech','env','health','personal','travel','crime','media','money','sci','culture','city','gov','food','hobby','gen','graph','link','gen'],P={meet:'hi',cafe:'cafe',way:'way',plans:'plan',phone:'phone',sorry:'sorry',teacher:'edu',hotel:'bed'};
+ return function(id){var k=/^[wv]\d+$/.test(id)?M[+id.slice(1)]:P[id.slice(1)];return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(TI[k]||TI.gen)+'</svg>'}})();
 window.LSTEACH=function(C){
  var K=C.key,st=gl(K+'_st',{});st.xp=st.xp||0;st.done=st.done||{};st.srs=st.srs||{};st.last=st.last||'';
  function save(){pl(K+'_st',st)}
@@ -17867,7 +17887,7 @@ window.LSTEACH=function(C){
  function hint(en,l){L.tip=O(en,l);draw()}
  function ansT(c){var t=c.ty==='choice'?c.opts[c.ans]:(c.ty==='build'||c.ty==='spell')?c.answer:'';return /[\u0E80-\u0EFF]/.test(t)?(c.audio||''):t}
  function read(c){if(c.line){speakLine(c,c.line);return}var t=c.ty==='teach'?c.w+'.'+(c.ex?' '+c.ex:''):c.ty==='say'?c.text:c.ty==='build'?(c.listen?c.answer:''):c.ctxAudio||c.audio||'';if(t)say(t)}
- function enter(){var c=cur();if(!c){done();return}clearTimeout(L.ht);L.a=null;L.tip='';L.inp='';L.pk=[];L.heard=null;L.ai=null;L.busy=0;L.hint=0;L.tries=0;L.svI=-1;L.svP=0;L.svDone=1;if(c.sv)svLoad(c);draw();
+ function enter(){var c=cur();if(!c){done();return}clearTimeout(L.ht);L.a=null;L.tip='';L.inp='';L.pk=[];L.heard=null;L.ai=null;L.busy=0;L.hint=0;L.tries=0;L.svI=-1;L.svP=0;L.svDone=1;if(c.sv)svLoad(c);keep();draw();
   var b0=document.querySelector('#'+K+'-root .ls-body');if(b0)b0.scrollTop=0;
   if(c.ty==='model')playAll(0);else read(c);
   setTimeout(function(){var b=document.querySelector('#'+K+'-root .ls-card');if(b)b.focus&&b.focus({preventScroll:true})},50)}
@@ -17875,17 +17895,17 @@ window.LSTEACH=function(C){
  function mark(ok){var c=cur(),id=c.id||('c'+L.i);if(L.first[id]===undefined)L.first[id]=ok;if(c.it){var f=c.it.tid+'|'+c.it.key;if(L.first['it:'+f]===undefined||!ok)L.first['it:'+f]=(L.first['it:'+f]!==false)&&ok}}
  function award(n){L.xp+=n;st.xp+=n;try{bump(C.bump)}catch(e){}save()}
  function result(ok,line,explain){var c=cur();L.a={ok:ok,line:line||'',ex:explain||''};var firstTry=!c.retry&&L.tries===0;mark(ok);
-  if(ok){if(firstTry)award(10);confetti();draw();
+  if(ok){if(firstTry)award(10);draw();
    if(c.duo&&c.ty==='choice'&&c.line){anim(pick(C.anims.ok));speakLine(c,{who:'B',name:c.names&&c.names.B,en:c.opts[c.ans]})}
    else if(c.duo&&c.ty==='order'){playLines(c,c.lines.map(function(l){return{who:l.who,name:l.name,en:l.raw||l.en}}))}
    else if(c.ty!=='say'){var at=ansT(c);if(at)say(at)}}
   else{if(!c.retry&&c.requeue!==false){var cl=JSON.parse(JSON.stringify(c));cl.retry=1;cl.say=EN(function(){return C.retrySay()});if(cl.opts){var ans=cl.opts[cl.ans];cl.opts=shuf(cl.opts);cl.ans=cl.opts.indexOf(ans)}
     var j=L.i+1;while(j<L.cards.length&&L.cards[j].ph===c.ph)j++;L.cards.splice(j,0,cl)}
    draw();var a2=ansT(c);if(a2)say(a2)}}
- function done(){hush();L.view='done';var its=L.items||[];its.forEach(function(it){var f=L.first['it:'+it.tid+'|'+it.key];grade(it,f!==false)});
-  if(L.T&&!L.review){st.done[L.T.id]=(st.done[L.T.id]||0)+1;st.last=L.T.id}save();
+ function done(){hush();drop();L.view='done';var its=L.items||[];its.forEach(function(it){var f=L.first['it:'+it.tid+'|'+it.key];grade(it,f!==false)});
+  if(L.T&&!L.review){st.done[L.T.id]=(st.done[L.T.id]||0)+1;st.last=L.T.id}save();L.wday=its.length>0&&its.every(function(it){return /^[wp]/.test(it.tid)});if(L.wday)try{PDAY.add('w',its.length)}catch(e){}
   var tot=0,ok=0;Object.keys(L.first).forEach(function(k){if(k.indexOf('it:')===0)return;tot++;if(L.first[k])ok++});L.acc=tot?Math.round(ok/tot*100):100;
-  draw();confetti();teach(EN(function(){return C.doneSay(L.acc,its.length,L.review)}),L.acc>=60?C.anims.done:C.anims.ok[0])}
+  draw();teach(EN(function(){return C.doneSay(L.acc,its.length,L.review)}),L.acc>=60?C.anims.done:C.anims.ok[0])}
 
  /* ---------- answering ---------- */
  function choose(k){var c=cur();if(L.a)return;L.pk=[k];var ok=k===c.ans;result(ok,ok?null:EN(function(){return C.wrongSay(c.opts[c.ans],c)}),c.explain)}
@@ -17941,7 +17961,7 @@ window.LSTEACH=function(C){
   var n=L.cards.length,h='<header class="ls-top"><button class="ls-ic" data-ls="back" aria-label="'+O('Close lesson','ປິດບົດຮຽນ')+'">'+IC.x+'</button><div class="ls-pg" role="progressbar" aria-label="'+E(nm)+'" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+L.i+'"><i style="width:'+Math.max(3,L.i/n*100).toFixed(1)+'%"></i></div></header>';
   return h}
  function stage(){return '<div class="ls-fx" id="'+K+'-fx"></div>'}
- function spk(t,cls,slow){return '<button class="ls-spk'+(cls?' lz-'+cls:'')+'" data-ls="sayt" data-t="'+E(t)+'"'+(slow?' data-slow="1"':'')+' aria-label="'+O('Listen','ຟັງ')+'">'+(slow?IC.turtle:IC.spk)+'</button>'}
+ function spk(t,cls,slow){return '<button class="ls-spk'+(cls?' lz-'+cls:'')+(slow?' lx-s':'')+'" data-ls="sayt" data-t="'+E(t)+'"'+(slow?' data-slow="1"':'')+' aria-label="'+(slow?O('Slow','ຊ້າ'):O('Listen','ຟັງ'))+'">'+(slow?O('Slow','ຊ້າ'):IC.spk)+'</button>'}
  function hiWord(s,w){if(!w)return E(s);var re=new RegExp('('+String(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','i');return E(s).replace(re,'<mark>$1</mark>')}
  function micBtn(act,label){var dis=!TK();return '<button class="ls-mic'+(L.rec?' lz-rec':'')+'" data-ls="'+act+'"'+(dis?' aria-disabled="true"':'')+'><span class="lz-o">'+IC.mic+'</span><b>'+(L.rec?O('Listening… tap to stop','ກຳລັງຟັງ… ກົດເພື່ອຢຸດ'):label)+'</b></button>'+(L.rec?'<p class="ls-live" id="'+K+'-live">'+E(L.live||'…')+'</p>':'')+(L.micErr?'<p class="ls-err">'+E(L.micErr)+'</p>':'')}
  function heardView(){if(!L.heard)return '';var m=L.heard.m;return '<div class="ls-heard"><small>'+O('I heard','ຂ້ອຍໄດ້ຍິນ')+' · '+Math.round(m.score*100)+'%</small><p>'+m.w.map(function(w,i){return '<span class="'+(m.ok[i]?'lz-y':'lz-n')+'">'+E(w)+'</span>'}).join(' ')+'</p></div>'}
@@ -17954,10 +17974,10 @@ window.LSTEACH=function(C){
   else if(c.ty==='model'&&c.sv){h=svCard(c,lab)}
   else if(c.ty==='model'){h=kicker(lab)+(c.scene?'<p class="ls-scene">'+E(c.scene)+'</p>':'')+'<div class="ls-dlg">'+c.lines.map(function(l,i){return '<button class="ls-line '+(l.who==='B'?'lz-b':'lz-a')+(i===L.playing?' lz-on':'')+'" data-ls="line" data-i="'+i+'"><span class="lz-who">'+E(l.name||l.who)+'</span><span class="lz-tx"><b>'+(c.key?hiWord(l.en,c.key[i]):E(l.en))+'</b>'+(L.showLo&&l.lo?'<small>'+E(l.lo)+'</small>':'')+'</span></button>'}).join('')+'</div>'
     +'<div class="ls-row"><button class="ls-chip" data-ls="playall">'+IC.play+O('Play all','ຫຼິ້ນທັງໝົດ')+'</button><button class="ls-chip" data-ls="tlo">'+(L.showLo?O('Hide Lao','ເຊື່ອງພາສາລາວ'):O('Show Lao','ສະແດງພາສາລາວ'))+'</button>'+'</div>'}
-  else if(c.ty==='choice'){h=kicker(lab)+(c.line?'<button class="ls-cline" data-ls="cline"><span class="lz-who">'+E(c.line.name||c.line.who)+'</span><span class="lz-tx"><b>'+E(c.line.en)+'</b>'+(c.line.lo?'<small>'+E(c.line.lo)+'</small>':'')+'</span>'+IC.spk+'</button>':'')+'<div class="ls-qbox">'+(c.audio?'<button class="ls-play" data-ls="sayt" data-t="'+E(c.audio)+'">'+IC.spk+'<b>'+(a||!c.hideAudio?E(c.audioShow||c.audio):'? ? ?')+'</b></button>':'')+(c.q?'<p class="lz-q'+(c.qlo?' lz-lo':'')+'">'+c.q+'</p>':'')+(c.sub?'<p class="lz-s">'+E(c.sub)+'</p>':'')+'</div>'
+  else if(c.ty==='choice'){h=kicker(lab)+(c.line?'<button class="ls-cline" data-ls="cline"><span class="lz-who">'+E(c.line.name||c.line.who)+'</span><span class="lz-tx"><b>'+E(c.line.en)+'</b>'+(c.line.lo?'<small>'+E(c.line.lo)+'</small>':'')+'</span>'+IC.spk+'</button>':'')+'<div class="ls-qbox">'+(c.audio?'<button class="ls-play lx-p" data-ls="sayt" data-t="'+E(c.audio)+'">'+IC.spk+'<b>'+(a||!c.hideAudio?E(c.audioShow||c.audio):O('Listen again','ຟັງອີກ'))+'</b></button>':'')+(c.q?'<p class="lz-q'+(c.qlo?' lz-lo':'')+'">'+c.q+'</p>':'')+(c.sub?'<p class="lz-s">'+E(c.sub)+'</p>':'')+'</div>'
     +'<div class="ls-opts'+(c.long?' lz-long':'')+'">'+c.opts.map(function(o,k){var cl=a?(k===c.ans?'lz-ok':(L.pk[0]===k?'lz-bad':'lz-dim')):'';return '<button class="'+cl+'" data-ls="opt" data-k="'+k+'"'+(a?' disabled':'')+'><span class="lz-n">'+(k+1)+'</span><span class="lz-t">'+E(o)+'</span></button>'}).join('')+'</div>'}
   else if(c.ty==='spell'){var n=c.answer.length;h=kicker(lab)+'<div class="ls-qbox"><p class="lz-q lz-lo">'+E(c.lo)+'</p>'+(c.audio?'<button class="ls-play lz-sm" data-ls="sayt" data-t="'+E(c.audio)+'">'+IC.spk+'<b>'+O('Hear it','ຟັງ')+'</b></button>':'')+'</div>'
-    +'<div class="ls-hint">'+c.answer.split('').map(function(ch,i){return ch===' '?'<i class="lz-sp"></i>':'<i>'+((L.hint&&(i===0||c.answer[i-1]===' '))||(a&&!a.ok)?E(ch):'')+'</i>'}).join('')+'</div>'
+    +'<div class="ls-hint" aria-hidden="true">'+letters(c,a)+'</div>'
     +'<input class="ls-in" id="'+K+'-in" value="'+E(L.inp)+'" placeholder="'+O('Type the English word','ພິມຄຳພາສາອັງກິດ')+'" autocomplete="off" autocapitalize="off" spellcheck="false"'+(a?' disabled':'')+'>'}
   else if(c.ty==='build'||c.ty==='order'){var items=c.ty==='build'?c.tiles:c.lines.map(function(l){return l.en});
     h=kicker(lab)+(c.lo?'<div class="ls-qbox"><p class="lz-q lz-lo">'+E(c.lo)+'</p>'+(c.sub?'<p class="lz-s">'+E(c.sub)+'</p>':'')+'</div>':'')
@@ -17984,31 +18004,42 @@ window.LSTEACH=function(C){
   else if(c.ty==='spell')btn=a?cont:'<button class="ls-btn" data-ls="spell"'+(L.inp.trim()?'':' disabled')+'>'+O('Check','ກວດ')+'</button>';
   else if(c.ty==='build'||c.ty==='order'){var full=L.pk.length===(c.ty==='build'?c.tiles.length:c.lines.length);btn=a?cont:'<div class="ls-two"><button class="ls-btn2" data-ls="clear"'+(L.pk.length?'':' disabled')+'>'+O('Clear','ລ້າງ')+'</button><button class="ls-btn" data-ls="tiles"'+(full?'':' disabled')+'>'+O('Check','ກວດ')+'</button></div>'}
   else if(c.ty==='say')btn=a?cont:'<button class="ls-btn2 lz-wide" data-ls="skip">'+O('Skip speaking','ຂ້າມການເວົ້າ')+'</button>';
-  else if(c.ty==='write')btn=a?cont:'<div class="ls-two">'+(c.example?'<button class="ls-btn2" data-ls="skipw">'+O('Skip','ຂ້າມ')+'</button>':'')+'<button class="ls-btn" data-ls="write"'+(L.inp.trim().split(/\s+/).length>=2&&!L.busy?'':' disabled')+'>'+O('Check my answer','ກວດຄຳຕອບ')+'</button></div>';
-  if(a&&c.ty!=='write'&&!a.self){var ex=c.explain||'';fb='<div class="ls-res '+(a.ok?'lz-ok':'lz-bad')+'"><span class="lz-ic">'+(a.ok?IC.ok:IC.x)+'</span><div><b>'+(a.ok?pick2(c,O(['Correct!','Excellent!','Well done!'],['ຖືກຕ້ອງ!','ເກັ່ງຫຼາຍ!','ດີຫຼາຍ!'])):O('Not quite. The answer is:','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ:'))+(a.ok&&!c.retry&&L.tries===0?' <em>+10 XP</em>':'')+'</b>'+(!a.ok&&c.ty==='choice'?'<p class="lz-ans">'+E(c.opts[c.ans])+'</p>':'')+(ex?'<p>'+E(ex)+'</p>':'')+(!a.ok&&c.retry!==1&&c.requeue!==false?'<small>'+O('You’ll see this one again soon.','ຈະໄດ້ຝຶກຂໍ້ນີ້ອີກໃນບໍ່ຊ້າ.')+'</small>':'')+'</div></div>'}
+  else if(c.ty==='write')btn=a?cont:'<div class="ls-two"><button class="ls-btn2" data-ls="skipw">'+O('Skip','ຂ້າມ')+'</button><button class="ls-btn" data-ls="write"'+(L.inp.trim().split(/\s+/).length>=2&&!L.busy?'':' disabled')+'>'+O('Check my answer','ກວດຄຳຕອບ')+'</button></div>';
+  if(a&&c.ty!=='write'&&!a.self){var ex=c.explain||'';fb='<div class="ls-res '+(a.ok?'lz-ok':'lz-bad')+'"><span class="lz-ic">'+(a.ok?IC.ok:IC.x)+'</span><div><b>'+(a.ok?pick2(c,O(['Correct!','Excellent!','Well done!'],['ຖືກຕ້ອງ!','ເກັ່ງຫຼາຍ!','ດີຫຼາຍ!'])):(c.ty==='choice'&&!ex?O('Not quite. The answer is:','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ:'):O('Not quite','ຍັງບໍ່ຖືກ')))+(a.ok&&!c.retry&&L.tries===0?' <em>+10 XP</em>':'')+'</b>'+(!a.ok&&c.ty==='choice'&&!ex?'<p class="lz-ans">'+E(c.opts[c.ans])+'</p>':'')+(ex?'<p>'+E(ex)+'</p>':'')+(!a.ok&&c.retry!==1&&c.requeue!==false?'<small>'+O('We will ask this one again.','ຈະໄດ້ຝຶກຂໍ້ນີ້ອີກໃນບໍ່ຊ້າ.')+'</small>':'')+'</div></div>'}
   return '<footer class="ls-foot'+(a?(a.ok?' lz-ok':' lz-bad'):'')+'">'+fb+btn+'</footer>'}
  function pick2(c,arr){return arr[(L.i+(c.id||'').length)%arr.length]}
- function smp(t){if(t.items)return t.items.slice(0,t.g==='p'?2:4).map(function(x){return x.w}).join(t.g==='p'?' / ':', ');if(t.D){var d=t.D.n||t.D.f||t.D.i;return d&&d[0]?d[0].en||'':''}return t.S&&t.S[0]?t.S[0].en:''}
- function home(){var d=due(),own=C.groups().map(function(g){return g[0]}),G=L.g=own.indexOf(L.g)>=0?L.g:own[0],ts=C.topics().filter(function(t){return t.g===G}),lastT=ts.filter(function(t){return t.id===st.last})[0],nx=lastT||ts[0],un={w:['words','ຄຳ'],p:['phrases','ວະລີ'],v:['sentences','ປະໂຫຍກ']}[G];
+ /* the words or lines that come next in a topic, not always the first ones */
+ function smp(t){if(t.items)return (C.next?C.next(t,st):t.items).slice(0,t.g==='p'?2:5).map(function(x){return x.w});if(t.D){var k=['n','f','i'].filter(function(z){return t.D[z]}),d=t.D[k[(st.done[t.id]||0)%k.length]];return d&&d[0]?[d[0].en]:[]}var s=(t.S||[]).filter(function(x){return !st.srs[t.id+'|'+x.en]})[0]||(t.S||[])[0];return s?[s.en]:[]}
+ function fin(t){return t.g==='d'?(st.done[t.id]||0)>=Object.keys(t.D||{}).length:learned(t.id)>=C.total(t)}
+ function nxT(ts,id){var i=ts.map(function(t){return t.id}).indexOf(id);if(i<0)i=0;for(var k=0;k<ts.length;k++){var t=ts[(i+k)%ts.length];if(!fin(t))return t}return ts[i]}
+ function rsm(){var r=gl(K+'_rs',null);return r&&r.cards&&r.i<r.cards.length&&Date.now()-r.at<6048e5?r:null}
+ function keep(){if(L.review||!L.T||!L.i)return;pl(K+'_rs',{tid:L.T.id,g:L.T.g,cards:L.cards.slice(),items:L.items,phases:L.ph0,i:L.i,first:L.first,xp:L.xp,writes:L.writes,at:Date.now()})}
+ function drop(){try{localStorage.removeItem(K+'_rs')}catch(e){}}
+ function resume(r,T){var c=r.cards;c.items=r.items;c.phases=r.phases;L.T=T;L.cards=c;L.i=r.i;L.xp=r.xp||0;L.first=r.first||{};L.writes=r.writes||[];L.items=r.items||[];L.review=false;L.t0=Date.now();L.view='lesson';L.ph0=r.phases;enter()}
+ function home(){var d=due(),own=C.groups().map(function(g){return g[0]}),G=L.g=own.indexOf(L.g)>=0?L.g:own[0],ts=C.topics().filter(function(t){return t.g===G}),rs=rsm(),rt=rs&&rs.g===G?ts.filter(function(t){return t.id===rs.tid})[0]:null,nx=rt||nxT(ts,st.last),un={w:['words','ຄຳ'],p:['phrases','ວະລີ'],v:['sentences','ປະໂຫຍກ'],d:['lessons','ບົດຮຽນ']}[G];
   pl('ls_g',G);
-  var tabs=[['w',O('Words','ຄຳສັບ')],['p',O('Phrases','ວະລີ')],['d',O('Talking','ສົນທະນາ')],['v',O('Writing','ການຂຽນ')]];
+  var tabs=[['w',O('Words','ຄຳສັບ')],['p',O('Phrases','ວະລີ')],['d',O('Talking','ສົນທະນາ')],['v',O('Writing','ການຂຽນ')]],cnt=function(t){return G==='d'?[Math.min(st.done[t.id]||0,Object.keys(t.D).length),Object.keys(t.D).length]:[Math.min(learned(t.id),C.total(t)),C.total(t)]},pr=function(c){return O(c[0]?c[0]+' of '+c[1]+' '+un[0]:c[1]+' '+un[0],c[0]?c[0]+'/'+c[1]+' '+un[1]:c[1]+' '+un[1])},bar=function(c){return '<i class="lx-b"><u style="width:'+(c[0]?Math.max(3,Math.round(c[0]/c[1]*100)):0)+'%"></u></i>'};
   var h=header()+'<div class="ls-body lz-home"><div class="ls-seg" role="tablist">'+tabs.map(function(g){return '<button role="tab" data-ls="grp" data-g="'+g[0]+'" aria-selected="'+(g[0]===G)+'">'+g[1]+'</button>'}).join('')+'</div>';
-  h+='<section class="ls-next"><p>'+O('Lesson ','ບົດທີ ')+((st.done[nx.id]||0)+1)+', '+E(C.lessonInfo(nx))+'</p><h2>'+E(lo()?nx.lo:nx.en)+'</h2><p class="lz-sm" lang="en">'+E(smp(nx))+'</p><button class="ls-btn" data-ls="topic" data-id="'+nx.id+'">'+(lastT?O('Continue','ຮຽນຕໍ່'):O('Start','ເລີ່ມຮຽນ'))+'</button></section>';
+  var nc=cnt(nx),S9=smp(nx),all=[0,0];ts.forEach(function(t){var c=cnt(t);all[0]+=c[0];all[1]+=c[1]});
+  h+='<section class="ls-next"><p>'+O('Lesson ','ບົດທີ ')+((st.done[nx.id]||0)+1)+', '+(rt?O('step '+(rs.i+1)+' of '+rs.cards.length,'ຂັ້ນທີ '+(rs.i+1)+'/'+rs.cards.length):E(C.lessonInfo(nx)))+'</p><h2>'+E(lo()?nx.lo:nx.en)+'</h2>'
+   +(rt?bar([rs.i,rs.cards.length]):S9.length>1?'<ul class="lx-w" lang="en">'+S9.map(function(w){return '<li>'+E(w)+'</li>'}).join('')+'</ul>':'<p class="lz-sm" lang="en">'+E(S9[0]||'')+'</p>')
+   +'<button class="ls-btn" data-ls="topic" data-id="'+nx.id+'">'+(rt?O('Go on with this lesson','ຮຽນບົດນີ້ຕໍ່'):st.done[nx.id]?O('Continue','ຮຽນຕໍ່'):O('Start','ເລີ່ມຮຽນ'))+'</button>'+(rt?'<button class="lx-r" data-ls="fresh" data-id="'+nx.id+'">'+O('Start again','ເລີ່ມໃໝ່')+'</button>':'')+'</section>';
   if(d.length)h+='<button class="ls-rev" data-ls="review"><span><b>'+O('Review '+d.length+(d.length===1?' item':' items'),'ທົບທວນ '+d.length+' ລາຍການ')+'</b><small>'+O('Practise them again before you forget','ຝຶກອີກຄັ້ງ ກ່ອນຈະລືມ')+'</small></span>'+IC.cal+'</button>';
-  h+='<h3 class="ls-h">'+O('All topics','ຫົວຂໍ້ທັງໝົດ')+'</h3><ul class="ls-tl">'+ts.map(function(t){var n=learned(t.id),tot=C.total(t),p=Math.min(100,Math.round(n/Math.max(1,tot)*100)),dn=st.done[t.id]||0,nl=t.D&&G==='d'?Object.keys(t.D).length:0;
-    var s=p>=100?O('Finished','ຈົບແລ້ວ'):nl?(dn?O(dn+(dn===1?' lesson done':' lessons done'),'ຮຽນແລ້ວ '+dn+' ບົດ'):O(nl+' lessons',nl+' ບົດຮຽນ')):(n?O(n+' of '+tot,n+'/'+tot):O(tot+' '+un[0],tot+' '+un[1]));
-    return '<li><button data-ls="topic" data-id="'+t.id+'"><span><b>'+E(lo()?t.lo:t.en)+'</b><small lang="en">'+E(smp(t))+'</small>'+(n?'<i><u style="width:'+Math.max(4,p)+'%"></u></i>':'')+'</span><em>'+s+'</em></button></li>'}).join('')+'</ul>';
+  h+='<div class="lx-h"><h3 class="ls-h">'+O('All topics','ຫົວຂໍ້ທັງໝົດ')+'</h3><span>'+pr(all)+'</span></div><ul class="ls-tl">'+ts.map(function(t){var c=cnt(t);
+    return '<li><button data-ls="topic" data-id="'+t.id+'"><i class="lx-i">'+LXI(t.id)+'</i><span><b>'+E(lo()?t.lo:t.en)+'</b><small>'+(fin(t)?O('Finished','ຈົບແລ້ວ'):pr(c))+'</small>'+(c[0]&&c[0]<c[1]?bar(c):'')+'</span><svg class="lx-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></li>'}).join('')+'</ul>';
   return h+'</div>'}
  function lesson(){return header()+stage(0)+'<div class="ls-body">'+card()+'</div>'+foot()}
- function doneV(){var its=L.items||[],mins=Math.max(1,Math.round((Date.now()-L.t0)/6e4));
-  var h=header()+stage(0)+'<div class="ls-body lz-done"><div class="ls-win"><b>'+(L.review?O('Review complete!','ທົບທວນສຳເລັດ!'):O('Lesson complete!','ຈົບບົດຮຽນແລ້ວ!'))+'</b><span>'+E(L.review?O('Great memory work.','ຝຶກຄວາມຈຳໄດ້ດີ.'):C.doneSub(L.T))+'</span>'
-   +'<div class="ls-stats"><div><b>'+L.acc+'%</b><small>'+O('Accuracy','ຄວາມຖືກຕ້ອງ')+'</small></div><div><b>+'+L.xp+'</b><small>XP</small></div><div><b>'+mins+'</b><small>'+O('minutes','ນາທີ')+'</small></div></div></div>';
-  if(its.length)h+='<h3 class="ls-h">'+E(O(C.learnedT[0],C.learnedT[1]))+'</h3><div class="ls-list">'+its.map(function(it){var f=L.first['it:'+it.tid+'|'+it.key]!==false;return '<div class="'+(f?'':'lz-rv')+'">'+spk(it.say||it.key)+'<span class="lz-t"><b>'+E(it.show||it.key)+'</b><small>'+E(it.lo||'')+'</small></span><em>'+(f?'✓':O('review','ທົບທວນ'))+'</em></div>'}).join('')+'</div>';
+ function doneV(){var its=L.items||[],T=L.T,G=T?T.g:'',good=its.filter(function(it){return L.first['it:'+it.tid+'|'+it.key]!==false}).length,ks=Object.keys(L.first).filter(function(k){return k.indexOf('it:')!==0}),ok=ks.filter(function(k){return L.first[k]}).length,un={w:['words','ຄຳ'],p:['phrases','ວະລີ']}[G];
+  var bar=function(a,b){return '<i class="lx-b"><u style="width:'+Math.round(Math.min(1,a/Math.max(1,b))*100)+'%"></u></i>'},day=0,goal=10;try{day=PDAY.count().w;goal=PDAY.goal()}catch(e){}
+  var h=header()+stage(0)+'<div class="ls-body lz-done lx-e"><h2>'+(L.review?O('Review finished','ທົບທວນຈົບແລ້ວ'):un?(good===its.length?O('You learned '+good+' '+un[0],'ເຈົ້າຮຽນໄດ້ '+good+' '+un[1]):good?O('You know '+good+' of '+its.length+' '+un[0],'ເຈົ້າຈື່ໄດ້ '+good+' ຈາກ '+its.length+' '+un[1]):O('Good start','ເລີ່ມຕົ້ນໄດ້ດີ')):O('Lesson finished','ຈົບບົດຮຽນແລ້ວ'))+'</h2><p>'+(ks.length?O(ok+' of '+ks.length+' answers right the first time. ','ຕອບຖືກຄັ້ງທຳອິດ '+ok+' ຈາກ '+ks.length+'. '):'')+(L.xp?'+'+L.xp+' XP':'')+'</p>';
+  var tot=T?(G==='d'?Object.keys(T.D||{}).length:C.total(T)):0,have=T?Math.min(tot,G==='d'?(st.done[T.id]||0):learned(T.id)):0;
+  if(T||L.wday)h+='<div class="lx-g">'+(T?'<p>'+E(lo()?T.lo:T.en)+'<span>'+O(have+' of '+tot,have+'/'+tot)+'</span></p>'+bar(have,tot):'')+(L.wday?'<p>'+O('Words today','ຄຳສັບມື້ນີ້')+'<span>'+O(day+' of '+goal,day+'/'+goal)+'</span></p>'+bar(day,goal):'')+'</div>';
+  if(its.length)h+='<div class="ls-list">'+its.map(function(it){var f=L.first['it:'+it.tid+'|'+it.key]!==false;return '<div class="'+(f?'':'lz-rv')+'">'+spk(it.say||it.key)+'<span class="lz-t"><b lang="en">'+E(it.show||it.key)+'</b><small lang="lo">'+E(it.lo||'')+'</small></span><em>'+(f?O('Known','ຈື່ແລ້ວ'):O('Comes back','ຈະກັບມາ'))+'</em></div>'}).join('')+'</div>';
   if(L.writes.length)h+='<h3 class="ls-h">'+O('Your sentences','ປະໂຫຍກຂອງເຈົ້າ')+'</h3><div class="ls-list lz-w">'+L.writes.map(function(x){return '<div>'+spk(x.better||x.you)+'<span class="lz-t"><b>'+E(x.better||x.you)+'</b>'+(x.better&&!same(x.better,x.you)?'<small><s>'+E(x.you)+'</s></small>':'')+'</span></div>'}).join('')+'</div>';
-  h+='<p class="ls-sm lz-c">'+IC.cal+' '+O('These come back for review in the next days, so you remember them for good.','ສິ່ງເຫຼົ່ານີ້ຈະກັບມາໃຫ້ທົບທວນໃນມື້ຕໍ່ໆໄປ ເພື່ອໃຫ້ຈື່ໄດ້ດົນ.')+'</p>';
-  h+='<button class="ls-sv'+(L.saved?' lz-done':'')+'" data-ls="save"'+(L.saved?' disabled':'')+'>'+(L.saved?'✓ '+O('Saved to My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):''+O('Save to My notes','ບັນທຶກໃສ່ໂນ້ດ'))+'</button>';
-  h+='<div class="ls-two lz-end">'+(L.T&&!L.review?'<button class="ls-btn" data-ls="topic" data-id="'+L.T.id+'">'+O('Next lesson','ບົດຕໍ່ໄປ')+'</button>':'')+'<button class="ls-btn2" data-ls="home">'+O('All topics','ຫົວຂໍ້ທັງໝົດ')+'</button></div>';
-  return h+'</div>'}
+  h+='<p style="margin-top:14px">'+O('We ask you these again in the next days, so you remember them.','ຈະຖາມຄືນໃນມື້ຕໍ່ໆໄປ ເພື່ອໃຫ້ເຈົ້າຈື່ໄດ້.')+'</p><button class="ls-sv'+(L.saved?' lz-done':'')+'" data-ls="save"'+(L.saved?' disabled':'')+'>'+(L.saved?O('Saved in My notes','ບັນທຶກໃສ່ໂນ້ດແລ້ວ'):O('Save to My notes','ບັນທຶກໃສ່ໂນ້ດ'))+'</button></div>';
+  var nt=T&&!L.review?nxT(C.topics().filter(function(t){return t.g===G}),T.id):null;
+  return h+'<footer class="ls-foot lx-f">'+(nt?'<button class="ls-btn" data-ls="topic" data-id="'+nt.id+'">'+(nt.id===T.id?O('Next lesson','ບົດຕໍ່ໄປ'):O('Next: ','ຕໍ່ໄປ: ')+E(lo()?nt.lo:nt.en))+'</button>':'')+'<button class="ls-btn2" data-ls="home">'+O('All topics','ຫົວຂໍ້ທັງໝົດ')+'</button></footer>'}
+ function letters(c,a){var v=L.inp;return c.answer.split('').map(function(ch,i){if(ch===' ')return '<i class="lz-sp"></i>';var t=a&&!a.ok?ch:(v[i]||'').trim(),g=!t&&L.hint&&(i===0||c.answer[i-1]===' ');return '<i'+(g?' class="g"':'')+'>'+E(t||(g?ch:''))+'</i>'}).join('')}
  function confetti(){var r=document.getElementById(K+'-fx');if(!r)return;var h='',c=C.conf;for(var i=0;i<26;i++)h+='<i style="left:'+(Math.random()*100)+'%;background:'+pick(c)+';animation-delay:'+(Math.random()*.25)+'s"></i>';r.innerHTML=h;clearTimeout(L.cf);L.cf=setTimeout(function(){r.innerHTML=''},1800)}
  function draw(){if(!L.open)return;var r=root(),b=r.querySelector('.ls-body'),sc=b?b.scrollTop:0,ae=document.activeElement,foc=ae&&ae.id===K+'-in',pos=foc?ae.selectionStart:0;
   var cs=L.view==='lesson'?cur():null;r.innerHTML='<div class="lsx t-les g-'+(L.view!=='home'&&L.T?L.T.g:L.g||C.groups()[0][0])+' v-'+L.view+'">'+(L.view==='lesson'?lesson():L.view==='done'?doneV():home())+'</div>';mount3d();
@@ -18019,7 +18050,7 @@ window.LSTEACH=function(C){
  function close(){hush();TK()&&TKIT.abort();L.open=0;var r=document.getElementById(K+'-root');if(r)r.remove();document.documentElement.classList.remove('ls-on');if(L.v){try{L.v.kill()}catch(e){}L.v=null}if(L.p){try{L.p.kill()}catch(e){}L.p=null}}
  function goHome(){hush();TK()&&TKIT.abort();L.rec=0;L.view='home';L.said='';draw();teach(EN(function(){return C.homeSay()}),'idle')}
  function saveNotes(){var n=0;(L.items||[]).forEach(function(it){try{if(typeof addNote==='function'){addNote(it.nt||'word',it.show||it.key,(it.lo||'')+(it.ex?' — '+it.ex:''));n++}}catch(e){}});L.writes.forEach(function(x){try{if(typeof addNote==='function'){addNote('sentence',x.better||x.you,'');n++}}catch(e){}});L.saved=1;draw();try{FXS.toast(O('Saved '+n+' to My notes','ບັນທຶກ '+n+' ລາຍການໃສ່ໂນ້ດແລ້ວ'))}catch(e){}}
- document.addEventListener('input',function(e){if(!L.open||!e.target||e.target.id!==K+'-in')return;L.inp=e.target.value;var c=cur();
+ document.addEventListener('input',function(e){if(!L.open||!e.target||e.target.id!==K+'-in')return;L.inp=e.target.value;var c=cur();if(c&&c.ty==='spell'){var lt9=document.querySelector('#'+K+'-root .ls-hint');if(lt9)lt9.innerHTML=letters(c,null)}
   var f=document.querySelector('#'+K+'-root .ls-foot .ls-btn[data-ls="spell"],#'+K+'-root .ls-foot .ls-btn[data-ls="write"]');if(f)f.disabled=c&&c.ty==='write'?L.inp.trim().split(/\s+/).length<2:!L.inp.trim();
   var ct=document.querySelector('#'+K+'-root .ls-write .lz-ct');if(ct)ct.textContent=(L.inp.trim()?L.inp.trim().split(/\s+/).length:0)+' '+O('words','ຄຳ');
   if(c&&c.need){var nd=document.querySelectorAll('#'+K+'-root .ls-need span');[].forEach.call(nd,function(s,i){var u=norm(L.inp).indexOf(norm(c.need[i]))>=0;s.className=u?'lz-u':'';s.textContent=(u?'✓ ':'')+c.need[i]})}},true);
@@ -18029,7 +18060,8 @@ window.LSTEACH=function(C){
   if(a==='back'){if(L.view==='home')close();else goHome()}
   else if(a==='home')goHome();
   else if(a==='grp'){var g=t.getAttribute('data-g');if(C.groups().some(function(x){return x[0]===g})){hush();L.g=g;draw()}else{e.stopPropagation();close();A.lsopen({g:g})}}
-  else if(a==='topic'){var T=C.topics().filter(function(x){return x.id===t.getAttribute('data-id')})[0];if(T){L.saved=0;var cs=C.build(T,st);if(cs&&cs.length)startLesson(T,cs)}}
+  else if(a==='topic'){var T=C.topics().filter(function(x){return x.id===t.getAttribute('data-id')})[0];if(T){L.saved=0;var r9=rsm();if(r9&&r9.tid===T.id){resume(r9,T);return}var cs=C.build(T,st);if(cs&&cs.length)startLesson(T,cs)}}
+  else if(a==='fresh'){drop();var T8=C.topics().filter(function(x){return x.id===t.getAttribute('data-id')})[0];if(T8){L.saved=0;startLesson(T8,C.build(T8,st))}}
   else if(a==='review'){var d=due().slice(0,8);if(d.length){L.saved=0;var rc=C.review(d.map(function(x){return x.d}),st);if(rc&&rc.length)startLesson(null,rc,1)}}
   else if(a==='next')next();
   else if(a==='opt')choose(+t.getAttribute('data-k'));
@@ -18041,7 +18073,7 @@ window.LSTEACH=function(C){
   else if(a==='trysay'){if(!TK()){hint('Listen and repeat it out loud.','ຟັງ ແລ້ວເວົ້າຕາມ.');say(c.w,null,1);return}trySay()}
   else if(a==='saycheck')sayCheck();
   else if(a==='selfsaid')selfSaid();
-  else if(a==='skip'){mark(true);L.a={ok:true,self:1};next()}
+  else if(a==='skip'){next()}
   else if(a==='skipw'){next()}
   else if(a==='dict')dictate();
   else if(a==='idea'){L.idea=!L.idea;draw()}
@@ -18096,7 +18128,7 @@ function pickItems(T,st,n){var fresh=T.items.filter(function(x){return !st.srs[T
 function build(T,st){var P=isP(T),n=P?4:5,X=pickItems(T,st,n),C=[],num=(st.done[T.id]||0)+1,top=(T.en||'').toLowerCase();
  /* 1 — LEARN */
  X.forEach(function(x,i){var it=item(T,x);
-  C.push({ty:'teach',ph:0,id:'t'+i,w:x.w,pos:x.reg?O(REG[x.reg][0],REG[x.reg][1]):x.pos,lo:x.lo,note:P?O(x.nte,x.nt):x.nt,ex:x.ex,k:[(P?'New phrase ':'New word ')+(i+1)+' / '+n,(P?'ວະລີໃໝ່ ':'ຄຳໃໝ່ ')+(i+1)+' / '+n],anim:i===0?'greet':null,
+  C.push({ty:'teach',ph:0,id:'t'+i,w:x.w,pos:x.reg?O(REG[x.reg][0],REG[x.reg][1]):x.pos,lo:x.lo,note:P?O(x.nte,x.nt):x.nt,ex:x.ex,k:[(P?'New phrase ':'New word ')+(i+1)+' of '+n,(P?'ວະລີໃໝ່ ':'ຄຳໃໝ່ ')+(i+1)+' / '+n],anim:i===0?'greet':null,
    say:(i===0?'Lesson '+num+'. Today I will teach you '+n+(P?' useful phrases':' new words')+' about '+top+'. First, listen and repeat. ':'Next one. ')+(P?x.w+' '+(x.nte?(x.nte.match(/^[^.!?]*[.!?]?/)||[''])[0]:''):x.w+'. '+x.w+'.'+(x.ex?' Listen: '+x.ex:''))+' Now you say it!'})});
  
  if(P&&T.D){var best=null;['n','f','i'].forEach(function(r){var d=T.D[r];if(!d)return;d.forEach(function(l,j){var hit=X.filter(function(x){return nrm(l.en).indexOf(nrm(x.w))>=0}).length;if(hit&&(!best||hit>best.h))best={r:r,j:j,h:hit}})});
@@ -18106,7 +18138,7 @@ function build(T,st){var P=isP(T),n=P?4:5,X=pickItems(T,st,n),C=[],num=(st.done[
     say:'',k:['In a real conversation','ໃນບົດສົນທະນາແທ້']})}}
  /* 2 — PRACTISE: recognise → understand in context → recall */
  shuf(X).forEach(function(x,i){C.push(choiceCard({ph:1,id:'h'+i,it:item(T,x),right:x.lo,wrong:others(T,x,3,function(y){return y.lo}),audio:x.w,hideAudio:1,q:'',explain:x.w+' = '+x.lo,
-  say:(i===0?('Now let’s practise. Listen, and choose the meaning. '):'')+x.w,k:['Listen & choose the meaning','ຟັງ ແລ້ວເລືອກຄວາມໝາຍ']}))});
+  say:(i===0?('Now let’s practise. Listen, and choose the meaning. '):'')+x.w,k:['Listen and choose the meaning','ຟັງ ແລ້ວເລືອກຄວາມໝາຍ']}))});
  shuf(X).forEach(function(x,i){var g=P?'':gapOf(x);
   if(g)C.push(choiceCard({ph:1,id:'g'+i,it:item(T,x),right:x.w,wrong:others(T,x,3,function(y){return y.w}),q:E(g).replace('_____','<u>_____</u>'),explain:x.ex,
    say:i===0?('Good! Now use the words in real sentences. Which word fits the gap?'):pick(false?['ຄຳໃດເໝາະ?','ເຕີມປະໂຫຍກໃຫ້ຄົບ.','ອ່ານດີໆ. ຄຳໃດເໝາະ?']:['Which word fits?','Complete the sentence.','Read carefully. Which one fits?']),k:['Use it in context','ໃຊ້ໃນປະໂຫຍກ'],long:0}));
@@ -18139,7 +18171,7 @@ var T1=LSTEACH({key:'wc',theme:'t-boy',voice:'boy',bump:'vocab',nameEn:'',data:f
  groups:function(){return [['w','IELTS words','ຄຳສັບ IELTS'],['p','Everyday phrases','ວະລີປະຈຳວັນ']]},
  topics:function(){return TOP},total:function(T){return T.items.length},lessonInfo:function(T){return isP(T)?O('4 phrases','4 ວະລີ'):O('5 words','5 ຄຳ')},
  learnedT:['Words you learned','ຄຳທີ່ໄດ້ຮຽນ'],doneSub:function(T){return T?O('You learned new '+(isP(T)?'phrases':'words')+' about '+T.en.toLowerCase()+'.','ເຈົ້າໄດ້ຮຽນ'+(isP(T)?'ວະລີ':'ຄຳສັບ')+'ໃໝ່ກ່ຽວກັບ '+T.lo+'.'):''},
- build:build,review:review,kick:function(c){return c.k?O(c.k[0],c.k[1]):''},
+ next:function(T,st){return pickItems(T,st,isP(T)?4:5)},build:build,review:review,kick:function(c){return c.k?O(c.k[0],c.k[1]):''},
  praise:function(){return lo()?['ເກັ່ງຫຼາຍ!','ຖືກຕ້ອງ!','ຍິງເຂົ້າເລີຍ!','ສຸດຍອດ!','ດີຫຼາຍ!']:['Awesome!','Slam dunk!','Nice shot!','You got it!','Perfect!','Great job!']},
  oops:function(){return lo()?['ເກືອບແລ້ວ! ມາຮຽນນຳກັນ.','ພະຍາຍາມດີ!']:['Almost! Let’s learn it.','Good try!']},
  wrongSay:function(r,c){var lao=/[\u0E80-\u0EFF]/.test(r);if(lo())return lao?'ພະຍາຍາມດີ! '+(c&&c.audio?c.audio+' ແປວ່າ ':'')+r+'. ຈື່ໄວ້ເດີ້.':'ພະຍາຍາມດີ! ຄຳຕອບທີ່ຖືກແມ່ນ: '+r+'.';return lao?'Good try! '+(c&&c.audio?c.audio+'. ':'')+'Look at the meaning and remember it.':'Good try! The answer is: '+r+'.'},retrySay:function(){return pick(lo()?['ຂໍ້ນີ້ອີກເທື່ອ. ເຈົ້າເຮັດໄດ້!','ມາລອງຂໍ້ນີ້ອີກເທື່ອ.','ໂອກາດທີສອງ! ຄິດດີໆ.']:['This one again. You can do it!','Let’s try this one again.','Second chance! Think carefully.'])},
@@ -18148,7 +18180,7 @@ var T1=LSTEACH({key:'wc',theme:'t-boy',voice:'boy',bump:'vocab',nameEn:'',data:f
  doneSay:function(acc,n,rv){if(lo())return rv?'ທົບທວນສຳເລັດ! '+acc+' ເປີເຊັນ. ຄວາມຈຳຂອງເຈົ້າເກັ່ງຂຶ້ນແລ້ວ!':acc>=90?'ແຊ້ມເລີຍ! '+acc+' ເປີເຊັນ. ມື້ນີ້ເຈົ້າຮຽນໄດ້ '+n+' ຢ່າງໃໝ່. ຂໍເຕັ້ນສະຫຼອງແດ່!':acc>=60?'ເກັ່ງຫຼາຍ! ເຈົ້າໄດ້ຮຽນ '+n+' ຢ່າງໃໝ່. ມັນຈະກັບມາໃຫ້ທົບທວນ ເພື່ອບໍ່ໃຫ້ລືມ.':'ພະຍາຍາມດີ! ຝຶກຫຼາຍໆຈະເກັ່ງເອງ. ມາທົບທວນອີກໄວໆນີ້.';return rv?'Review done! '+acc+' percent. Your memory is getting stronger!':acc>=90?'Champion! '+acc+' percent. You learned '+n+' new words today. Let me dance!':acc>=60?'Great work! You learned '+n+' new things. They will come back for review, so you never forget them.':'Good effort! Practice makes perfect. Let’s review these again soon.'},
  anims:{ok:['dance','agree','heart'],bad:'oops',think:'think',done:'dance',poke:['dance','heart','agree','greet']},
  partner:{name:function(){return ''},data:function(){return null},voice:'alina',ok:['cheer','clap','agree']},
- conf:['#F59E0B','#8B5CF6','#EC4899','#10B981','#3B82F6','#F97316']});
+ conf:['#D3174C','#F7C948','#2E8B57','#6FA8DC','#FF9DBB']});
 window.WC=T1;if(window.A)A.wcopen=function(d){T1.open(d&&d.g)};
 
 /* entry card on the Study tab and the book shelf */
@@ -18235,10 +18267,10 @@ function buildV(T,st){var C=[],items=[],S=T.S,num=st.done[T.id]||0,start=(num*4)
  /* 3 — YOUR TURN: a sentence, then a mini paragraph */
  var k1=M[0],k2=M[1];
  C.push({ty:'write',ph:2,id:'w1',taskEn:'Write your own sentence with “'+k1.key+'”. Make it true for you or for Laos.',taskLo:'ຂຽນປະໂຫຍກຂອງເຈົ້າເອງ ທີ່ໃຊ້ “'+k1.key+'”. ໃຫ້ເປັນເລື່ອງຈິງຂອງເຈົ້າ ຫຼື ປະເທດລາວ.',need:[k1.key],min:5,example:k1.en,ctx:'Topic: '+T.en,
-  starter:O('Try: “In Laos, …” or “I believe … because …”','ລອງເລີ່ມ: “In Laos, …” ຫຼື “I believe … because …”'),say:('Your turn! Write your own sentence with '+k1.key+'.'),k:['Your turn · sentence','ຕາເຈົ້າ · ປະໂຫຍກ']});
+  starter:O('Try: “In Laos, …” or “I believe … because …”','ລອງເລີ່ມ: “In Laos, …” ຫຼື “I believe … because …”'),say:('Your turn! Write your own sentence with '+k1.key+'.'),k:['Your turn: write','ຕາເຈົ້າ: ຂຽນ']});
  C.push({ty:'write',ph:2,id:'w2',taskEn:'Mini IELTS writing: write 2–3 sentences. What is your opinion about '+T.en.toLowerCase()+' in Laos? Give a reason.',taskLo:'ຂຽນແບບ IELTS ສັ້ນໆ: ຂຽນ 2–3 ປະໂຫຍກ. ເຈົ້າຄິດແນວໃດກ່ຽວກັບ '+T.lo+' ໃນລາວ? ໃຫ້ເຫດຜົນ.',need:[k1.key,k2.key],min:15,example:k1.en+' '+k2.en,
   ctx:'IELTS-style mini paragraph about '+T.en+'. Also check: clear opinion, a reason, linking words (because, however, for example). Keep the feedback short.',
-  starter:O('Opinion → reason → example: “I think … because … For example, …”','ຄວາມຄິດເຫັນ → ເຫດຜົນ → ຕົວຢ່າງ: “I think … because … For example, …”'),say:('Last challenge! Write a mini paragraph. Give your opinion and one reason.'),k:['Mini paragraph · IELTS','ຫຍໍ້ໜ້າສັ້ນ · IELTS']});
+  starter:O('Opinion → reason → example: “I think … because … For example, …”','ຄວາມຄິດເຫັນ → ເຫດຜົນ → ຕົວຢ່າງ: “I think … because … For example, …”'),say:('Last challenge! Write a mini paragraph. Give your opinion and one reason.'),k:['Short IELTS paragraph','ຫຍໍ້ໜ້າສັ້ນ IELTS']});
  C.items=items;C.phases=[['Model','ຕົວຢ່າງ'],['Practise','ຝຶກ'],['Your turn','ຕາເຈົ້າ']];return C}
 function build(T,st){return T.g==='d'?buildD(T,st):buildV(T,st)}
 function review(its){var C=[];its.forEach(function(it,i){if(it.nt==='phrase'||nw(it.key)<4)C.push({ty:'say',ph:0,id:'r'+i,it:it,text:it.key,lo:it.lo,say:(i===0?('Review time! '):'')+('Say it: ')+it.key,k:['Say it again','ເວົ້າອີກຄັ້ງ'],requeue:false});
@@ -18264,7 +18296,7 @@ var T2=LSTEACH({key:'sc',theme:'t-girl',voice:'alina',bump:'sent',nameEn:'',data
  doneSay:function(acc,n,rv){if(lo())return rv?'ທົບທວນສຳເລັດ! '+acc+' ເປີເຊັນ. ພາສາອັງກິດຂອງເຈົ້າເກັ່ງຂຶ້ນທຸກມື້!':acc>=90?'ຊຸບເປີສະຕາ! '+acc+' ເປີເຊັນ! ມາແປະມືກັນ!':acc>=60?'ບົດຮຽນດີຫຼາຍ! ມື້ນີ້ເຈົ້າໄດ້ຝຶກສົນທະນາແທ້. ຂ້ອຍພູມໃຈໃນຕົວເຈົ້າ!':'ພະຍາຍາມດີ! ແຊ້ມທຸກຄົນກໍຕ້ອງຝຶກ. ມາຮຽນອີກໄວໆນີ້!';return rv?'Review done! '+acc+' percent. Your English is getting stronger every day!':acc>=90?'Superstar! '+acc+' percent! Give me a high five!':acc>=60?'Great lesson! You practised real conversation today. I am so proud of you!':'Good effort! Every champion practises. Let’s do it again soon!'},
  anims:{ok:['cheer','clap','dance','agree'],bad:'oops',think:'think',done:'dance',poke:['cheer','clap','dance','agree','hello']},
  partner:{name:function(){return ''},data:function(){return null},voice:'boy',ok:['dance','agree','heart']},
- conf:['#EC4899','#A855F7','#F59E0B','#22D3EE','#F43F5E','#FDE047']});
+ conf:['#D3174C','#F7C948','#2E8B57','#6FA8DC','#FF9DBB']});
 window.SC=T2;if(window.A)A.scopen=function(d){T2.open(d&&d.g)};if(window.A)A.lsopen=function(d){var g=d&&d.g;if(!g)try{g=JSON.parse(localStorage.getItem('ls_g'))}catch(_){}(g==='d'||g==='v'?SC:WC).open(g||'w')};
 })();
 </script>
@@ -22082,6 +22114,25 @@ body.hs-on #app#app#app#app#app#app:has(.w3){padding-bottom:0!important;min-heig
 :is(#app#app#app#app#app#app,body) .w9-t.r3{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;min-height:0;padding:18px 18px 18px 20px;background:var(--c-act);color:#fff}:is(#app#app#app#app#app#app,body) .w9-t.r3 :is(b,span,small,svg){color:#fff}:is(#app#app#app#app#app#app,body) .w9-t.r3 b{grid-column:1;margin:0;font-size:20px}:is(#app#app#app#app#app#app,body) .w9-t.r3 span{grid-column:1;margin:0;font-size:16px}:is(#app#app#app#app#app#app,body) .w9-t.r3 svg{grid-column:2;grid-row:1/3;width:22px;height:22px;margin:0}
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .w3-c>b{font-size:34px}:is(#app#app#app#app#app#app,body) .w3-m strong{font-size:25px}:is(#app#app#app#app#app#app,body) .w3-c{padding:20px 14px 18px}}
 @media(min-width:700px){:is(#app#app#app#app#app#app,body) .w3{width:100%;max-width:560px;margin:0 auto;min-height:0}:is(#app#app#app#app#app#app,body) .w3-e{margin-top:8px}}
+
+:is(#app#app#app#app#app#app,body) .ls-next .lx-w{display:flex;flex-wrap:wrap;gap:8px;margin:12px 4px 0;padding:0;list-style:none}:is(#app#app#app#app#app#app,body) .ls-next .lx-w li{margin:0;padding:8px 13px;border-radius:12px;background:var(--card);font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}:is(#app#app#app#app#app#app,body) .lx-w li::before,:is(#app#app#app#app#app#app,body) .lx-w li::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .lx-b{display:block;height:8px;margin:8px 4px 0;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}:is(#app#app#app#app#app#app,body) .lx-b u{display:block;height:100%;border-radius:4px;background:var(--btn)}
+:is(#app#app#app#app#app#app,body) .t-les .lx-r{display:block;width:100%;min-height:46px;margin:4px 0 -8px;background:none;font-size:16px;font-weight:700;text-align:center;color:var(--ink)!important}
+:is(#app#app#app#app#app#app,body) .lx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 4px 10px}:is(#app#app#app#app#app#app,body) .lx-h .ls-h{margin:0!important}:is(#app#app#app#app#app#app,body) .lx-h span{font-size:15px;color:var(--mut)}
+:is(#app#app#app#app#app#app,body) .ls-tl button{min-height:74px}:is(#app#app#app#app#app#app,body) .ls-tl .lx-i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pan);color:var(--ink)}:is(#app#app#app#app#app#app,body) .lx-i svg{width:25px;height:25px}:is(#app#app#app#app#app#app,body) .ls-tl .lx-a{flex:none;width:18px;height:18px;color:var(--mut)}:is(#app#app#app#app#app#app,body) .ls-tl small{white-space:normal}:is(#app#app#app#app#app#app,body) .ls-tl .lx-b{margin:8px 0 2px}:is(#app#app#app#app#app#app,body) .ls-tl i.lx-i{margin:0;overflow:visible}
+:is(#app#app#app#app#app#app,body) .t-les .ls-word{min-height:0;padding:28px 18px 22px;border-radius:28px 28px 0 0}:is(#app#app#app#app#app#app,body) .t-les .ls-mean{margin:0;padding:18px 18px 0;border-radius:0;background:var(--card)!important}:is(#app#app#app#app#app#app,body) .t-les .ls-mean:not(:has(+.ls-note)){padding-bottom:18px;border-radius:0 0 28px 28px}:is(#app#app#app#app#app#app,body) .t-les .ls-mean b{font-size:28px;line-height:1.5;color:var(--a)}
+:is(#app#app#app#app#app#app,body) .t-les .ls-mean+.ls-note{display:block;margin:0;padding:2px 18px 18px;border-radius:0 0 28px 28px;background:var(--card);text-align:center;font-size:17px;line-height:1.5}:is(#app#app#app#app#app#app,body) .t-les .ls-mean+.ls-note svg{display:none}
+:is(#app#app#app#app#app#app,body) .t-les :is(.ls-word,.ls-qbox) .ls-spk.lx-s{width:auto;padding:0 20px;border-radius:28px;font-size:16px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .t-les .ls-qbox .ls-play.lx-p{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:132px;min-height:120px;border-radius:32px}:is(#app#app#app#app#app#app,body) .t-les .lx-p svg{width:38px;height:38px}:is(#app#app#app#app#app#app,body) .t-les .lx-p b{font-size:18px}
+:is(#app#app#app#app#app#app,body) .t-les .ls-hint{flex-wrap:nowrap;gap:5px;margin:16px 0 10px}:is(#app#app#app#app#app#app,body) .t-les .ls-hint i{flex:1 1 0;max-width:40px;width:auto;height:48px;border:0;border-radius:11px;background:var(--card);font-size:22px;line-height:48px;font-weight:700;color:var(--ink)}:is(#app#app#app#app#app#app,body) .t-les .ls-hint i.g{color:var(--mut);font-weight:400}:is(#app#app#app#app#app#app,body) .t-les .ls-hint i.lz-sp{flex:none;width:8px;background:none}
+:is(#app#app#app#app#app#app,body) .t-les .lx-e h2{margin:10px 4px 4px;font:800 34px/1.25 'Atkinson Hyperlegible','Noto Sans Lao',sans-serif;letter-spacing:-.025em;color:var(--ink)}:is(#app#app#app#app#app#app,body) .t-les .lx-e>p{margin:0 4px 16px;font-size:17px;line-height:1.5;color:var(--ink)}
+:is(#app#app#app#app#app#app,body) .lx-g{padding:16px 18px 18px;border-radius:24px;background:var(--pan)}:is(#app#app#app#app#app#app,body) .lx-g p{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:17px;font-weight:700;line-height:1.45;color:var(--ink)}:is(#app#app#app#app#app#app,body) .lx-g p span{font-weight:400}:is(#app#app#app#app#app#app,body) .lx-g .lx-b{margin:8px 0 0}:is(#app#app#app#app#app#app,body) .lx-g p+.lx-b+p{margin-top:14px}
+:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list{display:block;margin-top:12px;padding:2px 14px;border-radius:24px;background:var(--card)}:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list>div{padding:12px 0;border-radius:0;background:none;box-shadow:none}:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list>div+div{border-top:1px solid var(--line)}
+:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list em{flex:none;padding:0;border-radius:0;background:none!important;font-size:15px;font-weight:700;color:#17693F}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list em{color:#6EE7A8}:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-list .lz-rv em{color:var(--mut)!important}
+:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-btn2,:is(#app#app#app#app#app#app,body) .t-les .lx-e .ls-sv{min-height:54px}
+:is(#app#app#app#app#app#app,body) .t-les .ls-foot.lx-f{display:flex;flex-direction:column;gap:8px}:is(#app#app#app#app#app#app,body) .t-les .lx-f .ls-btn2{width:100%;margin:0}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .t-les .ls-hint i{height:42px;font-size:18px;line-height:42px}:is(#app#app#app#app#app#app,body) .t-les .ls-hint{gap:3px}:is(#app#app#app#app#app#app,body) .t-les .lx-e h2{font-size:29px}:is(#app#app#app#app#app#app,body) .ls-tl .lx-i{width:40px;height:40px}}
+@media(min-width:900px){:is(#app#app#app#app#app#app,body) .t-les .lz-home,:is(#app#app#app#app#app#app,body) .t-les.v-home .ls-top{width:100%;max-width:1000px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}:is(#app#app#app#app#app#app,body) .t-les .ls-tl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}:is(#app#app#app#app#app#app,body) .ls-tl li:nth-child(2){border-top:0!important}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
