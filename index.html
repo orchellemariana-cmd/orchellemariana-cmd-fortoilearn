@@ -3474,7 +3474,7 @@ RA=new Audio(srcs[n++]);RA.onended=go;RA.onerror=go;var pr=RA.play();if(pr&&pr.c
 A.fnext=function(d){var m=mById(d.i);if(!m||isDel(m))return;var x=fxParse(m.body),p=!x?null:x.t==='clipres'?resParse(x.v):x.t==='clip'?clipParse(x.v):null;if(!p||p.i==null)return;
 vpStop();F.menu=0;F.sheet='';F.ma='';var r=window.FXN?window.FXN(m.a===me()?m.b:m.a,p.id,p.i+1):'noclip';
 if(r==='noclip')fxToast(o('This clip isn’t in your app yet','ຄລິບນີ້ຍັງບໍ່ມີໃນແອັບຂອງເຈົ້າ'));else if(r==='end')fxToast(o('That was the last sentence','ນີ້ແມ່ນປະໂຫຍກສຸດທ້າຍ'))};
-window.FXS={toast:fxToast,reg:regShare,res:CLR,loadRes:loadRes,me:function(){return me()},name:function(id){return (F.names&&F.names[id])||o('Friend','ໝູ່')},playing:function(k){return RK===k},ok:function(){return !!(sb()&&me())},
+window.FXS={resIn:resIn,sb:sb,toast:fxToast,reg:regShare,res:CLR,loadRes:loadRes,me:function(){return me()},name:function(id){return (F.names&&F.names[id])||o('Friend','ໝູ່')},playing:function(k){return RK===k},ok:function(){return !!(sb()&&me())},
 friends:function(){var seen={};return (F.list||[]).filter(function(u){if(!u.user_id||u.user_id===me()||seen[u.user_id])return false;seen[u.user_id]=1;return true}).map(function(u){return {id:u.user_id,name:F.names[u.user_id]||u.name||o('Friend','ໝູ່'),ts:(F.cv[u.user_id]||{}).ts||''}}).sort(function(a,b){return a.ts<b.ts?1:a.ts>b.ts?-1:String(a.name).localeCompare(String(b.name))})},
 av:function(id,z){return avImg(id,z)},
 load:function(cb){loadList();if((F.list||[]).length||!F.ld){cb();return}var n=0,iv=setInterval(function(){if(!F.ld||++n>25){clearInterval(iv);cb()}},300)},
@@ -22224,6 +22224,21 @@ function friends(c){if(!X||!X.ok())return '';X.loadRes(function(){if(here())rend
  return '<h3>'+O('Your friends’ voices','ສຽງຂອງໝູ່')+'</h3><section class="sw-f">'+l.map(function(u){var r=A_[u],mine=u===m,nm=mine?O('You','ເຈົ້າ'):e(X.name(u)),on=X.playing('t'+k+u);
   return '<div>'+X.av(u,46)+'<p><b>'+nm+'</b><small>'+(!r?O('No voice yet','ຍັງບໍ່ມີສຽງ'):r.p!=null?O(r.p+'% clear','ຊັດເຈນ '+r.p+'%'):O('Said this sentence','ເວົ້າປະໂຫຍກນີ້ແລ້ວ'))+'</small></p>'
    +(r&&r.a?'<button data-a="tplay" data-k="'+e(k)+'" data-w="'+e(u)+'" aria-label="'+(on?O('Stop','ຢຸດ'):O('Hear '+nm,'ຟັງສຽງ '+nm))+'">'+(on?STOP.replace(/30/g,'16'):PLAY)+(on?O('Stop','ຢຸດ'):O('Hear','ຟັງ'))+'</button>':'')+'</div>'}).join('')+'</section>'}
+/* phones cut the live connection when the screen is off, so look for voices that came in the meantime */
+var W={me:'',at:'',busy:0,t:0};
+function sync(){if(!X||!X.ok()||!X.resIn||document.hidden||W.busy||R.st!=='idle')return;var m=X.me(),s=X.sb();if(W.me!==m){W.me=m;W.at=''}
+ W.busy=1;W.t=Date.now();var q=s.from('dm').select('id,a,created_at').eq('b',m).eq('kind','text').like('body','[[clip%');if(W.at)q=q.gt('created_at',W.at);
+ var end=function(){W.busy=0};
+ Promise.resolve(q.order('created_at',{ascending:false}).limit(W.at?8:1)).then(function(r){if(!r||r.error||X.me()!==m)return;var l=r.data||[];
+  if(!W.at){W.at=l.length?l[0].created_at:'2000-01-01T00:00:00Z';return}
+  l=l.slice().reverse();return l.reduce(function(p,x){return p.then(function(go){if(!go)return false;
+   return Promise.resolve(s.from('dm').select('id,a,b,body,created_at').eq('id',x.id).limit(1)).then(function(z){if(!z||z.error||X.me()!==m)return false;W.at=x.created_at;var d=z.data&&z.data[0];if(d&&!had(d))X.resIn(d);return true})})},Promise.resolve(true))
+ }).then(end,end)}
+/* already here through the live connection? */
+function had(d){try{var p=JSON.parse(String(d.body).replace(/^\[\[clip(res)?\]\]/,'')),r=(X.res[p.id+':'+p.i]||{})[d.a];return !!r&&Date.parse(r.ts)>=Date.parse(d.created_at)}catch(x){return true}}
+function back(){if(document.hidden)return;setTimeout(sync,600);setTimeout(sync,4000)}
+document.addEventListener('visibilitychange',back);window.addEventListener('online',back);window.addEventListener('pageshow',back);
+setInterval(function(){if(Date.now()-W.t>=(here()&&sent().length?10000:45000))sync()},2500);
 /* the chat keeps messages under 400,000 letters, so a long recording is made smaller before it is sent */
 function fit(a,max){if(a.length<=max||a.indexOf('data:audio/wav')!==0)return a;
  var b=atob(a.slice(a.indexOf(',')+1)),n0=b.length,v=new DataView(new ArrayBuffer(n0)),i,k;for(i=0;i<n0;i++)v.setUint8(i,b.charCodeAt(i));
