@@ -11322,10 +11322,13 @@ function ic(k,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="
 function chev(){return '<svg class="cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}
 
 function fc(k){try{return window.__pf3fc?window.__pf3fc(k):'–'}catch(e){return'–'}}
+/* is the background light or dark? The text on it follows */
+var P8T={};
+function p8tone(u){if(P8T[u])return P8T[u];P8T[u]='lt';var im=new Image();if(/^https?:/.test(u))im.crossOrigin='anonymous';im.onload=function(){try{var c=document.createElement('canvas'),x=c.getContext('2d'),s=0;c.width=c.height=16;x.drawImage(im,0,0,16,16);var d=x.getImageData(0,0,16,16).data;for(var i=0;i<d.length;i+=4)s+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];if(s/256<150){P8T[u]='dk';var e=document.querySelector('.p8-id.p8h');if(e&&e.firstChild.style.backgroundImage.indexOf(u.slice(0,80))>=0){e.classList.remove('p8lt');e.classList.add('p8dk')}}}catch(_){}};im.src=u;return 'lt'}
 function p8nf(v){var n=String(v||'').length;return n>17?16:n>14?18:n>11?21:n>7?25:32}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#p8ed');if(!b)return;var i=document.getElementById('pn');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}}});
 A.p8bg=function(){S.p8bg=!S.p8bg};
-function p8fit(){['pbio','pmind'].forEach(function(k){var b=document.getElementById(k);if(b){b.style.height='auto';b.style.height=b.scrollHeight+'px'}})}
+function p8fit(){var g=document.querySelector('.p8-id.p8h');['pbio','pmind'].forEach(function(k){var b=document.getElementById(k);if(b){b.style.height='auto';b.style.height=b.scrollHeight+'px'}});if(g){var r=g.getBoundingClientRect(),l=g.querySelector('.p8-at').getBoundingClientRect();g.style.setProperty('--up',Math.max(0,Math.round(r.top+(window.scrollY||0)))+'px');g.style.setProperty('--ed',Math.round(l.bottom-r.top+10)+'px')}}
 document.addEventListener('input',function(e){if(e.target.id==='pbio'){if(/\n/.test(e.target.value))e.target.value=e.target.value.replace(/\n+/g,' ');p8fit()}else if(e.target.id==='pmind'){e.target.value=e.target.value.replace(/\n+/g,' ');sv('mind',e.target.value.trim());p8fit()}else if(e.target.id==='pn')e.target.style.setProperty('--nf',p8nf(e.target.value)+'px')},true);
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.id==='pbio'||e.target.id==='pn'||e.target.id==='pmind')&&!e.isComposing){e.preventDefault();e.target.blur()}});
 document.addEventListener('click',function(e){if(e.target.id==='pd'&&e.target.showPicker)try{e.target.showPicker()}catch(_){}});
@@ -11374,10 +11377,9 @@ function build(app){
  var bu=curBg&&curBg.i!=='0'?curBg.url:'',stk=+tv(0)||0;
  /* you */
  var h='<h1 class="p8-h1 vh">'+O('Profile','ໂປຣໄຟລ໌')+'</h1><div class="p8"><div class="p8-a">'
- +'<section class="p8-id"><div class="p8-top">'+(bgs.length?'<button data-a="p8bg" aria-expanded="'+!!ST.p8bg+'" aria-label="'+O('Change background','ປ່ຽນພື້ນຫຼັງ')+'"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m4 17 5-4 3.500 3 3-2.500 5 4"/></svg></button>':'')
+ +'<section class="p8-id'+(bu?' p8h p8'+p8tone(bu):'')+'">'+(bu?'<div class="p8-cv" aria-hidden="true" style="background-image:url(\''+bu+'\')"></div>':'')+'<div class="p8-top">'+(bgs.length?'<button data-a="p8bg" aria-expanded="'+!!ST.p8bg+'" aria-label="'+O('Change background','ປ່ຽນພື້ນຫຼັງ')+'"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m4 17 5-4 3.500 3 3-2.500 5 4"/></svg></button>':'')
  +'<button type="button" id="p8ed" aria-label="'+O('Edit your name','ແກ້ໄຂຊື່')+'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 20.500 5 15.200 15.800 4.400a2 2 0 0 1 2.800 0l1 1a2 2 0 0 1 0 2.800L8.800 19zM13.500 6.700l3.800 3.800"/></svg></button></div>'
  +(ST.p8bg?'<div class="p8-bg" id="pf4-bgs"><label><span class="up">'+O('Use my photo','ໃຊ້ຮູບຂອງຂ້ອຍ')+'</span><input id="pbgfile" type="file" accept="image/*" aria-label="'+O('Upload a background photo','ອັບໂຫຼດຮູບພື້ນຫຼັງ')+'"></label>'+bgs.map(function(b){return '<button data-a="pbg" data-i="'+b.i+'" aria-pressed="'+b.on+'"><span'+(b.i==='0'?'':' style="background-image:url(\''+b.url+'\')"')+'></span>'+E(b.nm)+(b.pro&&!pro?' (Pro)':'')+'</button>'}).join('')+'</div>':'')
- +(bu?'<div class="p8-cv" style="background-image:url(\''+bu+'\')"></div>':'')
  +'<div class="p8-hd"><div class="p8-pw"><label class="p8-md"><textarea id="pmind" rows="1" maxlength="24" placeholder="'+O('On your mind…','ຄິດຫຍັງຢູ່…')+'" autocomplete="off" aria-label="'+O('What is on your mind?','ກຳລັງຄິດຫຍັງຢູ່?')+'">'+E(ld('mind',''))+'</textarea></label>'
  +'<button class="p8-ph" data-a="pav" aria-label="'+O('Change photo','ປ່ຽນຮູບ')+'"><img src="'+E(avSrc)+'" alt=""><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button></div>'
  +'<div class="p8-tx"><input id="pn" class="p8-nm" style="--nf:'+p8nf(nm)+'px" value="'+E(nm)+'" placeholder="'+O('Your name','ຊື່ຂອງເຈົ້າ')+'" maxlength="20" autocomplete="off" aria-label="'+O('Name','ຊື່')+'">'
@@ -20838,7 +20840,17 @@ html[data-theme="dark"]{--p6-1:#6A5316;--pd1:#E9BC45;--pd2:#BDBACF;--pd3:#D8976C
 :is(#app#app#app#app#app#app,body) .p8-top{display:flex;justify-content:flex-end;gap:4px;margin:-6px -8px 0 0}
 :is(#app#app#app#app#app#app,body) .p8-top button{display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--s-ink);cursor:pointer}
 :is(#app#app#app#app#app#app,body) .p8-top button[aria-expanded="true"]{background:var(--h6-top)}
-:is(#app#app#app#app#app#app,body) .p8-cv{height:112px;margin:4px 0 16px;border-radius:20px;background:var(--h6-top) center 40%/cover no-repeat}
+:is(#app#app#app#app#app#app,body) .p8-id.p8h{position:relative;isolation:isolate}:is(#app#app#app#app#app#app,body) .p8-id.p8h~*{position:relative;z-index:1}
+:is(#app#app#app#app#app#app,body) .p8-cv{position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(var(--up,0px)*-1);height:calc(var(--up,0px) + var(--ed,150px));border-radius:0 0 26px 26px;overflow:hidden;background:center/cover no-repeat;pointer-events:none}
+:is(#app#app#app#app#app#app,body) .p8-cv::after{content:"";position:absolute;inset:0}
+:is(#app#app#app#app#app#app,body) .p8 .p8-id.p8lt :is(.p8-top,.p8-bg,.p8-nm,.p8-at){--s-ink:#2A0E17;--s-mut:#4A2935}:is(#app#app#app#app#app#app,body) .p8-id.p8lt .p8-cv::after{background:linear-gradient(rgba(255,244,247,0) 30%,rgba(255,244,247,.3) 85%)}
+:is(#app#app#app#app#app#app,body) .p8 .p8-id.p8dk :is(.p8-top,.p8-bg,.p8-nm,.p8-at){--s-ink:#fff;--s-mut:rgba(255,255,255,.92)}:is(#app#app#app#app#app#app,body) .p8-id.p8dk .p8-cv::after{background:linear-gradient(rgba(24,6,13,.1) 30%,rgba(24,6,13,.6) 85%)}
+:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-md{--s-line:transparent;--h6-card:#fff;--s-ink:#2A0E17;--s-mut:#6E4A56}
+:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-ph img{border:4px solid var(--c-page)}:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-n{margin-top:22px}
+:is(#app#app#app#app#app#app,body) .p8-id.p8dk .p8-top button[aria-expanded="true"]{background:rgba(255,255,255,.3)}:is(#app#app#app#app#app#app,body) .p8-id.p8lt .p8-top button[aria-expanded="true"]{background:#fff}
+:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-top{gap:8px;margin-right:0}:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-top button{width:44px;height:44px}:is(#app#app#app#app#app#app,body) .p8-id.p8dk .p8-top button{background:rgba(24,6,13,.42)}:is(#app#app#app#app#app#app,body) .p8-id.p8lt .p8-top button{background:rgba(255,255,255,.66)}
+:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-bg .up{border-color:currentColor}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .p8-id.p8h{padding:0 16px 6px}:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-cv{left:0;right:0;top:-8px;height:calc(var(--ed,150px) + 8px);border-radius:24px}:is(#app#app#app#app#app#app,body) .p8-id.p8h .p8-top{padding-top:4px}}
 :is(#app#app#app#app#app#app,body) .p8-hd{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:end;gap:20px}
 :is(#app#app#app#app#app#app,body) .p8-pw{position:relative;padding-top:42px}
 :is(#app#app#app#app#app#app,body) .p8-ph{position:relative;display:block;width:128px;height:128px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer}
