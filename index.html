@@ -21431,7 +21431,10 @@ html #vlshb#vlshb .vl-wh b{font-family:inherit;font-size:26px;font-weight:700;le
 :is(#app#app#app#app#app#app,body) .zql #ypseek::-webkit-slider-thumb{box-shadow:none}
 :is(#app#app#app#app#app#app,body) .zql .v18-a .vl-jti{position:relative!important;inset:auto!important;flex:none;display:block;width:50px!important;height:50px!important;margin:0!important;border-radius:50%;overflow:hidden;background:var(--h6-top);animation:none!important;transform:none!important}
 :is(#app#app#app#app#app#app,body) .zql .v18-a .vl-jti img{position:absolute;left:4%;top:7%;display:block;width:92%!important;height:auto!important;max-width:none;filter:none!important}
-@media(max-width:360px){:is(#app#app#app#app#app#app,body) .zql .v18-a>button{gap:8px;padding:0 6px!important;font-size:16px!important}:is(#app#app#app#app#app#app,body) .zql .v18-a .vl-jti{width:42px!important;height:42px!important}}
+:is(#app#app#app#app#app#app,body) .zqprac .v18-m1{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--c-act)}:is(#app#app#app#app#app#app,body) .zqprac .v18-m1 svg{display:block;width:26px;height:26px;margin:0;color:inherit}
+:is(#app#app#app#app#app#app,body) .zqprac.v18-p{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px}
+:is(#app#app#app#app#app#app,body) .zql .v18-a>button:active{opacity:.85}
+@media(max-width:360px){:is(#app#app#app#app#app#app,body) .zql .zqprac .v18-m1{width:42px;height:42px}:is(#app#app#app#app#app#app,body) .zql .v18-a>button{gap:8px;padding:0 6px!important;font-size:16px!important}:is(#app#app#app#app#app#app,body) .zql .v18-a .vl-jti{width:42px!important;height:42px!important}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
@@ -22375,6 +22378,7 @@ function rows(c){var s=saved();
 function build(a){var c=CL[sh.c],z=a.querySelector('.zql');if(!c)return;
  var del=a.querySelector('[data-a="ytdel"]'),pr=a.querySelector('.zqprac'),list=mk('<div class="bq v18-b">'+rows(c)+'</div>');
  if(del)del.remove();
+ if(pr)pr.innerHTML='<i class="v18-m1" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor" stroke="none"/><path d="M5 11.5a7 7 0 0014 0M12 18.5v3"/></svg></i><span>'+O('Practise','ຝຶກ')+'</span>';
  if(!z){var off=a.querySelector('.zqoff');if(!off||!pr)return;var g=a.querySelector(':scope>.g');if(g&&g.querySelector('[data-a="dplay"]'))g.after(pr);
   pr.classList.add('v18-p');off.replaceWith(list);return}
  var h=z.querySelector('.zqh'),bt=h&&h.querySelector('.vl-jt'),dk=z.querySelector('.zqdock'),m=z.querySelector('#yperr'),tx=z.querySelector('.zqc');
