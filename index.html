@@ -2012,7 +2012,7 @@ if(!UID&&!localStorage.getItem('guest')){S.tab='auth'}
 /* ===== Supabase (accounts + progress sync). Leave the config empty to keep local-only accounts. ===== */
 var SBU=(window.APP_CONFIG&&APP_CONFIG.supabaseUrl)||'',SBK=(window.APP_CONFIG&&APP_CONFIG.supabaseKey)||'',SB=null,SBP=null,SYS='',SBUID='',SYNCON=0,spt=0;
 window.frCtx=function(){var id=SBUID||'';try{if(!id&&typeof LB!=='undefined'&&LB.id)id=LB.id}catch(e){}return{sb:SB,uid:id}};
-var SYK=['name','notes','done','st','tgt','tdate','goal','est','onb','rem','wi','wifi','ytc','pav','chat','chtopic','draft','lbjoin'];
+var SYK=['name','notes','done','st','tgt','tdate','goal','est','onb','rem','wi','wifi','ytc','pav','chat','chtopic','draft','lbjoin','wrv'];
 var sv1=sv;
 var SBS={getItem:function(k){try{var v=localStorage.getItem(k);if(v!=null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}},
 setItem:function(k,v){try{localStorage.setItem(k,v);try{sessionStorage.removeItem(k)}catch(e){}return}catch(e){}try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}},
@@ -6749,16 +6749,16 @@ function build(){if(!window.S||S.tab!=='study'||S.view!=='hub')return;var app=do
   v:'<g transform="rotate(-4 80 60)"><rect class="q9cd" x="34" y="12" width="80" height="84" rx="8"/><path class="q9ln" d="M46 28h34"/><path class="q9ln q9p" d="M46 42h54M46 54h54M46 66h30"/></g><g transform="rotate(38 112 48)"><path class="q9yl" d="M106 14h12v44h-12z"/><path class="q9rd" d="M106 8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6h-12z"/><path class="q9cd" d="M106 58h12l-6 12z"/><path class="q9dk" d="M109.700 65.500h4.600L112 70z"/></g>'};
  function un(a){var u={};a.forEach(function(w){u[String(w).toLowerCase()]=1});return u}
  var dn_=un(done_()),se_=un(seen_()),kn=0,lr=0,nxw=null,U={};function done_(){try{return window.S6D()[0]}catch(_){return []}}function seen_(){try{return window.S6D()[1]}catch(_){return []}}
- W.forEach(function(w){var k=w.w.toLowerCase();if(U[k])return;U[k]=1;if(dn_[k])kn++;else{if(se_[k])lr++;else if(!nxw)nxw=w}});if(!nxw)nxw=W.filter(function(w){return !dn_[w.w.toLowerCase()]})[0]||W[0];
+ W.forEach(function(w){var k=w.w.toLowerCase();if(U[k])return;U[k]=1;if(dn_[k])kn++;else{if(se_[k])lr++;else if(!nxw)nxw=w}});var P9=[];try{P9=WR.plan('',5)}catch(_){}if(P9.length)nxw=W[P9[0][0]];
  var goal=10;try{goal=PDAY.goal()}catch(_){}var tg=Math.min(goal,Object.keys(U).length);var seg=Math.min(goal,10),fill=Math.min(seg,Math.floor(day/goal*seg)),T0=TOP.filter(function(x){return x.id===cur})[0],xt=/^(xp|more)\d/.test(cur);
  function tp(id,nm){return '<li class="'+(cur===id?'on':'')+'"><button data-a="topic" data-t="'+id+'" aria-pressed="'+(cur===id)+'">'+IC(TI[id]||TI.gen)+'<span>'+esc(nm)+'</span></button></li>'}
  function rw(at,ico,b,s,n){return '<li><button '+at+'>'+(ico==='n'?'<i class="n">1000</i>':'<i>'+IC(RI[ico])+'</i>')+'<span><b>'+b+'</b><small>'+s+'</small></span><em>'+(n||'')+'</em>'+IC('<path d="M9 5l7 7-7 7"/>')+'</button></li>'}
  function jp(v){return 'data-a="jump" data-t="study" data-v="'+v+'"'}
  var vn=0,nn=0;try{vn=vbN()||0}catch(_){}try{nn=notes.length}catch(_){}
  var h='<div class="s2w s6"><div class="s6-top"><h2>'+(day>=goal?O('Today’s words are done','ຮຽນຄຳສັບມື້ນີ້ຄົບແລ້ວ'):O('Today’s words','ຄຳສັບມື້ນີ້'))+'</h2><p class="st-k">'+(T0?esc(L()?T0.lo:T0.en)+': ':'')+(kn||lr?O((T0?'you':'You')+' know '+kn+', still learning '+lr,'ຈື່ແລ້ວ '+kn+', ກຳລັງຮຽນ '+lr):O(tot+' words to learn','ມີ '+tot+' ຄຳໃຫ້ຮຽນ'))+'</p>'
- +(nxw?'<div class="st-w"><div><small>'+(se_[nxw.w.toLowerCase()]||dn_[nxw.w.toLowerCase()]?O('Word to review','ຄຳທີ່ຄວນທົບທວນ'):O('New word','ຄຳໃໝ່'))+'</small><b lang="en"'+(nxw.w.length>14?' class="l"':'')+'>'+esc(nxw.w)+'</b>'+(nxw.i?'<small lang="en">'+esc(nxw.i)+'</small>':'')+'</div><button data-a="s6say" data-w="'+esc(nxw.w)+'" aria-label="'+O('Listen','ຟັງສຽງ')+'">'+IC('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/>')+'</button></div>':'')
+ +(nxw?'<div class="st-w"><div><small>'+(P9[0][1]==='l'?O('Still learning','ກຳລັງຮຽນ'):P9[0][1]==='r'?O('Word to review','ຄຳທີ່ຄວນທົບທວນ'):O('New word','ຄຳໃໝ່'))+'</small><b lang="en"'+(nxw.w.length>14?' class="l"':'')+'>'+esc(nxw.w)+'</b>'+(nxw.i?'<small lang="en">'+esc(nxw.i)+'</small>':'')+'</div><button data-a="s6say" data-w="'+esc(nxw.w)+'" aria-label="'+O('Listen','ຟັງສຽງ')+'">'+IC('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/>')+'</button></div>':'')
  +'<div class="st-g" style="--n:'+seg+'" role="img" aria-label="'+Math.min(day,goal)+' / '+goal+'">'+new Array(seg+1).join('x').split('').map(function(_,i){return '<i'+(i<fill?' class="on"':'')+'></i>'}).join('')+'</div>'
- +'<button class="h6-go" data-a="go" data-v="words"><span><b>'+(kn||lr||day?O('Keep learning','ຮຽນຕໍ່'):O('Start learning','ເລີ່ມຮຽນ'))+'</b><small>'+(day>=goal?O('Learn a few more if you like','ຢາກຮຽນຕໍ່ອີກກໍໄດ້'):day?O(day+' of '+goal+' words today','ມື້ນີ້ '+day+'/'+goal+' ຄຳ'):O(tg+' words, about '+tg+' min',tg+' ຄຳ, ປະມານ '+tg+' ນາທີ'))+'</small></span>'+ARW.replace(/16/g,function(m,p){return p<30?'20':m})+'</button></div>'
+ +'<button class="h6-go" data-a="wround"><span><b>'+(kn||lr||day?O('Keep learning','ຮຽນຕໍ່'):O('Start learning','ເລີ່ມຮຽນ'))+'</b><small>'+(day>=goal?O('Learn a few more if you like','ຢາກຮຽນຕໍ່ອີກກໍໄດ້'):day?O(day+' of '+goal+' words today','ມື້ນີ້ '+day+'/'+goal+' ຄຳ'):O(P9.length+' words, then a quick check',P9.length+' ຄຳ ແລ້ວກວດຄວາມຈຳ'))+'</small></span>'+ARW.replace(/16/g,function(m,p){return p<30?'20':m})+'</button><button class="st-a" data-a="go" data-v="words">'+O('Phrases, listening and speaking','ວະລີ, ການຟັງ ແລະ ການເວົ້າ')+'</button></div>'
  +'<section class="st-t"><h2>'+O('Pick a topic','ເລືອກຫົວຂໍ້')+'</h2><ul>'+tp('all',O('All topics','ທຸກຫົວຂໍ້'))+TOP.filter(function(x){return !/^(xp|more)\d/.test(x.id)}).map(function(x){return tp(x.id,L()?x.lo:x.en)}).join('')
  +(more.length?'<li class="'+(xt?'on':'')+'"><label>'+IC(TI.plus)+'<span>'+(xt&&T0?esc(L()?T0.lo:T0.en):O('Extra words','ຄຳສັບເພີ່ມເຕີມ'))+'</span><select id="s6tp" aria-label="'+O('Extra words','ຄຳສັບເພີ່ມເຕີມ')+'">'+(xt?'':'<option value="" selected disabled>'+O('Choose a pack','ເລືອກຊຸດ')+'</option>')+more.join('')+'</select></label></li>':'')+'</ul></section>'
  +'<section class="st-l"><h2>'+O('Lessons','ບົດຮຽນ')+'</h2><p class="s6-sb">'+O('Step by step, about 6 minutes each','ຮຽນເທື່ອລະຂັ້ນ, ບົດລະປະມານ 6 ນາທີ')+'</p><div class="s6-g">'+[['w',O('Words','ຄຳສັບ'),O('Learn, spell and use them','ຮຽນ, ສະກົດ ແລະ ນຳໃຊ້'),window.WC],['p',O('Phrases','ວະລີ'),O('For daily life','ໃຊ້ໃນຊີວິດປະຈຳວັນ'),window.WC],['d',O('Talking','ສົນທະນາ'),O('Listen, then reply','ຟັງ ແລ້ວຕອບ'),window.SC],['v',O('Writing','ການຂຽນ'),O('Build IELTS answers','ສ້າງຄຳຕອບ IELTS'),window.SC]].map(function(x){var q=(x[3]&&x[3]._st&&x[3]._st.srs)||{},k=Object.keys(q).filter(function(z){return z[0]===x[0]}),du=k.filter(function(z){return q[z].due<=Date.now()}).length;return '<button class="g-'+x[0]+'" data-a="lsopen" data-g="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small><em>'+(du?O(du+' to review','ຕ້ອງທົບທວນ '+du):k.length?O(k.length+' learned','ຮຽນແລ້ວ '+k.length):'')+'</em><svg viewBox="0 0 150 84" aria-hidden="true">'+PIC[x[0]]+'</svg></button>'}).join('')+'</div></section>'
@@ -10719,8 +10719,8 @@ function homeV(){var c=catOf(),d=D(),dc=d[c],n=cnt(c),ml=mastered(c,'l'),ms=mast
  var lt={w:O('Hear a word, then choose or type it','ຟັງຄຳສັບ ແລ້ວເລືອກ ຫຼື ພິມ'),p:O('Hear a phrase, then choose it','ຟັງວະລີ ແລ້ວເລືອກ'),s:O('Hear a sentence, then fill the gap','ຟັງປະໂຫຍກ ແລ້ວເຕີມຄຳທີ່ຂາດ'),g:O('Hear a paragraph, then fill the gaps','ຟັງວັກ ແລ້ວເຕີມຄຳທີ່ຂາດ')}[c];
  var st={w:O('Say a word and get a score','ເວົ້າຄຳສັບ ແລ້ວຮັບຄະແນນ'),p:O('Say a phrase and get a score','ເວົ້າວະລີ ແລ້ວຮັບຄະແນນ'),s:O('Read aloud and see which words were clear','ອ່ານອອກສຽງ ແລ້ວເບິ່ງວ່າຄຳໃດຊັດ'),g:O('Read aloud, one sentence at a time','ອ່ານອອກສຽງ ເທື່ອລະປະໂຫຍກ')}[c];
  function tile(m,ic,b,s,k){return '<button class="w9-t '+m+'" data-a="hsgo" data-c="'+c+'" data-m="'+m+'"'+(n?'':' disabled')+'>'+ic+'<b>'+b+'</b><span>'+s+'</span><small>'+k+'</small></button>'}
- h+='<div class="w9-ts">'+tile('l',I.head,O('Listen','ຟັງ'),lt,nl)+tile('s',I.mic,O('Speak','ເວົ້າ'),st,ns);
- var cl={words:[O('Flashcards','ບັດຄຳສັບ'),O('Flip a card to see the meaning','ພິກບັດເພື່ອເບິ່ງຄວາມໝາຍ')],sent:[O('Build sentences','ສ້າງປະໂຫຍກ'),O('Put the words in the right order','ລຽງຄຳໃຫ້ຖືກລຳດັບ')],para:[O('Build paragraphs','ສ້າງວັກ'),O('Put the sentences in the right order','ລຽງປະໂຫຍກໃຫ້ຖືກລຳດັບ')]}[S.view];
+ var p3=w?wplan(c,5):[];h+='<div class="w9-ts">'+(p3.length?'<button class="w9-t r3" data-a="wround" data-c="'+c+'"><b>'+O('Learn '+p3.length+' '+(c==='p'?'phrases':'words'),'ຮຽນ '+p3.length+' '+(c==='p'?'ວະລີ':'ຄຳ'))+'</b><span>'+O('Cards first, then a quick check','ເບິ່ງບັດກ່ອນ ແລ້ວກວດຄວາມຈຳ')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>':'')+tile('l',I.head,O('Listen','ຟັງ'),lt,nl)+tile('s',I.mic,O('Speak','ເວົ້າ'),st,ns);
+ var cl={sent:[O('Build sentences','ສ້າງປະໂຫຍກ'),O('Put the words in the right order','ລຽງຄຳໃຫ້ຖືກລຳດັບ')],para:[O('Build paragraphs','ສ້າງວັກ'),O('Put the sentences in the right order','ລຽງປະໂຫຍກໃຫ້ຖືກລຳດັບ')]}[S.view];
  if(cl)h+='<button class="w9-t c" data-a="hsclassic">'+I.cards.replace(/"22"/g,'"30"')+'<b>'+cl[0]+'</b><span>'+cl[1]+'</span></button>';
  h+='</div>';
  if(!SRC)h+='<p class="w9-no">'+O('This browser can’t score your voice, so in Speak you rate yourself. Chrome or Safari can score you.','ບຣາວເຊີນີ້ໃຫ້ຄະແນນສຽງບໍ່ໄດ້. ໃນ ເວົ້າ ເຈົ້າຈະໃຫ້ຄະແນນເອງ. Chrome ຫຼື Safari ໃຫ້ຄະແນນໄດ້.')+'</p>';
@@ -10812,23 +10812,81 @@ function resultV(){var s=S.hsShow,p=s.pct,stt=stars(p),c=s.c,T=CATS[c],ok=s.res.
 A.hssay=function(d){hsSay(d.t,1)};
 A.hsnoop=function(){};
 
+/* ---------- a round of five words ---------- */
+var SP3='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13"/></svg>';
+function lk(w){return String(w).toLowerCase()}
+function wset(a){var u={};a.forEach(function(w){u[lk(w)]=1});return u}
+/* which words come next: up to two still being learned, up to two due for review, then new ones */
+function wplan(c,n){var dn=wset(S6D()[0]),se=wset(S6D()[1]),rv=ld('wrv',{})||{},now=Date.now(),u={},L=[],R=[],N=[],X=[];
+ W.forEach(function(w,i){var k=lk(w.w);if(u[k])return;u[k]=1;if(c&&(/\s/.test(w.w.trim())?'p':'w')!==c)return;
+  if(dn[k])(rv[k]&&rv[k][1]<=now?R:X).push([i,'r']);else if(se[k])L.push([i,'l']);else N.push([i,'n'])});
+ var q=L.splice(0,2).concat(R.splice(0,2));q=q.concat(N,L,R).slice(0,n);return q.length?q:shuf(X).slice(0,n)}
+window.WR={plan:wplan};
+function w3w(){var r=S.wr;return W[r.ph==='q'?r.Q[r.i].id:r.q[r.i][0]]}
+function w3say(){var r=S.wr;if(r&&r.ph!=='f'&&!(r.ph==='q'&&r.Q[r.i].ty==='e'))hsSay(w3w().w,1)}
+function w3q(id,n){var w=W[id],ty=n%2?'e':'m',f=ty==='m'?'lo':'w',cat=/\s/.test(w.w.trim()),seen={},near=[],far=[];seen[lk(w[f])]=1;
+ shuf(W).forEach(function(x){var k=lk(x[f]);if(seen[k]||lk(x.w)===lk(w.w)||x.lo===w.lo)return;seen[k]=1;(/\s/.test(x.w.trim())===cat?near:far).push(x[f])});
+ return{id:id,ty:ty,ok:w[f],op:shuf([w[f]].concat(near.concat(far).slice(0,3))),a:null}}
+A.wround=function(d){var c=d.c||'',f=S.view==='words'?(S.wr?S.wr.from:'menu'):'hub',q=wplan(c,5);if(!q.length)return;
+ if(S.view!=='words')A.go({v:'words'});stopRec();S.hs=null;S.hsShow=null;S.hsm=null;
+ S.wr={c:c,q:q,ph:'c',i:0,open:q[0][1]==='n',Q:[],ok:{},right:0,from:f,mic:null};try{window.scrollTo(0,0)}catch(e){}w3say()};
+A.w3quit=function(){A.back({})};
+A.w3say=function(d){hsSay(d.w||w3w().w,+d.r||1)};
+A.w3open=function(){S.wr.open=true;try{sayLo(w3w().lo)}catch(e){}};
+A.w3save=function(){var w=w3w();addNote(w.i?'word':'phrase',w.w,w.lo)};
+A.w3mic=function(){var r=S.wr,w=w3w();if(!r)return;if(r.mic==='on'){try{HS.stop()}catch(e){}return}
+ stopSound();r.mic='on';HS.listen(w.w,function(al,err){if(S.wr!==r||w3w()!==w||r.mic!=='on')return;r.mic=al?{p:HS.score(w.w,al).p}:{err:err||'none'};if(al)try{(r.mic.p>=70?ding:buzz)()}catch(e){}render()},function(){})};
+A.w3next=function(){var r=S.wr;if(!r)return;if(r.mic==='on')stopRec();r.mic=null;try{window.scrollTo(0,0)}catch(e){}
+ if(r.ph==='c'){var w=w3w(),se=S6D()[1];if(se.indexOf(w.w)<0){se.push(w.w);sv('seen',se)}
+  if(++r.i>=r.q.length){r.ph='q';r.i=0;r.Q=shuf(r.q).map(function(x,n){return w3q(x[0],n)})}else r.open=r.q[r.i][1]==='n'}
+ else if(++r.i>=r.Q.length){r.ph='f';try{ding()}catch(e){}return}
+ w3say()};
+A.w3pick=function(d){var r=S.wr,q=r&&r.Q[r.i];if(!q||r.ph!=='q'||q.a!=null)return;q.a=+d.i;var ok=q.op[q.a]===q.ok,w=W[q.id],k=lk(w.w);
+ if(!(q.id in r.ok))r.ok[q.id]=ok;try{(ok?ding:buzz)()}catch(e){}
+ if(!ok){r.Q.push(w3q(q.id,q.ty==='e'?1:0));setTimeout(function(){if(S.wr===r&&r.Q[r.i]===q)hsSay(w.w,.85)},600);return}
+ r.right++;
+ var td=new Date().toDateString(),rc=ld('rvc',{d:'',n:0,t:0});if(rc.d!==td){rc.d=td;rc.n=0}rc.n++;rc.t=(rc.t||0)+1;sv('rvc',rc);bump('wr');
+ /* right the first time: known, and asked again after 1, 3, 7, 16 and 35 days. Not right: still being learned, or back tomorrow */
+ var rv=ld('wrv',{})||{},dn=S6D()[0],g=[1,3,7,16,35],o=rv[k],s=0;if(r.ok[q.id]){s=o?Math.min(4,o[0]+(o[1]<=Date.now()?1:0)):0;if(dn.indexOf(w.w)<0){dn.push(w.w);sv('done',dn)}rv[k]=[s,Date.now()+g[s]*864e5-36e5*4]}else if(dn.indexOf(w.w)>=0)rv[k]=[0,Date.now()+72e6];sv('wrv',rv)};
+function w3top(){var r=S.wr,n=r.q.length,at=r.ph==='c'?r.i:n+r.right,h='';for(var i=0;i<n*2;i++)h+='<i class="'+(i<at?'dn':i===at?'cur':'')+'"></i>';
+ return '<div class="hs-pt"><button class="hs-rb" data-a="w3quit" aria-label="'+O('Stop','ຢຸດ')+'">'+I.x+'</button><div class="hs-dots" role="img" aria-label="'+at+' / '+n*2+'">'+h+'</div></div>'}
+function w3v(){var r=S.wr,w,h;if(r.ph==='f')return w3end();w=w3w();h='<div class="hs hs-play w3">'+w3top();var lg=w.w.length>13?' class="l"':'';
+ if(r.ph==='c'){var k=r.q[r.i][1],m=r.mic,sv9=notes.some(function(n){return n.text===w.w});
+  h+='<section class="w3-c"><small>'+(k==='n'?O('New word','ຄຳໃໝ່'):k==='l'?O('Still learning','ກຳລັງຮຽນ'):O('Word to review','ຄຳທີ່ຄວນທົບທວນ'))+', '+(r.i+1)+'/'+r.q.length+'</small><b lang="en"'+lg+'>'+E(w.w)+'</b>'+(w.i?'<small lang="en">'+E(w.i)+'</small>':'')
+  +'<div class="w3-b"><button data-a="w3say">'+SP3+O('Listen','ຟັງ')+'</button><button data-a="w3say" data-r=".6">'+O('Slow','ຊ້າ')+'</button>'+(HS.SRC?'<button data-a="w3mic"'+(m==='on'?' class="on"':'')+'>'+I.mic+(m==='on'?O('Listening','ກຳລັງຟັງ'):O('Say it','ເວົ້າ'))+'</button>':'')+'</div>'
+  +(m&&m!=='on'?'<p class="w3-s" role="status">'+(m.err?(m.err==='not-allowed'?O('Please allow the microphone for this app.','ກະລຸນາອະນຸຍາດໄມໂຄຣໂຟນ.'):m.err!=='none'&&m.err!=='no-speech'?O('We can’t score your voice here. You can record yourself in Speak.','ບ່ອນນີ້ໃຫ້ຄະແນນສຽງບໍ່ໄດ້. ເຈົ້າອັດສຽງໄດ້ໃນ ເວົ້າ.'):O('We couldn’t hear you. Try again.','ບໍ່ໄດ້ຍິນສຽງ. ລອງອີກຄັ້ງ.')):m.p>=85?O('Very clear. ','ຊັດຫຼາຍ. ')+m.p+'/100':m.p>=60?O('Good, almost there. ','ດີ, ໃກ້ແລ້ວ. ')+m.p+'/100':O('Listen, then try once more. ','ຟັງ ແລ້ວລອງອີກຄັ້ງ. ')+m.p+'/100')+'</p>':'')
+  +(r.open?'<div class="w3-m"><strong lang="lo">'+E(w.lo)+'</strong>'+(w.ex?'<p lang="en">'+(window.tw?window.tw(w.ex):E(w.ex))+'</p>':'')+'<button data-a="w3save"'+(sv9?' disabled':'')+'>'+(sv9?O('Saved in My notes','ບັນທຶກແລ້ວ'):O('Save to My notes','ບັນທຶກໄວ້'))+'</button></div>':'')+'</section>'
+  +'<div class="w3-e">'+(r.open?'<button class="hs-next" data-a="w3next">'+(r.i<r.q.length-1?O('Next word','ຄຳຕໍ່ໄປ'):O('Start the quick check','ເລີ່ມກວດຄວາມຈຳ'))+'</button>':'<p class="w3-s">'+O('Do you remember what it means?','ເຈົ້າຈື່ຄວາມໝາຍໄດ້ບໍ?')+'</p><button class="hs-next" data-a="w3open">'+O('Show the meaning','ເບິ່ງຄວາມໝາຍ')+'</button>')+'</div>';
+  return h+'</div>'}
+ var q=r.Q[r.i],a=q.a,ok=a!=null&&q.op[a]===q.ok,en=q.ty==='m',long=q.op.some(function(x){return x.length>16});
+ h+='<section class="w3-c"><small>'+(en?O('What does it mean?','ມັນໝາຍເຖິງຫຍັງ?'):O('Which English word is it?','ແມ່ນຄຳໃດໃນພາສາອັງກິດ?'))+'</small>'+(en?'<b lang="en"'+lg+'>'+E(w.w)+'</b>':'<b class="lo" lang="lo">'+E(w.lo)+'</b>')
+ +(en?'<div class="w3-b"><button data-a="w3say">'+SP3+O('Listen','ຟັງ')+'</button></div>':'')+'</section>'
+ +'<div class="hs-ops'+(long?' one':'')+'">'+q.op.map(function(x,i){return '<button class="hs-op'+(a==null?'':x===q.ok?' is-ok':i===a?' is-no':' dim')+'" data-a="w3pick" data-i="'+i+'" lang="'+(en?'lo':'en')+'"'+(a==null?'':' disabled')+'>'+E(x)+'</button>'}).join('')+'</div>';
+ if(a!=null)h+='<div class="w3-e"><p class="w3-s" role="status">'+(ok?O('Correct. ','ຖືກຕ້ອງ. '):O('Not this time. We will ask again. ','ຍັງບໍ່ຖືກ. ຈະຖາມອີກຄັ້ງ. '))+'<b lang="en">'+E(w.w)+'</b> = <b lang="lo">'+E(w.lo)+'</b></p><button class="hs-next" data-a="w3next">'+O('Continue','ຕໍ່ໄປ')+'</button></div>';
+ return h+'</div>'}
+function w3end(){var r=S.wr,n=r.q.length,k=r.q.filter(function(x){return r.ok[x[0]]}).length,day=0,goal=10,more=wplan(r.c,5);try{day=PDAY.count().w;goal=PDAY.goal()}catch(e){}
+ var sg=Math.min(goal,10),fl=Math.min(sg,Math.floor(day/goal*sg)),b='';for(var i=0;i<sg;i++)b+='<i'+(i<fl?' class="on"':'')+'></i>';
+ return '<div class="hs hs-play w3 w3-f"><div class="hs-pt"><button class="hs-rb" data-a="w3quit" aria-label="'+O('Close','ປິດ')+'">'+I.x+'</button></div><h1>'+(k===n?O('You know all '+n+' words','ເຈົ້າຈື່ໄດ້ທັງ '+n+' ຄຳ'):k?O('You know '+k+' of '+n+' words','ເຈົ້າຈື່ໄດ້ '+k+' ຈາກ '+n+' ຄຳ'):O('Good start','ເລີ່ມຕົ້ນໄດ້ດີ'))+'</h1><p>'+(k===n?O('They come back in a few days, so you keep them.','ຄຳເຫຼົ່ານີ້ຈະກັບມາອີກໃນສອງສາມມື້ ເພື່ອໃຫ້ຈື່ໄດ້ດົນ.'):O('The others come back in your next rounds.','ຄຳທີ່ເຫຼືອຈະກັບມາໃນຮອບຕໍ່ໄປ.'))+'</p>'
+ +'<div class="w3-d"><b>'+(day>=goal?O('Today’s words are done','ຮຽນຄຳສັບມື້ນີ້ຄົບແລ້ວ'):O(day+' of '+goal+' words today','ມື້ນີ້ '+day+'/'+goal+' ຄຳ'))+'</b><div class="st-g" style="--n:'+sg+'" aria-hidden="true">'+b+'</div></div>'
+ +'<ul class="w3-l">'+r.q.map(function(x){var w=W[x[0]],o=r.ok[x[0]];return '<li><button data-a="w3say" data-w="'+E(w.w)+'" aria-label="'+O('Listen','ຟັງ')+': '+E(w.w)+'">'+SP3+'</button><span><b lang="en">'+E(w.w)+'</b><small lang="lo">'+E(w.lo)+'</small></span><em'+(o?'':' class="n"')+'>'+(o?O('Known','ຈື່ແລ້ວ'):O('Comes back','ຈະກັບມາ'))+'</em></li>'}).join('')+'</ul>'
+ +'<div class="w3-e">'+(more.length?'<button class="hs-next" data-a="wround" data-c="'+r.c+'">'+(more.length>1?O(more.length+' more words','ຮຽນຕໍ່ອີກ '+more.length+' ຄຳ'):O('One more word','ຮຽນຕໍ່ອີກ 1 ຄຳ'))+'</button>':'')+'<button class="hs-ghost" data-a="w3quit">'+O('Finish','ຈົບ')+'</button></div></div>'}
 /* ---------- wire in ---------- */
-var ob=A.back;A.back=function(){if(S.tab==='study'&&VIEW2C[S.view]){if(S.hsm==='classic'){S.hsm=null;return}S.hs=null;S.hsShow=null}return ob.apply(this,arguments)};
-var oo=openV;openV=function(tab,v){S.hs=null;S.hsShow=null;S.hsm=null;stopRec();return oo.apply(this,arguments)};
-var ogo=A.go;A.go=function(d){S.hs=null;S.hsShow=null;S.hsm=null;return ogo.apply(this,arguments)};
-var oj=A.jump;if(oj)A.jump=function(d){S.hs=null;S.hsShow=null;S.hsm=null;return oj.apply(this,arguments)};
-var otab=A.tab;A.tab=function(d){stopRec();S.hs=null;S.hsShow=null;S.hsm=null;return otab.apply(this,arguments)};
+var ob=A.back;A.back=function(){if(S.tab==='study'&&VIEW2C[S.view]){if(S.wr){var f3=S.wr.from;stopRec();stopSound();S.wr=null;try{window.scrollTo(0,0)}catch(e){}if(f3==='menu')return}if(S.hsm==='classic'){S.hsm=null;return}S.hs=null;S.hsShow=null}return ob.apply(this,arguments)};
+var oo=openV;openV=function(tab,v){S.hs=null;S.hsShow=null;S.wr=null;S.hsm=null;stopRec();return oo.apply(this,arguments)};
+var ogo=A.go;A.go=function(d){S.hs=null;S.hsShow=null;S.wr=null;S.hsm=null;return ogo.apply(this,arguments)};
+var oj=A.jump;if(oj)A.jump=function(d){S.hs=null;S.hsShow=null;S.wr=null;S.hsm=null;return oj.apply(this,arguments)};
+var otab=A.tab;A.tab=function(d){stopRec();S.hs=null;S.hsShow=null;S.wr=null;S.hsm=null;return otab.apply(this,arguments)};
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='hsin'){e.preventDefault();A.hstype();render()}
  if(e.key==='Enter'&&e.target&&e.target.classList&&e.target.classList.contains('hs-gi')){e.preventDefault();var all=[].slice.call(document.querySelectorAll('.hs-gi')),i=all.indexOf(e.target);if(all[i+1])all[i+1].focus();else e.target.blur()}});
 document.addEventListener('input',function(e){if(e.target.classList&&e.target.classList.contains('hs-gi')){var q=cur();if(q&&q.ans)q.ans[+e.target.getAttribute('data-g')]=e.target.value}});
 document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('hs-gi')&&S.hs)S.hs.gf=+e.target.getAttribute('data-g')});
 var r0=render;render=function(){var on=S.tab==='study'&&VIEW2C[S.view]&&S.hsm!=='classic';
- r0.apply(this,arguments);document.body.classList.toggle('hs-on',!!(on&&S.hs));if(!on)return;
+ r0.apply(this,arguments);document.body.classList.toggle('hs-on',!!(on&&(S.hs||S.wr)));if(!on)return;
  try{var app=document.getElementById('app'),nv=app.querySelector('nav'),nh=nv?nv.outerHTML:'';
-  var y=window.scrollY,same=app.getAttribute('data-hs')===(S.hs?'p'+S.hs.i:S.hsShow?'r':'h');
-  var body=S.hs?(S.hs.m==='l'?listenV():speakV()):S.hsShow?resultV():homeV();
-  app.innerHTML=body+(S.hs?'':nh);app.setAttribute('data-hs',S.hs?'p'+S.hs.i:S.hsShow?'r':'h');
-  document.body.dataset.pg='study/'+S.view+(S.hs?'-'+S.hs.m:S.hsShow?'-res':'');
+  var y=window.scrollY,same=app.getAttribute('data-hs')===(S.wr?'w'+S.wr.ph+S.wr.i:S.hs?'p'+S.hs.i:S.hsShow?'r':'h');
+  var body=S.wr?w3v():S.hs?(S.hs.m==='l'?listenV():speakV()):S.hsShow?resultV():homeV();
+  app.innerHTML=body+(S.hs||S.wr?'':nh);app.setAttribute('data-hs',S.wr?'w'+S.wr.ph+S.wr.i:S.hs?'p'+S.hs.i:S.hsShow?'r':'h');
+  document.body.dataset.pg='study/'+S.view+(S.wr?'-l':S.hs?'-'+S.hs.m:S.hsShow?'-res':'');
   if(same)window.scrollTo(0,y);
   if(S.hs&&cur()&&cur().ty==='type'&&!S.hs.a){var i=document.getElementById('hsin');if(i)setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},60)}
  }catch(e){if(window.console)console.error(e)}};
@@ -21992,6 +22050,38 @@ html[data-theme="dark"]{--pd2:#C8CACE}
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .st-t ul{margin:0 -18px}:is(#app#app#app#app#app#app,body) .st-w b{font-size:23px}:is(#app#app#app#app#app#app,body) .s6-g button>svg{width:128px;height:72px}}
 @media(min-width:1024px){:is(#app#app#app#app#app#app,body) .s2w.s6{grid-template-rows:auto auto auto!important}:is(#app#app#app#app#app#app,body) .s6>.s6-top{grid-area:1/1!important}:is(#app#app#app#app#app#app,body) .s6>.st-l{grid-area:1/2!important;margin:0}:is(#app#app#app#app#app#app,body) .s6>.st-t{grid-area:2/1/3/3!important;margin:8px 0 0}:is(#app#app#app#app#app#app,body) .s6>.s6-c{grid-area:3/1!important}:is(#app#app#app#app#app#app,body) .s6>.kxcard{grid-area:3/2!important}
 :is(#app#app#app#app#app#app,body) .st-t ul{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin:0;padding:0;overflow:visible}:is(#app#app#app#app#app#app,body) .st-t li{width:auto}:is(#app#app#app#app#app#app,body) .st-t li>button,:is(#app#app#app#app#app#app,body) .st-t li>label{font-size:13.5px;padding-left:4px;padding-right:4px}:is(#app#app#app#app#app#app,body) .s6>.s6-top{align-self:stretch;display:flex;flex-direction:column}:is(#app#app#app#app#app#app,body) .st-w{flex:1;padding:18px 20px 18px 24px}:is(#app#app#app#app#app#app,body) .st-w b{font-size:40px}:is(#app#app#app#app#app#app,body) .st-w b.l{font-size:30px}:is(#app#app#app#app#app#app,body) .st-w button{width:56px;height:56px}}
+
+:is(#app#app#app#app#app#app,body) .w3{display:flex;flex-direction:column;gap:16px;min-height:calc(100dvh - 56px);padding-bottom:max(16px,env(safe-area-inset-bottom))}
+body.hs-on #app#app#app#app#app#app:has(.w3){padding-bottom:0!important;min-height:0!important}
+:is(#app#app#app#app#app#app,body) .w3 .hs-dots i.dn{background:var(--c-act)!important}:is(#app#app#app#app#app#app,body) .w3 .hs-dots i:nth-child(5n):not(:last-child){margin-right:0}
+:is(#app#app#app#app#app#app,body) .w3-n{flex:none;font-size:15px;font-weight:700;color:var(--s-ink);font-variant-numeric:tabular-nums}
+:is(#app#app#app#app#app#app,body) .w3-c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 22px;border-radius:24px;background:var(--h6-card);text-align:center}
+:is(#app#app#app#app#app#app,body) .w3-c>small{font-size:15px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .w3-c>b{max-width:100%;font-size:40px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:var(--s-ink);overflow-wrap:anywhere}:is(#app#app#app#app#app#app,body) .w3-c>b.l{font-size:30px}:is(#app#app#app#app#app#app,body) .w3-c>b.lo{font-size:32px;line-height:1.5;letter-spacing:0}
+:is(#app#app#app#app#app#app,body) .w3-b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+:is(#app#app#app#app#app#app,body) .w3-b button{display:flex;align-items:center;gap:8px;min-height:48px;margin:0;padding:0 18px;border:0;border-radius:16px;background:var(--c-soft);box-shadow:none;font:inherit;font-size:16px;font-weight:700;color:var(--s-ink);cursor:pointer}:is(#app#app#app#app#app#app,body) .w3-b svg{width:20px;height:20px;color:var(--c-ink2)}:is(#app#app#app#app#app#app,body) .w3-b button.on{background:var(--c-act);color:#fff}:is(#app#app#app#app#app#app,body) .w3-b button.on svg{color:#fff}
+:is(#app#app#app#app#app#app,body) .w3-m{align-self:stretch;margin-top:18px;padding-top:16px;border-top:1px solid var(--s-line)}
+:is(#app#app#app#app#app#app,body) .w3-m strong{display:block;font-size:28px;line-height:1.5;font-weight:700;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .w3-m p{margin:8px 0 0;font-size:18px;line-height:1.5;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .w3-m button{min-height:44px;margin:8px 0 0;padding:0 14px;border:0;border-radius:12px;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:700;color:var(--c-ink2);cursor:pointer}:is(#app#app#app#app#app#app,body) .w3-m button:disabled{color:var(--s-mut);cursor:default}
+:is(#app#app#app#app#app#app,body) .w3-s{margin:0;font-size:16px;line-height:1.5;text-align:center;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .w3-e{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+:is(#app#app#app#app#app#app,body) .w3 .hs-next{width:100%;margin:0;border:0;background:var(--c-act)!important;color:#fff!important;font-weight:700}
+:is(#app#app#app#app#app#app,body) .w3 .hs-ghost{width:100%;margin:0;border:0;font-weight:700}
+:is(#app#app#app#app#app#app,body) .w3 .hs-ops{gap:10px}:is(#app#app#app#app#app#app,body) .w3 .hs-ops.one{grid-template-columns:1fr}:is(#app#app#app#app#app#app,body) .w3 .hs-op{overflow-wrap:anywhere}
+:is(#app#app#app#app#app#app,body) .w3-f h1{font-family:'Atkinson Hyperlegible','Noto Sans Lao',sans-serif!important;margin:6px 0 0;font-size:32px!important;line-height:1.25;font-weight:800;letter-spacing:-.025em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .w3-f>p{margin:-8px 0 0;font-size:17px;line-height:1.5;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .w3-d{padding:16px 18px;border-radius:20px;background:var(--h6-top)}:is(#app#app#app#app#app#app,body) .w3-d b{display:block;font-size:17px;line-height:1.4;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .w3-d .st-g{margin:10px 0 2px}
+:is(#app#app#app#app#app#app,body) .w3-l{margin:0;padding:4px 18px;border-radius:20px;background:var(--h6-card);list-style:none}
+:is(#app#app#app#app#app#app,body) .w3-l li{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0;border-top:1px solid var(--s-line)}:is(#app#app#app#app#app#app,body) .w3-l li:first-child{border-top:0}:is(#app#app#app#app#app#app,body) .w3-l li::before,:is(#app#app#app#app#app#app,body) .w3-l li::after{display:none!important}
+:is(#app#app#app#app#app#app,body) .w3-l span{flex:1;min-width:0}:is(#app#app#app#app#app#app,body) .w3-l b{display:block;font-size:18px;line-height:1.35;color:var(--s-ink);overflow-wrap:anywhere}:is(#app#app#app#app#app#app,body) .w3-l small{display:block;font-size:15px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .w3-l em{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--h6-ok)}:is(#app#app#app#app#app#app,body) .w3-l em.n{color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .w3-l button{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:var(--c-soft);box-shadow:none;color:var(--c-ink2);cursor:pointer}:is(#app#app#app#app#app#app,body) .w3-l button svg{width:20px;height:20px}
+:is(#app#app#app#app#app#app,body) .w3 button:focus-visible{outline:3px solid var(--c-ink2);outline-offset:2px}
+:is(#app#app#app#app#app#app,body) .st-a{display:block;width:100%;min-height:48px;margin:6px 0 -6px;padding:6px 12px;border:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:700;text-align:center;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .w9-t.r3{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;min-height:0;padding:18px 18px 18px 20px;background:var(--c-act);color:#fff}:is(#app#app#app#app#app#app,body) .w9-t.r3 :is(b,span,small,svg){color:#fff}:is(#app#app#app#app#app#app,body) .w9-t.r3 b{grid-column:1;margin:0;font-size:20px}:is(#app#app#app#app#app#app,body) .w9-t.r3 span{grid-column:1;margin:0;font-size:16px}:is(#app#app#app#app#app#app,body) .w9-t.r3 svg{grid-column:2;grid-row:1/3;width:22px;height:22px;margin:0}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .w3-c>b{font-size:34px}:is(#app#app#app#app#app#app,body) .w3-m strong{font-size:25px}:is(#app#app#app#app#app#app,body) .w3-c{padding:20px 14px 18px}}
+@media(min-width:700px){:is(#app#app#app#app#app#app,body) .w3{width:100%;max-width:560px;margin:0 auto;min-height:0}:is(#app#app#app#app#app#app,body) .w3-e{margin-top:8px}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
