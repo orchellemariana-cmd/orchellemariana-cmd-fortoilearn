@@ -532,7 +532,7 @@ t=function(k){return T[S.lang][k]||T.en[k]||k};
 P.home='M3 11l9-8 9 8v10h-6v-6H9v6H3z';P.chart='M4 20V10M10 20V4M16 20v-8M22 20H2';P.star='M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9 6.7 19.7l1.1-5.9L3.5 9.7l5.9-.8z';
 PAR.push({t:'Learning a language',lo:'ການຮຽນພາສາ',s:['Learning a new language takes time.','Start by learning ten words every day.','Then practise speaking with a friend.','After a few months, you will feel more confident.']},{t:'A healthy week',lo:'ອາທິດທີ່ມີສຸຂະພາບດີ',s:['Many people want a healthy lifestyle.','They walk to work and avoid sugary drinks.','They also sleep at least seven hours.','In the end, they feel stronger and happier.']});
 DLG=[DLG,{t:'At the market',lo:'ຢູ່ຕະຫຼາດ',turns:[{p:'Good morning! Would you like some mangoes?',o:['Yes, please. How much are they?','Mango is me very like.','No, I am go home.'],c:0},{p:'They are ten thousand kip a kilo.',o:['That is too cheap price.','Could I have two kilos, please?','I am buy yesterday.'],c:1},{p:'Anything else?',o:['Not any is else.','I think is enough yes.','No, that is all. Thank you.'],c:2}]},{t:'At a café',lo:'ຢູ່ຮ້ານກາເຟ',turns:[{p:'What can I get for you?',o:['I want coffee for drink me.','I’ll have a coffee, please.','Coffee is I like.'],c:1},{p:'Hot or iced?',o:['It is hot very.','I am iced.','Iced, please.'],c:2},{p:'That will be twenty thousand kip.',o:['Here you are. Thank you.','I pay it you.','Twenty is many.'],c:0}]}];
-var st=ld('st',{days:[],c:{}}),tgt=ld('tgt',6.5),rd={a:[],res:false},ls={i:0,res:null},sp={t:120,iv:0};
+var st=(function(x){x=x&&typeof x==='object'?x:{};if(!Array.isArray(x.days))x.days=[];if(!x.c||typeof x.c!=='object')x.c={};return x})(ld('st',{days:[],c:{}})),tgt=ld('tgt',6.5),rd={a:[],res:false},ls={i:0,res:null},sp={t:120,iv:0};
 var fd=function(x){return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 function bump(k){st.c[k]=(st.c[k]||0)+1;var d=fd(new Date());if(st.days.indexOf(d)<0)st.days.push(d);st.dc=st.dc||{};st.dc[d]=(st.dc[d]||0)+1;sv('st',st)}
 function streak(){var n=0,d=new Date();if(st.days.indexOf(fd(d))<0)d.setDate(d.getDate()-1);while(st.days.indexOf(fd(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
@@ -2810,7 +2810,7 @@ return '<div id="fr" class="fx-chatroom">'
 function lvBars(){var a=F.lv.slice(-34),out='',i;for(i=0;i<34;i++){var v=a[a.length-34+i];out+='<i style="height:'+Math.round((v==null?.08:Math.max(.08,Math.min(1,v)))*100)+'%"></i>'}return out}
 function fit(){if(window.fxFit){window.fxFit();return}var e=$('#fr');if(!e)return;var v=window.visualViewport;e.style.height=(v?v.height:innerHeight)+'px';e.style.top=(v?v.offsetTop:0)+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
-var st=document.createElement('style');st.textContent='.fi:focus{outline:0!important;box-shadow:none!important;border-color:var(--ac)!important}'
+var stF=document.createElement('style');stF.textContent='.fi:focus{outline:0!important;box-shadow:none!important;border-color:var(--ac)!important}'
 +'.fav{display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;object-fit:cover;background:var(--tint);color:var(--ac);font-weight:700;border:2px solid var(--gl);box-shadow:0 2px 8px rgba(70,45,20,.18);box-sizing:border-box}'
 +'.vm{display:flex;align-items:center;gap:10px}'
 +'.vp{width:42px;height:42px;min-height:42px;border-radius:50%;border:0!important;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:var(--ac);color:var(--on);box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent);transition:transform .15s}'
@@ -2838,7 +2838,7 @@ var st=document.createElement('style');st.textContent='.fi:focus{outline:0!impor
 +'.cav.ring:before,.cav.ring:after{content:\"\";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);animation:cring 2s ease-out infinite;pointer-events:none;z-index:0}'
 +'.cav.ring:after{animation-delay:1s}'
 +'@keyframes cring{from{transform:scale(1);opacity:.55}to{transform:scale(1.65);opacity:0}}'
-+'@media(prefers-reduced-motion:reduce){.rd,.cav.ring:before,.cav.ring:after{animation:none}.vl i{transition:none}}';document.head.appendChild(st);
++'@media(prefers-reduced-motion:reduce){.rd,.cav.ring:before,.cav.ring:after{animation:none}.vl i{transition:none}}';document.head.appendChild(stF);
 function frAttrs(a,b){var i,n,x,inp=a.tagName==='INPUT'||a.tagName==='TEXTAREA';for(i=a.attributes.length-1;i>=0;i--){n=a.attributes[i].name;if(!b.hasAttribute(n)&&!(n==='style'&&a.id==='fr')&&!(n==='value'&&inp))a.removeAttribute(n)}
 for(i=0;i<b.attributes.length;i++){n=b.attributes[i].name;x=b.attributes[i].value;if(n==='style'&&a.id==='fr')continue;if(n==='value'&&inp)continue;if(a.getAttribute(n)!==x)a.setAttribute(n,x)}}
 function frMorph(a,b){if(a.tagName!==b.tagName)return false;
@@ -3418,13 +3418,10 @@ function resPop(m){if(!m||m.a===me()||typeof m.body!=='string'||m.body.indexOf('
 var p=resParse(m.body.slice(11));if(!p)return;var nm=pn(m.a),old=document.getElementById('respop');if(old)old.remove();
 var ttl=o(nm+' finished the challenge!',nm+' ຈົບການທ້າທາຍແລ້ວ!'),sub=o('Shadowing: ','ຮຽນແບບສຽງ: ')+(p.q||p.t);
 var e=document.createElement('div');e.id='respop';e.setAttribute('role','alertdialog');e.setAttribute('aria-live','assertive');
-e.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.4)';
-e.innerHTML='<div class="g" style="width:100%;max-width:360px;padding:22px 20px;border-radius:24px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)">'
-+'<div style="font-size:38px;line-height:1">🎉</div><b style="font-size:19px">'+esc(ttl)+'</b>'
-+'<div class="s" style="font-size:14px;line-height:1.45">'+esc(sub)+'</div>'
-+(p.p!=null?'<div style="font-size:34px;font-weight:800">'+p.p+'<span style="font-size:18px">%</span></div>':'')
-+'<div class="row" style="gap:8px"><button class="btn pri" style="flex:1" data-a="fopenx" data-i="'+esc(m.a)+'">'+o('See result','ເບິ່ງຜົນ')+'</button><button class="btn" style="flex:1" data-rp="x">'+o('Close','ປິດ')+'</button></div></div>';
-e.addEventListener('click',function(ev){var t=ev.target;if(t===e||(t.closest&&t.closest('button'))){setTimeout(function(){if(e.parentNode)e.remove()},0)}});
+e.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(46,16,25,.5)';var kx=p.id+':'+p.i;e.innerHTML='<div class="rp-c">'+avImg(m.a,64)+'<h2>'+esc(o(nm+' sent their voice',nm+' ສົ່ງສຽງມາແລ້ວ'))+'</h2><p>'+esc(p.q||p.t)+'</p>'+(p.p!=null?'<strong>'+p.p+'%</strong>':'')
++(p.a?'<button class="rp-1" data-a="tplay" data-k="'+esc(kx)+'" data-w="'+esc(m.a)+'">'+o('Hear '+esc(nm),'ຟັງສຽງ '+esc(nm))+'</button>':'')
++'<button class="'+(p.a?'rp-2':'rp-1')+'" data-a="fopenx" data-i="'+esc(m.a)+'">'+o('Open chat','ເປີດແຊັດ')+'</button><button class="rp-2" data-rp="x">'+o('Close','ປິດ')+'</button></div>';
+e.addEventListener('click',function(ev){var t=ev.target,b=t.closest&&t.closest('button');if(b&&b.getAttribute('data-a')==='tplay')return;if(t===e||b){setTimeout(function(){if(e.parentNode)e.remove()},0)}});
 document.body.appendChild(e);
 try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(x){}
 try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification(ttl,{body:sub,tag:'shadow-challenge'})}catch(x){}}
@@ -5517,7 +5514,7 @@ body='<input id="clnote" class="cls-in" maxlength="120" value="'+esc(SH.note)+'"
 +(SH.err?'<div class="cls-err" role="alert">'+SH.err+'</div>':'')
 +(fr.length?'<div class="cls-list">'+fr.map(function(u){var s=SH.sent[u.id],b=SH.busy===u.id;return '<button class="cls-row" data-cs="send" data-id="'+esc(u.id)+'"'+(b?' disabled':'')+'>'+X.av(u.id,40)+'<b>'+esc(u.name)+'</b><i class="'+(s?'ok':'')+'">'+(b?'…':s?'✓ '+o('Sent','ສົ່ງແລ້ວ'):o('Send','ສົ່ງ'))+'</i></button>'}).join('')+'</div>'
 :'<div class="cls-msg">'+o('No friends yet. Learners who join the leaderboard appear here.','ຍັງບໍ່ມີໝູ່. ຜູ້ຮຽນທີ່ເຂົ້າຮ່ວມອັນດັບຈະສະແດງຢູ່ນີ້.')+'</div>')}
-e.innerHTML='<div class="cls-ov" data-cs="x"></div><div class="cls-sh" role="dialog" aria-modal="true" aria-label="'+o('Challenge a friend','ທ້າທາຍໝູ່')+'"><div class="cls-hd"><div class="cls-t"><b>'+o('Challenge a friend','ທ້າທາຍໝູ່')+'</b><span>“'+esc(c.s[SH.i])+'”</span></div><button class="cls-x" data-cs="x" aria-label="'+o('Close','ປິດ')+'">✕</button></div><div class="cls-sub">'+o('Your friend will read: “You’re invited to a shadowing challenge”','ໝູ່ຈະເຫັນວ່າ: “ເຈົ້າຖືກເຊີນເຂົ້າຮ່ວມການທ້າທາຍຮຽນແບບສຽງ”')+(SH.voice?'<br>'+o('Your recording goes with it, so they can hear you first.','ສຽງຂອງເຈົ້າຈະຖືກສົ່ງໄປນຳ ເພື່ອໃຫ້ໝູ່ຟັງກ່ອນ.'):'')+'</div>'+body+'</div>'}
+e.innerHTML='<div class="cls-ov" data-cs="x"></div><div class="cls-sh" role="dialog" aria-modal="true" aria-label="'+o('Challenge a friend','ທ້າທາຍໝູ່')+'"><div class="cls-hd"><div class="cls-t"><b>'+o('Challenge a friend','ທ້າທາຍໝູ່')+'</b><span>“'+esc(c.s[SH.i])+'”</span></div><button class="cls-x" data-cs="x" aria-label="'+o('Close','ປິດ')+'">✕</button></div><div class="cls-sub">'+(SH.voice?o('Your voice goes with it. Your friend can listen, then send their voice back.','ສຽງຂອງເຈົ້າຈະຖືກສົ່ງໄປນຳ. ໝູ່ຟັງໄດ້ ແລ້ວສົ່ງສຽງກັບມາ.'):o('No voice yet. Say the sentence first if you want your friend to hear you.','ຍັງບໍ່ມີສຽງ. ເວົ້າປະໂຫຍກກ່ອນ ຖ້າຢາກໃຫ້ໝູ່ໄດ້ຍິນເຈົ້າ.'))+'</div>'+body+'</div>'}
 A.clshare=function(){var c=CL[sh.c];if(!c)return;SH={open:1,c:c,i:sh.i,note:'',loaded:0,busy:'',sent:{},err:'',voice:null};
 if(S.view==='shadow'&&sh.res&&typeof S.audio==='string'&&S.audio.length<=900000){var au0=S.audio;audDur(au0,function(d){if(SH.open){SH.voice={a:au0,d:Math.round(d||0)};draw()}})}
 var X=window.FXS;if(!X||!X.ok()){SH.loaded=1;draw();return}
@@ -21375,6 +21372,13 @@ body[data-pg="practice/listen"] #app#app#app .zql textarea#lv{min-height:120px!i
 @media(max-width:350px){:is(#app#app#app#app#app#app,body) .sw .zqss{font-size:23px!important}:is(#app#app#app#app#app#app,body) .sw-g>strong{font-size:42px}:is(#app#app#app#app#app#app,body) .sw .sw-b>*{padding:8px 12px!important;font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .sw-w i{animation:none}}
 :is(#app#app#app#app#app#app,body) .sw .zql{padding-bottom:0!important;margin-bottom:0}:is(#app#app#app#app#app#app,body) .sw>.sw-v{margin:0 0 14px}:is(#app#app#app#app#app#app,body) .sw .sw-v>*:last-child{margin-bottom:0!important}:is(#app#app#app#app#app#app,body) .sw .sw-b .vl-rs em{display:none}:is(#app#app#app#app#app#app,body) .sw .sw-b .vl-rs{width:54px;padding:0!important}:is(#app#app#app#app#app#app,body) .sw .sw-b .vl-rs.done svg{fill:currentColor}:is(#app#app#app#app#app#app,body) .sw .ypmsg{margin-top:0!important;padding:0!important}
+:is(#app#app#app#app#app#app,body) .sw-f{padding:6px 16px;border-radius:28px;background:var(--h6-card);color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .sw-f>div{display:flex;align-items:center;gap:12px;min-height:74px}:is(#app#app#app#app#app#app,body) .sw-f>div+div{border-top:1px solid var(--c-line)}:is(#app#app#app#app#app#app,body) .sw-f .fav{flex:none;border-radius:50%}:is(#app#app#app#app#app#app,body) .sw-f p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}:is(#app#app#app#app#app#app,body) .sw-f p b{font-size:18px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(#app#app#app#app#app#app,body) .sw-f small{font-size:16px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .sw-f button{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:96px;min-height:50px;padding:8px 16px;border:0;border-radius:17px;background:var(--c-act);box-shadow:none;font:inherit;font-size:17px;font-weight:700;color:#fff}
+:is(#app#app#app#app#app#app,body) .rp-c{box-sizing:border-box;width:100%;max-width:360px;padding:26px 18px 14px;border-radius:28px;background:var(--h6-card,#fff);color:var(--s-ink,var(--fg));text-align:center}:is(#app#app#app#app#app#app,body) .rp-c .fav{border-radius:50%;margin:0 auto 12px;display:block}:is(#app#app#app#app#app#app,body) .rp-c span.fav{display:grid;place-items:center}:is(#app#app#app#app#app#app,body) .rp-c h2{margin:0;font-family:inherit;font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:inherit}:is(#app#app#app#app#app#app,body) .rp-c p{margin:6px 0 0;font-size:17px;line-height:1.5}:is(#app#app#app#app#app#app,body) .rp-c strong{display:block;margin-top:8px;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1.2}
+:is(#app#app#app#app#app#app,body) .rp-c button{display:block;width:100%;min-height:56px;margin:8px 0 0;padding:8px 16px;border:0;border-radius:19px;background:none;box-shadow:none;font:inherit;font-size:18px;font-weight:700;color:inherit}:is(#app#app#app#app#app#app,body) .rp-c .rp-1{margin-top:18px;background:var(--c-act,#D3174C);color:#fff}
+:is(#app#app#app#app#app#app,body) #clsheet .cls-sh{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));border:0;box-shadow:none;background:var(--c-page,var(--bg))}:is(#app#app#app#app#app#app,body) #clsheet .cls-t b{font-family:inherit;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.35}:is(#app#app#app#app#app#app,body) #clsheet .cls-t span{font-size:16px;color:var(--s-mut,var(--mut))}:is(#app#app#app#app#app#app,body) #clsheet .cls-x{width:46px;height:46px;border:0;background:var(--h6-card,#fff);box-shadow:none}
+:is(#app#app#app#app#app#app,body) #clsheet .cls-sub{margin:14px 0 12px;padding:14px 16px;border-radius:20px;background:var(--h6-top);font-size:17px;font-weight:500;line-height:1.5;color:var(--s-ink,var(--fg))}:is(#app#app#app#app#app#app,body) #clsheet .cls-in{min-height:52px;border:0;border-radius:17px;background:var(--h6-card);font-size:17px}:is(#app#app#app#app#app#app,body) #clsheet .cls-list{margin-top:12px;padding:4px 14px;border-radius:24px;background:var(--h6-card);gap:0}:is(#app#app#app#app#app#app,body) #clsheet .cls-row{min-height:68px;padding:8px 0;border:0;border-radius:0;background:none;box-shadow:none;font-size:18px}:is(#app#app#app#app#app#app,body) #clsheet .cls-row+.cls-row{border-top:1px solid var(--c-line,var(--bd))}:is(#app#app#app#app#app#app,body) #clsheet .cls-row i{font-style:normal;padding:9px 16px;border:0;border-radius:15px;background:var(--c-act,#D3174C);font-size:16px;font-weight:700;color:#fff}:is(#app#app#app#app#app#app,body) #clsheet .cls-row i.ok{background:var(--h6-top);color:var(--s-ink,var(--fg))}
+:is(#app#app#app#app#app#app,body) #clsheet .cls-sub{border:0!important}:is(#app#app#app#app#app#app,body) .sw>h3{margin:26px 6px 12px!important;line-height:1.4!important}:is(#app#app#app#app#app#app,body) .sw .sw-t{margin-top:0!important;padding-top:0!important}:is(#app#app#app#app#app#app,body) .sw .sw-t>.zqc{margin-top:0!important}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
@@ -22150,7 +22154,7 @@ function cancel(){if(R.st==='idle')return;n++;var h=H;H={};try{h.mr&&h.mr.state!
 function fail(why){S.recording=false;R.st='err';R.err=why;R.k=key();sh.step=1;if(here())show()}
 function show(){render();var b=document.querySelector('.sw-r');try{b&&b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}}
 function start(){
- var md=navigator.mediaDevices;hush();sh.res=null;sh.sc=null;sh.tx='';sh.heard='';S.audio=null;S.msg='';sh.step=2;
+ var md=navigator.mediaDevices;hush();mute();sh.res=null;sh.sc=null;sh.tx='';sh.heard='';S.audio=null;S.msg='';sh.step=2;
  if(!md||!md.getUserMedia){fail('nomic');return}
  var id=++n,h=H={bufs:[],len:0,v:0,first:-1,last:-1,peak:0,nf:null,ch:[]};R.st='start';R.err='';R.k=key();S.recording=true;
  md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(st){
@@ -22200,10 +22204,39 @@ A.shrec=function(){if(R.st==='on'||R.st==='start')finish();else if(R.st!=='wait'
 document.addEventListener('visibilitychange',function(){if(document.hidden&&(R.st==='on'||R.st==='start')){cancel();render()}});
 
 /* ---- listen ---- */
-var say0=A.shsay;A.shsay=function(d){if(R.st==='on'||R.st==='start')cancel();try{if(me){me.pause();me=null}}catch(x){}return say0.call(this,d)};
-A.swme=function(){if(!S.audio)return;if(me){hush();return}hush();me=new Audio(S.audio);me.onended=function(){me=null};var p=me.play();if(p&&p.catch)p.catch(function(){me=null})};
+var say0=A.shsay;A.shsay=function(d){mute();if(R.st==='on'||R.st==='start')cancel();try{if(me){me.pause();me=null}}catch(x){}return say0.call(this,d)};
+A.swme=function(){if(!S.audio)return;mute();if(me){hush();return}hush();me=new Audio(S.audio);me.onended=function(){me=null};var p=me.play();if(p&&p.catch)p.catch(function(){me=null})};
 function rate(){var c=clip();return isYT(c)&&window.YP?(YP.pref.r||1):(sh.sp||.75)}
 A.shspd=function(){var v=rate()<1?1:.75;sh.sp=v;if(isYT(clip())&&window.YP){YP.pref.r=v;try{sv('ypp',YP.pref)}catch(x){}try{YP.p&&YP.ready&&YP.p.setPlaybackRate(v)}catch(x){}}};
+
+/* ---- friends hear each other ---- */
+var X=window.FXS,tp0=A.tplay;
+function fk(){var c=clip();return String(c.id).replace(/^sh-/,'')+':'+sh.i}
+/* stop a friend's voice that is still playing */
+function mute(){try{var k=fk(),r=X&&X.res[k]||{};Object.keys(r).forEach(function(u){if(X.playing('t'+k+u))tp0.call(A,{k:k,w:u})})}catch(x){}}
+if(tp0)A.tplay=function(d){if(R.st==='on'||R.st==='start')cancel();if(here())hush();return tp0.call(this,d)};
+function sent(){return (typeof st!=="undefined"&&st.shr||{})[fk()]||[]}
+function names(l){var a=l.map(function(u){return e(X.name(u))}),t=a.slice(0,2).join(O(' and ',' ແລະ '));return a.length>2?t+O(' and '+(a.length-2)+' more',' ແລະ ອີກ '+(a.length-2)+' ຄົນ'):t}
+/* everyone who said this sentence with the learner, each with a button to hear them */
+function friends(c){if(!X||!X.ok())return '';X.loadRes(function(){if(here())render()});var k=fk(),A_=X.res[k]||{},m=X.me(),l=sent().slice();
+ Object.keys(A_).forEach(function(u){if(u!==m&&l.indexOf(u)<0)l.push(u)});if(!l.length)return '';
+ if(A_[m]&&A_[m].a&&!S.audio)l.push(m);
+ return '<h3>'+O('Your friends’ voices','ສຽງຂອງໝູ່')+'</h3><section class="sw-f">'+l.map(function(u){var r=A_[u],mine=u===m,nm=mine?O('You','ເຈົ້າ'):e(X.name(u)),on=X.playing('t'+k+u);
+  return '<div>'+X.av(u,46)+'<p><b>'+nm+'</b><small>'+(!r?O('No voice yet','ຍັງບໍ່ມີສຽງ'):r.p!=null?O(r.p+'% clear','ຊັດເຈນ '+r.p+'%'):O('Said this sentence','ເວົ້າປະໂຫຍກນີ້ແລ້ວ'))+'</small></p>'
+   +(r&&r.a?'<button data-a="tplay" data-k="'+e(k)+'" data-w="'+e(u)+'" aria-label="'+(on?O('Stop','ຢຸດ'):O('Hear '+nm,'ຟັງສຽງ '+nm))+'">'+(on?STOP.replace(/30/g,'16'):PLAY)+(on?O('Stop','ຢຸດ'):O('Hear','ຟັງ'))+'</button>':'')+'</div>'}).join('')+'</section>'}
+/* the chat keeps messages under 400,000 letters, so a long recording is made smaller before it is sent */
+function fit(a,max){if(a.length<=max||a.indexOf('data:audio/wav')!==0)return a;
+ var b=atob(a.slice(a.indexOf(',')+1)),n0=b.length,v=new DataView(new ArrayBuffer(n0)),i,k;for(i=0;i<n0;i++)v.setUint8(i,b.charCodeAt(i));
+ if(n0<100||v.getUint16(20,true)!==1||v.getUint16(22,true)!==1||v.getUint16(34,true)!==16)return a;
+ var r0=v.getUint32(24,true),len=(n0-44)>>1,r1=Math.min(r0,Math.max(6000,Math.floor((max*.75-60)/2/(len/r0)))),q=r0/r1,m=Math.floor(len/q),o=new DataView(new ArrayBuffer(44+m*2));
+ for(i=0;i<44;i++)o.setUint8(i,v.getUint8(i));o.setUint32(4,36+m*2,true);o.setUint32(24,r1,true);o.setUint32(28,r1*2,true);o.setUint32(40,m*2,true);
+ for(i=0;i<m;i++){var f=Math.floor(i*q),t=Math.min(len,Math.max(f+1,Math.floor((i+1)*q))),s=0;for(k=f;k<t;k++)s+=v.getInt16(44+k*2,true);o.setInt16(44+i*2,s/(t-f),true)}
+ var u=new Uint8Array(o.buffer),z='';for(i=0;i<u.length;i+=8192)z+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'data:audio/wav;base64,'+btoa(z)}
+if(X&&X.send){var send0=X.send;X.send=function(to,body,cb){var h=/^\[\[clip(res)?\]\]/.exec(body),p=null,own=null,k='';
+ if(h)try{p=JSON.parse(body.slice(h[0].length));if(p&&p.a){
+  if(!h[1]&&p.a===S.audio&&here()&&sh.res){sh.sa=S.audio;if(p.s==null&&!sh.res.na)p.s=Math.round(+sh.res.pct);k=p.id+':'+p.i;own={p:p.s==null?null:p.s,d:p.d||0,a:p.a,ts:new Date().toISOString()}}
+  var rest=JSON.stringify(Object.assign({},p,{a:''})).length;p.a=fit(p.a,Math.max(120000,Math.min(345000,385000-rest)));body=h[0]+JSON.stringify(p)}}catch(x){}
+ return send0.call(X,to,body,function(ok){if(ok&&own)(X.res[k]=X.res[k]||{})[X.me()]=own;if(cb)cb(ok);if(ok&&h&&!h[1])setTimeout(function(){if(here()&&R.st==='idle')render()},0)})}}
 
 /* ---- page ---- */
 var ERR={
@@ -22219,7 +22252,7 @@ function T2(x){return O(x[0],x[1])}
 function sentence(c,weak,tap){return c.s[sh.i].split(/\s+/).map(function(w,i){var h=tap?e(w).replace(/([A-Za-z][A-Za-z'’-]*)/,'<span class="vw" data-vlw="$1">$1</span>'):e(w);return weak.indexOf(i)>=0?'<mark>'+h+'</mark>':h}).join(' ')}
 function pair(){return '<div class="sw-2">'+(S.audio?'<button data-a="swme">'+PLAY+O('Your voice','ສຽງເຈົ້າ')+'</button>':'')+'<button data-a="shsay" data-r="'+rate()+'">'+PLAY+O('The speaker','ຕົວຢ່າງ')+'</button></div>'}
 function mic(cls,ic,lab,t1,t2){return '<button class="sw-m'+cls+'" data-a="shrec" aria-label="'+lab+'">'+ic+'</button><b role="status">'+t1+'</b>'+(t2?'<small>'+t2+'</small>':'')}
-function card(c){var r=sh.res,last=sh.i+1>=c.s.length,nx=last?O('Finish','ຈົບ'):O('Next sentence','ປະໂຫຍກຕໍ່ໄປ'),h='',cls='';
+function card(c){var r=sh.res,last=sh.i+1>=c.s.length,nx=last?O('Finish','ຈົບ'):O('Next sentence','ປະໂຫຍກຕໍ່ໄປ'),h='',cls='',go2=X&&X.ok()&&sent().length?names(sent()):'';
  if(R.st==='start')h=mic(' off',Q.I.mic,O('Cancel','ຍົກເລີກ'),O('Starting the microphone','ກຳລັງເປີດໄມໂຄຣໂຟນ'),O('Wait a moment','ລໍຖ້າບຶດໜຶ່ງ'));
  else if(R.st==='on')h=mic(' on',STOP,O('Stop','ຢຸດ'),O('Say it now','ເວົ້າໄດ້ເລີຍ'),O('It stops by itself when you finish','ຈະຢຸດເອງເມື່ອເຈົ້າເວົ້າຈົບ'));
  else if(R.st==='wait')h='<span class="sw-m off sw-w" aria-hidden="true"><i></i><i></i><i></i></span><b role="status">'+O('Checking your words','ກຳລັງກວດຄຳເວົ້າ')+'</b>';
@@ -22228,18 +22261,18 @@ function card(c){var r=sh.res,last=sh.i+1>=c.s.length,nx=last?O('Finish','ຈົ
   h='<div class="sw-g" role="status"><strong>'+p+'%</strong><div><h2>'+(p>=90?O('Excellent','ດີເລີດ'):p>=75?O('Very good','ດີຫຼາຍ'):p>=50?O('Almost there','ເກືອບແລ້ວ'):O('Keep trying','ລອງອີກ'))+'</h2><p>'+O(ok+' of '+tot+' words were clear','ຊັດເຈນ '+ok+' ຈາກ '+tot+' ຄຳ')+(got?'. <b>+10 XP</b>':'')+'</p></div></div>'
    +(p<100&&sh.heard?'<p class="sw-h">'+O('We heard:','ພວກເຮົາໄດ້ຍິນ:')+' <span lang="en">'+e(sh.heard)+'</span></p>':'')+pair()
    +(p>=50?Q.go('shnext',nx)+Q.go('shrec',O('Say it again','ເວົ້າອີກຄັ້ງ'),'',1):Q.go('shrec',O('Say it again','ເວົ້າອີກຄັ້ງ'))+Q.go('shnext',nx,'',1))}
- else h=mic('',Q.I.mic,O('Record','ບັນທຶກສຽງ'),O('Tap and say the sentence','ແຕະ ແລ້ວເວົ້າປະໂຫຍກ'),O('Listen first if you like','ຟັງກ່ອນກໍໄດ້'))+'<button class="sw-k" data-a="shnext">'+(last?nx:O('Skip','ຂ້າມ'))+'</button>';
+ else h=mic('',Q.I.mic,O('Record','ບັນທຶກສຽງ'),O('Tap and say the sentence','ແຕະ ແລ້ວເວົ້າປະໂຫຍກ'),go2?O('Your voice and score go to '+go2,'ສຽງ ແລະ ຄະແນນຈະສົ່ງໃຫ້ '+go2):O('Listen first if you like','ຟັງກ່ອນກໍໄດ້'))+'<button class="sw-k" data-a="shnext">'+(last?nx:O('Skip','ຂ້າມ'))+'</button>';
  return '<section class="sw-r'+cls+'">'+h+'</section>'}
 function build(a){var c=clip(),yt=isYT(c),q=function(s){return a.querySelector(s)},nv=q('nav'),r=sh.res,weak=R.st==='idle'&&r&&r.weak||[],lo=(c.sl&&c.sl[sh.i])||(q('.zqsl')||{}).textContent||(c.s.length===1||!yt?c.lo:'')||'';
- var keep=[q('#ytslot'),q('.zqseek')||q('#ypc'),q('.zqseek')?q('#yperr'):null].filter(Boolean),save=q('.vl-rs'),tg=q('.zqtgr'),rows=q('.zqrows');tg=tg&&tg.closest('.zqc');rows=rows&&rows.closest('.zqc');
+ var keep=[q('#ytslot'),q('.zqseek')||q('#ypc'),q('.zqseek')?q('#yperr'):null].filter(Boolean),save=q('.vl-rs'),rows=q('.zqrows');rows=rows&&rows.closest('.zqc');
  var d=document.createElement('div');d.className='bq gq c-prac pr sw';
  d.innerHTML=Q.hd('gqback',O('Shadowing','ເວົ້າຕາມສຽງ'),'<em class="pr-c">'+(sh.i+1)+' / '+c.s.length+'</em>')+'<div class="zql sw-v"></div>'
   +'<section class="bq-y sw-p"><p class="zqss" lang="en">'+sentence(c,weak,yt)+'</p>'+(lo?'<p class="zqsl" lang="lo">'+e(lo)+'</p>':'')
   +'<div class="sw-b vl-ss"><button data-a="shsay" data-r="'+rate()+'">'+PLAY+O('Listen','ຟັງ')+'</button><button data-a="shspd" aria-label="'+O('Speed','ຄວາມໄວ')+' '+rate()+'">'+rate()+'×</button></div></section>'
-  +card(c)+'<div class="sw-x"></div>'+Q.list([Q.link('clshare',O('Challenge a friend','ທ້າທາຍໝູ່'),O('See who says this sentence better','ເບິ່ງວ່າໃຜເວົ້າປະໂຫຍກນີ້ໄດ້ດີກວ່າ'))])
+  +card(c)+friends(c)+Q.list([Q.link('clshare',sh.res&&S.audio?O('Send your voice to a friend','ສົ່ງສຽງເຈົ້າໃຫ້ໝູ່'):O('Challenge a friend','ທ້າທາຍໝູ່'),sh.res&&S.audio?O('They hear you, then you hear them','ໝູ່ໄດ້ຍິນເຈົ້າ ແລ້ວເຈົ້າໄດ້ຍິນໝູ່'):O('Say the sentence first, then they can hear you','ເວົ້າປະໂຫຍກກ່ອນ ແລ້ວໝູ່ຈະໄດ້ຍິນເຈົ້າ'))])
   +(rows?'<h3>'+O('All sentences','ທຸກປະໂຫຍກ')+'</h3><div class="zql sw-t"></div>':'');
  var v=d.querySelector('.sw-v');if(keep.length)keep.forEach(function(x){v.appendChild(x)});else v.remove();
- if(save)d.querySelector('.sw-b').appendChild(save);if(tg)d.querySelector('.sw-x').appendChild(tg);if(rows)d.querySelector('.sw-t').appendChild(rows);
+ if(save)d.querySelector('.sw-b').appendChild(save);if(rows)d.querySelector('.sw-t').appendChild(rows);
  [].slice.call(a.children).forEach(function(x){if(x!==nv)x.remove()});a.insertBefore(d,a.firstChild);
  try{if(yt)ypPlace()}catch(x){}}
 var cf=window.charFx;if(cf)window.charFx=function(){if(here())return;return cf.apply(this,arguments)};
