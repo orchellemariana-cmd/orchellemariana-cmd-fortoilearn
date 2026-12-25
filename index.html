@@ -19130,6 +19130,7 @@ A.rdnext=function(){var gi=RQ[XQ.read.i].g;if(gi>=T.G.length-1){xfin('read');ret
 A.rdprev=function(){var gi=RQ[XQ.read.i].g;if(gi>0){XQ.read.i=first(gi-1);RS.top=1}};
 
 /* ---------- marking: show real answer text in the results ---------- */
+window.RDSV=function(v){if(v){RS.raw=v.raw||{};RS.fl=v.fl||{}}return{raw:RS.raw,fl:RS.fl}};
 var xs0=xstart;xstart=function(s){if(s==='read'){RS.raw={};RS.big=0;RS.hl={};RS.hm=0;RS.fl={}}return xs0.apply(this,arguments)};
 var xg0=xgrade;xgrade=function(s){var was=XQ[s]&&XQ[s].done;xg0.apply(this,arguments);if(s!=='read'||was)return;
  try{var m=st.mx&&st.mx.read;if(!m||!m.items)return;var X=XQ.read;
@@ -20446,12 +20447,12 @@ function pickV(list,skip){var vs=voices();for(var i=0;i<list.length;i++){for(var
  var gb=vs.filter(function(v){return /GB|AU/i.test(v.lang)&&v!==skip});return gb[0]||vs.filter(function(v){return v!==skip})[0]||null}
 function voiceFor(tag){if(tag==='M')return pickV(VM);var f=pickV(VF);if(tag==='W2')return pickV(VF.slice(4),f)||f;if(tag==='N'){var gb=voices().filter(function(v){return /GB/i.test(v.lang)});return gb[0]||f}return f}
 function parseLine(l){var m=/^(M|W2|W|N):\s*/.exec(l);return m?{tag:m[1],text:l.slice(m[0].length)}:{tag:'N',text:l}}
-window.lnextLine=function(){var X=XQ.listen,L=LSEC[X.sec].ls,sc=X.sec;
+window.lnextLine=function(){var X=XQ.listen,L=LSEC[X.sec].ls,sc=X.sec;if(X.hold)return;
  function upd(){var e=document.getElementById('lpl');if(e&&window.lpl)e.innerHTML=lpl()}
  if(X.idx>=L.length){X.pl=3;upd();return}
  var p=parseLine(L[X.idx]),u=new SpeechSynthesisUtterance(p.text);u.lang='en-GB';u.rate=.93;var v=voiceFor(p.tag);if(v){u.voice=v;u.lang=v.lang}
  if(p.tag==='M'&&!v)u.pitch=.8;
- u.onend=function(){if(X.sec!==sc||XQ.listen.done)return;X.idx++;upd();setTimeout(window.lnextLine,p.tag===(parseLine(L[X.idx]||'').tag)?250:550)};
+ u.onend=function(){if(X.sec!==sc||X.hold||XQ.listen.done)return;X.idx++;upd();setTimeout(window.lnextLine,p.tag===(parseLine(L[X.idx]||'').tag)?250:550)};
  u.onerror=u.onend;speechSynthesis.speak(u)};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
 
@@ -22501,6 +22502,26 @@ body.kd-on #app#app#app#app#app#app{padding-bottom:0!important}
 @media(min-width:900px){:is(#app#app#app#app#app#app,body) .kd:not(.kd-r){max-width:900px}:is(#app#app#app#app#app#app,body) .kd:not(.kd-r) .kd-c{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}:is(#app#app#app#app#app#app,body) .kd:not(.kd-r) .kd-ws,:is(#app#app#app#app#app#app,body) .kd-ob{margin-top:0}:is(#app#app#app#app#app#app,body) .kd-c .kd-big{display:flex;flex-direction:column;justify-content:center}:is(#app#app#app#app#app#app,body) .kd-ob{display:grid;place-content:center}:is(#app#app#app#app#app#app,body) .kd-c .kd-ws button{justify-content:center}:is(#app#app#app#app#app#app,body) .kd:not(.kd-r) .kd-ts{grid-template-columns:repeat(6,1fr)}:is(#app#app#app#app#app#app,body) .kd:not(.kd-r) .kd-all{grid-template-columns:repeat(13,1fr)}:is(#app#app#app#app#app#app,body) .kd:not(.kd-r) .kd-all.n{grid-template-columns:repeat(10,1fr)}:is(#app#app#app#app#app#app,body) .kd-r{min-height:min(760px,calc(100dvh - 60px))}}
 @media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .kd i{transition:none}}
 
+:is(#app#app#app#app#app#app,body) .pc{--gc:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .pc>.gq-h1{margin-bottom:14px}:is(#app#app#app#app#app#app,body) .pc h3{margin:28px 6px 12px;font-size:24px}
+:is(#app#app#app#app#app#app,body) .pc-n{padding:22px 18px 18px;border-radius:28px;background:var(--vk);color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pc-n h2{margin:0;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pc-n p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pc-n .bq-go{margin-top:18px}:is(#app#app#app#app#app#app,body) .pc-n .bq-go+.bq-go{margin-top:10px}
+:is(#app#app#app#app#app#app,body) .pc-b{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}:is(#app#app#app#app#app#app,body) .pc-b strong{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .pc-b span{font-size:17px;line-height:1.4;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pc-m{display:block;height:10px;margin:14px 0 0;border-radius:5px;background:var(--h6-card);overflow:hidden}:is(#app#app#app#app#app#app,body) .pc-m i{display:block;height:100%;border-radius:5px;background:var(--c-act)!important}
+:is(#app#app#app#app#app#app,body) .pc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:is(#app#app#app#app#app#app,body) .pc-g button{display:grid;grid-template-columns:1fr auto;align-content:space-between;gap:18px 8px;box-sizing:border-box;min-width:0;min-height:132px;height:100%;margin:0;padding:16px;border:0;border-radius:24px;background:var(--h6-card);box-shadow:none;font:inherit;text-align:left;color:var(--s-ink);cursor:pointer}
+:is(#app#app#app#app#app#app,body) .pc-g i{display:grid;color:var(--c-ink2)}:is(#app#app#app#app#app#app,body) .pc-g i svg{width:30px;height:30px}
+:is(#app#app#app#app#app#app,body) .pc-g em{font-style:normal;font-size:28px;line-height:30px;font-weight:700;letter-spacing:-.03em}
+:is(#app#app#app#app#app#app,body) .pc-g span{grid-column:1/-1;min-width:0}:is(#app#app#app#app#app#app,body) .pc-g b{display:block;font-size:20px;line-height:1.35;font-weight:700}:is(#app#app#app#app#app#app,body) .pc-g small{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .pc-v{flex:none;font-style:normal;font-size:18px;font-weight:700;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .pc .pr-n.ok{background:var(--h6-ok);color:var(--c-card)}:is(#app#app#app#app#app#app,body) .pc .pr-n svg{width:20px;height:20px}
+:is(#app#app#app#app#app#app,body) .pc .pr-p{margin:14px 6px 0}
+:is(#app#app#app#app#app#app,body) .pc-h{display:flex;align-items:flex-end;gap:8px;margin:16px 0 0;padding:0;list-style:none}:is(#app#app#app#app#app#app,body) .pc-h li{flex:1;max-width:56px;text-align:center;font-size:15px;font-weight:700;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .pc-h li::before,:is(#app#app#app#app#app#app,body) .pc-h li::after{display:none!important}:is(#app#app#app#app#app#app,body) .pc-h i{display:block;margin-top:4px;border-radius:6px 6px 0 0;background:var(--h6-card)}:is(#app#app#app#app#app#app,body) .pc-h li:last-child i{background:var(--s-ink)}
+@media(max-width:350px){:is(#app#app#app#app#app#app,body) .pc-g button{min-height:120px;padding:14px}:is(#app#app#app#app#app#app,body) .pc-n h2{font-size:25px}}
+@media(min-width:1024px){:is(#app#app#app#app#app#app,body) .pc.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;max-width:920px;align-items:start}:is(#app#app#app#app#app#app,body) .pc>:is(.gq-h1,.bq-hd,.pc-n,.pc-w){grid-column:1/-1}:is(#app#app#app#app#app#app,body) .pc-w>.pc-g{grid-template-columns:repeat(4,1fr)}}
+
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
 @media(max-width:1023px) and (prefers-reduced-motion:reduce){body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:none}}
@@ -23472,5 +23493,102 @@ function pick(w){var b=w.querySelectorAll('.zqtile');if(b.length<2)return;
  put(b[1],O('Write it','ຂຽນຕາມ'),O('Listen, then type what you hear','ຟັງ ແລ້ວພິມສິ່ງທີ່ໄດ້ຍິນ'))}
 new MutationObserver(function(l){l.forEach(function(m){[].forEach.call(m.addedNodes,function(n){try{if(n.id==='zqpop')menu(n);else if(n.id==='zqpk')pick(n)}catch(x){if(window.console)console.error(x)}})})}).observe(document.body,{childList:true});
 render();
+})();
+</script>
+<script id="prc36">
+(function(){
+var L=function(){return S.lang==='lo'},O=function(a,b){return L()?b:a},G=function(k,d){var v=ld(k,null);return v==null?d:v},E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var PK={s:'',ret:'',home:null},V={xlisten:'listen',xread:'read'},W={listen:'xlisten',read:'xread',write:'write',speak:'speak'};
+function sv2(p){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var I={listen:sv2('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/>'),
+ read:sv2('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.500-6 0-8 1.500zM12 6.500v13"/>'),
+ write:sv2('<path d="M4.500 19.500l1-4.500L16 4.500l3.500 3.500L9 18.500z"/><path d="M13.500 7l3.500 3.500"/>'),
+ speak:sv2('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),
+ play:sv2('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 9.500v5l4-2.500z"/>'),
+ type:sv2('<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M10.500 10h.01M14 10h.01M17.500 10h.01M8 14h8"/>'),
+ err:sv2('<path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4h-4"/>'),
+ all:sv2('<path d="M6 3.500h9l4 4v13H6z"/><path d="M10 11h5M10 15h5"/>'),
+ clock:sv2('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>'),
+ ok:sv2('<path d="M5 12.500l4.500 4.500L19 7.500"/>')};
+function nm(s){return{listen:O('Listening','ການຟັງ'),read:O('Reading','ການອ່ານ'),write:O('Writing','ການຂຽນ'),speak:O('Speaking','ການເວົ້າ')}[s]}
+function row(at,ic,b,s,em){return '<li><button '+at+'>'+(ic||'')+'<span><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</span>'+(em?'<em class="pc-v">'+em+'</em>':GQ.I.go)+'</button></li>'}
+function ii(k){return '<i class="pr-i">'+I[k]+'</i>'}
+function bx(){try{return BANDX()}catch(e){return{n:0}}}
+function goal(){return +(typeof tgt!=='undefined'?tgt:6.5)||6.5}
+
+/* ---- a test you leave waits for you: the clock stops and the answers are kept ---- */
+function done(a){var k=0;(a||[]).forEach(function(x){if(x!=null&&x!=='')k++});return k}
+function num(s){return s==='read'?IPRN():IPLN()}
+function cnt(s){return s==='read'?RQ.length:ALLQ.length}
+function save(s){var X=XQ[s];if(X.done||!done(X.a)){return}var o={n:num(s),a:X.a,i:X.i,sec:X.sec||0,t:X.t,q:cnt(s),at:Date.now()};if(s==='read'&&window.RDSV)o.r=RDSV();sv('pcx_'+s,o)}
+function kept(s){var o=G('pcx_'+s,null);return o&&o.a&&o.t>0?o:null}
+function drop(s){sv('pcx_'+s,null)}
+function hold(s){var X=XQ[s];clearInterval(X.iv);if(X.done)return;save(s);if(s==='listen'){X.hold=1;X.pl=0;X.idx=0;X.used=0;if(window.speechSynthesis)speechSynthesis.cancel()}}
+var LS1='',MK=0;
+var xs0=xstart;xstart=function(s){XQ[s].hold=0;MK=S.mock!=null;if(!MK)drop(s);return xs0.apply(this,arguments)};
+var xg0=xgrade;xgrade=function(s){var was=XQ[s].done,r=xg0.apply(this,arguments);if(!was){if(!MK)drop(s);var m=(st.mx||{})[s];if(m){var h=G('ptd',{}),k=s+num(s),b=(s==='read'?bandOfR:bandOfL)(m.n,Math.max(1,m.m));h[k]={n:m.n,m:m.m,b:b,at:Date.now()};sv('ptd',h)}}return r};
+A.pcres=function(d){var s=d.s,o=kept(s);if(!o)return;(s==='read'?A.ipr:A.ipl)({n:o.n});var X=XQ[s];X.a=o.a;X.i=o.i||0;X.t=o.t;if(s==='listen')X.sec=o.sec||0;else if(o.r&&window.RDSV)RDSV(o.r);save(s);PK.ret=s;scrollTo(0,0)};
+A.pcgo=function(d){PK.ret=d.s;(d.s==='read'?A.ipr:A.ipl)({n:d.n});scrollTo(0,0)};
+A.pcrev=function(d){PK.ret=d.s;A.lwshow({s:d.s});S.view='xres';scrollTo(0,0)};
+A.pcsub=function(d){PK.ret=PK.s;var x=Object.assign({},d);x.t=d.x;A[d.f]&&A[d.f](x);scrollTo(0,0)};
+A.pcwr=function(d){PK.ret='write';A.lwwt({t:d.k});openV('practice','write');scrollTo(0,0)};
+A.pcopen=function(d){PK.home=S.tab==='practice'?null:{t:S.tab,v:S.view};PK.s=d.s;PK.ret='';S.mock=null;S.tab='practice';S.view='pskill';S.msg='';scrollTo(0,0)};
+A.pcback=function(){var h=PK.home;PK.home=null;PK.ret='';if(h){S.tab=h.t;S.view=h.v}else S.view='hub';scrollTo(0,0)};
+/* Listening and Reading open their page first, so the clock never starts by surprise */
+var oj=A.jump;A.jump=function(d){if(d&&d.t==='practice'&&V[d.v]&&S.mock==null){return A.pcopen({s:V[d.v]})}return oj.apply(this,arguments)};
+['back','ipback','sxback','sxdone','lwhome'].forEach(function(k){var f=A[k];if(!f)return;A[k]=function(){var v=S.view,r=PK.ret;if(k==='back'&&v==='pskill')return A.pcback();var x=f.apply(this,arguments);
+ if(r&&S.tab==='practice'&&v!==S.view&&(S.view==='hub'||S.view==='tlib'||(S.view==='speak'&&v==='sxam'))){S.view='pskill';PK.s=r;PK.ret=''}return x}});
+addEventListener('pagehide',function(){if(LS1&&S.mock==null)save(LS1)});document.addEventListener('visibilitychange',function(){if(document.hidden&&LS1&&S.mock==null)save(LS1)});
+
+/* ---- what to do next ---- */
+var OR=['listen','read','write','speak'];
+function draft(){var b=null;[['draft1',1],['draft',2]].forEach(function(x){var t=String(G(x[0],'')||'').trim(),n=(t.match(/\S+/g)||[]).length;if(n>=10&&t!==G('pk_sent_'+x[1],'')&&(!b||n>b.n))b={n:n,t:x[1]}});return b}
+var wg=A.wget;if(wg)A.wget=function(){var el=document.getElementById('wt'),k=window.lrwDkey?lrwDkey():'draft',t=el?el.value.trim():'';if((t.match(/\S+/g)||[]).length>=50)sv('pk_sent_'+(k==='draft1'?1:2),t);return wg.apply(this,arguments)};
+function next(){var X=bx(),z=OR.filter(function(s){return !X[s]});if(z.length)return{s:z[0],nw:1};var m=OR.slice().sort(function(a,b){return X[a].b-X[b].b})[0];return{s:m,b:X[m].b}}
+function mins(t){return Math.max(1,Math.round(t/60))}
+function resume(o,s,own){var n=done(o.a);return '<section class="pc-n"><h2>'+(own?O('Test '+o.n+' is waiting','ຊຸດທີ '+o.n+' ລໍຢູ່'):O('Finish your '+nm(s)+' test','ເຮັດແບບທົດສອບ'+nm(s)+'ໃຫ້ຈົບ'))+'</h2><p>'+O(n+' of '+o.q+' answered, '+mins(o.t)+' minutes left.','ຕອບແລ້ວ '+n+' ຈາກ '+o.q+', ເຫຼືອ '+mins(o.t)+' ນາທີ.')+'</p><div class="pc-m"><i style="width:'+Math.round(n/o.q*100)+'%"></i></div>'+GQ.go('pcres',O('Carry on','ເຮັດຕໍ່'),' data-s="'+s+'"')+(own?GQ.go('pcgo',O('Start again','ເລີ່ມໃໝ່'),' data-s="'+s+'" data-n="'+o.n+'"',1):'')+'</section>'}
+function topc(){var e=window.est||0,g=goal(),r=OR.slice(0,2).map(function(s){return[s,kept(s)]}).filter(function(x){return x[1]}).sort(function(a,b){return b[1].at-a[1].at})[0],d=draft();
+ if(r)return resume(r[1],r[0]);
+ if(d)return '<section class="pc-n"><h2>'+O('Finish your writing','ຂຽນໃຫ້ຈົບ')+'</h2><p>'+O('You have '+d.n+' words saved in Task '+d.t+'. Aim for '+(d.t===1?150:250)+'.','ເຈົ້າຂຽນໄວ້ '+d.n+' ຄຳ ໃນວຽກ '+d.t+'. ຕ້ອງໄດ້ '+(d.t===1?150:250)+' ຄຳ.')+'</p>'+GQ.go('pcwr',O('Carry on','ຂຽນຕໍ່'),' data-k="'+d.t+'"')+'</section>';
+ if(!e)return '<section class="pc-n"><h2>'+O('Find your level','ຊອກຫາລະດັບຂອງເຈົ້າ')+'</h2><p>'+O('10 quick questions. It takes about 2 minutes.','10 ຄຳຖາມສັ້ນ. ໃຊ້ເວລາປະມານ 2 ນາທີ.')+'</p>'+GQ.go('retake',O('Start','ເລີ່ມ'))+'</section>';
+ var n=next();return '<section class="pc-n"><div class="pc-b"><strong>'+e.toFixed(1)+'</strong><span>'+(e<g?O('your band now. Your target is '+g.toFixed(1)+'.','ແບນຂອງເຈົ້າຕອນນີ້. ເປົ້າໝາຍ '+g.toFixed(1)+'.'):O('your band now. You reached your target.','ແບນຂອງເຈົ້າຕອນນີ້. ເຖິງເປົ້າໝາຍແລ້ວ.'))+'</span></div><p>'+(n.nw?O('Next, do '+nm(n.s)+'. You have not tested it yet.','ຕໍ່ໄປ ເຮັດ'+nm(n.s)+'. ເຈົ້າຍັງບໍ່ໄດ້ທົດສອບ.'):O('Next, practise '+nm(n.s)+'. It is your lowest band, '+n.b.toFixed(1)+'.','ຕໍ່ໄປ ຝຶກ'+nm(n.s)+'. ເປັນແບນຕ່ຳສຸດຂອງເຈົ້າ, '+n.b.toFixed(1)+'.'))+'</p>'+GQ.go('pcopen',O('Go to '+nm(n.s),'ໄປທີ່'+nm(n.s)),' data-s="'+n.s+'"')+'</section>'}
+function wrong(s){var o=G('lrw_'+s,null);if(!o||!o.items)return null;return{n:o.items.filter(function(x){return!x.ok}).length,m:o.items.length}}
+function mist(own){return OR.slice(0,2).filter(function(s){return!own||own===s}).map(function(s){var w=wrong(s);if(!w||!own&&!w.n)return'';return row('data-a="pcrev" data-s="'+s+'"',ii('err'),own?O('Check your last test','ກວດແບບທົດສອບຫຼ້າສຸດ'):O('Check your '+nm(s)+' test','ກວດແບບທົດສອບ'+nm(s)),w.n?O(w.n+' of '+w.m+' to look at again','ຜິດ '+w.n+' ຈາກ '+w.m+' ຂໍ້'):O('All '+w.m+' correct','ຖືກໝົດ '+w.m+' ຂໍ້'))}).filter(Boolean)}
+function pct(a){return a&&a[1]?Math.round(a[0]/a[1]*100):null}
+var jb=function(v){return 'data-a="jump" data-t="practice" data-v="'+v+'"'};
+function dict(){var d=pct(st.da);return row(jb('listen'),ii('type'),O('Dictation','ຂຽນຕາມສຽງ'),d==null?O('Listen and type what you hear','ຟັງ ແລ້ວພິມສິ່ງທີ່ໄດ້ຍິນ'):O('Words you got right','ຄຳທີ່ຂຽນຖືກ'),d==null?'':d+'%')}
+function clip(){var a=st.sa&&st.sa[1]?Math.round(st.sa[0]/st.sa[1]):null;return row(jb('clips'),ii('play'),O('Video shadowing','ຮຽນແບບສຽງວິດີໂອ'),a==null?O('Watch a clip and copy the speaker','ເບິ່ງຄລິບ ແລ້ວເວົ້າຕາມ'):O('How clear your words are','ຄວາມຊັດເຈນຂອງຄຳເວົ້າ'),a==null?'':a+'%')}
+function hubV(){var X=bx(),m=mist();
+ return '<div class="p3w bq gq c-prac pr pc"><h1 class="gq-h1">'+O('Practice','ຝຶກຝົນ')+'</h1>'+topc()
+ +'<div class="pc-w"><h3>'+O('The four skills','4 ທັກສະ')+'</h3><div class="pc-g">'+OR.map(function(s){var v=X[s],k=s==='listen'||s==='read'?kept(s):null;return '<button data-a="pcopen" data-s="'+s+'"><i>'+I[s]+'</i><em>'+(v?v.b.toFixed(1):'')+'</em><span><b>'+nm(s)+'</b><small>'+(k?O('Not finished','ຍັງບໍ່ຈົບ'):v?O('Your band','ແບນຂອງເຈົ້າ'):O('No band yet','ຍັງບໍ່ມີແບນ'))+'</small></span></button>'}).join('')+'</div></div>'
+ +(m.length?'<div class="pc-w"><h3>'+O('Learn from your mistakes','ຮຽນຈາກຂໍ້ຜິດ')+'</h3>'+GQ.list(m)+'</div>':'')
+ +'<div><h3>'+O('Short practice','ຝຶກສັ້ນໆ')+'</h3>'+GQ.list([dict(),clip(),row('data-a="sq" data-p="1"',ii('speak'),O('Speaking questions','ຄຳຖາມການເວົ້າ'),O('Answer one short question at a time','ຕອບເທື່ອລະຄຳຖາມສັ້ນ'))])+'</div>'
+ +'<div><h3>'+O('Like the real test','ຄືກັບສອບແທ້')+'</h3>'+GQ.list([row(jb('mock'),ii('clock'),O('Full mock test','ທົດລອງສອບເຕັມ'),O('All four skills, about 2 h 45 min','ຄົບ 4 ທັກສະ, ປະມານ 2 ຊົ່ວໂມງ 45 ນາທີ')),row('data-a="sxopen"',ii('speak'),O('Full speaking test','ສອບເວົ້າເຕັມ'),O('With an examiner, about 12 minutes','ກັບຜູ້ສອບ, ປະມານ 12 ນາທີ')),row(jb('tlib'),ii('all'),O('Test library','ຄັງຂໍ້ສອບ'),O('All tests, and a guide to IELTS 2026','ຂໍ້ສອບທັງໝົດ ແລະ ຄູ່ມື IELTS 2026'))])+'</div></div>'}
+function hubGo(){if(S.tab!=='practice'||S.view!=='hub')return;var a=document.getElementById('app'),o=a&&a.querySelector('.p3w');if(!o||o.classList.contains('pc'))return;o.outerHTML=hubV()}
+
+/* ---- one page for each skill ---- */
+function tests(s){var R=s==='read',D=G('ptd',{}),A0=R?RDTS:LTESTS,out=[],i;for(i=1;i<=A0.length;i++)out.push({n:i,t:i===1?(R?'Bolaven coffee, Forests in the city, The bilingual advantage':O('Booking form, eco tour, group project, honey bees','ແບບຟອມຈອງ, ທ່ອງທ່ຽວ, ໂຄງການກຸ່ມ, ເຜິ້ງ')):String((A0[i-1]||{}).t||'').replace(/ \u00b7 /g,', '),r:D[s+i]});return out}
+function bandBar(s){var h=(G('lrwh',{})[s]||[]).filter(function(x){return x&&x.b}).slice(-6);if(h.length<2)return'';return '<ul class="pc-h" aria-label="'+O('Your last tests','ແບບທົດສອບຫຼ້າສຸດ')+'">'+h.map(function(x){return '<li>'+x.b.toFixed(1)+'<i style="height:'+Math.max(6,Math.round((x.b-2)*9))+'px"></i></li>'}).join('')+'</ul>'}
+function own(v){return v?'<div class="pc-b"><strong>'+v.b.toFixed(1)+'</strong><span>'+(v.b<goal()?O('your band. Your target is '+goal().toFixed(1)+'.','ແບນຂອງເຈົ້າ. ເປົ້າໝາຍ '+goal().toFixed(1)+'.'):O('your band. You reached your target.','ແບນຂອງເຈົ້າ. ເຖິງເປົ້າໝາຍແລ້ວ.'))+'</span></div>':''}
+function sub(f,x,extra){return 'data-a="pcsub" data-f="'+f+'" data-x="'+x+'"'+(extra||'')}
+function guide(k){return row(sub('ipguide',k),ii('all'),O('How this test works','ວິທີສອບ'),O('Question types, time and tips','ປະເພດຄຳຖາມ, ເວລາ ແລະ ຄຳແນະນຳ'))}
+function skillV(){var s=PK.s||'listen',v=bx()[s],h=GQ.hd('pcback',nm(s)),R=s==='read';
+ if(s==='listen'||R){var T=tests(s),o=kept(s),nx=T.filter(function(t){return!t.r})[0],ag=!nx;if(ag)nx=T.slice().sort(function(a,b){return a.r.b-b.r.b})[0];
+  h+=o?resume(o,s,1):'<section class="pc-n">'+own(v)+'<h2>'+(ag?O('Try test '+nx.n+' again','ລອງຊຸດທີ '+nx.n+' ອີກ'):O('Listening test '.replace('Listening',nm(s))+nx.n,nm(s)+' ຊຸດທີ '+nx.n))+'</h2><p>'+(R?O('3 texts, 40 questions, 60 minutes. The clock starts when you tap Start.','3 ບົດ, 40 ຂໍ້, 60 ນາທີ. ໂມງເລີ່ມເມື່ອແຕະ ເລີ່ມ.'):O('4 parts, 40 questions, 30 minutes. You hear it once, so use headphones if you can.','4 ພາກ, 40 ຂໍ້, 30 ນາທີ. ໄດ້ຟັງຄັ້ງດຽວ, ໃຊ້ຫູຟັງຖ້າມີ.'))+'</p>'+bandBar(s)+GQ.go('pcgo',O('Start','ເລີ່ມ'),' data-s="'+s+'" data-n="'+nx.n+'"')+'</section>';
+  h+='<div><h3>'+O('All tests','ທຸກຊຸດ')+'</h3>'+GQ.list(T.map(function(t){return row('data-a="pcgo" data-s="'+s+'" data-n="'+t.n+'"','<i class="pr-n'+(t.r?' ok':'')+'">'+(t.r?I.ok:t.n)+'</i>',O('Test ','ຊຸດທີ ')+t.n,E(t.t),t.r?t.r.n+'/'+t.r.m:'')}))+'</div>';
+  h+='<div><h3>'+O('Get better at '+nm(s),'ພັດທະນາ'+nm(s))+'</h3>'+GQ.list(mist(s).concat(R?[]:[dict(),clip()],[guide(R?'r':'l')]))+'</div>'}
+ else if(s==='write'){var d=draft(),t1=LWT1,ac=t1.filter(function(c){return!c.gt}).length,w2=WPS.filter(function(p){return String(p).indexOf('Task 1:')!==0});
+  h+='<section class="pc-n">'+own(v)+(d?'<h2>'+O('Finish your writing','ຂຽນໃຫ້ຈົບ')+'</h2><p>'+O('You have '+d.n+' words saved in Task '+d.t+'. Aim for '+(d.t===1?150:250)+'.','ເຈົ້າຂຽນໄວ້ '+d.n+' ຄຳ ໃນວຽກ '+d.t+'. ຕ້ອງໄດ້ '+(d.t===1?150:250)+' ຄຳ.')+'</p>'+GQ.go('pcwr',O('Carry on','ຂຽນຕໍ່'),' data-k="'+d.t+'"')
+   :'<h2>'+O('Write an essay','ຂຽນບົດຄວາມ')+'</h2><p lang="en">'+E(w2[G('wi',0)%w2.length])+'</p>'+GQ.go('pcwr',O('Start writing','ເລີ່ມຂຽນ'),' data-k="2"'))+'</section>';
+  h+='<div><h3>'+O('Choose a question','ເລືອກໂຈດ')+'</h3>'+GQ.list([row(sub('ipwl','1'),'<i class="pr-n">1</i>',O('Charts and maps','ແຜນພູມ ແລະ ແຜນທີ່'),O('Task 1. '+ac+' questions, 150 words','ວຽກ 1. '+ac+' ໂຈດ, 150 ຄຳ')),row(sub('ipwl','g'),'<i class="pr-n">1</i>',O('Letters','ຈົດໝາຍ'),O('Task 1, General Training. '+(t1.length-ac)+' letters','ວຽກ 1, General Training. '+(t1.length-ac)+' ສະບັບ')),row(sub('ipwl','2'),'<i class="pr-n">2</i>',O('Essays','ບົດຄວາມ'),O('Task 2. '+w2.length+' questions, 250 words','ວຽກ 2. '+w2.length+' ໂຈດ, 250 ຄຳ'))])+'</div><div><h3>'+O('Before you write','ກ່ອນຂຽນ')+'</h3>'+GQ.list([guide('w')])+'<p class="pr-p">'+O('Every question has a Band 8 model answer.','ທຸກໂຈດມີຄຳຕອບຕົວຢ່າງ ແບນ 8.')+'</p></div>'}
+ else{var K=SPKD;
+  h+='<section class="pc-n">'+own(v)+'<h2>'+O('Full speaking test','ສອບເວົ້າເຕັມ')+'</h2><p>'+O('All 3 parts with an examiner, about 12 minutes. Find a quiet place.','ຄົບ 3 ພາກ ກັບຜູ້ສອບ, ປະມານ 12 ນາທີ. ຊອກບ່ອນງຽບ.')+'</p>'+GQ.go('pcsub',O('Start','ເລີ່ມ'),' data-f="sxopen"')+'</section>';
+  h+='<div><h3>'+O('Practise one part','ຝຶກເທື່ອລະພາກ')+'</h3>'+GQ.list([row(sub('sq','',' data-p="1"'),'<i class="pr-n">1</i>',O('About you','ກ່ຽວກັບເຈົ້າ'),K.SP1.length+O(' topics, short answers',' ຫົວຂໍ້, ຕອບສັ້ນ')),row(sub('jump','practice',' data-v="speak"'),'<i class="pr-n">2</i>',O('Talk for 2 minutes','ເວົ້າ 2 ນາທີ'),CUES.length+O(' topic cards',' ບັດຫົວຂໍ້')),row(sub('sq','',' data-p="3"'),'<i class="pr-n">3</i>',O('Discussion','ສົນທະນາ'),K.SP3.length+O(' topics, longer answers',' ຫົວຂໍ້, ຕອບຍາວຂຶ້ນ'))])+'</div><div><h3>'+O('Get better at Speaking','ພັດທະນາການເວົ້າ')+'</h3>'+GQ.list([clip(),guide('s')])+'</div>'}
+ return GQ.pg('prac',h,'pr pc')}
+var ph0=pHub;pHub=function(){if(S.view==='pskill')return skillV();return ph0.apply(this,arguments)};
+var r0=render;render=function(){var c=S.tab==='practice'?V[S.view]||'':'';if(LS1&&LS1!==c&&!XQ[LS1].done){if(MK)clearInterval(XQ[LS1].iv);else hold(LS1)}LS1=c;if(S.tab!=='practice'||S.view==='hub')PK.ret='';if(c&&!MK&&!XQ[c].done)save(c);
+ var out=r0.apply(this,arguments);try{hubGo()}catch(e){if(window.console)console.error(e)}return out};
+if(S.tab==='practice')render();
+window.PK36={kept:kept,next:next};
 })();
 </script>
