@@ -724,7 +724,7 @@ Object.assign(T.en,{cmp2:'Compare',pron:'Pronunciation',rhy:'Rhythm',cla:'Clarit
 Object.assign(T.lo,{cmp2:'ປຽບທຽບສຽງ',pron:'ການອອກສຽງ',rhy:'ຈັງຫວະ',cla:'ຄວາມຊັດເຈນ',tryag:'ລອງອີກຄັ້ງ',nextc:'ຄລິບຕໍ່ໄປ',clsh:'ຄລິບທີ່ຮຽນແບບສຽງ',dacc:'ຄວາມຖືກຕ້ອງການຂຽນຕາມສຽງ',toimp:'ຈຸດທີ່ຕ້ອງປັບປຸງ',noweak:'ຄຳທີ່ຍັງອ່ອນຈະສະແດງຢູ່ນີ້ຫຼັງຈາກຝຶກ',accn:'ວັດຈາກການຝຶກຂອງທ່ານເອງ',spk:'ຜູ້ເວົ້າ',you:'ທ່ານ'});
 function shScore(){var c=CL[sh.c],tg=c.s[sh.i].split(/\s+/),tx=(sh.tx||'').toLowerCase().split(/\s+/).map(nz).filter(Boolean),exp=tg.length/(2.5*(sh.sp||.75)),rh=sh.dur?Math.max(0,Math.round(100-Math.abs(sh.dur-exp)/exp*100)):null;sh.step=3;
 if(!tx.length){sh.res={na:1};sh.sc={r:rh};return}
-var bag=tx.slice(),weak=[],ok=0;tg.forEach(function(w,i){var k=bag.indexOf(nz(w));if(k>=0){bag.splice(k,1);ok++}else weak.push(i)});var pct=Math.round(ok/tg.length*100),cf=sh.cf&&sh.cf.length?Math.round(sh.cf.reduce(function(a,b){return a+b},0)/sh.cf.length*100):null;
+var weak=[],mt=DC46.match(sh.tx,c.s[sh.i]),mk=0,ok=mt.n;tg.forEach(function(w,i){if(/[a-z0-9]/i.test(w)&&!mt.ok[mk++])weak.push(i)});var pct=Math.round(ok/mt.m*100),cf=sh.cf&&sh.cf.length?Math.round(sh.cf.reduce(function(a,b){return a+b},0)/sh.cf.length*100):null;
 sh.res={pct:pct,weak:weak};sh.sc={p:pct,r:rh,c:cf};st.sa=st.sa||[0,0];st.sa[0]+=pct;st.sa[1]++;st.wk=st.wk||{};weak.forEach(function(i){var k=nz(tg[i]);if(k)st.wk[k]=(st.wk[k]||0)+1});sv('st',st)}
 A.shrec=function(){if(S.recording){sh.dur=(Date.now()-sh.t0)/1000;if(sh.sr){try{sh.sr.stop()}catch(e){}}recToggle();if(!shSR)shScore();return}sh.res=null;sh.sc=null;sh.tx='';sh.cf=[];sh.dur=0;S.audio=null;sh.step=2;sh.t0=Date.now();recToggle();if(shSR){try{var r=new shSR();r.lang='en-GB';r.continuous=true;r.interimResults=false;r.onresult=function(e){var x='';sh.cf=[];for(var i=0;i<e.results.length;i++){x+=e.results[i][0].transcript+' ';if(e.results[i][0].confidence)sh.cf.push(e.results[i][0].confidence)}sh.tx=x};r.onend=function(){shScore();render()};r.onerror=function(){};r.start();sh.sr=r}catch(e){sh.sr=null}}};
 var lane=function(l,col,g,a,on){var hs=l==='spk'?[8,16,26,18,32,22,12,34,28,16,24,14,30,20,10,18,8,14,22,12]:[8,14,22,16,28,20,10,30,26,14,20,12,26,18,8,16,8,12,18,10];return '<div class="g" style="padding:12px 16px;display:flex;align-items:center;gap:12px'+(on?'':';opacity:.6')+'"><button class="round" style="width:44px;height:44px;background:'+g+';border:1px solid var(--bd);color:#fff" data-a="'+a+'" '+(on?'':'disabled ')+'aria-label="'+t('play')+' '+t(l)+'">'+ic('play',20)+'</button><div style="flex:1;min-width:0"><div class="s">'+t(l)+'</div><svg width="100%" height="36" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true">'+hs.map(function(h,i){return '<rect x="'+i*10+'" y="'+(18-h/2)+'" width="5" height="'+h+'" rx="2.5" fill="'+col+'"/>'}).join('')+'</svg></div></div>'};
@@ -7154,18 +7154,7 @@ var PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" ar
 function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function build(){if(!window.S||S.tab!=='practice'||S.view!=='clips')return;var app=document.getElementById('app');if(!app||app.querySelector('.c2w'))return;
  var nav=app.querySelector('nav');var clips=[].slice.call(app.querySelectorAll('[data-a="clip"]'));var tchips=[].slice.call(app.querySelectorAll('[data-a="ctopic"]')),bchips=[].slice.call(app.querySelectorAll('[data-a="cband"]'));if(!nav||!tchips.length)return;
- var cont=app.querySelector('.gx-cont'),add=app.querySelector('[data-a="ytnew"]');
- var items=clips.map(function(b){var img=b.querySelector('img'),ti=(b.querySelector('b')||{}).textContent||'',meta=((b.querySelector('span[style*="flex:1"] .s')||{}).textContent||'').split(' · '),last=b.lastElementChild,badge=last&&last.classList.contains('s')?last.textContent.trim():'';
-  var lv=meta[1]||'',cls={A1:'l1',A2:'l2',B1:'l3',B2:'l4',Songs:'ls'}[lv]||'l4';
-  return {c:b.dataset.c,src:img?img.getAttribute('src'):'',t:ti,topic:meta[0]||'',lv:lv,du:meta[2]||'',cls:cls,txt:!img,badge:badge==='ໃໝ່'?'':badge}});
- var Q=window.GQ;
- var card=function(it){return '<button class="pr-v" data-a="clip" data-c="'+it.c+'"><span class="th'+(it.src?'':' no')+'">'+(it.src?'<img src="'+e2(it.src)+'" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'no\');this.remove()">':'')+'<i class="pl">'+PLAY+'</i>'+(it.du?'<i class="du">'+e2(it.du)+'</i>':'')+'</span><b>'+e2(it.t)+'</b><small>'+(it.lv?(it.lv==='Songs'?O('Song','ເພງ'):O('Level ','ລະດັບ ')+e2(it.lv)):e2(it.topic))+'</small></button>'};
- var h='<div class="c2w bq gq c-prac pr">'+Q.hd('gqback',O('Video shadowing','ຮຽນແບບສຽງວິດີໂອ'))
- +(add?Q.pan(O('Use any YouTube video','ໃຊ້ວິດີໂອ YouTube ໃດກໍໄດ້'),O('Paste a link. You get subtitles, Lao meaning and speaking practice.','ວາງລິ້ງ. ໄດ້ຄຳບັນຍາຍ, ຄຳແປລາວ ແລະ ຝຶກເວົ້າຕາມ.'),Q.go('ytnew',O('Paste a link','ວາງລິ້ງ')))+'<i class="vl-add pr-0" hidden></i>':'')
- +(cont?'<div class="pr-ct">'+Q.list([Q.link('gxcont',O('Continue: ','ສືບຕໍ່: ')+e2((cont.querySelector('b')||{}).textContent||''),'',' data-k="'+e2(cont.dataset.k)+'"')])+'</div>':'')
- +'<h3>'+O('Choose a clip','ເລືອກຄລິບ')+'</h3><div class="pr-cr" role="group" aria-label="'+O('Topic','ຫົວຂໍ້')+'">'+tchips.map(function(c){var t=c.dataset.t,on=(S.ct||'all')===t;return '<button data-a="c2t" data-t="'+e2(t)+'" aria-pressed="'+on+'">'+e2(c.textContent)+'</button>'}).join('')+'</div>'
- +'<div class="gq-pt pr-lv" role="group" aria-label="'+O('Level','ລະດັບ')+'">'+bchips.map(function(c){var a='';[].forEach.call(c.attributes,function(x){if(/^data-/.test(x.name))a+=' '+x.name+'="'+e2(x.value)+'"'});return '<button'+a+' aria-pressed="'+c.classList.contains('on')+'">'+(c.textContent==='Songs'?O('Songs','ເພງ'):e2(c.textContent))+'</button>'}).join('')+'</div>'
- +(items.length?'<div class="pr-vg">'+items.map(card).join('')+'</div>':'<p class="pr-p">'+O('No clips here yet. Try another topic or level.','ຍັງບໍ່ມີຄລິບ. ລອງຫົວຂໍ້ ຫຼື ລະດັບອື່ນ.')+'</p>')+'</div>';
+ var h=CP47.list(!!app.querySelector('[data-a="ytnew"]'));
  var gx=app.querySelector('.gx');[].slice.call(app.children).forEach(function(n){if(n!==gx&&n!==nav)n.remove()});nav.insertAdjacentHTML('beforebegin',h)}
 A.c2t=function(d){S.ct=d.t};var r0=render;render=function(){r0.apply(this,arguments);try{build()}catch(e){}};
 
@@ -19605,7 +19594,7 @@ function match(typed,sent){var u=split(typed),g=split(sent),a=u.map(key),b=g.map
  return{g:g,ok:ok,marks:mk,n:ok.filter(Boolean).length,m:m,x:mk.filter(function(q){return q.x}).length}}
 function clean(w){return String(w).replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')}
 function cur(){var L=DSN();return L[ls.i%L.length]}
-function lao(s){var L=window.SLO||{};return L[s]||''}
+function lao(s){var L=window.SLO||{};return L[s]||(window.CP47&&CP47.lao(s))||''}
 function mem(){var m=ld('dc46',null);return m&&typeof m==='object'?m:{l:'s',seen:[]}}
 /* ten sentences of the chosen length, new ones first */
 function pick(l){var m=mem();l=l||m.l||'s';var R=LV.filter(function(x){return x[0]===l})[0]||LV[0],had={},seen=Array.isArray(m.seen)?m.seen:[],all=SEN.filter(function(s){var n=split(s).length,k=key(s.replace(/ /g,''));if(had[k]||n<R[2]||n>R[3])return false;had[k]=1;return true});
@@ -19628,13 +19617,13 @@ function tools(yc){return '<div class="dc46-p"><button class="go1" data-a="lsay"
 function levels(){return '<div class="rd43-t w44-s"><div>'+LV.map(function(x){return '<button data-a="dclen" data-l="'+x[0]+'"'+(ls.l===x[0]?' class="on"':'')+' aria-pressed="'+(ls.l===x[0])+'">'+O(x[1][0],x[1][1])+'</button>'}).join('')+'</div></div>'}
 function result(){var L=ls.log||[],n=0,m=0,g=0,W={},U=S45(E),bad=[],ws;L.forEach(function(x){n+=x.n;m+=x.m;if(x.n===x.m&&!x.x)g++;else bad.push(x);x.w.forEach(function(w){var k=clean(w),q=key(k);if(q&&!W[q])W[q]=k})});
  var p=m?Math.floor(n/m*100):0,ws=Object.keys(W).map(function(k){return W[k]});if(ws.length>6)ws=ws.filter(function(w){return !/^(a|an|the|and|or|but|of|to|in|on|at|is|it|he|she|his|her|we|they|i|as|by|for)$/i.test(w)});ws=ws.slice(0,12);var i=LV.map(function(x){return x[0]}).indexOf(ls.l),up=ls.mine&&!ls.re&&p>=90&&i<2?LV[i+1]:null;
- return U.top(O('Your result','ຜົນຂອງເຈົ້າ'),O('Dictation','ຂຽນຕາມສຽງ'),ls.yc?'dcvid':'gqback')
+ return U.top(O('Your result','ຜົນຂອງເຈົ້າ'),O('Dictation','ຂຽນຕາມສຽງ'),!ls.mine?'dcvid':'gqback')
  +'<section class="w44-c w44-o dc46-o"><div class="b"><strong>'+p+'%</strong><p><b>'+O('Words correct','ຄຳທີ່ຖືກ')+'</b>'+O(n+' of '+m,n+' ຈາກ '+m)+'</p></div><p>'+(L.length===1&&!g?O('Listen again and try it once more.','ຟັງອີກ ແລ້ວລອງອີກຄັ້ງ.'):g===L.length?O('You got every sentence right.','ເຈົ້າຂຽນຖືກທຸກປະໂຫຍກ.'):O(g+' of '+L.length+' sentences were fully correct.','ຖືກໝົດ '+g+' ຈາກ '+L.length+' ປະໂຫຍກ.'))+'</p></section>'
  +(ws.length?U.card(O('Words to practise','ຄຳທີ່ຄວນຝຶກ'),'<div class="w44-ph">'+ws.map(function(w){return U.word('dcword',w)}).join('')+'</div>',O('Tap a word to hear it.','ແຕະຄຳເພື່ອຟັງ.')):'')
  +(bad.length?U.card(O('Sentences to try again','ປະໂຫຍກທີ່ຄວນລອງໃໝ່'),'<ul class="w44-f s45-f">'+bad.map(function(x){var l=ls.yc?'':lao(x.s);return '<li><div><b>'+E(x.s)+'</b>'+(l?'<small lang="lo">'+E(l)+'</small>':'')+'</div>'+U.say('dcword',x.s)+'</li>'}).join('')+'</ul>'):'')
  +U.end((bad.length?'<button class="pri" data-a="dcagain">'+(bad.length===1?O('Practise this sentence','ຝຶກປະໂຫຍກນີ້'):O('Practise these '+bad.length+' sentences','ຝຶກ '+bad.length+' ປະໂຫຍກນີ້'))+'</button>':'')
   +(up?'<button'+(bad.length?'':' class="pri"')+' data-a="dclen" data-l="'+up[0]+'">'+O('Try '+up[1][0].toLowerCase()+' sentences','ລອງປະໂຫຍກ'+up[1][1])+'</button>':'')
-  +(ls.yc?'<button data-a="dcvid">'+O('Back to the video','ກັບໄປວິດີໂອ')+'</button>':'<button'+(bad.length||up?'':' class="pri"')+' data-a="dclen" data-l="'+(ls.l||'')+'">'+O('10 new sentences','10 ປະໂຫຍກໃໝ່')+'</button>'))}
+  +(!ls.mine?'<button data-a="dcvid">'+(ls.yc?O('Back to the video','ກັບໄປວິດີໂອ'):O('Back to the lesson','ກັບໄປບົດຮຽນ'))+'</button>':'<button'+(bad.length||up?'':' class="pri"')+' data-a="dclen" data-l="'+(ls.l||'')+'">'+O('10 new sentences','10 ປະໂຫຍກໃໝ່')+'</button>'))}
 function page(){if(!ls.src)pick();var L=DSN(),n=L.length,k=ls.i%n,r=ls.res,U=S45(E);if(ls.end)return '<div class="lw w44 s45 dc46 fb">'+result()+'</div>';
  return '<div class="lw w44 s45 dc46">'+U.top(O('Dictation','ຂຽນຕາມສຽງ'),O('Sentence '+(k+1)+' of '+n,'ປະໂຫຍກ '+(k+1)+' ຈາກ '+n),'gqback')
  +'<i class="l41-m dc46-b"><i style="width:'+Math.round((k+(r?1:0))/n*100)+'%"></i></i>'
@@ -19647,7 +19636,7 @@ function check(){var el=document.getElementById('lv');if(!el||ls.res)return;ls.v
 function hint(){var el=document.getElementById('lv');if(!el)return;ls.v=el.value;ls.msg='';var r=match(ls.v,cur()),k=r.ok.indexOf(false);if(k<0){ls.hint=O('You have every word. Tap Check.','ຄົບທຸກຄຳແລ້ວ. ແຕະ ກວດ.');return}
  var w=clean(r.g[k]),full=ls.hk===k||w.length<3;ls.hk=k;ls.hint=full?O('Word '+(k+1)+' is ','ຄຳທີ '+(k+1)+' ແມ່ນ ')+'<b lang="en">'+E(w)+'</b>.':O('Word '+(k+1)+' starts with ','ຄຳທີ '+(k+1)+' ຂຶ້ນຕົ້ນດ້ວຍ ')+'<b lang="en">'+E(w.slice(0,2))+'</b>. '+O('Tap Hint again to see it.','ແຕະ ຄຳໃບ້ ອີກຄັ້ງເພື່ອເບິ່ງ.')}
 A.dcend=function(){ls.end=1};
-A.dcvid=function(){S.view='shadow';window.scrollTo(0,0)};
+A.dcvid=function(){S.view='detail';window.scrollTo(0,0)};
 A.dcword=function(d){say(d.t,.9)};
 A.dclen=function(d){pick(d.l)};
 A.dcretry=function(){ls.res=null;ls.marks=null;ls.v='';ls.hint=ls.msg='';ls.hk=-1;ls.tried=1;ls.ap=0;play()};
@@ -22921,6 +22910,22 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .dc46-s button{color:
 :is(#app#app#app#app#app#app,body) .dc46-v{display:grid;gap:14px;margin-top:4px}
 :is(#app#app#app#app#app#app,body) .dc46 textarea.s45-n:focus{box-shadow:inset 0 0 0 2px var(--c-act)!important}
 
+/* video shadowing */
+:is(#app#app#app#app#app#app,body) .cp47>h3{margin:10px 4px 0;font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .cp47 .pr-vg{margin:0}:is(#app#app#app#app#app#app,body) .cp47 .pr-v small{color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cp47-c{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:16px 18px;border:0;border-radius:24px;background:var(--h6-top)!important;box-shadow:none!important;font:inherit;text-align:left;color:var(--s-ink)!important}:is(#app#app#app#app#app#app,body) .cp47-c i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c-act);color:#fff}:is(#app#app#app#app#app#app,body) .cp47-c span{min-width:0}:is(#app#app#app#app#app#app,body) .cp47-c b{display:block;font-size:17px;line-height:1.35}:is(#app#app#app#app#app#app,body) .cp47-c small{display:block;margin-top:2px;font-size:15px}
+:is(#app#app#app#app#app#app,body) .cp47-t{padding-top:14px}:is(#app#app#app#app#app#app,body) .cp47-t .s45-p{margin:0}
+:is(#app#app#app#app#app#app,body) .cp47-r{display:block}:is(#app#app#app#app#app#app,body) .cp47-r>button{display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;width:100%;min-height:64px;margin:0;padding:12px 0;border:0;border-radius:0;background:none!important;box-shadow:none!important;font:inherit;text-align:left;color:var(--s-ink)!important}:is(#app#app#app#app#app#app,body) .cp47-r>button+button{border-top:1px solid var(--c-line)}:is(#app#app#app#app#app#app,body) .cp47-r>button:last-child{padding-bottom:2px}
+:is(#app#app#app#app#app#app,body) .cp47-r span{min-width:0}:is(#app#app#app#app#app#app,body) .cp47-r b{display:block;font-size:17px;font-weight:700;line-height:1.45}:is(#app#app#app#app#app#app,body) .cp47-r small{display:block;margin-top:2px;font-size:15px;line-height:1.5;color:var(--s-mut)}:is(#app#app#app#app#app#app,body) .cp47-r .on b{color:var(--c-act)}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cp47-r .on b{color:#FF9DB8}
+:is(#app#app#app#app#app#app,body) .cp47-r i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c-soft);color:var(--c-act)}html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cp47-r i{color:#FF9DB8}:is(#app#app#app#app#app#app,body) .cp47-r i.dn{background:var(--h6-ok);color:#fff}:is(#app#app#app#app#app#app,body) .cp47-r em{flex:none;font-style:normal;font-size:17px;font-weight:700}
+:is(#app#app#app#app#app#app,body) .cp47-t .dc46-p{margin:4px 0 8px}:is(#app#app#app#app#app#app,body) .cp47-t .dc46-p p{margin:0}:is(#app#app#app#app#app#app,body) .cp47-t .dc46-p b{display:block;font-size:19px;color:var(--s-ink)}:is(#app#app#app#app#app#app,body) .cp47-t .dc46-p small{font-size:15px;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cp47-w{display:flex!important;align-items:center;gap:12px}:is(#app#app#app#app#app#app,body) .cp47-g{margin:0 6px;font-size:16px;line-height:1.5;color:var(--s-mut)}
+:is(#app#app#app#app#app#app,body) .cp47.sw{gap:14px}:is(#app#app#app#app#app#app,body) .cp47.sw>*{margin-top:0;margin-bottom:0}:is(#app#app#app#app#app#app,body) .cp47.sw>.sw-v{margin:0}:is(#app#app#app#app#app#app,body) .cp47.sw .sw-r{margin:0}:is(#app#app#app#app#app#app,body) .cp47.sw .zqss{font-size:24px!important}:is(#app#app#app#app#app#app,body) .cp47.sw .zqss.cp47-l{font-size:19px!important;line-height:1.45!important}:is(#app#app#app#app#app#app,body) .cp47.sw .zqss.cp47-l+.zqsl{font-size:16px!important}
+:is(#app#app#app#app#app#app,body) .cp47-o .v18-b{margin:0}:is(#app#app#app#app#app#app,body) .cp47-o .bq-li{margin:0}
+:is(#app#app#app#app#app#app,body) .cp47 .pr-v .th{background:var(--h6-top)!important}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cp47.sw .zqss mark{color:#FF9DB8}
+html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .cp47-r i.dn{color:#0E2B1C}
+
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
 @media(max-width:1023px) and (prefers-reduced-motion:reduce){body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:none}}
@@ -23168,13 +23173,13 @@ function home(){V.scr='home';stopPlayer();
  V.el.innerHTML='<div class="vl-top"><button class="vl-ib" data-vl="close" aria-label="Back">'+IC.back+'</button><div class="vl-tt"><b>'+O('Add a YouTube video','ເພີ່ມວິດີໂອ YouTube')+'</b><small>'+O('Video shadowing','ຮຽນແບບສຽງວິດີໂອ')+'</small></div></div>'
  +'<div class="vl-sc">'
  +'<section class="vl-hero"><div class="vl-hero-ic">'+IC.yt+'</div><h1>'+O('Paste a link. We make the lesson.','ວາງລິ້ງ ແລ້ວເຮົາສ້າງບົດຮຽນໃຫ້')+'</h1>'
- +'<p>'+O('In YouTube tap Share → Copy link, then paste it here. The subtitles are added for you.','ໃນ YouTube ກົດ ແບ່ງປັນ → ສຳເນົາລິ້ງ ແລ້ວວາງບ່ອນນີ້. ແອັບຈະໃສ່ຄຳບັນຍາຍໃຫ້ເອງ.')+'</p>'
+ +'<p>'+O('In YouTube, tap Share, then Copy link. Paste it here. We add the sentences for you.','ໃນ YouTube ກົດ ແບ່ງປັນ, ແລ້ວກົດ ສຳເນົາລິ້ງ. ວາງບ່ອນນີ້. ແອັບຈະໃສ່ປະໂຫຍກໃຫ້ເອງ.')+'</p>'
  +'<form class="vl-in" data-vl="form"><input id="vlu" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/…" aria-label="YouTube link"><button type="button" class="vl-paste" data-vl="paste">'+IC.clip+'<span>'+O('Paste','ວາງ')+'</span></button></form>'
  +'<button class="vl-go" data-vl="go" id="vlgo">'+IC.play+'<span>'+O('Make my lesson','ສ້າງບົດຮຽນ')+'</span></button>'
  +'<div class="vl-err" id="vlerr" role="alert"></div>'
- +'<a class="vl-find" href="https://www.youtube.com/results?search_query=english+story+with+subtitles&sp=EgIoAQ%253D%253D" target="_blank" rel="noopener">'+O('Find videos with subtitles (CC) on YouTube','ຊອກວິດີໂອທີ່ມີຄຳບັນຍາຍ (CC) ໃນ YouTube')+' ›</a></section>'
- +'<section class="vl-how"><div><i>1</i><b>'+O('Watch','ເບິ່ງ')+'</b><small>'+O('Subtitles + Lao, tap any word','ຄຳບັນຍາຍ + ລາວ, ແຕະຄຳສັບໄດ້')+'</small></div><div><i>2</i><b>'+O('Shadow','ເວົ້າຕາມ')+'</b><small>'+O('Repeat each sentence after the speaker','ເວົ້າຕາມຜູ້ເວົ້າເທື່ອລະປະໂຫຍກ')+'</small></div><div><i>3</i><b>'+O('Compare','ປຽບທຽບ')+'</b><small>'+O('Get a score and save new words','ໄດ້ຄະແນນ ແລະ ບັນທຶກຄຳໃໝ່')+'</small></div></section>'
- +'<p class="vl-rights">'+O('Only videos that allow embedding can play inside the app.','ສະເພາະວິດີໂອທີ່ອະນຸຍາດໃຫ້ຝັງໄດ້ເທົ່ານັ້ນ ທີ່ຫຼິ້ນໃນແອັບໄດ້.')+'</p>'
+ +'<a class="vl-find" href="https://www.youtube.com/results?search_query=english+story+with+subtitles&sp=EgIoAQ%253D%253D" target="_blank" rel="noopener">'+O('Find videos with subtitles (CC) on YouTube','ຊອກວິດີໂອທີ່ມີຄຳບັນຍາຍ (CC) ໃນ YouTube')+'</a></section>'
+ +'<section class="vl-how"><div><i>1</i><b>'+O('Watch','ເບິ່ງ')+'</b><small>'+O('Read in English and Lao. Tap a word for its meaning.','ອ່ານພາສາອັງກິດ ແລະ ລາວ. ແຕະຄຳເພື່ອເບິ່ງຄວາມໝາຍ.')+'</small></div><div><i>2</i><b>'+O('Say it','ເວົ້າຕາມ')+'</b><small>'+O('Say each sentence after the speaker.','ເວົ້າຕາມຜູ້ເວົ້າເທື່ອລະປະໂຫຍກ')+'</small></div><div><i>3</i><b>'+O('See your score','ເບິ່ງຄະແນນ')+'</b><small>'+O('Find out which words to practise.','ຮູ້ວ່າຄຳໃດຄວນຝຶກ.')+'</small></div></section>'
+ +'<p class="vl-rights">'+O('Some videos can’t play here, because their owner turned it off.','ບາງວິດີໂອຫຼິ້ນບ່ອນນີ້ບໍ່ໄດ້ ເພາະເຈົ້າຂອງປິດໄວ້.')+'</p>'
  +'</div>';
  var i=V.el.querySelector('#vlu');setTimeout(function(){try{i.focus()}catch(e){}},300)}
 
@@ -23691,7 +23696,7 @@ function frame(h,d){var a=new Float32Array(d),s=0,p=0,i,v;for(i=0;i<a.length;i++
  h.nf=h.nf==null?r:Math.min(r,h.nf*1.02+1e-5);
  if(r>Math.max(.006,h.nf*3)){h.v+=sec;h.last=h.len/h.rate;if(h.first<0)h.first=h.last-sec}
  if(R.st==='start'&&h.len>h.rate*.15)h.go();
- var m=document.querySelector('.sw-m');if(m&&R.st==='on')m.style.setProperty('--lv',Math.min(1,r*9).toFixed(2))}
+ var m=document.querySelector('.cp47-lv i');if(m&&R.st==='on')m.style.width=Math.min(100,Math.round(r*900))+'%'}
 /* small, clear sound file: only the spoken part, made louder when the learner spoke quietly */
 function wav(h){var a=0,b=h.len;if(h.v>.3){a=Math.max(0,Math.floor((h.first-.4)*h.rate));b=Math.min(h.len,Math.ceil((h.last+.5)*h.rate))}
  var all=new Float32Array(h.len),o=0;h.bufs.forEach(function(x){all.set(x,o);o+=x.length});
@@ -23784,29 +23789,32 @@ function O2(a,b){return [a,b]}
 function T2(x){return O(x[0],x[1])}
 function sentence(c,weak,tap){return c.s[sh.i].split(/\s+/).map(function(w,i){var h=tap?e(w).replace(/([A-Za-z][A-Za-z'’-]*)/,'<span class="vw" data-vlw="$1">$1</span>'):e(w);return weak.indexOf(i)>=0?'<mark>'+h+'</mark>':h}).join(' ')}
 function pair(){return '<div class="sw-2">'+(S.audio?'<button data-a="swme">'+PLAY+O('Your voice','ສຽງເຈົ້າ')+'</button>':'')+'<button data-a="shsay" data-r="'+rate()+'">'+PLAY+O('The speaker','ຕົວຢ່າງ')+'</button></div>'}
-function mic(cls,ic,lab,t1,t2){return '<button class="sw-m'+cls+'" data-a="shrec" aria-label="'+lab+'">'+ic+'</button><b role="status">'+t1+'</b>'+(t2?'<small>'+t2+'</small>':'')}
-function card(c){var r=sh.res,last=sh.i+1>=c.s.length,nx=last?O('Finish','ຈົບ'):O('Next sentence','ປະໂຫຍກຕໍ່ໄປ'),h='',cls='',go2=X&&X.ok()&&sent().length?names(sent()):'';
- if(R.st==='start')h=mic(' off',Q.I.mic,O('Cancel','ຍົກເລີກ'),O('Starting the microphone','ກຳລັງເປີດໄມໂຄຣໂຟນ'),O('Wait a moment','ລໍຖ້າບຶດໜຶ່ງ'));
- else if(R.st==='on')h=mic(' on',STOP,O('Stop','ຢຸດ'),O('Say it now','ເວົ້າໄດ້ເລີຍ'),O('It stops by itself when you finish','ຈະຢຸດເອງເມື່ອເຈົ້າເວົ້າຈົບ'));
- else if(R.st==='wait')h='<span class="sw-m off sw-w" aria-hidden="true"><i></i><i></i><i></i></span><b role="status">'+O('Checking your words','ກຳລັງກວດຄຳເວົ້າ')+'</b>';
- else if(R.st==='err'){var x=ERR[R.err]||ERR.none;cls=' res';h='<div role="status"><h2>'+T2(x[0])+'</h2><p>'+T2(x[1])+'</p></div>'+(S.audio?pair():'')+Q.go('shrec',O('Try again','ລອງອີກຄັ້ງ'))+Q.go('shnext',last?nx:O('Skip','ຂ້າມ'),'',1)}
- else if(r&&!r.na){cls=' res';var p=r.pct,tot=c.s[sh.i].split(/\s+/).length,ok=tot-(r.weak||[]).length,got=sh.xpi===sh.i;
-  h='<div class="sw-g" role="status"><strong>'+p+'%</strong><div><h2>'+(p>=90?O('Excellent','ດີເລີດ'):p>=75?O('Very good','ດີຫຼາຍ'):p>=50?O('Almost there','ເກືອບແລ້ວ'):O('Keep trying','ລອງອີກ'))+'</h2><p>'+O(ok+' of '+tot+' words were clear','ຊັດເຈນ '+ok+' ຈາກ '+tot+' ຄຳ')+(got?'. <b>+10 XP</b>':'')+'</p></div></div>'
-   +(p<100&&sh.heard?'<p class="sw-h">'+O('We heard:','ພວກເຮົາໄດ້ຍິນ:')+' <span lang="en">'+e(sh.heard)+'</span></p>':'')+pair()
-   +(p>=50?Q.go('shnext',nx)+Q.go('shrec',O('Say it again','ເວົ້າອີກຄັ້ງ'),'',1):Q.go('shrec',O('Say it again','ເວົ້າອີກຄັ້ງ'))+Q.go('shnext',nx,'',1))}
- else h=mic('',Q.I.mic,O('Record','ບັນທຶກສຽງ'),O('Tap and say the sentence','ແຕະ ແລ້ວເວົ້າປະໂຫຍກ'),go2?O('Your voice and score go to '+go2,'ສຽງ ແລະ ຄະແນນຈະສົ່ງໃຫ້ '+go2):O('Listen first if you like','ຟັງກ່ອນກໍໄດ້'))+'<button class="sw-k" data-a="shnext">'+(last?nx:O('Skip','ຂ້າມ'))+'</button>';
- return '<section class="sw-r'+cls+'">'+h+'</section>'}
-function build(a){var c=clip(),yt=isYT(c),q=function(s){return a.querySelector(s)},nv=q('nav'),r=sh.res,weak=R.st==='idle'&&r&&r.weak||[],lo=(c.sl&&c.sl[sh.i])||(q('.zqsl')||{}).textContent||(c.s.length===1||!yt?c.lo:'')||'';
+/* what is under the sentence, and the bar at the bottom of the screen */
+function card(c){var r=sh.res;
+ if(R.st==='err'){var x=ERR[R.err]||ERR.none;return '<section class="sw-r res"><div role="status"><h2>'+T2(x[0])+'</h2><p>'+T2(x[1])+'</p></div>'+(S.audio?pair():'')+'</section>'}
+ if(R.st!=='idle'||!r||r.na)return '';
+ var p=r.pct,tot=c.s[sh.i].split(/\s+/).filter(function(w){return /[a-z0-9]/i.test(w)}).length,ok=tot-(r.weak||[]).length,got=sh.xpi===sh.i;
+ return '<section class="sw-r res"><div class="sw-g" role="status"><strong>'+p+'%</strong><div><h2>'+(p>=90?O('Excellent','ດີເລີດ'):p>=75?O('Very good','ດີຫຼາຍ'):p>=50?O('Almost there','ເກືອບແລ້ວ'):O('Keep trying','ລອງອີກ'))+'</h2><p>'+O(ok+' of '+tot+' words were clear','ຊັດເຈນ '+ok+' ຈາກ '+tot+' ຄຳ')+(got?'. <b>+10 XP</b>':'')+'</p></div></div>'
+  +(p<100&&sh.heard?'<p class="sw-h">'+O('We heard:','ພວກເຮົາໄດ້ຍິນ:')+' <span lang="en">'+e(sh.heard)+'</span></p>':'')+pair()+'</section>'}
+function bar(c){var U=S45(e),r=sh.res,last=sh.one||sh.i+1>=c.s.length,nx=last?O('Finish','ຈົບ'):O('Next sentence','ປະໂຫຍກຕໍ່ໄປ'),g2=X&&X.ok()&&sent().length?names(sent()):'';
+ if(R.st==='start')return U.bar('<p role="status"><b>'+O('Starting the microphone','ກຳລັງເປີດໄມ')+'</b></p>',U.ghost('shrec',O('Cancel','ຍົກເລີກ')));
+ if(R.st==='on')return U.bar('<p role="status"><b>'+O('Say it now','ເວົ້າໄດ້ເລີຍ')+'</b></p><i class="l41-m cp47-lv"><i style="width:0"></i></i><small>'+O('It stops when you finish','ຢຸດເອງເມື່ອເວົ້າຈົບ')+'</small>',U.pri('shrec',O('Stop','ຢຸດ'),U.stop));
+ if(R.st==='wait')return U.bar('<p role="status" class="cp47-w"><i class="w44-sp dk"></i><b>'+O('Checking your words','ກຳລັງກວດຄຳເວົ້າ')+'</b></p>','');
+ if(R.st==='err')return U.bar('',U.ghost('shnext',last?nx:O('Skip','ຂ້າມ'))+U.pri('shrec',O('Try again','ລອງອີກຄັ້ງ'),U.mic));
+ if(r&&!r.na)return U.bar('',r.pct>=50?U.ghost('shrec',O('Say it again','ເວົ້າອີກ'))+U.pri('shnext',nx):U.ghost('shnext',last?nx:O('Next','ຕໍ່ໄປ'))+U.pri('shrec',O('Say it again','ເວົ້າອີກຄັ້ງ'),U.mic));
+ return (g2?'<p class="cp47-g">'+O('Your voice and score go to '+g2,'ສຽງ ແລະ ຄະແນນຈະສົ່ງໃຫ້ '+g2)+'</p>':'')+U.bar('',U.ghost('shnext',last?nx:O('Skip','ຂ້າມ'))+U.pri('shrec',O('Say it','ເວົ້າຕາມ'),U.mic))}
+function build(a){var c=clip(),yt=isYT(c),q=function(s){return a.querySelector(s)},nv=q('nav'),r=sh.res,weak=R.st==='idle'&&r&&r.weak||[],lo=CP47.sl(c)[sh.i]||(yt?(q('.zqsl')||{}).textContent||(c.s.length===1?c.lo:''):'')||'';
+ if(sh.end){[].slice.call(a.children).forEach(function(x){if(x!==nv)x.remove()});a.insertAdjacentHTML('afterbegin',CP47.end(c));return}
  var keep=[q('#ytslot'),q('.zqseek')||q('#ypc'),q('.zqseek')?q('#yperr'):null].filter(Boolean),save=q('.vl-rs'),rows=q('.zqrows');rows=rows&&rows.closest('.zqc');
- var d=document.createElement('div');d.className='bq gq c-prac pr sw';
- d.innerHTML=Q.hd('gqback',O('Shadowing','ເວົ້າຕາມສຽງ'),'<em class="pr-c">'+(sh.i+1)+' / '+c.s.length+'</em>')+'<div class="zql sw-v"></div>'
-  +'<section class="bq-y sw-p"><p class="zqss" lang="en">'+sentence(c,weak,yt)+'</p>'+(lo?'<p class="zqsl" lang="lo">'+e(lo)+'</p>':'')
+ var d=document.createElement('div');d.className='bq gq c-prac pr sw lw l41 w44 s45 cp47';
+ d.innerHTML=S45(e).top(O('Say it','ເວົ້າຕາມ'),O('Sentence '+(sh.i+1)+' of '+c.s.length,'ປະໂຫຍກ '+(sh.i+1)+' ຈາກ '+c.s.length),'gqback')+'<div class="zql sw-v"></div>'
+  +'<section class="bq-y sw-p"><p class="zqss'+(c.s[sh.i].length>80?' cp47-l':'')+'" lang="en">'+sentence(c,weak,yt)+'</p>'+(lo?'<p class="zqsl" lang="lo">'+e(lo)+'</p>':'')
   +'<div class="sw-b vl-ss"><button data-a="shsay" data-r="'+rate()+'">'+PLAY+O('Listen','ຟັງ')+'</button><button data-a="shspd" aria-label="'+O('Speed','ຄວາມໄວ')+' '+rate()+'">'+rate()+'×</button></div></section>'
   +card(c)+friends(c)+Q.list([Q.link('clshare',sh.res&&S.audio?O('Send your voice to a friend','ສົ່ງສຽງເຈົ້າໃຫ້ໝູ່'):O('Challenge a friend','ທ້າທາຍໝູ່'),sh.res&&S.audio?O('They hear you, then you hear them','ໝູ່ໄດ້ຍິນເຈົ້າ ແລ້ວເຈົ້າໄດ້ຍິນໝູ່'):O('Say the sentence first, then they can hear you','ເວົ້າປະໂຫຍກກ່ອນ ແລ້ວໝູ່ຈະໄດ້ຍິນເຈົ້າ'))])
-  +(rows?'<h3>'+O('All sentences','ທຸກປະໂຫຍກ')+'</h3><div class="zql sw-t"></div>':'');
+  +(rows?'<h3>'+O('All sentences','ທຸກປະໂຫຍກ')+'</h3><div class="zql sw-t"></div>':'')+bar(c);
  var v=d.querySelector('.sw-v');if(keep.length)keep.forEach(function(x){v.appendChild(x)});else v.remove();
  if(save)d.querySelector('.sw-b').appendChild(save);if(rows)d.querySelector('.sw-t').appendChild(rows);
- [].slice.call(a.children).forEach(function(x){if(x!==nv)x.remove()});a.insertBefore(d,a.firstChild);
+ [].slice.call(a.children).forEach(function(x){if(x!==nv)x.remove()});a.insertBefore(d,a.firstChild);if(nv)nv.remove();
  try{if(yt)ypPlace()}catch(x){}}
 var cf=window.charFx;if(cf)window.charFx=function(){if(here())return;return cf.apply(this,arguments)};
 var r0=render,last='';render=function(){
@@ -23877,7 +23885,7 @@ function menu(w){var p=w.querySelector('.zqpanel');if(!p)return;
 function pick(w){var b=w.querySelectorAll('.zqtile');if(b.length<2)return;
  var m=w.querySelector('.zqmd');if(m)m.className='v18-m';[].forEach.call(b,function(x){x.className='v18-r';var i=x.querySelector('.zqti'),n=document.createElement('i');n.innerHTML=i.innerHTML;i.replaceWith(n)});
  function put(x,t,s){x.querySelector('b').textContent=t;x.querySelector('small').textContent=s}
- put(b[0],O('Say it','ເວົ້າຕາມ'),O('Listen, then say each sentence','ຟັງ ແລ້ວເວົ້າຕາມແຕ່ລະປະໂຫຍກ'));
+ put(b[0],O('Say it','ເວົ້າຕາມ'),window.CP47&&CP47.at()?O('Continue from sentence '+(CP47.at()+1),'ສືບຕໍ່ຈາກປະໂຫຍກທີ '+(CP47.at()+1)):O('Listen, then say each sentence','ຟັງ ແລ້ວເວົ້າຕາມແຕ່ລະປະໂຫຍກ'));
  put(b[1],O('Write it','ຂຽນຕາມ'),O('Listen, then type what you hear','ຟັງ ແລ້ວພິມສິ່ງທີ່ໄດ້ຍິນ'))}
 new MutationObserver(function(l){l.forEach(function(m){[].forEach.call(m.addedNodes,function(n){try{if(n.id==='zqpop')menu(n);else if(n.id==='zqpk')pick(n)}catch(x){if(window.console)console.error(x)}})})}).observe(document.body,{childList:true});
 render();
@@ -24083,4 +24091,63 @@ if(S.tab==='study'&&S.view==='sites')S.view='hub';
 var r0=render;render=function(){var out=r0.apply(this,arguments);try{var sg=document.querySelector('#app .w9-seg.six'),on=sg&&sg.querySelector('[aria-selected="true"],.on');if(on)sg.scrollLeft=Math.max(0,on.offsetLeft-(sg.clientWidth-on.offsetWidth)/2)}catch(e){}return out};
 if(S.tab==='study')render();
 })();
+</script>
+<script id="cp47js">
+window.CP47=(function(){
+var Q=window.GQ,O=Q.O,e=Q.e,LA={"gen0":["ການຮຽນຕ່າງປະເທດສາມາດປ່ຽນຊີວິດເຈົ້າໄດ້.","ທຳອິດ, ເຈົ້າໄດ້ພົບກັບຜູ້ຄົນຈາກຫຼາຍວັດທະນະທຳ.","ທີສອງ, ເຈົ້າພັດທະນາພາສາອັງກິດໄດ້ທຸກມື້.","ດັ່ງນັ້ນ, ເຈົ້າຈະມີຄວາມໝັ້ນໃຈ ແລະ ໂອກາດໃໝ່ໆ."],"gen1":["ທຸກເຊົ້າ, ແມ່ຄ້າເປີດຮ້ານຂອງລາວ.","ລາວເອົາຜັກສົດໃສ່ກະຕ່າ.","ບໍ່ດົນ, ລູກຄ້າກໍມາ ແລະ ເລືອກສິ່ງທີ່ຕ້ອງການ.","ຮອດຕອນທ່ຽງ, ກະຕ່າກໍເກືອບໝົດແລ້ວ."],"gen2":["ການຮຽນພາສາໃໝ່ຕ້ອງໃຊ້ເວລາ.","ເລີ່ມດ້ວຍການຮຽນມື້ລະສິບຄຳ.","ຈາກນັ້ນຝຶກເວົ້າກັບໝູ່.","ຫຼັງຈາກສອງສາມເດືອນ, ເຈົ້າຈະໝັ້ນໃຈຫຼາຍຂຶ້ນ."],"gen3":["ຫຼາຍຄົນຢາກມີຊີວິດທີ່ມີສຸຂະພາບດີ.","ພວກເຂົາຍ່າງໄປເຮັດວຽກ ແລະ ຫຼີກລ້ຽງເຄື່ອງດື່ມຫວານ.","ພວກເຂົາຍັງນອນຢ່າງໜ້ອຍເຈັດຊົ່ວໂມງ.","ສຸດທ້າຍ, ພວກເຂົາຮູ້ສຶກແຂງແຮງ ແລະ ມີຄວາມສຸກຫຼາຍຂຶ້ນ."],"personal0":["ຄອບຄົວຂອງຂ້ອຍມີຫ້າຄົນ.","ຂ້ອຍຢູ່ກັບພໍ່ແມ່ ແລະ ນ້ອງຊາຍສອງຄົນ.","ປົກກະຕິພວກເຮົາກິນເຂົ້າແລງນຳກັນທຸກແລງ.","ຂ້ອຍສະໜິດກັບຄອບຄົວຫຼາຍ."],"study0":["ຂ້ອຍຮຽນພາສາອັງກິດມື້ລະສອງຊົ່ວໂມງ.","ທຳອິດ, ຂ້ອຍຮຽນຄຳໃໝ່ ແລະ ຂຽນໄວ້.","ຈາກນັ້ນຂ້ອຍຝຶກເວົ້າກັບໝູ່ຮ່ວມຫ້ອງ.","ກິດຈະວັດນີ້ຊ່ວຍໃຫ້ຂ້ອຍພັດທະນາເທື່ອລະກ້າວ."],"travel0":["ປີກາຍ, ຂ້ອຍໄປທ່ຽວຫຼວງພະບາງກັບໝູ່.","ພວກເຮົາຍ່າງຫຼິ້ນເມືອງເກົ່າ ແລະ ໄປວັດ.","ຕອນແລງ, ພວກເຮົາລອງກິນອາຫານທ້ອງຖິ່ນຢູ່ຕະຫຼາດກາງຄືນ.","ມັນເປັນການທ່ຽວທີ່ຂ້ອຍຈະບໍ່ມີວັນລືມ."],"food0":["ອາຫານທີ່ຂ້ອຍມັກທີ່ສຸດແມ່ນຕຳໝາກຫຸ່ງ.","ມັນເຮັດຈາກໝາກຫຸ່ງສົດ, ໝາກນາວ, ໝາກເຜັດ ແລະ ນ້ຳປາ.","ປົກກະຕິຂ້ອຍກິນກັບເຂົ້າໜຽວ ແລະ ປີ້ງໄກ່.","ມັນມີລົດເຜັດ, ສົ້ມ ແລະ ແຊບ."],"tech0":["ເທັກໂນໂລຢີໄດ້ປ່ຽນວິທີການຮຽນຂອງພວກເຮົາ.","ນັກຮຽນສາມາດເບິ່ງບົດຮຽນອອນລາຍໄດ້ທຸກເວລາ.","ພວກເຂົາຍັງຝຶກເວົ້າກັບແອັບໄດ້.","ດັ່ງນັ້ນ, ການຮຽນຈຶ່ງໄວຂຶ້ນ ແລະ ຍືດຫຍຸ່ນຫຼາຍຂຶ້ນ."],"env0":["ແມ່ນ້ຳຂອງມີຄວາມສຳຄັນຕໍ່ຄົນຫຼາຍລ້ານຄົນ.","ແຕ່ມົນລະພິດ ແລະ ເຂື່ອນກຳລັງທຳລາຍມັນ.","ພວກເຮົາຊ່ວຍໄດ້ໂດຍການຫຼຸດໃຊ້ພລາສຕິກ ແລະ ປະຢັດນ້ຳ.","ການກະທຳນ້ອຍໆສາມາດປົກປ້ອງແມ່ນ້ຳໄວ້ໃຫ້ອະນາຄົດ."],"home0":["ຂ້ອຍຢູ່ເຮືອນໄມ້ໃກ້ແມ່ນ້ຳ.","ມັນມີເຮືອນຄົວໃຫຍ່ ແລະ ສວນນ້ອຍ.","ຕອນແລງ, ຄອບຄົວຂອງຂ້ອຍນັ່ງຢູ່ລະບຽງ.","ມັນເປັນບ່ອນທີ່ຂ້ອຍຮູ້ສຶກຜ່ອນຄາຍທີ່ສຸດ."],"home3":["ທຸກວັນອາທິດ, ຄອບຄົວຂອງຂ້ອຍທຳຄວາມສະອາດເຮືອນນຳກັນ.","ຂ້ອຍກວາດພື້ນ ແລະ ລ້າງປ່ອງຢ້ຽມ.","ແມ່ຂອງຂ້ອຍແຕ່ງອາຫານທ່ຽງ ໃນຂະນະທີ່ພວກເຮົາເຮັດວຽກ.","ຫຼັງຈາກນັ້ນ, ເຮືອນກໍສົດຊື່ນ ແລະ ສະຫວ່າງ."],"home4":["ເວລາເລືອກເຮືອນ, ທີ່ຕັ້ງແມ່ນສຳຄັນ.","ມັນຄວນຢູ່ໃກ້ບ່ອນເຮັດວຽກ ຫຼື ໂຮງຮຽນ.","ລາຄາກໍຕ້ອງເໝາະກັບງົບປະມານຂອງເຈົ້າ.","ເຮືອນທີ່ຢູ່ສະບາຍເຮັດໃຫ້ຊີວິດປະຈຳວັນງ່າຍຂຶ້ນ."],"hobby0":["ທຸກວັນເສົາ, ຂ້ອຍຫຼິ້ນບານເຕະກັບໝູ່.","ພວກເຮົາພົບກັນຢູ່ສະໜາມໃກ້ເຮືອນຂ້ອຍ.","ຫຼັງແຂ່ງແລ້ວ, ພວກເຮົາກິນເຝີນຳກັນ.","ມັນເປັນວິທີງ່າຍໆທີ່ຊ່ວຍໃຫ້ແຂງແຮງ ແລະ ມີຄວາມສຸກ."],"hobby1":["ປີກາຍ, ຂ້ອຍເລີ່ມຮຽນກີຕາ.","ຕອນທຳອິດ, ນິ້ວມືຂອງຂ້ອຍເຈັບຫຼາຍ.","ແຕ່ຂ້ອຍຝຶກທຸກແລງ ເທື່ອລະຊາວນາທີ.","ດຽວນີ້ຂ້ອຍຫຼິ້ນເພງທີ່ມັກໄດ້ແລ້ວ."],"hobby2":["ຂ້ອຍມັກອ່ານໜັງສືໃນເວລາຫວ່າງ.","ປົກກະຕິຂ້ອຍອ່ານນະວະນິຍາຍກ່ອນນອນ.","ປຶ້ມຊ່ວຍໃຫ້ຂ້ອຍຜ່ອນຄາຍ ແລະ ຮຽນຄຳໃໝ່.","ການອ່ານແມ່ນນິໄສທີ່ດີທີ່ສຸດຂອງຂ້ອຍ."],"hobby3":["ວັນອາທິດແລ້ວນີ້, ຂ້ອຍໄປຍ່າງຖ່າຍຮູບ.","ຂ້ອຍຖ່າຍຮູບຕຶກເກົ່າ ແລະ ອາຫານຂ້າງທາງ.","ຕໍ່ມາ, ຂ້ອຍແບ່ງປັນຮູບທີ່ງາມທີ່ສຸດທາງອອນລາຍ.","ຂ້ອຍຢາກເຮັດອີກໃນໄວໆນີ້."],"hobby4":["ເວລາຫວ່າງສຳຄັນຫຼາຍສຳລັບທຸກຄົນ.","ມັນໃຫ້ໂອກາດພວກເຮົາພັກຜ່ອນ ແລະ ມ່ວນຊື່ນກັບຊີວິດ.","ຄົນເຮົາສາມາດຮຽນທັກສະໃໝ່ ຫຼື ພົບໝູ່.","ຊີວິດທີ່ສົມດຸນຕ້ອງມີທັງວຽກ ແລະ ຄວາມມ່ວນ."],"shop1":["ການປະຢັດເງິນແມ່ນນິໄສທີ່ດີ.","ຂ້ອຍເກັບເງິນໄວ້ໜ້ອຍໜຶ່ງທຸກເດືອນ.","ຂ້ອຍຍັງຫຼີກລ້ຽງການຊື້ຂອງທີ່ບໍ່ຈຳເປັນ.","ໃນອະນາຄົດ, ຂ້ອຍຈະໃຊ້ເງິນເກັບໄປທ່ຽວ."],"shop4":["ບາງຄົນມັກຊຸບເປີມາເກັດ, ໃນຂະນະທີ່ບາງຄົນມັກຕະຫຼາດຫຼາຍກວ່າ.","ຊຸບເປີມາເກັດສະອາດ ແລະ ເປີດຮອດເດິກ.","ຕະຫຼາດມີອາຫານສົດ ແລະ ແມ່ຄ້າທີ່ເປັນມິດ.","ສ່ວນຕົວແລ້ວ, ຂ້ອຍຄິດວ່າທັງສອງມີຂໍ້ດີ."],"culture2":["ເດືອນແລ້ວ, ຂ້ອຍໄປງານແຕ່ງງານແບບພື້ນເມືອງ.","ແຂກຜູກຝ້າຍຂາວໃສ່ຂໍ້ມືຂອງຄູ່ບ່າວສາວ.","ທຸກຄົນກິນອາຫານນຳກັນ ແລະ ອວຍພອນ.","ມັນເປັນພິທີທີ່ສວຍງາມ ແລະ ມີຄວາມໝາຍ."],"culture3":["ແມ່ຍິງນຸ່ງສິ້ນ ເຊິ່ງເປັນກະໂປ່ງຍາວແບບພື້ນເມືອງ.","ພວກເຂົາມັກນຸ່ງໄປງານບຸນ ແລະ ໄປເຮັດວຽກ.","ແຕ່ລະພາກມີລາຍ ແລະ ສີຂອງຕົນເອງ.","ການນຸ່ງສິ້ນສະແດງຄວາມພູມໃຈໃນວັດທະນະທຳຂອງພວກເຮົາ."],"culture4":["ປະເພນີມີຄວາມສຳຄັນຕໍ່ທຸກສັງຄົມ.","ມັນສອນພວກເຮົາກ່ຽວກັບປະຫວັດສາດ ແລະ ຄຸນຄ່າຂອງພວກເຮົາ.","ແຕ່ຄົນໜຸ່ມຫຍຸ້ງກັບຊີວິດສະໄໝໃໝ່.","ໂຮງຮຽນ ແລະ ຄອບຄົວຄວນຊ່ວຍກັນຮັກສາປະເພນີໄວ້."],"health1":["ການຮັກສາສຸຂະພາບງ່າຍກວ່າທີ່ຫຼາຍຄົນຄິດ.","ເຈົ້າຄວນກິນອາຫານສົດ ແລະ ດື່ມນ້ຳໃຫ້ພຽງພໍ.","ການຍ່າງມື້ລະສາມສິບນາທີກໍຊ່ວຍໄດ້.","ນິໄສນ້ອຍໆແບບນີ້ປົກປ້ອງຮ່າງກາຍເຈົ້າຕະຫຼອດຊີວິດ."],"health2":["ທຸກເຊົ້າ, ຂ້ອຍຍ່າງອ້ອມໜອງໃກ້ເຮືອນ.","ອາກາດເຢັນ ແລະ ທາງຍ່າງກໍງຽບ.","ຫຼັງຈາກເຄິ່ງຊົ່ວໂມງ, ຈິດໃຈຂ້ອຍກໍປອດໂປ່ງ.","ມັນເປັນວິທີເລີ່ມຕົ້ນມື້ທີ່ດີທີ່ສຸດສຳລັບຂ້ອຍ."],"health3":["ນັກຮຽນຫຼາຍຄົນນອນໜ້ອຍເກີນໄປໃນຊ່ວງສອບເສັງ.","ພວກເຂົານອນເດິກ ແລະ ດື່ມກາເຟຫຼາຍເກີນໄປ.","ດັ່ງນັ້ນ, ພວກເຂົາຈຶ່ງເມື່ອຍ ແລະ ບໍ່ມີສະມາທິ.","ການນອນໃຫ້ເປັນເວລາຈະແກ້ບັນຫານີ້ໄດ້."],"health4":["ນ້ຳສະອາດຈຳເປັນຕໍ່ສຸຂະພາບທີ່ດີ.","ນ້ຳເປື້ອນສາມາດເຮັດໃຫ້ເຈັບປ່ວຍຮ້າຍແຮງ.","ການຕົ້ມ ຫຼື ກອງນ້ຳເຮັດໃຫ້ດື່ມໄດ້ຢ່າງປອດໄພ.","ທຸກຄົນຄວນມີນ້ຳສະອາດໃຊ້."],"weather0":["ລາວມີສາມລະດູຫຼັກ.","ລະດູຮ້ອນແມ່ນແຕ່ເດືອນມີນາຫາເດືອນພຶດສະພາ.","ລະດູຝົນນຳຝົນຕົກໜັກ ແລະ ທົ່ງນາຂຽວມາໃຫ້.","ລະດູໜາວ, ແຕ່ເດືອນພະຈິກຫາເດືອນກຸມພາ, ແມ່ນສະບາຍທີ່ສຸດ."],"weather1":["ເຊົ້ານີ້, ທ້ອງຟ້າມືດລົງ ແລະ ຝົນກໍເລີ່ມຕົກ.","ຂ້ອຍບໍ່ມີຄັນຮົ່ມ, ຂ້ອຍຈຶ່ງລໍຖ້າຢູ່ຮ້ານກາເຟ.","ຝົນຢຸດຫຼັງຈາກໜຶ່ງຊົ່ວໂມງ.","ອາກາດສົດຊື່ນ ແລະ ຖະໜົນກໍງຽບ."],"weather2":["ການພະຍາກອນອາກາດເຕືອນວ່າຈະມີພາຍຸແຮງ.","ຄອບຄົວຂອງຂ້ອຍຊື້ອາຫານ ແລະ ນ້ຳເພີ່ມ.","ພວກເຮົາປິດປ່ອງຢ້ຽມ ແລະ ຍ້າຍເຄື່ອງເຂົ້າໄປທາງໃນ.","ໂຊກດີ, ພາຍຸຜ່ານໄປໂດຍບໍ່ມີຄວາມເສຍຫາຍຮ້າຍແຮງ."],"weather3":["ລະດູທີ່ຂ້ອຍມັກທີ່ສຸດແມ່ນລະດູໜາວ.","ຕອນເຊົ້າສົດຊື່ນ ແລະ ທ້ອງຟ້າແຈ່ມໃສ.","ມີງານບຸນຫຼາຍງານໃນເດືອນເຫຼົ່ານີ້.","ມັນເປັນເວລາທີ່ດີທີ່ສຸດໃນການໄປຢາມຍາດພີ່ນ້ອງ."],"weather4":["ສະພາບອາກາດກຳລັງປ່ຽນແປງໃນທົ່ວໂລກ.","ລະດູຮ້ອນຮ້ອນຂຶ້ນ ແລະ ພາຍຸກໍແຮງຂຶ້ນ.","ສິ່ງນີ້ມີຜົນຕໍ່ຊາວນາ ແລະ ຄົນທີ່ຢູ່ໃກ້ແມ່ນ້ຳ.","ທຸກຄົນຄວນເຮັດບາງຢ່າງເພື່ອຫຼຸດຜ່ອນມົນລະພິດ."],"city0":["ທຸກເຊົ້າ, ຖະໜົນໃນວຽງຈັນຈະຫຍຸ້ງ.","ລົດໃຫຍ່, ລົດຈັກ ແລະ ລົດເມເຄື່ອນໄປຊ້າໆ.","ຂ້ອຍອອກຈາກເຮືອນແຕ່ເຊົ້າເພື່ອຫຼີກລ້ຽງຄວາມແອອັດ.","ເຖິງຢ່າງນັ້ນ, ການເດີນທາງຂອງຂ້ອຍກໍໃຊ້ເວລາເກືອບໜຶ່ງຊົ່ວໂມງ."],"city1":["ຊີວິດໃນເມືອງໄວ ແລະ ໜ້າຕື່ນເຕັ້ນ.","ມີຮ້ານຄ້າ, ຮ້ານອາຫານ ແລະ ວຽກຫຼາຍ.","ແຕ່ອາກາດເປັນມົນລະພິດ ແລະ ທີ່ຢູ່ອາໄສກໍແພງ.","ບາງຄົນມັກຊີວິດທີ່ງຽບກວ່າໃນຊົນນະບົດ."],"city2":["ລະບົບລົດເມທີ່ດີສາມາດເຮັດໃຫ້ເມືອງດີຂຶ້ນ.","ມັນຫຼຸດການຈະລາຈອນ ແລະ ຊ່ວຍໃຫ້ຄົນປະຢັດເງິນ.","ລົດເມຄວນສະອາດ, ປອດໄພ ແລະ ກົງເວລາ.","ແລ້ວຄົນຫຼາຍຂຶ້ນຈະປະລົດໄວ້ເຮືອນ."],"city3":["ປີກາຍ, ຂ້ອຍເລີ່ມຂີ່ລົດຖີບໄປເຮັດວຽກ.","ມັນໃຊ້ເວລາເທົ່າກັບລົດເມ.","ຂ້ອຍປະຢັດເງິນ ແລະ ໄດ້ອອກກຳລັງກາຍທຸກມື້.","ບັນຫາດຽວແມ່ນຂາດທາງລົດຖີບທີ່ປອດໄພ."],"city4":["ເມືອງໄດ້ເປີດສວນສາທາລະນະໃໝ່ໃກ້ແມ່ນ້ຳ.","ຫຼາຍຄອບຄົວມານີ້ໃນທ້າຍອາທິດເພື່ອພັກຜ່ອນ.","ເດັກນ້ອຍຫຼິ້ນ ໃນຂະນະທີ່ພໍ່ແມ່ຍ່າງ ຫຼື ລົມກັນ.","ພື້ນທີ່ສີຂຽວເຮັດໃຫ້ຊີວິດໃນເມືອງໜ້າຢູ່ຂຶ້ນ."],"edu0":["ຂ້ອຍຈື່ມື້ທຳອິດຢູ່ໂຮງຮຽນປະຖົມໄດ້.","ຂ້ອຍຕື່ນເຕັ້ນ ແລະ ຈັບມືແມ່ໄວ້.","ຄູຍິ້ມ ແລະ ພາຂ້ອຍໄປເບິ່ງໂຕະຂອງຂ້ອຍ.","ຮອດຕອນບ່າຍ, ຂ້ອຍກໍມີໝູ່ໃໝ່ສອງຄົນແລ້ວ."],"edu2":["ຄູທີ່ດີມີຄວາມອົດທົນ ແລະ ໃຈດີ.","ພວກເຂົາອະທິບາຍຢ່າງຊັດເຈນ ແລະ ຮັບຟັງນັກຮຽນ.","ພວກເຂົາຍັງເຮັດໃຫ້ບົດຮຽນມ່ວນດ້ວຍເກມ ແລະ ນິທານ.","ນັກຮຽນຮຽນໄດ້ດີທີ່ສຸດກັບຄູແບບນີ້."],"edu4":["ການສຶກສາເປີດປະຕູຫຼາຍບານໃນຊີວິດ.","ມັນຊ່ວຍໃຫ້ຄົນຫາວຽກທີ່ດີກວ່າ.","ມັນຍັງສອນໃຫ້ພວກເຮົາຄິດ ແລະ ຕັດສິນໃຈໄດ້ດີ.","ດັ່ງນັ້ນ ເດັກນ້ອຍທຸກຄົນຄວນໄດ້ໄປໂຮງຮຽນ."]},BY=null,all=0,tp='',
+PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function mem(){var m=ld('sh47',null);return m&&typeof m==='object'?m:{}}
+function pr(c){var m=mem()[c.id],d=m&&m.d||{},k=Object.keys(d).filter(function(i){return +i<c.s.length}),s=k.reduce(function(a,i){return a+d[i]},0);return{n:k.length,m:c.s.length,p:k.length?Math.round(s/k.length):0,l:m?+m.l||0:0,at:m?m.at||0:0}}
+/* Lao meaning of each sentence */
+function sl(c){if(!c)return[];if(c.sl&&c.sl.length)return c.sl;if(c.yt)return[];if(LA[c.id])return LA[c.id];var p=(window.PLO||{})[c.t],a=p?(p.match(/[^.?!]+[.?!]+/g)||[]).map(function(x){return x.trim()}):[];return a.length===c.s.length?a:[]}
+function lao(s){if(!BY){BY={};CL.forEach(function(c){var l=sl(c);c.s.forEach(function(x,i){if(l[i]&&!BY[x])BY[x]=l[i]})})}return BY[s]||''}
+/* where to go on from: the sentence after the last one said */
+function at(c){c=c||CL[sh.c];if(!c)return 0;var p=pr(c);return p.n&&p.n<p.m&&p.l+1<p.m?p.l+1:0}
+function said(p){return O(p.n+' of '+p.m+' sentences said','ເວົ້າແລ້ວ '+p.n+' ຈາກ '+p.m+' ປະໂຫຍກ')}
+function info(c){var p=pr(c);return p.n?p.n===p.m?O('Done, '+p.p+'% clear','ແລ້ວ, ຊັດເຈນ '+p.p+'%'):said(p):''}
+function num(c){return c.s.length?O(c.s.length+' sentences',c.s.length+' ປະໂຫຍກ'):O('No sentences yet','ຍັງບໍ່ມີປະໂຫຍກ')}
+function vid(c){return '<button class="pr-v" data-a="clip" data-c="'+CL.indexOf(c)+'"><span class="th"><img src="https://i.ytimg.com/vi/'+encodeURIComponent(c.yt)+'/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'no\');this.remove()"><i class="pl">'+PLAY+'</i>'+(c.d?'<i class="du">'+mmss(c.d)+'</i>':'')+'</span><b>'+e(c.t)+'</b><small>'+(info(c)||num(c))+'</small></button>'}
+function row(c){var p=pr(c),i=info(c);return '<button data-a="clip" data-c="'+CL.indexOf(c)+'"><span><b>'+e(c.t)+'</b><small>'+(i||e(c.lo||num(c)))+'</small></span>'+(p.n===p.m&&p.n?'<i class="dn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':'<i>'+PLAY+'</i>')+'</button>'}
+function list(add){var U=S45(e),V=CL.filter(function(c){return c.yt}),T=CL.filter(function(c){return !c.yt}),go=CL.filter(function(c){return at(c)}).sort(function(a,b){return pr(b).at-pr(a).at})[0],TP=[],L;
+ T.forEach(function(c){if(c.tp&&!TP.some(function(x){return x.id===c.tid}))TP.push({id:c.tid,en:c.tp.en,lo:c.tp.lo})});if(tp&&!TP.some(function(x){return x.id===tp}))tp='';
+ L=tp?T.filter(function(c){return c.tid===tp}):T;var cur=TP.filter(function(x){return x.id===tp})[0],n=all||tp?L.length:8;
+ return '<div class="c2w lw w44 s45 cp47">'+U.top(O('Video shadowing','ຮຽນແບບສຽງວິດີໂອ'),O('Listen, then say it the same way','ຟັງ ແລ້ວເວົ້າຕາມໃຫ້ຄືກັນ'),'gqback')
+ +(go?'<button class="cp47-c" data-a="cpgo" data-c="'+CL.indexOf(go)+'"><i>'+PLAY+'</i><span><b>'+O('Continue: ','ສືບຕໍ່: ')+e(go.t)+'</b><small>'+said(pr(go))+'</small></span></button>':'')
+ +'<h3>'+O('Videos','ວິດີໂອ')+'</h3><div class="pr-vg">'+V.map(vid).join('')+'</div>'
+ +(add?'<section class="w44-c cp47-a"><h2>'+O('Add your own video','ເພີ່ມວິດີໂອຂອງເຈົ້າ')+'</h2><p class="n">'+O('Copy a link from YouTube. You get the sentences, Lao meaning and speaking practice.','ສຳເນົາລິ້ງຈາກ YouTube. ໄດ້ປະໂຫຍກ, ຄຳແປລາວ ແລະ ບົດຝຶກເວົ້າ.')+'</p><div class="w44-h"><button data-a="ytnew">'+O('Paste a link','ວາງລິ້ງ')+'</button></div></section><i class="vl-add pr-0" hidden></i>':'')
+ +'<h3>'+O('Short lessons with sound','ບົດຮຽນສັ້ນມີສຽງ')+'</h3><section class="w44-c cp47-t"><div class="s45-p"><span><b>'+(cur?e(O(cur.en,cur.lo)):O('All topics','ທຸກຫົວຂໍ້'))+'</b>'+U.chev+'<select id="cp47-tp" aria-label="'+O('Topic','ຫົວຂໍ້')+'"><option value="">'+O('All topics','ທຸກຫົວຂໍ້')+'</option>'+TP.map(function(x){return '<option value="'+e(x.id)+'"'+(tp===x.id?' selected':'')+'>'+e(O(x.en,x.lo))+'</option>'}).join('')+'</select></span><small>'+O(L.length+(L.length===1?' lesson':' lessons'),L.length+' ບົດ')+'</small></div>'
+ +'<div class="cp47-r">'+L.slice(0,n).map(row).join('')+'</div>'+(L.length>n?'<div class="w44-h"><button data-a="cpall">'+O('Show all '+L.length,'ເບິ່ງທັງໝົດ '+L.length)+'</button></div>':'')+'</section></div>'}
+/* one sound lesson */
+function lesson(c){var U=S45(e),l=sl(c),p=pr(c),tx=' '+c.s.join(' ').toLowerCase().replace(/[^a-z' ]/g,' ')+' ',had={},w=(c.tp&&c.tp.w||[]).filter(function(x){var k=String(x.w).toLowerCase();if(had[k]||tx.indexOf(' '+k+' ')<0)return false;had[k]=1;return true});
+ return '<div class="lw l41 w44 s45 cp47">'+U.top(e(c.t),e(c.lo||''),'gqback')
+ +'<section class="w44-c cp47-t"><div class="dc46-p"><button class="go1" data-a="dplay" aria-label="'+O('Play the lesson','ຟັງບົດຮຽນ')+'">'+PLAY.replace(/18/g,'26')+'</button><p><b>'+O('Listen to it all','ຟັງທັງໝົດ')+'</b><small>'+(info(c)||num(c))+'</small></p></div>'
+ +'<div class="cp47-r">'+c.s.map(function(s,i){return '<button data-a="dline" data-i="'+i+'"'+(sh.i===i&&sh.tap?' class="on"':'')+'><span><b lang="en">'+e(s)+'</b>'+(l[i]?'<small lang="lo">'+e(l[i])+'</small>':'')+'</span></button>'}).join('')+'</div></section>'
+ +(w.length?U.card(O('Useful words','ຄຳສັບທີ່ມີປະໂຫຍດ'),'<div class="cp47-r">'+w.map(function(x){return '<button data-a="dcword" data-t="'+e(x.w)+'"><span><b lang="en">'+e(x.w)+'</b><small lang="lo">'+e(x.lo)+'</small></span></button>'}).join('')+'</div>',O('Tap a word to hear it.','ແຕະຄຳເພື່ອຟັງ.')):'')
+ +'<div class="cp47-o"></div>'+U.bar('',U.ghost('cpwrite',O('Write it','ຂຽນຕາມ'))+U.pri('cpsay',at(c)?O('Continue','ສືບຕໍ່'):O('Say it','ເວົ້າຕາມ'),U.mic))+'</div>'}
+/* after the last sentence */
+function end(c){var U=S45(e),L=sh.log||{},k=Object.keys(L),p=Math.round(k.reduce(function(a,i){return a+L[i].p},0)/k.length),W={},l=sl(c),bad=k.filter(function(i){return L[i].p<75}).sort(function(a,b){return L[a].p-L[b].p}).slice(0,5);
+ k.forEach(function(i){L[i].w.forEach(function(w){w=w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');if(w)W[w.toLowerCase()]=w})});var ws=Object.keys(W).map(function(x){return W[x]}).slice(0,12),at0=CL.indexOf(c),nx=CL.slice(at0+1).concat(CL.slice(0,at0)).filter(function(x){return !!x.yt===!!c.yt&&x.s.length&&!pr(x).n})[0];
+ return '<div class="lw w44 s45 cp47 fb">'+U.top(O('Your result','ຜົນຂອງເຈົ້າ'),e(c.t),'cpdone')
+ +'<section class="w44-c w44-o dc46-o"><div class="b"><strong>'+p+'%</strong><p><b>'+O('Clear words','ຄຳທີ່ຊັດເຈນ')+'</b>'+O('You said '+k.length+' of '+c.s.length+' sentences','ເວົ້າ '+k.length+' ຈາກ '+c.s.length+' ປະໂຫຍກ')+'</p></div></section>'
+ +(ws.length?U.card(O('Words to practise','ຄຳທີ່ຄວນຝຶກ'),'<div class="w44-ph">'+ws.map(function(w){return U.word('dcword',w)}).join('')+'</div>',O('Tap a word, listen, then say it.','ແຕະຄຳ, ຟັງ, ແລ້ວເວົ້າຕາມ.')):'')
+ +(bad.length?U.card(O('Sentences to say again','ປະໂຫຍກທີ່ຄວນເວົ້າອີກ'),'<div class="cp47-r">'+bad.map(function(i){return '<button data-a="cpone" data-i="'+i+'"><span><b lang="en">'+e(c.s[i])+'</b>'+(l[i]?'<small lang="lo">'+e(l[i])+'</small>':'')+'</span><em>'+L[i].p+'%</em></button>'}).join('')+'</div>'):'')
+ +U.end((nx?'<button class="pri" data-a="clip" data-c="'+CL.indexOf(nx)+'">'+O('Next: ','ຕໍ່ໄປ: ')+e(nx.t)+'</button>':'')+'<button data-a="cpagain"'+(nx?'':' class="pri"')+'>'+O('Say it all again','ເວົ້າທັງໝົດອີກຄັ້ງ')+'</button><button data-a="cpdone">'+O('Done','ສຳເລັດ')+'</button>')+'</div>'}
+/* keep the score of every sentence */
+var sc0=shScore;shScore=function(){var out=sc0.apply(this,arguments);try{var r=sh.res,c=CL[sh.c];if(r&&!r.na&&c){var tg=c.s[sh.i].split(/\s+/),m=mem(),o=m[c.id]||{d:{}};if(!sh.log)sh.log={};if(!sh.log[sh.i]||r.pct>=sh.log[sh.i].p)sh.log[sh.i]={p:r.pct,w:(r.weak||[]).map(function(i){return tg[i]})};o.d[sh.i]=Math.max(r.pct,o.d[sh.i]||0);o.l=sh.i;o.at=Date.now();m[c.id]=o;sv('sh47',m)}}catch(x){}return out};
+var nx0=A.shnext;A.shnext=function(){var c=CL[sh.c];if(c&&S.view==='shadow'&&sh.one){sh.one=0;sh.end=1;sh.res=null;S.audio=null;window.scrollTo(0,0);return}
+ if(!c||S.view!=='shadow'||!c.s||sh.i+1<c.s.length)return nx0.apply(this,arguments);
+ if(!Object.keys(sh.log||{}).length){S.view='detail';S.audio=null;sh.res=null;window.scrollTo(0,0);return}
+ nx0.apply(this,arguments);S.view='shadow';sh.end=1;window.scrollTo(0,0)};
+var ds0=A.dstart;A.dstart=function(){ds0.apply(this,arguments);sh.log={};sh.end=0;sh.one=0};
+function start(i){A.dstart();if(i){sh.i=i;sh.seg=i}}
+var g1=A.zqgo1;A.zqgo1=function(){g1.apply(this,arguments);var i=at();if(i){sh.i=i;sh.seg=i}};
+A.cpsay=function(){start(at())};A.cpwrite=function(){A.ddict({});window.scrollTo(0,0)};A.cpgo=function(d){A.clip({c:d.c});start(at())};
+A.cpagain=function(){start(0);window.scrollTo(0,0)};A.cpone=function(d){var L=sh.log;A.dstart();sh.log=L;sh.one=1;sh.i=+d.i;sh.seg=sh.i;window.scrollTo(0,0)};
+A.cpdone=function(){sh.end=0;S.view='clips';window.scrollTo(0,0)};A.cpall=function(){all=1};
+var dl0=A.dline;A.dline=function(){sh.tap=1;sh.one=0;return dl0.apply(this,arguments)};
+var bk0=A.back;A.back=function(){var v=S.view,c=v==='listen'&&!ls.mine&&ls.src;if(v==='shadow'&&sh.end){A.cpdone();return}var o=bk0.apply(this,arguments);if(c&&S.tab==='practice'&&CL[sh.c])S.view='detail';return o};
+document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='cp47-tp'){var y=window.scrollY;tp=ev.target.value;render();window.scrollTo(0,y)}});
+var r0=render,lk='';render=function(){var y=window.scrollY,out=r0.apply(this,arguments);try{var c=CL[sh.c],a=document.getElementById('app'),k=S.view+sh.c;if(S.tab==='practice'&&S.view==='detail'&&c&&!c.yt&&a){var off=a.querySelector('.v18-b'),nv=a.querySelector('nav');[].slice.call(a.children).forEach(function(n){n.remove()});a.insertAdjacentHTML('afterbegin',lesson(c));if(off)a.querySelector('.cp47-o').appendChild(off);if(lk===k)window.scrollTo(0,y)}lk=k}catch(x){if(window.console)console.error(x)}return out};
+return{list:list,sl:sl,lao:lao,at:at,end:end,pr:pr}})();
+render();
 </script>
