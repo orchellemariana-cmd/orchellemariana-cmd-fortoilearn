@@ -3452,7 +3452,7 @@ function clipIdx(p){var i,c,id='sh-'+p.id;for(i=0;i<CL.length;i++){c=CL[i];if((c
 if(!p.yt)return -1;
 var l=ld('ytc',[]);l.push({id:id,yt:p.yt,v:p.v,t:p.t,lo:p.lo,topic:p.tp,b:p.b,lines:p.l,dur:p.d});sv('ytc',l);ytAttach();
 for(i=0;i<CL.length;i++)if(CL[i].id===id)return i;return -1}
-A.fclip=function(d){var m=mById(d.i);if(!m||isDel(m))return;var x=fxParse(m.body),p=x&&x.t==='clip'?clipParse(x.v):null;
+A.fclip=function(d){var m=mById(d.i);if(!m||isDel(m))return;var x=fxParse(m.body),p=x&&x.t==='clip'?clipParse(x.v):x&&x.t==='clipres'?resParse(x.v):null;
 if(!p){fxToast(o('This clip can’t be opened','ເປີດຄລິບນີ້ບໍ່ໄດ້'));return}
 var k=clipIdx(p);if(k<0){fxToast(o('This clip isn’t in your app yet','ຄລິບນີ້ຍັງບໍ່ມີໃນແອັບຂອງເຈົ້າ'));return}
 vpStop();F.menu=0;F.sheet='';F.ma='';S.tab='practice';A.clip({c:k});
@@ -3460,28 +3460,34 @@ if(p.i!=null&&CL[k]){regShare(p.id,Math.min(p.i,CL[k].s.length-1),m.a===me()?m.b
 try{window.scrollTo(0,0)}catch(e){}};
 /* ---- challenge cards: hear both tries, play both together, go to the next sentence ---- */
 function nxOk(p){for(var i=0;i<CL.length;i++){if(String(CL[i].id).replace(/^sh-/,'')===p.id)return p.i+1<CL[i].s.length}return false}
-/* one shared card: the sentence, one row per person (play, name, score), then the buttons */
-function clRow(m,p,w,own){var k=p.id+':'+p.i,r=(CLR[k]||{})[w]||{},at=m.a===w&&p.a,on=at?RK==='m'+m.id:RK==='t'+k+w,has=at||r.a,sc=at||m.a===w&&own!=null?own:r.p,d=at?p.d:r.d,mine=w===me(),nm=mine?o('You','ເຈົ້າ'):esc(peerNm());
-if(sc==null){var z=clipScores(p.id,p.i);sc=mine?z.me:z.them}
+/* one shared card: what happened and where the sentence is from, the sentence, each person's voice and score, then the next step.
+   When a newer card about the same sentence is below, the older one keeps only its own voice. */
+function hasClip(p){for(var i=0;i<CL.length;i++)if(String(CL[i].id).replace(/^sh-/,'')===p.id)return CL[i];return null}
+function newer19(m,p){if(p.i==null)return false;var t0=Date.parse(m.created_at)||0;return (F.msgs||[]).some(function(n){if(n.id===m.id||typeof n.body!=='string'||isDel(n)||!((Date.parse(n.created_at)||0)>t0))return false;
+var x=fxParse(n.body),q=!x?null:x.t==='clip'?clipParse(x.v):x.t==='clipres'?resParse(x.v):null;return !!q&&q.id===p.id&&q.i===p.i})}
+var PL19='<svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.9v8.2a.6.6 0 00.9.5l6.6-4.1a.6.6 0 000-1L4.1 1.4a.6.6 0 00-.9.5z" fill="currentColor"/></svg>',ST19='<svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1.5" fill="currentColor"/></svg>';
+function clRow(m,p,w,own,old){var k=p.id+':'+p.i,r=old?{}:(CLR[k]||{})[w]||{},at=m.a===w&&p.a,on=at?RK==='m'+m.id:RK==='t'+k+w,has=at||r.a,sc=at||m.a===w&&own!=null?own:r.p,d=at?p.d:r.d,mine=w===me(),nm=mine?o('You','ເຈົ້າ'):esc(peerNm());
+if(sc==null&&!old){var z=clipScores(p.id,p.i);sc=mine?z.me:z.them}
 if(sc==null&&!has)return '';
-var ic=on?'<svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1.5" fill="currentColor"/></svg>':'<svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.9v8.2a.6.6 0 00.9.5l6.6-4.1a.6.6 0 000-1L4.1 1.4a.6.6 0 00-.9.5z" fill="currentColor"/></svg>';
-return '<li>'+(has?'<button class="c19-p" data-a="'+(at?'fres" data-i="'+esc(m.id):'tplay" data-k="'+esc(k)+'" data-w="'+esc(w))+'" aria-label="'+(on?o('Stop','ຢຸດ'):mine?o('Hear your voice','ຟັງສຽງຂອງເຈົ້າ'):o('Hear '+nm,'ຟັງສຽງ '+nm))+'">'+ic+'</button>':'')
-+'<span><b>'+nm+'</b><small>'+(on?o('Playing','ກຳລັງຫຼິ້ນ'):has?(d?mmss(d):o('Tap to listen','ແຕະເພື່ອຟັງ')):m.a===w&&p.ar?o('This phone could not read the voice','ໂທລະສັບນີ້ອ່ານສຽງບໍ່ໄດ້'):o('No voice was sent','ບໍ່ໄດ້ສົ່ງສຽງມາ'))+'</small></span>'+(sc!=null?'<strong>'+sc+'%</strong>':'')+'</li>'}
-function card19(m,p,own,head,main){var sen=p.i!=null,k=p.id+':'+p.i,R,rows='',both='',lao;
-if(sen){try{loadRes(function(){render()})}catch(e){}R=CLR[k]||{};rows=clRow(m,p,me(),own)+clRow(m,p,F.peer,own);
-if(R[F.peer]&&R[F.peer].a&&R[me()]&&R[me()].a)both='<button class="c19-b" data-a="fboth" data-k="'+esc(k)+'">'+(RK==='b'+k?o('Stop','ຢຸດ'):o('Play both voices','ຫຼິ້ນທັງສອງສຽງ'))+'</button>'}
+return '<li class="'+(mine?'me':'')+(on?' on':'')+'">'+(has?'<button class="c19-p" data-a="'+(at?'fres" data-i="'+esc(m.id):'tplay" data-k="'+esc(k)+'" data-w="'+esc(w))+'" aria-label="'+(on?o('Stop','ຢຸດ'):mine?o('Hear your voice','ຟັງສຽງຂອງເຈົ້າ'):o('Hear '+nm,'ຟັງສຽງ '+nm))+'">'+(on?ST19:PL19)+'</button>':'')
++'<div><p><b>'+nm+'</b><small>'+(on?o('Playing','ກຳລັງຫຼິ້ນ'):has?(d?mmss(d):''):m.a===w&&p.ar?o('Can’t play here','ຟັງບໍ່ໄດ້ຢູ່ນີ້'):o('No voice','ບໍ່ມີສຽງ'))+'</small>'+(sc!=null?'<strong>'+sc+'%</strong>':'')+'</p>'+(sc!=null?'<i class="c19-m" aria-hidden="true"><i style="width:'+sc+'%"></i></i>':'')+'</div></li>'}
+function card19(m,p,own,head,btns,old){var sen=p.i!=null,k=p.id+':'+p.i,R,rows='',both='',lao,c=hasClip(p),yt=p.yt||c&&c.yt||'';
+if(sen){try{loadRes(function(){render()})}catch(e){}R=CLR[k]||{};rows=old?clRow(m,p,m.a,own,1):clRow(m,p,me(),own)+clRow(m,p,F.peer,own);
+if(!old&&R[F.peer]&&R[F.peer].a&&R[me()]&&R[me()].a)both='<button class="c19-w" data-a="fboth" data-k="'+esc(k)+'">'+(RK==='b'+k?ST19+o('Stop','ຢຸດ'):PL19+o('Play both voices','ຫຼິ້ນທັງສອງສຽງ'))+'</button>'}
 lao=sen?laoOf(p):'';
-return '<div class="fx-clip c19"><p class="c19-h">'+head+'</p><p class="c19-q" lang="en">'+esc(sen&&p.q?p.q:p.t)+'</p>'+(lao?'<p class="c19-l" lang="lo">'+esc(lao)+'</p>':'')
-+(sen?'<p class="c19-t">'+o('Sentence ','ປະໂຫຍກທີ ')+(p.i+1)+o(' from ',' ຈາກ ')+esc(p.t)+'</p>':'')+(p.n?'<p class="c19-n">'+esc(p.n)+'</p>':'')
-+(rows?'<ul>'+rows+'</ul>':'')+both+main+'</div>'}
-function nx19(m,p,first){return p.i!=null&&nxOk(p)?'<button class="'+(first?'c19-a':'c19-b')+'" data-a="fnext" data-i="'+esc(m.id)+'">'+o('Next sentence','ປະໂຫຍກຕໍ່ໄປ')+'</button>':''}
+return '<div class="fx-clip c19'+(old?' old':'')+'"><div class="c19-h">'+(!old&&/^[\w-]{11}$/.test(yt)?'<img src="https://i.ytimg.com/vi/'+yt+'/mqdefault.jpg" alt="" onerror="this.remove()">':'')+'<p><b>'+head+'</b>'+(sen?'<small>'+o('Sentence ','ປະໂຫຍກທີ ')+(p.i+1)+(old?'':o(', ',', ')+esc(p.t))+'</small>':'')+'</p></div>'
++'<p class="c19-q" lang="en">'+esc(sen&&p.q?p.q:p.t)+'</p>'+(lao&&!old?'<p class="c19-l" lang="lo">'+esc(lao)+'</p>':'')+(p.n?'<p class="c19-n">'+esc(p.n)+'</p>':'')
++(rows?'<ul>'+rows+'</ul>':'')+both+(old?'':btns)+'</div>'}
+function bt19(m,cls,act,t){return '<button class="'+cls+'" data-a="'+act+'" data-i="'+esc(m.id)+'">'+t+'</button>'}
+function nx19(m){return bt19(m,'c19-a','fnext',o('Next sentence','ປະໂຫຍກຕໍ່ໄປ'))}
+/* both have a try: again on the left, onward on the right */
+function two19(m,p){var n=nxOk(p),c=hasClip(p);return n||c?'<div class="c19-bs">'+(c?bt19(m,n?'c19-b':'c19-a','fclip',o('Try again','ລອງອີກຄັ້ງ')):'')+(n?nx19(m):'')+'</div>':''}
 resCard=function(m,v){var p=resParse(v);if(!p)return o('Shadow result','ຜົນຮຽນແບບສຽງ');var nm=esc(peerNm());
-return card19(m,p,p.p,m.a===me()?o('You sent your voice','ເຈົ້າສົ່ງສຽງແລ້ວ'):o(nm+' sent their voice',nm+' ສົ່ງສຽງມາແລ້ວ'),nx19(m,p,1))};
+return card19(m,p,p.p,m.a===me()?o('You sent your voice','ເຈົ້າສົ່ງສຽງແລ້ວ'):o(nm+' sent their voice',nm+' ສົ່ງສຽງມາແລ້ວ'),two19(m,p),newer19(m,p))};
 clipCard=function(m,v){var p=clipParse(v);if(!p)return o('Shadowing challenge','ຄວາມທ້າທາຍຮຽນແບບສຽງ');
 var sen=p.i!=null,mine=m.a===me(),nm=esc(peerNm()),done=sen&&clipScores(p.id,p.i).me!=null,
-t=!sen?o('Open the video','ເປີດວິດີໂອ'):done?o('Try again','ລອງອີກຄັ້ງ'):mine?o('Say this sentence','ເວົ້າປະໂຫຍກນີ້'):o('Send your voice back','ສົ່ງສຽງກັບຄືນ'),
-b='<button class="'+(done&&nxOk(p)?'c19-b':'c19-a')+'" data-a="fclip" data-i="'+esc(m.id)+'">'+t+'</button>';
-return card19(m,p,p.s,!sen?(mine?o('You shared a video','ເຈົ້າແບ່ງປັນວິດີໂອ'):o(nm+' shared a video',nm+' ແບ່ງປັນວິດີໂອ')):mine?o('You asked '+nm+' to say this','ເຈົ້າຊວນ '+nm+' ເວົ້າປະໂຫຍກນີ້'):o(nm+' wants you to say this',nm+' ຢາກໃຫ້ເຈົ້າເວົ້າປະໂຫຍກນີ້'),done?nx19(m,p,1)+b:b+nx19(m,p,0))};
+t=!sen?o('Open the video','ເປີດວິດີໂອ'):mine?o('Say this sentence','ເວົ້າປະໂຫຍກນີ້'):o('Send your voice back','ສົ່ງສຽງກັບຄືນ');
+return card19(m,p,p.s,!sen?(mine?o('You shared a video','ເຈົ້າແບ່ງປັນວິດີໂອ'):o(nm+' shared a video',nm+' ແບ່ງປັນວິດີໂອ')):mine?o('You asked '+nm+' to say this','ເຈົ້າຊວນ '+nm+' ເວົ້າປະໂຫຍກນີ້'):o(nm+' wants you to say this',nm+' ຢາກໃຫ້ເຈົ້າເວົ້າປະໂຫຍກນີ້'),done&&hasClip(p)?two19(m,p):'<div class="c19-bs">'+bt19(m,'c19-a','fclip',t)+'</div>',newer19(m,p))};
 A.fboth=function(d){var k=d.k,R=CLR[k]||{},srcs=[R[F.peer],R[me()]].filter(function(r){return r&&r.a&&audOk(r.a)}).map(function(r){return r.a});
 vpStop();if(RA){try{RA.pause()}catch(e){}RA=null}if(RK==='b'+k){RK='';return}if(!srcs.length)return;RK='b'+k;var n=0;
 (function nx(){if(n>=srcs.length||RK!=='b'+k){if(RK==='b'+k)RK='';RA=null;render();return}var done=false,go=function(){if(done)return;done=true;nx()};
@@ -22079,19 +22085,57 @@ html #vlshb#vlshb .vl-wh b{font-family:inherit;font-size:26px;font-weight:700;le
 :is(#app#app#app#app#app#app,body) .zql .v18-a>button:active{opacity:.85}
 @media(max-width:360px){:is(#app#app#app#app#app#app,body) .zql .zqprac .v18-m1{width:42px;height:42px}:is(#app#app#app#app#app#app,body) .zql .v18-a>button{gap:8px;padding:0 6px!important;font-size:16px!important}:is(#app#app#app#app#app#app,body) .zql .v18-a .vl-jti{width:42px!important;height:42px!important}}
 
-/* shared-sentence card in chat */
-html #fr#fr .fx-cw:has(.c19){width:min(310px,86%);max-width:min(310px,86%);min-width:0}
-html #fr#fr#fr .fx-clip.c19{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0!important;padding:18px;border:0;border-radius:24px;background:var(--h6-card);box-shadow:none;color:var(--s-ink)}
-html #fr#fr#fr .c19 p{margin:0;overflow-wrap:anywhere}html #fr#fr#fr .c19 .c19-h{font-size:15px;line-height:1.4;color:var(--s-mut)}
-html #fr#fr#fr .c19 .c19-q{margin-top:6px;font-family:inherit;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.015em;color:var(--s-ink)}html #fr#fr#fr .c19 .c19-l{margin-top:4px;font-size:17px;line-height:1.5;color:var(--s-ink)}
-html #fr#fr#fr .c19 .c19-t{margin-top:8px;font-size:14px;line-height:1.4;color:var(--s-mut)}html #fr#fr#fr .c19 .c19-n{margin-top:12px;padding:10px 14px;border-radius:16px;background:var(--c-soft);font-size:16px;line-height:1.45}
-html #fr#fr#fr .c19 ul{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--c-line)}
-html #fr#fr#fr .c19 li{display:flex;align-items:center;gap:12px;min-height:66px;margin:0;padding:8px 0;box-sizing:border-box}html #fr#fr#fr .c19 li+li{border-top:1px solid var(--c-line)}
+/* friend chat: flat bars in the page colour, white bubbles */
+html #fr#fr.fx-chatroom{background:var(--c-page)!important}body:has(#fr.fx-chatroom){background:var(--c-page)!important}
+html #app #fr#fr .fx-chd{gap:10px;min-height:60px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px 8px;background:var(--c-page)!important;border:0;border-bottom:1px solid var(--c-line);border-radius:0;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html #app #fr#fr .fx-chd .fav{width:44px!important;height:44px!important;border:0;box-shadow:none!important;animation:none}
+html #app #fr#fr .fx-chd .round{width:44px!important;height:44px!important;background:none!important;box-shadow:none!important;border:0!important;color:var(--s-ink)!important}
+html #app #fr#fr .fx-chd .fx-chcall{background:var(--c-card)!important;color:var(--c-act)!important}html[data-theme="dark"] #app #fr#fr .fx-chd .fx-chcall{color:#FF9DB8!important}
+html #app #fr#fr .fx-chn{min-width:0;flex:1}html #app #fr#fr .fx-chn b{display:block;font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;color:var(--s-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html #app #fr#fr .fx-chn .fx-ps{font-size:14px;line-height:1.35;color:var(--s-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #app #fr#fr .fx-ccomp{gap:4px;margin:0!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))!important;background:var(--c-page)!important;border:0;border-top:1px solid var(--c-line);border-radius:0;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html #app #fr#fr .fx-ccomp .round{flex:none;width:46px!important;height:46px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--c-act)!important}html[data-theme="dark"] #app #fr#fr .fx-ccomp .round{color:#FF9DB8!important}
+html #app #fr#fr .fx-cin{height:48px;padding:0 6px 0 18px;background:var(--c-card)!important;border:0!important;border-radius:24px!important;box-shadow:none!important}html #app #fr#fr .fx-cin:focus-within{box-shadow:inset 0 0 0 2px var(--c-act)!important}
+html #app #fr#fr .fx-cemo{display:grid;place-items:center;width:40px;height:44px;padding:0;color:var(--s-mut)}
+html #app #fr#fr .fx-csend{width:46px;height:46px;margin-left:4px;background:var(--c-act)!important;box-shadow:none!important}
+/* one button at the end: the microphone while the box is empty, send once there is text */
+html #app #fr#fr .fx-cin:has(input:placeholder-shown)~.fx-csend,html #app #fr#fr .fx-cin:has(input:not(:placeholder-shown))~.fx-cmic{display:none!important}
+/* the shared sentence */
+html #fr#fr .fx-cw:has(.c19){width:min(312px,86%);max-width:min(312px,86%);min-width:0}
+html #fr#fr#fr .fx-clip.c19{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0!important;padding:14px 16px 16px;border:0;border-radius:24px;background:var(--h6-card);box-shadow:none;color:var(--s-ink)}
+html #fr#fr#fr .c19 p{margin:0;overflow-wrap:anywhere}
+html #fr#fr#fr .c19-h{display:flex;align-items:center;gap:12px}html #fr#fr#fr .c19-h img{flex:none;width:64px;height:44px;border-radius:12px;object-fit:cover;background:var(--c-soft)}
+html #fr#fr#fr .c19-h p{flex:1;min-width:0}html #fr#fr#fr .c19-h b{display:block;font-size:15px;font-weight:700;line-height:1.35}html #fr#fr#fr .c19-h small{display:block;font-size:13.5px;line-height:1.4;color:var(--s-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #fr#fr#fr .c19 .c19-q{margin-top:14px;font-family:inherit;font-size:22px;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:var(--s-ink)}
+html #fr#fr#fr .c19 .c19-l{margin-top:4px;font-size:16px;line-height:1.55;color:var(--s-mut)}
+html #fr#fr#fr .c19 .c19-n{margin-top:12px;padding:10px 14px;border-radius:16px;background:var(--c-soft);font-size:16px;line-height:1.45}
+html #fr#fr#fr .c19 ul{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+html #fr#fr#fr .c19 li{display:flex;align-items:center;gap:12px;margin:0;padding:0}
 html #fr#fr#fr .c19 .c19-p{flex:none;display:grid;place-items:center;width:46px;height:46px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--h6-top);box-shadow:none;color:var(--s-ink)}
-html #fr#fr#fr .c19 li span{flex:1;min-width:0}html #fr#fr#fr .c19 li b{display:block;font-size:17px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html #fr#fr#fr .c19 li small{display:block;font-size:14px;line-height:1.4;color:var(--s-mut)}
-html #fr#fr#fr .c19 li strong{flex:none;font-family:inherit;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--s-ink)}
-html #fr#fr#fr .c19 :is(.c19-a,.c19-b){display:block;width:100%;min-height:54px;margin:10px 0 0;padding:8px 14px;border:0;border-radius:18px;box-shadow:none;font:inherit;font-size:17px;font-weight:700;line-height:1.35;text-align:center}
-html #fr#fr#fr .c19 .c19-a{background:var(--c-act);color:#fff}html #fr#fr#fr .c19 .c19-b{background:var(--c-soft);color:var(--s-ink)}html #fr#fr#fr .c19 ul+button{margin-top:6px}
+html #fr#fr#fr .c19 li.on .c19-p{background:var(--c-act);color:#fff}
+html #fr#fr#fr .c19 li>div{flex:1;min-width:0}html #fr#fr#fr .c19 li p{display:flex;align-items:baseline;gap:8px}
+html #fr#fr#fr .c19 li b{min-width:0;font-size:16px;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html #fr#fr#fr .c19 li small{flex:none;font-size:14px;color:var(--s-mut);font-variant-numeric:tabular-nums}
+html #fr#fr#fr .c19 li strong{flex:none;margin-left:auto;font-family:inherit;font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--s-ink)}
+html #fr#fr#fr .c19-m{display:block;height:8px;margin-top:5px;border-radius:4px;overflow:hidden;background:var(--c-soft)}html #fr#fr#fr .c19-m i{display:block;height:100%;border-radius:4px;background:var(--c-ink2)}html #fr#fr#fr .c19 li.me .c19-m i{background:var(--c-act)}
+html #fr#fr#fr .c19 button:not(.c19-p){font:inherit;font-weight:700;line-height:1.3;border:0;box-shadow:none}
+html #fr#fr#fr .c19 .c19-w{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:10px 0 0;padding:0;background:none;color:var(--c-act);font-size:16px}html[data-theme="dark"] #fr#fr#fr .c19 .c19-w{color:#FF9DB8}
+html #fr#fr#fr .c19-bs{display:flex;gap:8px;margin-top:16px}html #fr#fr#fr .c19 .c19-w+.c19-bs{margin-top:4px}
+html #fr#fr#fr .c19-bs button{flex:1 1 0;min-width:0;min-height:52px;margin:0;padding:6px 8px;border-radius:18px;font-size:16px;text-align:center}html #fr#fr#fr .c19-bs .c19-a:not(:only-child){flex-grow:1.35}
+html #fr#fr#fr .c19 .c19-a{background:var(--c-act);color:#fff}html #fr#fr#fr .c19 .c19-b{background:var(--c-soft);color:var(--s-ink)}
+/* an older card about the same sentence */
+html #fr#fr#fr .c19.old .c19-q{margin-top:8px;font-size:17px;line-height:1.35;letter-spacing:0}html #fr#fr#fr .c19.old ul{margin-top:12px}
+html #app #fr#fr .fx-chd .fx-avw{display:flex;align-items:center;flex:none}
+html #fr#fr .fx-cw:has(.c19) .fx-cb{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+html #app #fr#fr .fx-crow.me .fx-cb:not(.vo):not(.stkm):not(.fxmed):not(.cardb):not(:has(.fx-clip)){background:var(--c-act)!important;box-shadow:none!important}
+html #app #fr#fr .fx-cdate span{padding:0!important;border:0;background:none!important;box-shadow:none!important;font-family:inherit;font-size:13px!important;color:var(--s-mut)!important}
+html #app #fr#fr .fx-ct{font-family:inherit;color:var(--s-mut)}
+html #fsoon#fsoon{background:#2A1118!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:none!important}html[data-theme="dark"] #fsoon#fsoon{background:#FFE9F2!important;color:#2A1118!important}
+html #app #fr#fr .fx-chd .fx-avw>.fav,html #app #fr#fr .fx-chd .fx-avw{margin:0!important;transform:none!important;top:0}
+html #app #fr#fr .vm{border:0!important;background:var(--c-card)!important;box-shadow:none!important}
+html #app #fr#fr .vp,html #app #fr#fr .vm.mine .vp{background:var(--c-act)!important;box-shadow:none!important}
+html #app #fr#fr .fx-crow img,html #app #fr#fr .fx-crow .fav{box-shadow:none!important}
+html #app#app#app#app#app #fr#fr .fx-cin .fi{background:none!important}
+html #app #fr#fr .fx-ccomp .vs{background:var(--c-act)!important;color:#fff!important;box-shadow:none!important}
+html #app#app#app#app#app .c19 li:not(.me) .c19-m i{background:var(--c-ink2)!important}
 
 
 /* ===== one tutor on the Chat page ===== */
