@@ -6127,15 +6127,14 @@ var V={
  main('next','',t('paycont'))+'<p>'+O('You pay once. It does not renew by itself.','ຈ່າຍຄັ້ງດຽວ. ບໍ່ຕໍ່ອາຍຸເອງ.')+'</p>')},
 2:function(){var L=PAY.banks.filter(okb),p=plan();if(!L.length)return none();
  return sheet(head(O('Choose your bank','ເລືອກທະນາຄານ'),1,'Pro '+len(p.id)+', '+km(p.price)),'<div class="py-l">'+L.map(function(b){return '<button data-pz="bank" data-v="'+b.id+'"><span><b>'+(b.id==='lqr'?O('Other banks','ທະນາຄານອື່ນ'):b.n)+'</b><small>'+(S.lang==='lo'?b.lo:b.en)+'</small></span>'+IC('M9 5l7 7-7 7',20)+'</button>'}).join('')+'</div>')},
-3:function(){var b=bank(),p=plan(),q,au;if(!okb(b))return none();q=qrOf(b,p);au=!!(b.qrs&&b.qrs[p.id]);
- return sheet(head(O('Pay ','ຈ່າຍ ')+km(p.price),1,(b.id==='lqr'?O('Other banks','ທະນາຄານອື່ນ'):b.n)+', Pro '+len(p.id)),
- '<ol><li><h3>'+(q?O('Scan the QR code','ສະແກນ QR'):O('Send the money','ໂອນເງິນ'))+'</h3><p class="py-p">'+(q?O('On this phone? Save it, then open it from your photos in the bank app.','ໃຊ້ໂທລະສັບເຄື່ອງນີ້? ບັນທຶກຮູບ, ແລ້ວເປີດຈາກຮູບພາບໃນແອັບທະນາຄານ.'):t('payhow'))+'</p>'
- +(q?'<div class="py-q"><img src="'+E(q)+'" alt="QR '+E(b.n)+' '+p.price+'"><button data-pz="saveqr">'+t('payqr')+'</button></div>':'')
- +(au?'<p class="py-p">'+O('The amount fills in by itself.','ຈຳນວນເງິນຈະຂຶ້ນເອງ.')+'</p>':'<p class="py-p">'+t('paytype')+' <b>'+km(p.price)+'</b></p>')
- +(b.holder||b.acct?'<div class="py-t">'+(b.holder?row(t('payhold'),E(b.holder)):'')+(b.acct?row(t('payacct'),E(b.acct),b.acct):'')+'</div>':'')+'</li>'
- +'<li><h3>'+O('Add this code to the note','ໃສ່ລະຫັດນີ້ໃນບັນທຶກການໂອນ')+'</h3><p class="py-p">'+O('It tells us the payment is yours.','ເພື່ອໃຫ້ພວກເຮົາຮູ້ວ່າເປັນການຈ່າຍຂອງເຈົ້າ.')+'</p><div class="py-t">'+row(t('payref'),E(st.ref),st.ref)+'</div></li>'
- +'<li><h3>'+O('Tell us you paid','ແຈ້ງວ່າຈ່າຍແລ້ວ')+'</h3><label>'+t('paytx')+'<input id="pz-tx" value="'+E(st.tx)+'" autocomplete="off"></label><label>'+t('paywho')+'<input id="pz-who" value="'+E(st.who)+'" autocomplete="name"></label></li></ol>',
- main('submit',' id="pz-go"'+(st.tx.trim().length<4?' disabled':''),t('paydone'))+'<p id="pz-hi">'+hint()+'</p>')},
+3:function(){var b=bank(),p=plan(),q,au,L=link(b,p),nm=b.id==='lqr'?O('Other banks','ທະນາຄານອື່ນ'):b.n;if(!okb(b))return none();q=qrOf(b,p);au=!!(b.qrs&&b.qrs[p.id]);
+ var Q=(q?'<div class="py-q"><img src="'+E(q)+'" alt="QR '+E(b.n)+' '+p.price+'"><button data-pz="saveqr">'+t('payqr')+'</button></div>':'')+(au?'<p class="py-p">'+O('The amount fills in by itself.','ຈຳນວນເງິນຈະຂຶ້ນເອງ.')+'</p>':'<p class="py-p">'+t('paytype')+' <b>'+km(p.price)+'</b></p>');
+ return sheet(head(O('Pay ','ຈ່າຍ ')+km(p.price),1,nm+', Pro '+len(p.id)),
+ (L?'<p class="py-p py-1">'+O('BCEL One opens with the amount filled in. Check the name, pay, then come back here.','BCEL One ຈະເປີດພ້ອມຈຳນວນເງິນ. ກວດຊື່, ຈ່າຍ, ແລ້ວກັບມາບ່ອນນີ້.')+'</p>'
+  :'<p class="py-p py-1">'+(q?(PH?O('Save the QR, then open it from your photos in the bank app. Come back here after you pay.','ບັນທຶກ QR, ແລ້ວເປີດຈາກຮູບພາບໃນແອັບທະນາຄານ. ຈ່າຍແລ້ວກັບມາບ່ອນນີ້.'):O('Scan this QR with your bank app. Come back here after you pay.','ສະແກນ QR ນີ້ດ້ວຍແອັບທະນາຄານ. ຈ່າຍແລ້ວກັບມາບ່ອນນີ້.')):t('payhow'))+'</p>')
+ +(b.holder||b.acct?'<div class="py-t">'+(b.holder?row(t('payhold'),E(b.holder)):'')+(b.acct?row(t('payacct'),E(b.acct),b.acct):'')+'</div>':'')
+ +(L?'<a class="py-2" data-pz="app" href="'+E(L)+'">'+O('Open BCEL One again','ເປີດ BCEL One ອີກຄັ້ງ')+'</a><details'+(st.qr?' open':'')+'><summary>'+O('BCEL One did not open?','BCEL One ບໍ່ເປີດ?')+'</summary><p class="py-p">'+O('Save this QR and open it from your photos in the bank app.','ບັນທຶກ QR ນີ້ ແລ້ວເປີດຈາກຮູບພາບໃນແອັບທະນາຄານ.')+'</p>'+Q+'</details>':Q),
+ main('submit',' id="pz-go"',t('paydone'))+(PAY.wa?'<p>'+O('WhatsApp opens. Add a picture of your receipt and press send.','WhatsApp ຈະເປີດ. ແນບຮູບໃບບິນ ແລ້ວກົດສົ່ງ.')+'</p>':''))},
 4:function(){var rq=ld('payreq',null);if(!rq){st.step=1;return V[1]()}
  return sheet(head(O('We are checking your payment','ພວກເຮົາກຳລັງກວດການຊຳລະ'),0,O('This can take up to 24 hours. We then send you an activation code.','ອາດໃຊ້ເວລາເຖິງ 24 ຊົ່ວໂມງ. ຈາກນັ້ນພວກເຮົາຈະສົ່ງລະຫັດເປີດໃຊ້ໃຫ້ເຈົ້າ.')),
  '<div class="py-t">'+row(t('payplan'),'Pro '+len(rq.plan))+row(t('payamt'),km(rq.amt))+row(t('payref'),E(rq.ref),rq.ref)+'</div>'
@@ -6144,11 +6143,15 @@ var V={
  main('act','',t('payact'))+(st.sure?'<p>'+O('Only cancel if you have not paid yet.','ຍົກເລີກສະເພາະຖ້າຍັງບໍ່ໄດ້ຈ່າຍ.')+'</p><div class="py-y"><button data-pz="keep">'+O('Keep it','ບໍ່ຍົກເລີກ')+'</button><button data-pz="cancel">'+O('Yes, cancel','ຍົກເລີກເລີຍ')+'</button></div>':'<button class="py-x" data-pz="sure">'+t('paycancel')+'</button>'))},
 5:function(){var p=ld('pro',null);return sheet(head(O('You have Pro','ເຈົ້າໃຊ້ Pro ຢູ່'),0,t('paytill')+' '+fd(p.until)),'<p class="py-p">'+O('If you extend now, the new time is added after this date.','ຖ້າຕໍ່ອາຍຸຕອນນີ້, ເວລາໃໝ່ຈະບວກຕໍ່ຈາກວັນທີນີ້.')+'</p>',main('renew','',t('payrenew')))}
 };
-function hint(){return st.tx.trim().length<4?O('Type the transaction ID first.','ພິມເລກທຸລະກຳກ່ອນ.'):PAY.wa?O('WhatsApp opens with your details. Just press send.','WhatsApp ຈະເປີດພ້ອມຂໍ້ມູນ. ກົດສົ່ງໄດ້ເລີຍ.'):''}
+/* the same text that is inside the QR pictures; change both when a price changes */
+var PH=/iP(hone|ad|od)|Android/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,
+ QT={m:'0002010102121531203104180052044610112000246992538580016A0052662846625770108800204180203001031510112000246992553034185405490005802LA63045C54',y:'0002010102121531203104180052044610112000246992538580016A00526628466257701088002041802030010315101120002469925530341854063990005802LA63047C58'};
+function link(b,p){return PH&&b&&b.id==='bcel'&&b.via==='umoney'&&QT[p.id]?'onepay://qr/'+QT[p.id]:''}
 /* ---- behaviour ---- */
 function draw(top){var el=$('#paysh .pz');if(!el)return;var b=el.querySelector('.py-b'),y=b?b.scrollTop:0,a=document.activeElement,k=a&&el.contains(a)&&a.getAttribute('data-pz'),v=k&&a.getAttribute('data-v');el.innerHTML=V[st.step]();if(top){el.focus();return}b=el.querySelector('.py-b');if(b)b.scrollTop=y;
  if(k){var n=[].filter.call(el.querySelectorAll('[data-pz="'+(k==='sure'?'keep':k==='keep'?'sure':k)+'"]'),function(x){return x.getAttribute('data-v')===v})[0]||el;n.focus({preventScroll:true})}}
-function wa(rq){if(!PAY.wa)return;var m=['ESL Fortoilearn Pro payment','Ref: '+rq.ref,'Plan: Pro '+(rq.plan==='m'?'1 month':'1 year')+' ('+fm(rq.amt)+')','Bank: '+(bank(rq.bank)||{}).n,'Transaction ID: '+rq.tx,'Name: '+(rq.who||'-')].join('\n');window.open('https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
+window.payApp=function(u){location.href=u};function goApp(u){try{window.payApp(u)}catch(e){}}
+function wa(rq){if(!PAY.wa)return;var m=['ESL Fortoilearn Pro payment','Ref: '+rq.ref,'Plan: Pro '+(rq.plan==='m'?'1 month':'1 year')+' ('+fm(rq.amt)+')','Bank: '+(bank(rq.bank)||{}).n,'','ຂ້ອຍຈ່າຍແລ້ວ. ນີ້ແມ່ນຮູບໃບບິນ. / I have paid. Here is my receipt.'].join('\n');window.open('https://wa.me/'+PAY.wa+'?text='+encodeURIComponent(m),'_blank','noopener')}
 function saveQR(){var b=bank(),p=plan(),u=qrOf(b,p);if(!u)return;
  var a=u.split(','),bin=atob(a[1]),n=bin.length,arr=new Uint8Array(n);while(n--)arr[n]=bin.charCodeAt(n);
  var type=a[0].match(/:(.*?);/)[1],name='QR-'+b.id+'-'+p.price+'.'+(type.indexOf('png')>-1?'png':'jpg'),blob=new Blob([arr],{type:type});
@@ -6165,7 +6168,7 @@ function onClick(e){if(e.target.id==='paysh'){close();return}
  else if(a==='plan'){st.plan=v;draw()}
  else if(a==='next'){st.step=2;draw(1)}
  else if(a==='back'){st.step=st.step===3?2:1;draw(1)}
- else if(a==='bank'){st.bank=v;st.step=3;draw(1)}
+ else if(a==='bank'){st.bank=v;st.step=3;st.qr=0;var lk=link(bank(),plan());draw(1);if(lk)goApp(lk)}
  else if(a==='saveqr')saveQR();
  else if(a==='copy')copy(v);
  else if(a==='submit'){var rq={ref:st.ref,plan:st.plan,amt:plan().price,bank:st.bank,tx:st.tx.trim(),who:st.who.trim(),at:Date.now()};sv('payreq',rq);wa(rq);st.step=4;st.err='';draw(1);render()}
@@ -6181,7 +6184,7 @@ function open(){if($('#paysh'))return;var rq=ld('payreq',null);st.err='';st.cp='
  var d=document.createElement('div');d.id='paysh';d.innerHTML='<div class="pz" role="dialog" aria-modal="true" aria-labelledby="pzt" tabindex="-1"></div>';document.body.appendChild(d);
  d.addEventListener('click',onClick);document.addEventListener('keydown',onKey);draw();d.firstChild.focus()}
 function close(){var d=$('#paysh');if(d)d.remove();document.removeEventListener('keydown',onKey);render()}
-document.addEventListener('input',function(e){var i=e.target.id;if(i==='pz-tx'){st.tx=e.target.value;var g=$('#pz-go');if(g)g.disabled=st.tx.trim().length<4;g=$('#pz-hi');if(g)g.textContent=hint()}else if(i==='pz-code')st.code=e.target.value;else if(i==='pz-who')st.who=e.target.value});
+document.addEventListener('input',function(e){var i=e.target.id;if(i==='pz-tx'){st.tx=e.target.value;var g=$('#pz-go');}else if(i==='pz-code')st.code=e.target.value;else if(i==='pz-who')st.who=e.target.value});
 /* profile header says "Free plan" / "Pro plan" depending on the plan */
 [['en','Pro plan','Free plan'],['lo','ແຜນ Pro','ແຜນຟຣີ']].forEach(function(x){Object.defineProperty(T[x[0]],'plan',{get:function(){return window.isPro()?x[1]:x[2]},configurable:true,enumerable:true})});
 A.upg=open;window.payOpen=open;
@@ -23013,6 +23016,7 @@ html #paysh .pz{display:flex;flex-direction:column;box-sizing:border-box;max-wid
 :is(#app#app#app#app#app#app,body) .jfp-bk{box-shadow:none!important}:is(#app#app#app#app#app#app,body) .jfp-go{border-radius:18px!important;font-weight:700!important}:is(#app#app#app#app#app#app,body) .jfp-go small{font-size:15px!important;opacity:1!important}:is(#app#app#app#app#app#app,body) .jfp-no{font-size:16px!important;font-weight:700!important}:is(#app#app#app#app#app#app,body) .jfp-cta p{font-size:15px!important}
 :is(#app#app#app#app#app#app,body) .jfp>.jfp-go{width:100%;margin:0!important}
 #paysh .py-w{white-space:nowrap}
+#paysh .py-1{margin-top:0;font-size:17px;color:var(--k)}#paysh a.py-2{display:flex;align-items:center;justify-content:center;text-decoration:none}#paysh details{margin-top:8px}#paysh summary{display:flex;align-items:center;justify-content:center;min-height:48px;list-style:none;cursor:pointer;font-size:16px;font-weight:700;color:var(--a)}#paysh summary::-webkit-details-marker{display:none}#paysh details .py-p{margin-top:4px}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
