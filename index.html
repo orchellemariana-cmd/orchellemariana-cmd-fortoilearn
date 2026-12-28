@@ -15165,7 +15165,11 @@ function sents(text){var t=String(text||'').replace(/[()（）\[\]]/g,' ').repla
  var parts=t.match(/[^.!?。]+[.!?。]*["”’']?\s*/g)||[t],out=[],cur='';
  parts.forEach(function(p){if((cur+p).length<(out.length?260:110)||!cur)cur+=p;else{out.push(cur.trim());cur=p}});if(cur.trim())out.push(cur.trim());
  return out.filter(function(x){return /[\w\u0E80-\u0EFF]/.test(x)}).map(function(x){return{t:x,l:/[\u0E80-\u0EFF]/.test(x)?'lo-LA':'en-US'}})}
-function talk(text,done,extraLo){if(J.call){if(!done)done=afterTalk;if(J.hold){J.q=[text,done,extraLo];return}if(J.rec)micOff();J.tk=[text,done,extraLo]}stopTalk();var list=segs(text,'');if(list[0]&&list[0].l==='en-US'&&list[0].t.length>90){var m0=list[0].t.match(/^[\s\S]{20,}?[.!?]+["”’']?\s+(?=\S)/);if(m0&&list[0].t.length-m0[0].length>12)list.splice(0,1,{t:m0[0].trim(),l:'en-US'},{t:list[0].t.slice(m0[0].length),l:'en-US'})}
+function cutTalk(list){var o=[];list.forEach(function(g){var t=g.t,lo=g.l==='lo-LA';for(;;){var max=o.length?90:45;if(t.length<=max+15)break;
+ var at=0,late=0,re=/([.!?…,;:]*)["”’']?\s+/g,m;while((m=re.exec(t))){var e=m.index+m[0].length,rank=/[.!?…]/.test(m[1])?3:m[1]?2:lo?1:0;if(!rank||e<(rank===3?12:20)||t.length-e<8)continue;
+  if(e<=max+1){if(!at||rank>=at.r)at={e:e,r:rank}}else{late=e;break}}
+ var c=at?at.e:late;if(!c)break;o.push({t:t.slice(0,c).trim(),l:g.l});t=t.slice(c)}o.push({t:t,l:g.l})});return o}
+window.JFcut=cutTalk;function talk(text,done,extraLo){if(J.call){if(!done)done=afterTalk;if(J.hold){J.q=[text,done,extraLo];return}if(J.rec)micOff();J.tk=[text,done,extraLo]}stopTalk();var list=cutTalk(segs(text,''));
  /* Lao parts are voiced as Lao and English parts as English (same voice), fetched 2 at a time ahead of playback */
  (function(){var qi=0,run=function(){if(qi>=list.length)return;var sg=list[qi++];fetchVoice(sg.t,sg.l).then(run,run)};run();run()})();if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
  var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
