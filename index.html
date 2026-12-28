@@ -2017,7 +2017,7 @@ var sv1=sv;
 var SBS={getItem:function(k){try{var v=localStorage.getItem(k);if(v!=null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}},
 setItem:function(k,v){try{localStorage.setItem(k,v);try{sessionStorage.removeItem(k)}catch(e){}return}catch(e){}try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}},
 removeItem:function(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}}};
-function loadSB(){return SBP||(SBP=new Promise(function(res,rej){if(window.supabase&&supabase.createClient){res();return}var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.async=1;s.onload=res;s.onerror=rej;document.head.appendChild(s)}).then(function(){SB=supabase.createClient(SBU,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:SBS}});return SB}).catch(function(e){SBP=null;throw e}))}
+function loadSB(){return SBP||(SBP=new Promise(function(res,rej){if(window.supabase&&supabase.createClient){res();return}var L=['/supabase-2.45.4.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'],i=0;(function go(){var s=document.createElement('script'),end=0,to=setTimeout(function(){bad()},25000);function bad(){if(end)return;end=1;clearTimeout(to);s.remove();if(window.supabase&&supabase.createClient)res();else if(++i<4)setTimeout(go,i*800);else rej(new Error('library'))}s.src=L[i%2];s.async=1;s.onload=function(){if(window.supabase&&supabase.createClient){if(!end){end=1;clearTimeout(to);res()}}else bad()};s.onerror=bad;document.head.appendChild(s)})()}).then(function(){SB=supabase.createClient(SBU,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:SBS}});return SB}).catch(function(e){SBP=null;throw e}))}
 function sbMsg(e){var m=((e&&e.message)||'').toLowerCase();
 if(m.indexOf('invalid login')>=0)return o('Wrong email or password.','ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກ.');
 if(m.indexOf('already registered')>=0||m.indexOf('already been registered')>=0)return o('This email already has an account. Try signing in.','ອີເມວນີ້ມີບັນຊີແລ້ວ. ລອງເຂົ້າສູ່ລະບົບ.');
@@ -2104,7 +2104,7 @@ document.addEventListener('keydown',function(e){if(S.tab!=='auth'||e.key!=='Ente
 if(id==='aotp')A.averify();else if(id==='ap2')A.apwsave();else if(id==='ap')AU.rec||AU.ps==='pw'?f('ap2'):A.aplogin();else if(id==='aph')AU.pm==='in'?f('ap'):A.aphsend();else if(id==='an')f('aph')});
 var po1=A.pout;A.pout=function(){try{localStorage.removeItem('sbtok');sessionStorage.removeItem('sbtok')}catch(e){}Promise.resolve(SB&&SB.auth.signOut()).catch(function(){}).then(po1)};
 var pf2=profV;profV=function(){var h=pf2();if(!UID)return h;var u=ld('acc',{})[UID]||{};if(!u.sb)return h;return h+'<div class="s" style="text-align:center">'+(SYS==='ok'?'☁ '+o('Progress saved to your account','ບັນທຶກຄວາມຄືບໜ້າໃສ່ບັນຊີແລ້ວ'):SYS==='err'?o('Offline — will sync when connected','ອອບລາຍ — ຈະຊິງຄ໌ເມື່ອມີອິນເຕີເນັດ'):'☁ …')+'</div>'};
-loadSB().then(function(sb){return sb.auth.getSession()}).then(function(r){var ses=r&&r.data&&r.data.session;
+(function boot(){return loadSB().catch(function(){return new Promise(function(r){var d=0,f=function(){if(!d){d=1;removeEventListener('online',f);r()}};addEventListener('online',f);setTimeout(f,8000)}).then(boot)})})().then(function(sb){return sb.auth.getSession()}).then(function(r){var ses=r&&r.data&&r.data.session;
 if(REC){if(ses&&ses.user){AU.rec=1}else{AU.err=o('This reset link has expired. Request a new one.','ລິ້ງນີ້ໝົດອາຍຸແລ້ວ. ກະລຸນາຂໍໃໝ່.')}S.tab='auth';render();return}
 if(ses&&ses.user){var em=(ses.user.email||'').toLowerCase();if(!em&&ses.user.phone){var pk='+'+String(ses.user.phone).replace(/^\+/,'');if(pk!==UID){sbEnterPhone(ses.user);return}sbSync(ses.user);return}if(em&&em!==UID){sbEnter(ses.user);return}sbSync(ses.user)}
 else if(UID&&(ld('acc',{})[UID]||{}).sb){
@@ -4031,7 +4031,7 @@ html[data-theme="dark"] :is(#app#app#app#app#app,body) .hs-fb .pl,html[data-them
 .au{display:flex;flex-direction:column;gap:14px}
 .ahd{align-items:flex-start;gap:12px}
 .ahd>div:first-child{min-width:0}
-.ahd h1{font-size:34px;line-height:1.15}
+.ahd h1{font-size:34px;line-height:1.15}html[lang=lo] .ahd h1{line-height:1.5;margin-top:4px}
 .alang{width:116px;flex:none}
 .acard{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:var(--gl);border:1.5px solid var(--gx-rim,var(--bd));box-shadow:0 10px 24px var(--gx-sh,rgba(214,110,140,.26)),inset 0 1px 0 var(--gx-rim,var(--bd))}
 .agbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:24px;border:1.5px solid var(--bd);background:color-mix(in srgb,var(--gx-s,#fff) 80%,transparent);color:var(--fg);font-weight:600;font-size:16px;transition:transform .15s}
