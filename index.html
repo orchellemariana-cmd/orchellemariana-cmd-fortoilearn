@@ -2103,7 +2103,7 @@ document.addEventListener('input',function(e){if(S.tab==='auth'&&e.target.id==='
 document.addEventListener('keydown',function(e){if(S.tab!=='auth'||e.key!=='Enter'||!(HSB&&(AU.t==='ph'||AU.rec)))return;var id=e.target.id,f=function(x){var n=document.getElementById(x);if(n)n.focus()};
 if(id==='aotp')A.averify();else if(id==='ap2')A.apwsave();else if(id==='ap')AU.rec||AU.ps==='pw'?f('ap2'):A.aplogin();else if(id==='aph')AU.pm==='in'?f('ap'):A.aphsend();else if(id==='an')f('aph')});
 function sbWipe(){[function(){return localStorage},function(){return sessionStorage}].forEach(function(f){try{var s=f();Object.keys(s).forEach(function(k){if(k==='sbtok'||/^sb-.+-auth-token/.test(k))s.removeItem(k)})}catch(e){}})}
-var po1=A.pout;A.pout=function(){var d=0,end=function(){if(d)return;d=1;sbWipe();po1()};sbWipe0();setTimeout(end,4000);Promise.resolve(SB&&SB.auth.signOut({scope:'local'})).catch(function(){}).then(end)};
+var po1=A.pout;A.pout=function(){var d=0,end=function(){if(d)return;d=1;sbWipe();po1()};setTimeout(end,5000);Promise.race([window.RPUSH?RPUSH.off():0,new Promise(function(r){setTimeout(r,2000)})]).then(function(){sbWipe0();return SB&&SB.auth.signOut({scope:'local'})}).catch(function(){}).then(end)};
 function sbWipe0(){try{localStorage.removeItem('sbtok')}catch(e){}try{sessionStorage.removeItem('sbtok')}catch(e){}}
 /* a session the server has closed cannot be used any more: ask for a new sign-in (never when only offline) */
 function sbAlive(){SB.auth.getUser().then(function(r){var e=r&&r.error;if(!e||!(e.code==='session_not_found'||e.code==='user_not_found'||e.name==='AuthSessionMissingError'))return;sbWipe();try{sessionStorage.setItem('authold','1')}catch(x){}try{localStorage.removeItem('sess')}catch(x){}try{sessionStorage.removeItem('sess')}catch(x){}location.reload()}).catch(function(){})}
@@ -2407,7 +2407,13 @@ var DAYS_LO=['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພ
 
 /* ---------- stored settings ---------- */
 function RM(){var r=ld('remx',null)||{};r.daily=Object.assign({on:false,time:'08:00',k:{w:1,p:1,s:1}},r.daily||{});r.daily.k=Object.assign({w:1,p:1,s:1},r.daily.k||{});r.list=r.list||[];r.fired=r.fired||{};return r}
-function RMs(r){sv('remx',r)}
+function RMs(r){sv('remx',r);if(window.RPUSH)RPUSH.touch()}
+function dayAt(d){var P=pools(),n=dayN(d)-D0;function at(a){var L=a.length;return a[((n%L)+L)%L]}return{w:at(P.w),p:at(P.p),s:at(P.s)}}
+/* the next reminders, as the server will send them */
+window.REMQ=function(n){var r=RM(),L=[],b=new Date();for(var i=0;i<n;i++){var d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+i),T=dayAt(d);var put=function(time,tag,ti,bo){var m=mins(time);if(m>=0)L.push({at:new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m),tag:tag,title:ti,body:bo})};
+ if(r.daily.on)put(r.daily.time,'d',o('Your English for today','ພາສາອັງກິດມື້ນີ້'),lines(r.daily.k,T));
+ r.list.forEach(function(x){if(x.on&&(x.days||[]).indexOf(d.getDay())>=0)put(x.time,'i'+x.id,x.msg||o('Time to practise English','ຮອດເວລາຝຶກພາສາອັງກິດແລ້ວ'),o('Today’s word','ຄຳສັບມື້ນີ້')+': '+T.w.en+' = '+T.w.lo)})}return L};
+window.REMTEST=function(){ask(function(){});fire('test')};
 function markIfPast(r,id,time){var n=new Date();if(mins(time)<=n.getHours()*60+n.getMinutes())r.fired[id]=ymd(n);else delete r.fired[id]}
 
 /* ---------- daily content (changes every day) ---------- */
@@ -2494,14 +2500,14 @@ function today(){var P=pools(),n=dayN()-D0;function at(a){var L=a.length;return 
 var canNote=function(){return'Notification' in window};
 function ask(cb){if(!canNote()||Notification.permission!=='default'){cb&&cb();return}
  try{var r=Notification.requestPermission(function(){cb&&cb()});if(r&&r.then)r.then(function(){cb&&cb()})}catch(e){cb&&cb()}}
-function sys(title,body,tag){if(!canNote()||Notification.permission!=='granted')return;var op={body:body,tag:tag||'ielts-rem'};
+function sys(title,body,tag){if(!canNote()||Notification.permission!=='granted'||window.RPUSH&&RPUSH.on&&tag!=='test')return;var op={body:body,tag:tag||'ielts-rem'};
  try{var n=new Notification(title,op);n.onclick=function(){try{window.focus()}catch(e){}n.close()}}
  catch(e){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(g){if(g)g.showNotification(title,op)})}catch(x){}}}
 function toast(title,body){var e=document.getElementById('rmtoast');if(e)e.remove();e=document.createElement('div');e.id='rmtoast';e.setAttribute('role','alert');
  e.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:456px;margin:0 auto;z-index:99999;padding:14px 16px;border-radius:18px;background:var(--gl);color:var(--fg);border:1px solid var(--bd);box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:8px';
  e.innerHTML='<b style="font-size:16px">'+esc(title)+'</b><div style="white-space:pre-line;font-size:15px;line-height:1.5">'+esc(body)+'</div><div class="row" style="gap:8px"><button class="btn pri" style="flex:1" data-a="rmgo">'+o('Open','ເປີດ')+'</button><button class="btn" style="flex:1" data-a="rmx">'+o('Close','ປິດ')+'</button></div>';
  document.body.appendChild(e)}
-function lines(k){var T=today(),L=[];
+function lines(k,T0){var T=T0||today(),L=[];
  if(k.w)L.push(o('Word','ຄຳສັບ')+': '+T.w.en+' = '+T.w.lo);
  if(k.p)L.push(o('Phrase','ວະລີ')+': '+T.p.en+' = '+T.p.lo);
  if(k.s)L.push(o('Sentence','ປະໂຫຍກ')+': '+T.s.en+'\n'+T.s.lo);
@@ -2528,12 +2534,8 @@ function dname(d){return lo()?DAYS_LO[d]:DAYS_EN[d]}
 function dsum(a){a=(a||[]).slice().sort();if(a.length===7)return o('Every day','ທຸກມື້');return a.map(dname).join(', ')}
 function card(x){return '<div class="g" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">'+x+'</div>'}
 function remV(){var r=RM(),T=today(),perm=canNote()?Notification.permission:'none',h=head(t('remind'),1);S.rmd=S.rmd||[0,1,2,3,4,5,6];
- var pm='';
- if(perm==='granted')pm='<div class="ok">'+ic('ck',14)+' '+o('Phone alerts are allowed','ອະນຸຍາດການແຈ້ງເຕືອນແລ້ວ')+'</div>';
- else if(perm==='default')pm='<div class="s">'+o('Allow notifications so reminders can pop up on your phone.','ອະນຸຍາດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ຂໍ້ຄວາມປາກົດຂຶ້ນໃນໂທລະສັບ.')+'</div><button class="btn pri" data-a="rmperm">'+o('Allow notifications','ອະນຸຍາດການແຈ້ງເຕືອນ')+'</button>';
- else if(perm==='denied')pm='<div class="no">'+o('Notifications are blocked in your browser settings. Reminders will still show inside the app.','ການແຈ້ງເຕືອນຖືກບລັອກໃນການຕັ້ງຄ່າບຣາວເຊີ. ການແຈ້ງເຕືອນຍັງຈະສະແດງໃນແອັບ.')+'</div>';
- else pm='<div class="s">'+o('This browser cannot show phone alerts. Reminders will show inside the app.','ບຣາວເຊີນີ້ບໍ່ສາມາດສະແດງການແຈ້ງເຕືອນໄດ້. ການແຈ້ງເຕືອນຈະສະແດງໃນແອັບ.')+'</div>';
- h+=card(pm+'<div class="s">'+o('Reminders appear while the app is open or running in the background.','ການແຈ້ງເຕືອນຈະສະແດງເມື່ອແອັບເປີດຢູ່ ຫຼື ຢູ່ພື້ນຫຼັງ.')+'</div>');
+ var ps=RPUSH.state(),tx=RPUSH.text(ps),bt=function(a,l){return '<button class="btn pri" data-a="'+a+'">'+l+'</button>'};
+ h+=card(ps==='on'?'<div class="ok">'+ic('ck',14)+' '+tx+'</div>':ps==='deny'||ps==='err'?'<div class="no">'+tx+'</div>'+(ps==='err'?bt('rmretry',o('Try again','ລອງໃໝ່')):''):'<div class="rp-t">'+tx+'</div>'+(ps==='home'?RPUSH.steps():ps==='ask'?bt('rmperm',o('Allow notifications','ອະນຸຍາດການແຈ້ງເຕືອນ')):ps==='guest'?bt('pout',o('Sign in','ເຂົ້າສູ່ລະບົບ')):''));
  var kc=function(k,l){return '<button class="chip '+(r.daily.k[k]?'on':'')+'" data-a="rmk" data-k="'+k+'" aria-pressed="'+(r.daily.k[k]?'true':'false')+'">'+l+'</button>'};
  h+=card('<div class="row sp"><div><b style="font-size:17px">'+o('Words & sentences of the day','ຄຳສັບ ແລະ ປະໂຫຍກປະຈຳມື້')+'</b><div class="s">'+o('New ones every day, with Lao translation','ໃໝ່ທຸກມື້ ພ້ອມຄຳແປເປັນພາສາລາວ')+'</div></div>'+pswitch(r.daily.on,'rmdaily',o('Daily reminder','ແຈ້ງເຕືອນປະຈຳມື້'))+'</div>'
   +'<div class="row sp"><span>'+o('Time','ເວລາ')+'</span><input type="time" id="rmdt" value="'+esc(r.daily.time)+'" aria-label="'+o('Time','ເວລາ')+'" style="width:auto;min-height:44px;padding:0 12px"></div>'
@@ -2544,7 +2546,7 @@ function remV(){var r=RM(),T=today(),perm=canNote()?Notification.permission:'non
   +'<div style="display:flex;flex-direction:column;gap:10px;'+(rows?'border-top:1px solid var(--bd);padding-top:12px':'')+'"><div class="row sp"><span>'+o('Time','ເວລາ')+'</span><input type="time" id="rmt" value="'+esc(S.rmtime||'19:00')+'" aria-label="'+o('Time','ເວລາ')+'" style="width:auto;min-height:44px;padding:0 12px"></div>'
   +'<input id="rmm" value="'+esc(S.rmmsg||'')+'" maxlength="60" placeholder="'+o('Message (optional)','ຂໍ້ຄວາມ (ບໍ່ບັງຄັບ)')+'" aria-label="'+o('Message','ຂໍ້ຄວາມ')+'" autocomplete="off">'
   +'<div class="row" style="flex-wrap:wrap;gap:8px">'+dc+'</div><button class="btn pri" data-a="rmadd">'+o('Add reminder','ເພີ່ມການແຈ້ງເຕືອນ')+'</button></div>');
- h+=card('<b style="font-size:17px">'+o('Preview','ຕົວຢ່າງ')+'</b><div style="white-space:pre-line;font-size:15px;line-height:1.5">'+esc(lines({w:1,p:1,s:1}))+'</div><button class="btn" data-a="rmtest">'+o('Send a test reminder','ທົດລອງສົ່ງການແຈ້ງເຕືອນ')+'</button>');
+ h+=card('<b style="font-size:17px">'+o('Preview','ຕົວຢ່າງ')+'</b><div style="white-space:pre-line;font-size:15px;line-height:1.5">'+esc(lines({w:1,p:1,s:1}))+'</div><button class="btn" data-a="rmtest">'+o('Send a test reminder','ທົດລອງສົ່ງການແຈ້ງເຕືອນ')+'</button>'+(S.rmt?'<div class="rp-t" role="status">'+(S.rmt==='ok'?o('Close the app now. The test arrives in about a minute.','ປິດແອັບດຽວນີ້. ການທົດສອບຈະມາຮອດໃນປະມານ 1 ນາທີ.'):S.rmt==='wait'?o('Sending…','ກຳລັງສົ່ງ…'):o('The test was not sent. Try again.','ສົ່ງທົດສອບບໍ່ໄດ້. ລອງໃໝ່.'))+'</div>':''));
  return h}
 
 /* ---------- wire into the app ---------- */
@@ -2556,14 +2558,13 @@ var prof0=profV;profV=function(){var h=prof0(),r=RM(),n=(r.daily.on?1:0)+r.list.
 A.rmopen=function(){S.tab='profile';S.view='remind';S.rmd=S.rmd||[0,1,2,3,4,5,6];var e=document.getElementById('rmtoast');if(e)e.remove();window.scrollTo(0,0)};
 A.rmgo=function(){var e=document.getElementById('rmtoast');if(e)e.remove();S.tab='home';S.view='hub'};
 A.rmx=function(){var e=document.getElementById('rmtoast');if(e)e.remove()};
-A.rmperm=function(){ask(function(){render()})};
-A.rmdaily=function(){var r=RM();r.daily.on=!r.daily.on;if(r.daily.on){markIfPast(r,'d',r.daily.time);ask(function(){render()})}RMs(r)};
+A.rmperm=function(){ask(function(){render();RPUSH.touch()})};
+A.rmdaily=function(){var r=RM();r.daily.on=!r.daily.on;if(r.daily.on){markIfPast(r,'d',r.daily.time);ask(function(){render();RPUSH.touch()})}RMs(r)};
 A.rmk=function(d){var r=RM(),k=d.k;r.daily.k[k]=r.daily.k[k]?0:1;if(!r.daily.k.w&&!r.daily.k.p&&!r.daily.k.s)r.daily.k[k]=1;RMs(r)};
 A.rmday=function(d){var x=+d.d,i=S.rmd.indexOf(x);if(i>=0){if(S.rmd.length>1)S.rmd.splice(i,1)}else S.rmd.push(x)};
-A.rmadd=function(){var tm=($('#rmt')||{}).value||S.rmtime||'19:00',m=(($('#rmm')||{}).value||'').trim(),r=RM(),it={id:Date.now(),time:tm,msg:m,days:S.rmd.slice().sort(),on:1};r.list.push(it);markIfPast(r,'i'+it.id,tm);RMs(r);S.rmmsg='';ask(function(){render()})};
-A.rmtog=function(d){var r=RM();r.list.forEach(function(i){if(String(i.id)===d.i){i.on=i.on?0:1;if(i.on)markIfPast(r,'i'+i.id,i.time)}});RMs(r);if(r.list.some(function(i){return i.on}))ask(function(){render()})};
+A.rmadd=function(){var tm=($('#rmt')||{}).value||S.rmtime||'19:00',m=(($('#rmm')||{}).value||'').trim(),r=RM(),it={id:Date.now(),time:tm,msg:m,days:S.rmd.slice().sort(),on:1};r.list.push(it);markIfPast(r,'i'+it.id,tm);RMs(r);S.rmmsg='';ask(function(){render();RPUSH.touch()})};
+A.rmtog=function(d){var r=RM();r.list.forEach(function(i){if(String(i.id)===d.i){i.on=i.on?0:1;if(i.on)markIfPast(r,'i'+i.id,i.time)}});RMs(r);if(r.list.some(function(i){return i.on}))ask(function(){render();RPUSH.touch()})};
 A.rmdel=function(d){var r=RM();r.list=r.list.filter(function(i){return String(i.id)!==d.i});delete r.fired['i'+d.i];RMs(r)};
-A.rmtest=function(){ask(function(){});fire('test')};
 A.rmsay=function(d){var T=today(),x=d.t==='word'?T.w:d.t==='phrase'?T.p:T.s;say(x.en,.9)};
 A.rmsave=function(d){var T=today(),x=d.t==='word'?T.w:d.t==='phrase'?T.p:T.s;addNote(d.t,x.en,x.lo)};
 document.addEventListener('input',function(e){var i=e.target.id;if(i==='rmt')S.rmtime=e.target.value;if(i==='rmm')S.rmmsg=e.target.value});
@@ -6205,15 +6206,16 @@ function alHome(){return (/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.
 function alReg(){return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready})}
 function alSub(){return alReg().then(function(r){return r.pushManager.getSubscription()})}
 function alSend(s){return alFn({a:'sub',sub:s.toJSON(),lang:S.lang==='en'?'en':'lo'})}
-function alLook(){if(AL.s)return;if(alHome()){AL.s='home';return}if(!alCan()){AL.s='none';return}if(Notification.permission==='denied'){AL.s='deny';return}AL.s='wait';alSub().then(function(s){AL.s=s&&Notification.permission==='granted'?'on':'off';if(AL.s==='on')alSend(s).catch(function(){})},function(){AL.s='none'}).then(function(){if($('#paysh')&&st.step===8)draw();else if(S.tab==='profile'&&S.view==='hub')render()})}
+function alLook(){if(AL.s)return;if(alHome()){AL.s='home';return}if(!alCan()){AL.s='none';return}if(Notification.permission==='denied'){AL.s='deny';return}AL.s='wait';alSub().then(function(s){AL.s=s&&Notification.permission==='granted'&&alM()!=='0'?'on':'off';if(AL.s==='on')alSend(s).catch(function(){})},function(){AL.s='none'}).then(function(){if($('#paysh')&&st.step===8)draw();else if(S.tab==='profile'&&S.view==='hub')render()})}
 function alUn(k){var p=(k+'===='.slice(k.length%4||4)).replace(/-/g,'+').replace(/_/g,'/'),r=atob(p),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
 function alOn(){if(AL.b)return;AL.b='on';AL.e='';draw();
  /* the question must come straight from the tap */
  Promise.resolve(Notification.requestPermission()).then(function(p){if(p!=='granted'){var e=new Error('deny');e.deny=1;throw e}return Promise.all([alReg(),alFn({a:'key'})])})
  .then(function(x){var pm=x[0].pushManager,o={userVisibleOnly:true,applicationServerKey:alUn(x[1].key)};return pm.subscribe(o).catch(function(){return pm.getSubscription().then(function(s){return s&&s.unsubscribe()}).then(function(){return pm.subscribe(o)})})})
- .then(function(s){return alSend(s).then(function(){return alFn({a:'test',endpoint:s.endpoint})})})
+ .then(function(s){return alSend(s).then(function(){alM('1');return alFn({a:'test',endpoint:s.endpoint})})})
  .then(function(r){AL.b='';AL.s='on';AL.e=r&&r.sent?'':O('Alerts are on, but the test did not arrive. Try "Send a test".','ເປີດແຈ້ງເຕືອນແລ້ວ, ແຕ່ສົ່ງທົດສອບບໍ່ໄດ້. ລອງກົດ "ສົ່ງທົດສອບ".');draw()},function(e){AL.b='';if(e&&e.deny)AL.s=Notification.permission==='denied'?'deny':'off';else AL.e=O('Alerts did not turn on. Check your internet and try again.','ເປີດແຈ້ງເຕືອນບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.');draw()})}
-function alOff(){if(AL.b)return;AL.b='off';AL.e='';draw();alSub().then(function(s){if(!s)return;return alFn({a:'unsub',endpoint:s.endpoint}).then(function(){return s.unsubscribe()})}).then(function(){AL.b='';AL.s='off';draw()},function(){AL.b='';AL.e=O('That did not save. Try again.','ບັນທຶກບໍ່ໄດ້. ລອງໃໝ່.');draw()})}
+function alM(v){try{if(v)localStorage.setItem('alpay',v);return localStorage.getItem('alpay')}catch(e){return null}}
+function alOff(){if(AL.b)return;AL.b='off';AL.e='';draw();alSub().then(function(s){if(!s)return;return alFn({a:'unsub',endpoint:s.endpoint}).then(function(){alM('0')})}).then(function(){AL.b='';AL.s='off';draw()},function(){AL.b='';AL.e=O('That did not save. Try again.','ບັນທຶກບໍ່ໄດ້. ລອງໃໝ່.');draw()})}
 function alTest(){if(AL.b)return;AL.b='test';AL.e='';draw();alSub().then(function(s){if(!s)throw 0;return alFn({a:'test',endpoint:s.endpoint})}).then(function(r){AL.b='';AL.e=r&&r.sent?O('Sent. It should show on this phone now.','ສົ່ງແລ້ວ. ມັນຄວນຂຶ້ນໃນໂທລະສັບນີ້.'):O('The test was not sent. Turn alerts off, then on again.','ສົ່ງທົດສອບບໍ່ໄດ້. ປິດແຈ້ງເຕືອນ ແລ້ວເປີດໃໝ່.');draw()},function(){AL.b='';AL.e=O('The test was not sent. Check your internet.','ສົ່ງທົດສອບບໍ່ໄດ້. ກວດອິນເຕີເນັດ.');draw()})}
 function alV(){var s=AL.s,b=AL.b,dis=b?' disabled':'',h='<h3>'+O('Alerts on this phone','ແຈ້ງເຕືອນໃນໂທລະສັບນີ້')+'</h3>';
  if(s==='home')h+='<p class="py-p">'+O('On iPhone, alerts work only from the app on your Home Screen.','ໃນ iPhone, ແຈ້ງເຕືອນໃຊ້ໄດ້ສະເພາະແອັບທີ່ຢູ່ໜ້າຈໍຫຼັກ.')+'</p><ol class="py-ol"><li>'+O('In Safari, tap Share.','ໃນ Safari, ແຕະປຸ່ມ ແບ່ງປັນ (Share).')+'</li><li>'+O('Choose Add to Home Screen.','ເລືອກ Add to Home Screen (ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ).')+'</li><li>'+O('Open Fortoi Learn from there, sign in, and come back to this page.','ເປີດ Fortoi Learn ຈາກໜ້າຈໍຫຼັກ, ເຂົ້າສູ່ລະບົບ, ແລ້ວກັບມາໜ້ານີ້.')+'</li></ol>';
@@ -10061,7 +10063,7 @@ if(window.FXR)FXR.bee=function(m,v,mine,peer){var p;try{p=JSON.parse(v)}catch(e)
 .chfx .chb{background:#FFFDFB;-webkit-backdrop-filter:none;backdrop-filter:none}html[data-theme="dark"] .chfx .chb{background:#2A1820}
 .wb-sc>.sk3-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
-<style id="plancss">/* ===== My plan (study planner with reminders) ===== */
+<style id="plancss">.rp-ol{margin:8px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6}.rp-t{font-size:15.5px;line-height:1.5}/* ===== My plan (study planner with reminders) ===== */
 .pl-w,.pl-sh,.pl-tst{--pr:#E5174F;--pg:#E8A317;--pn:#7A8BA8;--pk:var(--gx-ink,#4A1B2C);--pmu:var(--gx-mut,#7B5866);--psf:var(--gx-s,#fff);--prim:var(--gx-rim,rgba(255,255,255,.95));color:var(--pk)}
 .pl-sec{margin-top:4px}
 .pl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
@@ -10218,7 +10220,9 @@ function dayName(s){var d=pd(s),t=today();if(s===t)return O('Today','ມື້�
 function ld_(k,d){try{return ld(k,d)}catch(e){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(x){return d}}}
 function sv_(k,v){try{sv(k,v)}catch(e){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}}}
 function all(){var a=ld_(KEY,[]);return Array.isArray(a)?a:[]}
-function save(a){sv_(KEY,a)}
+function save(a){sv_(KEY,a);if(window.RPUSH)RPUSH.touch()}
+window.PLANQ=function(n){var L=[],t=today();all().forEach(function(it){if(!it.nt||!it.tm||mins(it.tm)<0)return;for(var i=0;i<n;i++){var s=addD(t,i);if(!on(it,s)||dn(it,s))continue;var m=mins(it.tm),d=pd(s),bo=sub(it)||O('Time to learn!','ຮອດເວລາຮຽນແລ້ວ!');
+ var put=function(m,ti){L.push({at:new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m),tag:'p'+it.id,title:ti,body:it.tm+', '+bo,url:'/?plan='+it.id})};put(m,title(it));if(it.p==='u')put(m-10,O('In 10 minutes: ','ອີກ 10 ນາທີ: ')+title(it));if(it.sn&&it.sn.d===s)put(mins(it.sn.t),title(it))}});return L};
 function on(it,d){return it.r?d>=it.d:it.d===d}
 function dn(it,d){return !!(it.dn&&it.dn[d])}
 function title(it){var a=AK[it.k]||AK.other;return it.tx&&it.k==='other'?it.tx:(lo()?a[2]:a[1])}
@@ -10260,9 +10264,8 @@ function ring(a,b){var r=21,c=2*Math.PI*r,f=b?a/b:0;return '<svg class="pl-ring"
 function permNote(){var hasN='Notification' in window,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  st=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  var timed=all().some(function(x){return x.nt&&x.tm});if(!timed)return'';
- if(ios&&!st&&!hasN)return '<div class="pl-note"><span>📱 '+O('On iPhone: tap Share → “Add to Home Screen”, open the app from there, then turn on notifications. For alerts when the app is closed, use “Add to phone calendar” on a plan.','ໃນ iPhone: ກົດ ແບ່ງປັນ → “ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ”, ເປີດແອັບຈາກນັ້ນ ແລ້ວເປີດການແຈ້ງເຕືອນ. ຖ້າຢາກໃຫ້ເຕືອນຕອນປິດແອັບ, ກົດ “ເພີ່ມໃສ່ປະຕິທິນ” ໃນແຜນ.')+'</span></div>';
- if(hasN&&Notification.permission==='default')return '<div class="pl-note"><span>🔔 '+O('Allow notifications so your plan can remind you.','ອະນຸຍາດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ແຜນເຕືອນເຈົ້າໄດ້.')+'</span><button data-a="plperm">'+O('Allow','ອະນຸຍາດ')+'</button></div>';
- if(hasN&&Notification.permission==='denied')return '<div class="pl-note"><span>🔕 '+O('Notifications are blocked for this app. You still see reminders while the app is open. Turn them on in your phone or browser settings.','ການແຈ້ງເຕືອນຖືກປິດໄວ້. ຍັງເຫັນການເຕືອນຕອນເປີດແອັບຢູ່. ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງໂທລະສັບ ຫຼື ບຣາວເຊີ.')+'</span></div>';
+ var ps=RPUSH.state();if(ps==='on'||ps==='ready')return'';
+ return '<div class="pl-note"><span>'+RPUSH.text(ps)+(ps==='home'?RPUSH.steps():'')+'</span>'+(ps==='ask'?'<button data-a="plperm">'+O('Allow','ອະນຸຍາດ')+'</button>':ps==='err'?'<button data-a="rmretry">'+O('Try again','ລອງໃໝ່')+'</button>':ps==='guest'?'<button data-a="pout">'+O('Sign in','ເຂົ້າສູ່ລະບົບ')+'</button>':'')+'</div>';
  return''}
 function pageV(){var t=today(),d=S.pld||t,L=forDay(d),k=L.filter(function(x){return dn(x,d)}).length,days='';
  for(var i=0;i<7;i++){var s=addD(t,i),x=pd(s),n=forDay(s).filter(function(y){return!dn(y,s)}).length;
@@ -10353,12 +10356,12 @@ A.plday=function(d){S.pld=d.d};
 A.plyes=function(){var a=S.plAct;S.plAct=null;if(a)setDone(a.i,a.d,1)};
 A.plno=function(){S.plAct=null};
 A.plperm=function(){askPerm()};
-function askPerm(){try{if('Notification' in window&&Notification.permission==='default'){var r=Notification.requestPermission(function(){render()});if(r&&r.then)r.then(function(){render()})}}catch(e){}}
+function askPerm(){try{if('Notification' in window&&Notification.permission==='default'){var r=Notification.requestPermission(function(){render()});if(r&&r.then)r.then(function(){render();RPUSH.touch()})}}catch(e){}}
 
 /* ---------- reminders ---------- */
 function chime(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=chime.c||(chime.c=new C()),t=c.currentTime;
  [880,1318].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.18,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.5);o.connect(g);g.connect(c.destination);o.start(t+i*.12);o.stop(t+i*.12+.55)})}catch(e){}}
-function sysN(ttl,body,it,d){try{if(!('Notification' in window)||Notification.permission!=='granted')return;var op={body:body,tag:'plan-'+it.id,renotify:true,requireInteraction:it.p==='u',data:{plan:it.id}};
+function sysN(ttl,body,it,d){try{if(!('Notification' in window)||Notification.permission!=='granted'||window.RPUSH&&RPUSH.on)return;var op={body:body,tag:'plan-'+it.id,renotify:true,requireInteraction:it.p==='u',data:{plan:it.id}};
  try{var n=new Notification(ttl,op);n.onclick=function(){try{window.focus()}catch(e){}n.close();var x=find(it.id);if(x)startIt(x,d)}}
  catch(e){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(function(g){if(g)g.showNotification(ttl,op)})}}catch(e){}}
 function popup(it,d,kind){var x=document.querySelector('.pl-tst');if(x)x.remove();var p=it.p||'n',go=AK[it.k]&&AK[it.k][4];
@@ -10400,6 +10403,53 @@ var r0=render;render=function(){
    var bk=app.querySelector('.nx-f,.nb-tabs')||app.querySelector('.nb-book');
    if(bk)bk.insertAdjacentHTML('beforebegin',c);else{var h1=app.querySelector('h1');var hd=h1&&h1.closest('div');if(hd)hd.insertAdjacentHTML('afterend',c)}}
  }catch(e){}};
+})();
+
+/* ===== study reminders on this phone while the app is closed: the phone saves its next 30 days on the server, which sends them ===== */
+(function(){
+var K='rpush',RP=window.RPUSH={on:0,g:0,e:0,b:0},tm=0,again=0;
+function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+function put(v){try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}}
+function ios(){return (/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)&&!(navigator.standalone||matchMedia('(display-mode:standalone)').matches)}
+function can(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function call(ses,b){return fetch(APP_CONFIG.supabaseUrl+'/functions/v1/remind',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ses.access_token,apikey:APP_CONFIG.supabaseKey},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function reg(){return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready})}
+function un(k){var p=(k+'===='.slice(k.length%4||4)).replace(/-/g,'+').replace(/_/g,'/'),r=atob(p),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function items(){var L=[],now=Date.now();try{L=L.concat(window.REMQ(30))}catch(e){}try{L=L.concat(window.PLANQ(30))}catch(e){}
+ return L.filter(function(x){return +x.at>now}).sort(function(a,b){return a.at-b.at}).slice(0,200).map(function(x){return{at:x.at.toISOString(),tag:x.tag,title:x.title,body:x.body||'',url:x.url||'/'}})}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h+'.'+s.length}
+function show(){var a=document.activeElement;if((S.tab==='profile'&&S.view==='remind'||S.view==='plan')&&!document.querySelector('.pl-sh')&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))render()}
+function set(k){var c=RP.on!==k.on||RP.g!==k.g||RP.e!==k.e;RP.on=k.on;RP.g=k.g;RP.e=k.e;if(c)show()}
+RP.sync=function(){if(!can()||Notification.permission!=='granted')return Promise.resolve();if(RP.b){again=1;return Promise.resolve()}
+ var L=items(),old=get();if(!L.length&&!old)return Promise.resolve();RP.b=1;
+ return sbSes().then(function(ses){if(!ses){set({on:0,g:1,e:0});return}
+  return reg().then(function(r){return r.pushManager.getSubscription().then(function(s){if(s)return s;
+    return call(ses,{a:'key'}).then(function(k){try{if(localStorage.getItem('alpay')===null)localStorage.setItem('alpay','0')}catch(e){}return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:un(k.key)})})})})
+  .then(function(s){var h=hash(JSON.stringify(L)+s.endpoint+(ses.user&&ses.user.id||''));RP.ep=s.endpoint;
+   if(old&&old.h===h&&Date.now()-old.t<864e5){set({on:1,g:0,e:0});return}
+   return call(ses,{a:'set',sub:s.toJSON(),items:L}).then(function(){put({h:h,t:Date.now()});set({on:1,g:0,e:0})})})})
+ .catch(function(){set({on:0,g:0,e:1})}).then(function(){RP.b=0;if(again){again=0;RP.touch()}})};
+RP.touch=function(){clearTimeout(tm);tm=setTimeout(RP.sync,1200)};
+/* before signing out: this person's reminders must not reach the next one */
+RP.off=function(){if(!get()||!can())return Promise.resolve();put(null);return sbSes().then(function(ses){return ses&&reg().then(function(r){return r.pushManager.getSubscription()}).then(function(s){return s&&call(ses,{a:'off',endpoint:s.endpoint})})}).catch(function(){})};
+RP.test=function(){return sbSes().then(function(ses){return call(ses,{a:'test',endpoint:RP.ep,lang:S.lang==='en'?'en':'lo'})}).then(function(r){if(!r.ok){put(null);RP.touch();throw 0}})};
+RP.state=function(){if(ios())return 'home';if(!can())return 'none';var p=Notification.permission;return p==='denied'?'deny':p!=='granted'?'ask':RP.g?'guest':RP.e?'err':RP.on?'on':'ready'};
+RP.text=function(s){var O=function(e,l){return S.lang==='en'?e:l};
+ return s==='home'?O('On iPhone, reminders work only from the app on your Home Screen.','ໃນ iPhone, ແຈ້ງເຕືອນໃຊ້ໄດ້ສະເພາະແອັບທີ່ຢູ່ໜ້າຈໍຫຼັກ.')
+ :s==='none'?O('This browser cannot show phone alerts. Reminders will show inside the app.','ບຣາວເຊີນີ້ບໍ່ສາມາດສະແດງການແຈ້ງເຕືອນໄດ້. ການແຈ້ງເຕືອນຈະສະແດງໃນແອັບ.')
+ :s==='deny'?O('Notifications are blocked. Allow them for Fortoi Learn in your phone settings. Until then, reminders show only inside the app.','ການແຈ້ງເຕືອນຖືກບລັອກ. ເປີດໃຫ້ Fortoi Learn ໃນການຕັ້ງຄ່າໂທລະສັບ. ຕອນນີ້ຈະສະແດງໃນແອັບເທົ່ານັ້ນ.')
+ :s==='ask'?O('Allow notifications to get reminders even when the app is closed.','ອະນຸຍາດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ເຕືອນໄດ້ ເຖິງວ່າແອັບຈະປິດຢູ່.')
+ :s==='guest'?O('Sign in to get reminders when the app is closed. Until then, they show only while the app is open.','ເຂົ້າສູ່ລະບົບ ເພື່ອໃຫ້ເຕືອນຕອນປິດແອັບ. ຕອນນີ້ຈະເຕືອນສະເພາະຕອນເປີດແອັບ.')
+ :s==='err'?O('Your reminders were not saved for when the app is closed. Check your internet.','ບັນທຶກແຈ້ງເຕືອນສຳລັບຕອນປິດແອັບບໍ່ໄດ້. ກວດອິນເຕີເນັດ.')
+ :s==='on'?O('On. Reminders arrive even when the app is closed.','ເປີດຢູ່. ແຈ້ງເຕືອນຈະມາຮອດ ເຖິງວ່າແອັບຈະປິດຢູ່.')
+ :O('Phone alerts are allowed. Turn on a reminder and it arrives even when the app is closed.','ອະນຸຍາດແຈ້ງເຕືອນແລ້ວ. ເປີດແຈ້ງເຕືອນໄວ້ ແລ້ວມັນຈະມາຮອດ ເຖິງວ່າແອັບຈະປິດຢູ່.')};
+RP.steps=function(){var O=function(e,l){return S.lang==='en'?e:l};return '<ol class="rp-ol"><li>'+O('In Safari, tap Share.','ໃນ Safari, ແຕະປຸ່ມ ແບ່ງປັນ (Share).')+'</li><li>'+O('Choose Add to Home Screen.','ເລືອກ Add to Home Screen (ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ).')+'</li><li>'+O('Open Fortoi Learn from there, sign in, and come back to this page.','ເປີດ Fortoi Learn ຈາກໜ້າຈໍຫຼັກ, ເຂົ້າສູ່ລະບົບ, ແລ້ວກັບມາໜ້ານີ້.')+'</li></ol>'};
+A.rmretry=function(){RP.e=0;RP.sync()};
+A.rmtest=function(){if(!RP.on){window.REMTEST();return}S.rmt='wait';RP.test().then(function(){S.rmt='ok'},function(){S.rmt='err'}).then(function(){show();setTimeout(function(){S.rmt=''},9e4)})};
+function openPlan(u){if(!/^\/\?plan=\d+$/.test(u||'')||!A.plopen)return;A.plopen();render()}
+if('serviceWorker' in navigator&&navigator.serviceWorker.addEventListener)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.type==='open')openPlan(e.data.url)});
+var q=/^\?plan=\d+$/.test(location.search)&&location.search;if(q){try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}setTimeout(function(){if(UID)openPlan('/'+q)},1200)}
+setTimeout(RP.sync,6000);document.addEventListener('visibilitychange',function(){if(!document.hidden)RP.touch()});
 })();
 </script>
 <style id="hscss">/* ===== Listen & Speak ===== */

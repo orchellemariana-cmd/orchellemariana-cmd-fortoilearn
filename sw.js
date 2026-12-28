@@ -15,8 +15,10 @@ self.addEventListener('message',e=>{const d=e.data||{},port=e.ports&&e.ports[0];
   if(d.type==='cache'&&Array.isArray(d.urls)){for(const u of d.urls){try{const res=await fetch(u,{mode:'no-cors'});await c.put(u,res)}catch(_){}}}
   const shell=!!(await c.match('/index.html')||await c.match('/'));reply({shell});
  }catch(err){reply({shell:false,error:String(err)})}})});
-/* a new payment receipt for the owner, sent by the pay-alert server function; works while the app is closed */
-self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}
- e.waitUntil(self.registration.showNotification(String(d.title||'Fortoi Learn'),{body:String(d.body||''),icon:'/icon-192.png',data:{url:d.url==='/?pay=1'?d.url:'/'}}))});
-self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data||{}).url||'/';
- e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l[0];if(!c)return self.clients.openWindow(url);if(url!=='/')c.postMessage({type:'payadm'});return c.focus()}))});
+/* a receipt for the owner (pay-alert) or a study reminder (remind), sent by the server; works while the app is closed */
+const goodUrl=u=>/^\/\?(pay=1|plan=\d{1,16})$/.test(String(u))?String(u):'/';
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()||{}}catch(_){}
+ const o={body:String(d.body||''),icon:'/icon-192.png',data:{url:goodUrl(d.url)}};if(d.tag){o.tag=String(d.tag);o.renotify=true}
+ e.waitUntil(self.registration.showNotification(String(d.title||'Fortoi Learn'),o))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=goodUrl((e.notification.data||{}).url);
+ e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l[0];if(!c)return self.clients.openWindow(url);if(url!=='/')c.postMessage(url==='/?pay=1'?{type:'payadm'}:{type:'open',url});return c.focus()}))});
