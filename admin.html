@@ -16,7 +16,7 @@ function hh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h
 function code(ref){return (hh(ref+SALT).toString(36)+hh(SALT+ref).toString(36)).toUpperCase().slice(0,8)}
 var r=document.getElementById('r'),o=document.getElementById('o'),c=document.getElementById('c'),msg='';
 document.getElementById('g').onclick=function(){var v=r.value.trim().toUpperCase();if(!/^FTL-[A-Z0-9]{5}$/.test(v)){r.focus();o.style.display='none';return}
- c.textContent=code(v);msg='ESL Fortoilearn Pro\nRef: '+v+'\nActivation code: '+code(v)+'\n(Profile > Upgrade > Activation code)';o.style.display='block'};
+ c.textContent=code(v);msg='4talkie Pro\nRef: '+v+'\nActivation code: '+code(v)+'\n(Profile > Upgrade > Activation code)';o.style.display='block'};
 document.getElementById('cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(msg);this.textContent='\u2713'};
 document.getElementById('wa').onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
 </script></body></html>
