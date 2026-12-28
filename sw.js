@@ -1,4 +1,4 @@
-/* Fortoi Learn service worker: keeps the app shell available offline */
+/* 4talkie service worker: keeps the app shell available offline */
 const CACHE='fortoi-v1';
 const SHELL=['/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png','/supabase-2.45.4.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
@@ -19,6 +19,6 @@ self.addEventListener('message',e=>{const d=e.data||{},port=e.ports&&e.ports[0];
 const goodUrl=u=>/^\/\?(pay=1|plan=\d{1,16})$/.test(String(u))?String(u):'/';
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()||{}}catch(_){}
  const o={body:String(d.body||''),icon:'/icon-192.png',data:{url:goodUrl(d.url)}};if(d.tag){o.tag=String(d.tag);o.renotify=true}
- e.waitUntil(self.registration.showNotification(String(d.title||'Fortoi Learn'),o))});
+ e.waitUntil(self.registration.showNotification(String(d.title||'4talkie'),o))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=goodUrl((e.notification.data||{}).url);
  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l[0];if(!c)return self.clients.openWindow(url);if(url!=='/')c.postMessage(url==='/?pay=1'?{type:'payadm'}:{type:'open',url});return c.focus()}))});
