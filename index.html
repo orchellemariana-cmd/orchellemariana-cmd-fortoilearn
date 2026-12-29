@@ -15536,13 +15536,14 @@ function callNow(){var a=null,u=null;for(var i=J.msgs.length-1;i>=0;i--){if(!a&&
 function cardIn(){var n=callNow();if(n.mode==='sheet')return QS48.call(J.qo);var t=J.tip,q='<p class="q-q">'+E(n.t)+'</p>',h='';
  if(n.mode==='you')return '<div class="q-b">'+(J.rec?q:'')+'<small>'+O('You','ເຈົ້າ')+'</small><p class="q-t you" id="jf-cap-u">'+E(J.rec?J.live:n.u?n.u.t:'')+'</p>'+(!J.rec&&n.u&&n.u.tp&&n.u.tp.ok!=null?'<p class="an-v">'+(n.u.tp.ok?O('That is right','ຖືກຕ້ອງແລ້ວ'):O('Not right. The answer is: ','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ: ')+E(n.u.tp.a))+'</p>':'')+'</div>';
  if(n.mode==='ideas')return '<div class="q-b">'+q+'<div class="q-i">'+n.tr.map(function(x){return '<button data-a="jfctry" data-t="'+E(x)+'">'+E(x)+'</button>'}).join('')+'</div></div><div class="q-f"><button data-a="jfhint">'+O('Close ideas','ປິດຄຳແນະນຳ')+'</button></div>';
+ if(J.callErr&&J.callErr===aiErr({code:'rate_limited'}))return '<div class="q-b"><p class="q-e one" role="alert">'+E(J.callErr)+'</p></div>';
  if(J.callErr)h+='<p class="q-e" role="alert">'+E(J.callErr)+'</p>';
  else if(t&&t.t)h+='<div class="q-x"><div><small>'+O('Say it like this','ເວົ້າແບບນີ້')+'</small><p>'+E(t.t)+'</p>'+(t.why?'<span>'+E(t.why)+'</span>':'')+'</div><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+CVI.spk+'</button></div>';
  else if(t&&t.ok)h+='<p class="q-ok">'+CVI.ok+O('Your sentence was correct','ປະໂຫຍກຂອງເຈົ້າຖືກຕ້ອງ')+'</p>';
- h+='<p class="q-t" id="jf-cap-a">'+E(n.t)+'</p>'+(J.showLo&&n.l&&String(n.l).replace(/\s/g,'')!==String(n.t).replace(/\s/g,'')?'<p class="q-l" lang="lo">'+E(n.l)+'</p>':'');
+ h+='<div class="q-r"><p class="q-t" id="jf-cap-a">'+E(n.t)+'</p><button data-a="jfhear" data-t="'+E(n.t)+'" aria-label="'+O('Listen again','ຟັງອີກ')+'">'+CVI.spk+'</button></div>'+(J.showLo&&n.l&&String(n.l).replace(/\s/g,'')!==String(n.t).replace(/\s/g,'')?'<p class="q-l" lang="lo">'+E(n.l)+'</p>':'');
  h+=wkCard(n.a)+planCard(n.a||{})+(window.QS48?QS48.card(n.a):'');var a=n.a,ch=chCard(a,a?J.msgs.indexOf(a):-1);h+=ch;if(a&&a.saved&&a.saved.length)h+='<p class="q-n">'+O('In your notes: ','ຢູ່ໃນໂນ້ດຂອງເຈົ້າ: ')+E(a.saved.join(', '))+'</p>';
  else if(a&&a.note)h+='<div class="q-n"><span>'+E(a.note)+'</span><button data-a="jfnsave" data-i="'+J.msgs.indexOf(a)+'">'+O('Save','ບັນທຶກ')+'</button></div>';
- return '<div class="q-b">'+h+'</div><div class="q-f">'+'<button data-a="jfhear" data-t="'+E(n.t)+'">'+CVI.spk+O('Listen again','ຟັງອີກ')+'</button>'+(n.tr.length&&!ch?'<button data-a="jfhint">'+CVI.bulb+O('Help me answer','ຊ່ວຍຂ້ອຍຕອບ')+'</button>':'')+'</div>'}
+ return '<div class="q-b">'+h+'</div>'+(n.tr.length&&!ch?'<div class="q-f"><button data-a="jfhint">'+CVI.bulb+O('Help me answer','ຊ່ວຍຂ້ອຍຕອບ')+'</button></div>':'')}
 function capUp(){bar();var w=document.querySelector('.jfc.q21');if(!w)return;var c=document.getElementById('q-card'),b=w.querySelector('.q-mic'),n=callNow(),h=cardIn(),u;
  if(c&&c.__h!==h){u=document.getElementById('jf-cap-u');if(n.mode==='you'&&u&&J.rec&&w.dataset.m==='you1'){u.textContent=J.live;u.parentNode.scrollTop=9e4}else c.innerHTML=h;c.__h=h;w.dataset.m=n.mode+(J.rec?1:0)}
  if(b){var s=micSt(),x=s+micTxt();if(b.__s!==x){b.__s=x;b.className='q-mic s-'+s;b.innerHTML=micIn()}}}
@@ -23335,6 +23336,28 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .an7 .an-r.n{backgrou
 :is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin:16px 0 0}
 :is(#app#app#app#app#app#app,body) .q21 .q-b .an-v{margin:10px 0 0;font-size:16px;font-weight:700;line-height:1.4;color:var(--s-ink)}
 @media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin-top:10px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{gap:6px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 button{min-height:44px;padding:8px 14px;font-size:15px}:is(#app#app#app#app#app#app,body) .q21 .q-b:has(.an7) .q-l{margin-top:2px}}
+
+/* a smaller call card */
+:is(#app#app#app#app#app#app,body) .q21 .q-card{max-height:40dvh;border-radius:24px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b{padding:14px 16px}
+:is(#app#app#app#app#app#app,body) .q21 .q-t{font-size:18px;line-height:1.36}
+:is(#app#app#app#app#app#app,body) .q21 .q-t.you{font-size:20px}
+:is(#app#app#app#app#app#app,body) .q21 .q-l{margin-top:4px;font-size:15px;line-height:1.5}
+:is(#app#app#app#app#app#app,body) .q21 .q-r{display:flex;align-items:flex-start;gap:8px}
+:is(#app#app#app#app#app#app,body) .q21 .q-r .q-t{flex:1;min-width:0}
+:is(#app#app#app#app#app#app,body) .q21 .q-r button{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-9px -10px -9px 0;padding:0;border-radius:50%;background:none;color:var(--c-ink2)}
+:is(#app#app#app#app#app#app,body) .q21 .q-r svg{width:21px;height:21px}
+:is(#app#app#app#app#app#app,body) .q21 .q-x{margin:-2px -4px 12px;padding:10px 12px}
+:is(#app#app#app#app#app#app,body) .q21 .q-x p{font-size:16px}
+:is(#app#app#app#app#app#app,body) .q21 .q-e{margin:-2px -4px 10px;padding:9px 12px;font-size:14.5px;line-height:1.45}
+:is(#app#app#app#app#app#app,body) .q21 .q-e.one{margin:0;padding:0;background:none;font-size:16px;text-align:center}
+:is(#app#app#app#app#app#app,body) .q21 .q-n{margin-top:10px;padding-top:10px}
+:is(#app#app#app#app#app#app,body) .q21 .q-f button{min-height:44px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin:12px 0 0}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{display:flex;flex-wrap:wrap;gap:8px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 li{min-width:0;max-width:100%}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 :is(button,.an-r){width:auto;min-height:44px;padding:8px 14px;border-radius:14px;font-size:15px}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-card{max-height:47dvh}:is(#app#app#app#app#app#app,body) .q21 .q-b{padding:12px 14px}:is(#app#app#app#app#app#app,body) .q21 .q-t{font-size:17px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin-top:8px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{gap:6px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 button{padding:8px 12px}:is(#app#app#app#app#app#app,body) .q21 .q-x span{line-height:1.4;margin-top:2px}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
