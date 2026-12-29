@@ -15176,12 +15176,29 @@ function sents(text){var t=String(text||'').replace(/[()（）\[\]]/g,' ').repla
  var parts=t.match(/[^.!?。]+[.!?。]*["”’']?\s*/g)||[t],out=[],cur='';
  parts.forEach(function(p){if((cur+p).length<(out.length?260:110)||!cur)cur+=p;else{out.push(cur.trim());cur=p}});if(cur.trim())out.push(cur.trim());
  return out.filter(function(x){return /[\w\u0E80-\u0EFF]/.test(x)}).map(function(x){return{t:x,l:/[\u0E80-\u0EFF]/.test(x)?'lo-LA':'en-US'}})}
+/* live captions: the words he is saying now, one short piece at a time, each word in time with the sound. */
+var CAPT=0;
+function capWords(s,l){var w=[];s=s.replace(/Four Talkie/g,NAME).trim();if(l==='lo-LA'&&window.Intl&&Intl.Segmenter){try{Array.from(new Intl.Segmenter('lo',{granularity:'word'}).segment(s)).forEach(function(x){w.length&&!/[\u0E80-\u0EFF\w]/.test(x.segment)?w[w.length-1]+=x.segment:w.push(x.segment)})}catch(e){w=[]}}if(!w.length)w=s.match(/\S+\s*/g)||[s];w[w.length-1]+=' ';return w}
+/* the whole reply cut into pieces of about two lines, at the end of a sentence where it can; no word is left alone */
+function capCut(list){var all=[],ln=[],out=[];list.forEach(function(sg,i){var at=0;capWords(sg.t,sg.l).forEach(function(x){all.push({t:x,at:at,i:i});at+=x.length+(/[.!?]["”’']?\s*$/.test(x)?8:/[,;:]\s*$/.test(x)?4:0)});ln.push(at)});
+ var L=function(x){return x.map(function(w){return w.t}).join('').trim().length},se=[],cu=[];all.forEach(function(x){cu.push(x);if(/[.!?]["”’']?\s*$/.test(x.t)){se.push(cu);cu=[]}});if(cu.length)se.push(cu);
+ se.forEach(function(s){var z=L(s);if(z<=54){if(out.length&&!out[out.length-1].cut&&L(out[out.length-1])+z<50)[].push.apply(out[out.length-1],s);else out.push(s);return}
+  /* a long sentence: parts of about the same length, after a comma where one is near */
+  for(var k=Math.ceil(z/50);k>1;k--){var g=L(s)/k,best=1,bd=1e9;for(var j=1;j<s.length;j++){var d=Math.abs(L(s.slice(0,j))-g)-(/[,;:]\s*$/.test(s[j-1].t)?9:0);if(d<bd){bd=d;best=j}}var h=s.slice(0,best);h.cut=1;out.push(h);s=s.slice(best)}s.cut=1;out.push(s)});return{p:out,ln:ln}}
+function capSeg(a,l){var c=J.cap;if(!c||c.i===c.nx)return;c.i=c.nx;c.a=a;c.t0=performance.now();c.r=l==='lo-LA'?11:14}
+function capTick(){var c=J.cap,b=document.getElementById('q-cap');if(!J.call||J.st!=='speak'||!c){clearInterval(CAPT);CAPT=0;return}if(!b||c.i==null)return;
+ var a=c.a,d=a?a.duration:0,x=a?a.currentTime:(performance.now()-c.t0)/1000,at=a&&!x?-1:d&&isFinite(d)&&d>.4?(x+.12)/(d-.15)*c.s.ln[c.i]:(x+.12)*c.r,on=function(w){return w.i<c.i||w.i===c.i&&w.at<=at},i=0;
+ while(i<c.s.p.length-1&&on(c.s.p[i+1][0]))i++;var p=c.s.p[i];if(!on(p[0]))return;
+ if(b.__k!==p){b.__k=p;b.innerHTML='<p class="q-t">'+p.map(function(w){return '<span>'+E(w.t)+'</span>'}).join('')+'</p>'}
+ var e=b.firstChild.children;for(var j=0;j<e.length;j++)if(on(p[j])&&!e[j].className)e[j].className='on'}
+/* after a long reply only its end stays, usually his question. The chat has all of it */
+function capEnd(t,lo){var f=function(s){return String(s||'').match(/[^.!?]+(?:[.!?]+["”’')]*|$)\s*/g)||[]},a=f(t),b=f(lo),k=a.length-1,s=a[k]||'';if(String(t).length<100||k<1)return[t,lo];while(k>0&&(s+a[k-1]).length<60)s=a[--k]+s;return[s.trim(),b.length===a.length?b.slice(k).join('').trim():lo]}
 function talk(text,done,extraLo){if(J.call){if(!done)done=afterTalk;if(J.hold){J.q=[text,done,extraLo];return}if(J.rec)micOff();J.tk=[text,done,extraLo]}stopTalk();var list=segs(text,'');if(list[0]&&list[0].l==='en-US'&&list[0].t.length>90){var m0=list[0].t.match(/^[\s\S]{20,}?[.!?]+["”’']?\s+(?=\S)/);if(m0&&list[0].t.length-m0[0].length>12)list.splice(0,1,{t:m0[0].trim(),l:'en-US'},{t:list[0].t.slice(m0[0].length),l:'en-US'})}
  /* Lao parts are voiced as Lao and English parts as English (same voice), fetched 2 at a time ahead of playback */
- (function(){var qi=0,run=function(){if(qi>=list.length)return;var sg=list[qi++];fetchVoice(sg.t,sg.l).then(run,run)};run();run()})();if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};setSt('speak');
- var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];playSeg(sg.t,sg.l,k,next)})()}
+ (function(){var qi=0,run=function(){if(qi>=list.length)return;var sg=list[qi++];fetchVoice(sg.t,sg.l).then(run,run)};run();run()})();if(!list.length){done&&done();return}var k=++TK,cb=function(){if(k!==TK)return;TK++;if(V3)V3.level(0);if(J.st==='speak')setSt('idle');done&&done()};J.cap={s:capCut(list)};setSt('speak');if(J.call&&!CAPT)CAPT=setInterval(capTick,70);
+ var i=0;(function next(){if(k!==TK)return;if(i>=list.length){cb();return}var sg=list[i++];J.cap.nx=i-1;playSeg(sg.t,sg.l,k,next)})()}
 function playSeg(said,lang,k,next,tries){tries=tries||0;var en=true;
- fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;if(V3)V3.say(said,a);var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;if(a.src!==url){next();return}try{a.pause()}catch(e){}if(en){if(tries<1)playSeg(said,lang,k,next,tries+1);else next();return}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},7000);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
+ fetchVoice(said,lang).then(function(url){if(k!==TK)return;var a=audioEl();analyser();try{ACX&&ACX.state==='suspended'&&ACX.resume()}catch(e){}a.src=url;a.playbackRate=1;capSeg(a,lang);if(V3)V3.say(said,a);var began=0,gone=0,fb=function(){if(gone||k!==TK)return;gone=1;if(a.src!==url){next();return}try{a.pause()}catch(e){}if(en){if(tries<1)playSeg(said,lang,k,next,tries+1);else next();return}deviceTalk(said,next,k,lang)};a.onplaying=function(){began=1};a.ontimeupdate=function(){if(a.currentTime>0)began=1};setTimeout(function(){if(!began&&a.src===url)fb()},7000);a.onended=function(){if(k===TK&&!gone){gone=1;next()}};a.onerror=function(){fb()};
   var pr=oplay(a);if(pr&&pr.catch)pr.catch(function(){if(IOS&&!gone&&k===TK){gone=1;J.tapPlay={url:url,next:next,k:k};J.callErr=O('🔊 Tap '+NAME+' to hear his answer','🔊 ແຕະ '+NAME+' ເພື່ອຟັງຄຳຕອບ');try{rr()}catch(e){}return}fb()});
   (function(){var flat=0,me=a.src;(function lip(){if(k!==TK||a.src!==me)return;var v=-1;if(AN&&ABUF){AN.getByteTimeDomainData(ABUF);var m=0;for(var j=0;j<ABUF.length;j++)m=Math.max(m,Math.abs(ABUF[j]-128));v=Math.min(1,m/42);if(v<.04&&!a.paused)flat++;else if(v>.1)flat=0}
   if(v<0||flat>12){var tt=performance.now()/1000;v=a.paused?0:Math.max(0,.25+.75*Math.abs(Math.sin(tt*9.5))*(.55+.45*Math.sin(tt*2.3+Math.sin(tt*5.1))))}if(V3)V3.level(v);requestAnimationFrame(lip)})()})()})
@@ -15189,7 +15206,7 @@ function playSeg(said,lang,k,next,tries){tries=tries||0;var en=true;
 function tapPlay(){var t=J.tapPlay;if(!t)return 0;J.tapPlay=null;J.callErr='';var a=audioEl();a.src=t.url;var ok=0;a.onended=function(){if(!ok&&t.k===TK){ok=1;t.next()}};a.onerror=function(){if(!ok&&t.k===TK){ok=1;t.next()}};var pr=oplay(a);if(pr&&pr.catch)pr.catch(function(){if(!ok&&t.k===TK){ok=1;t.next()}});try{rr()}catch(e){}return 1}
 function deviceTalk(text,cb,k,lang){J.vsrc='device';lang=lang||'en-US';var ss=window.speechSynthesis;if(!ss){cb();return}var lv=null;if(lang!=='en-US'){try{lv=(speechSynthesis.getVoices()||[]).filter(function(v){return/^lo/i.test(v.lang)})[0]||null}catch(e){}if(!lv){if(!J.laoWarn&&!get('jf_lw',0)){J.laoWarn=1;put('jf_lw',1);try{FXS.toast(O('Lao voice not set up yet — Lao shown as text','ສຽງລາວຍັງບໍ່ພ້ອມ — ສະແດງເປັນຕົວໜັງສື'))}catch(e){}}cb();return}}var parts=String(text).match(/[^.!?]+[.!?]*/g)||[text],n=0;
  var tick=setInterval(function(){if(k!==TK){clearInterval(tick);return}if(V3)V3.level(.45+Math.random()*.55)},140);
- parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p.trim()),v=lv||voice();if(v){u.voice=v;u.lang=v.lang}else u.lang=lang;u.rate=J.slow?.72:.95;u.pitch=1.15;u.onstart=function(){if(k===TK&&V3)V3.say(p)};u.onend=u.onerror=function(){n++;if(n>=parts.length){clearInterval(tick);cb()}};UT.push(u);ownDo(function(){ss.speak(u)})});
+ parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p.trim()),v=lv||voice();if(v){u.voice=v;u.lang=v.lang}else u.lang=lang;u.rate=J.slow?.72:.95;u.pitch=1.15;u.onstart=function(){if(k!==TK)return;capSeg(null,lang);if(V3)V3.say(p)};u.onend=u.onerror=function(){n++;if(n>=parts.length){clearInterval(tick);cb()}};UT.push(u);ownDo(function(){ss.speak(u)})});
  while(UT.length>30)UT.shift()}
 function stopTalk(){TK++;try{if(AU){AU.onended=null;AU.pause()}}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(V3)V3.level(0);if(J.st==='speak')setSt('idle')}
 function unlock(){try{if(window.IOS_UNLOCK&&J.st!=='speak'){var a0=audioEl();if(a0.paused)IOS_UNLOCK()}}catch(e){}if(J.ul)return;J.ul=1;try{if(!window.IOS_AE){var a=audioEl();a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var pp=oplay(a);if(pp&&pp.catch)pp.catch(function(){J.ul=0})}}catch(e){J.ul=0}try{analyser();ACX&&ACX.resume()}catch(e){}try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;ownDo(function(){speechSynthesis.speak(u)})}catch(e){}}
@@ -15455,7 +15472,16 @@ function tipCard(){var t=J.tip;if(!t||J.rec||Date.now()-t.at>12000)return '';
  if(t.ok)return '<div class="tc-tip ok" role="status"><span class="tc-tipic">✓</span><div><b>'+O('Great English!','ພາສາອັງກິດດີຫຼາຍ!')+'</b><small>'+O('That was correct and natural.','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ.')+'</small></div><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>';
  return '<div class="tc-tip" role="status"><div class="tc-tiphd"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
   +(t.you?'<p class="tc-tipyou">'+E(t.you)+'</p>':'')+'<div class="tc-tipbt"><b>'+E(t.t)+'</b><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>'+(t.why?'<p class="tc-tipwhy">'+E(t.why)+'</p>':'')+'</div>'}
-function v3fit(){return document.querySelector('.q21')?{h:.82,w:.56,cy:.8,top:1.14,x:!J.swap&&CAMS&&camOn()?.055:0}:{h:.45,w:.45,cy:.875}}
+/* on a call he is shown from the waist up: his waist sits where the words begin, and he moves up a little when there is more to read */
+var FT=null,FTR=0;
+function fitGoal(){var a=document.querySelector('.q21 .jf-stage'),d=document.querySelector('.q21 .q-d');if(!a||!d)return null;var s=a.getBoundingClientRect(),q=d.getBoundingClientRect(),W=s.width,H=s.height;if(!W||!H)return null;
+ if(a.closest('.sw'))return{h:.70,cy:.81,x:0,o:0};
+ var side=q.left>s.left+W/2,x=!J.swap&&CAMS&&camOn()?.055:0,v=side?H:Math.max(80,Math.min(H,q.top-s.top)),k=side?Math.min(W/.56,v/.74):W/(x?.6:.56),y=Math.max(.45,1.13-v/k),h=H/k,b=y-(H-v)/k,o=s.top+(b+h-.87)*k;
+ return{h:h,cy:b+h/2,x:x,o:o}}
+function fitRun(){if(FTR)return;var n=0,g=null,t0=0;(function f(t){var w=document.querySelector('.jfc.q21');if(!w||!V3||!J.call){FTR=0;FT=null;return}FTR=requestAnimationFrame(f);
+ if(n++%5===0)g=fitGoal();if(!g)return;var z=!FT||FT.sw!==!!J.swap?1:1-Math.exp(-Math.min(60,t-t0||16)/170);t0=t;if(z===1)FT={h:g.h,w:.01,cy:g.cy,x:g.x,o:g.o,sw:!!J.swap};else['h','cy','x','o'].forEach(function(p){FT[p]+=(g[p]-FT[p])*z});
+ if(V3.cam.fit!==FT)V3.cam.fit=FT;var c=w.querySelector('.q-o');if(c&&FT.o){var y=Math.round(FT.o)+'px';if(c.__y!==y){c.__y=y;c.style.setProperty('--oy',y)}}})(performance.now())}
+function v3fit(){if(document.querySelector('.q21')){fitRun();if(FT)return FT}return document.querySelector('.q21')?{h:.82,w:.56,cy:.8,top:1.14,x:!J.swap&&CAMS&&camOn()?.055:0}:{h:.45,w:.45,cy:.875}}
 function mount3d(){camMount();var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);return}
  V3=JF3D.mount(h,{cam:{fit:v3fit(),f:.6}});if(V3){V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null;
@@ -15531,18 +15557,19 @@ function micTxt(){return J.tapPlay?O('Hear '+NAME,'ຟັງ '+NAME):J.mute?O('T
 function micSt(){return J.tapPlay?'play':J.mute?'mute':J.st==='think'||J.st==='speak'?J.st:J.live&&J.rec?'hear':'turn'}
 function micIn(){var s=micSt();return (s==='think'?'<span class="cv-dots"><i></i><i></i><i></i></span>':s==='hear'?'<span class="q-w"><i></i><i></i><i></i><i></i></span>':s==='play'?CVI.spk:s==='mute'?CVI.micoff:CVI.mic)+'<b>'+micTxt()+'</b>'}
 function callNow(){var a=null,u=null;for(var i=J.msgs.length-1;i>=0;i--){if(!a&&J.msgs[i].r==='a')a=J.msgs[i];if(!u&&J.msgs[i].r==='u')u=J.msgs[i]}var m=msn(J.mi),tr=lastTry()||[];
- return {a:a,u:u,m:m,tr:tr,t:a?fixLao(a.t):opn()[0],l:fixLao(a?a.lo:opn()[1]),mode:J.qo&&J.mute&&window.QS48&&QS48.has(J.qo)?'sheet':J.st==='think'||J.rec&&J.live&&!(/^[^A-Za-z]*…$|^Listening…$/.test(J.live)&&chCard(a,a?J.msgs.indexOf(a):-1))?'you':J.hint&&tr.length?'ideas':'her'}}
+ return {a:a,u:u,m:m,tr:tr,t:a?fixLao(a.t):opn()[0],l:fixLao(a?a.lo:opn()[1]),mode:J.qo&&J.mute&&window.QS48&&QS48.has(J.qo)?'sheet':J.st==='speak'&&J.cap&&!J.tapPlay&&!J.callErr?'cap':J.st==='think'||J.rec&&J.live&&!(/^[^A-Za-z]*…$|^Listening…$/.test(J.live)&&chCard(a,a?J.msgs.indexOf(a):-1))?'you':J.hint&&tr.length?'ideas':'her'}}
 /* the card: her words, your words, or ideas for an answer. Never all of them together */
-function cardIn(){var n=callNow();if(n.mode==='sheet')return QS48.call(J.qo);var t=J.tip,q='<p class="q-q">'+E(n.t)+'</p>',h='';
- if(n.mode==='you')return '<div class="q-b">'+(J.rec?q:'')+'<small>'+O('You','ເຈົ້າ')+'</small><p class="q-t you" id="jf-cap-u">'+E(J.rec?J.live:n.u?n.u.t:'')+'</p>'+(!J.rec&&n.u&&n.u.tp&&n.u.tp.ok!=null?'<p class="an-v">'+(n.u.tp.ok?O('That is right','ຖືກຕ້ອງແລ້ວ'):O('Not right. The answer is: ','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ: ')+E(n.u.tp.a))+'</p>':'')+'</div>';
- if(n.mode==='ideas')return '<div class="q-b">'+q+'<div class="q-i">'+n.tr.map(function(x){return '<button data-a="jfctry" data-t="'+E(x)+'">'+E(x)+'</button>'}).join('')+'</div></div><div class="q-f"><button data-a="jfhint">'+O('Close ideas','ປິດຄຳແນະນຳ')+'</button></div>';
+function cardIn(){var n=callNow();if(n.mode==='sheet')return QS48.call(J.qo);if(n.mode==='cap')return '<div class="q-b bare" id="q-cap"><span class="cv-dots"><i></i><i></i><i></i></span></div>';var t=J.tip,q='<p class="q-q">'+E(n.t)+'</p>',h='';
+ if(n.mode==='you')return '<div class="q-b bare">'+'<p class="q-t you" id="jf-cap-u">'+E(J.rec?J.live:n.u?n.u.t:'')+'</p>'+(!J.rec&&n.u&&n.u.tp&&n.u.tp.ok!=null?'<p class="an-v">'+(n.u.tp.ok?O('That is right','ຖືກຕ້ອງແລ້ວ'):O('Not right. The answer is: ','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ: ')+E(n.u.tp.a))+'</p>':'')+'</div>';
+ if(n.mode==='ideas')return '<div class="q-b bare">'+q+'<div class="q-i">'+n.tr.map(function(x){return '<button data-a="jfctry" data-t="'+E(x)+'">'+E(x)+'</button>'}).join('')+'</div></div><div class="q-f"><button data-a="jfhint">'+O('Close ideas','ປິດຄຳແນະນຳ')+'</button></div>';
+ if(J.callErr&&J.callErr===aiErr({code:'rate_limited'}))return '<div class="q-b bare"><p class="q-e one" role="alert">'+E(J.callErr)+'</p></div>';
  if(J.callErr)h+='<p class="q-e" role="alert">'+E(J.callErr)+'</p>';
  else if(t&&t.t)h+='<div class="q-x"><div><small>'+O('Say it like this','ເວົ້າແບບນີ້')+'</small><p>'+E(t.t)+'</p>'+(t.why?'<span>'+E(t.why)+'</span>':'')+'</div><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+CVI.spk+'</button></div>';
  else if(t&&t.ok)h+='<p class="q-ok">'+CVI.ok+O('Your sentence was correct','ປະໂຫຍກຂອງເຈົ້າຖືກຕ້ອງ')+'</p>';
- h+='<p class="q-t" id="jf-cap-a">'+E(n.t)+'</p>'+(J.showLo&&n.l&&String(n.l).replace(/\s/g,'')!==String(n.t).replace(/\s/g,'')?'<p class="q-l" lang="lo">'+E(n.l)+'</p>':'');
- h+=wkCard(n.a)+planCard(n.a||{})+(window.QS48?QS48.card(n.a):'');var a=n.a,ch=chCard(a,a?J.msgs.indexOf(a):-1);h+=ch;if(a&&a.saved&&a.saved.length)h+='<p class="q-n">'+O('In your notes: ','ຢູ່ໃນໂນ້ດຂອງເຈົ້າ: ')+E(a.saved.join(', '))+'</p>';
+ var ce=capEnd(n.t,n.l),cw=ce[0].match(/^([\s\S]*?)(\S*)$/);h+='<p class="q-t" id="jf-cap-a">'+E(cw[1])+'<span class="q-lw">'+E(cw[2])+'<button data-a="jfhear" data-t="'+E(n.t)+'" aria-label="'+O('Listen again','ຟັງອີກ')+'">'+CVI.spk+'</button></span></p>'+(J.showLo&&n.l&&String(n.l).replace(/\s/g,'')!==String(n.t).replace(/\s/g,'')?'<p class="q-l" lang="lo">'+E(ce[1])+'</p>':'');
+ var big=wkCard(n.a)+planCard(n.a||{})+(window.QS48?QS48.card(n.a):'');h+=big;var a=n.a,ch=chCard(a,a?J.msgs.indexOf(a):-1);h+=ch;if(a&&a.saved&&a.saved.length)h+='<p class="q-n">'+O('In your notes: ','ຢູ່ໃນໂນ້ດຂອງເຈົ້າ: ')+E(a.saved.join(', '))+'</p>';
  else if(a&&a.note)h+='<div class="q-n"><span>'+E(a.note)+'</span><button data-a="jfnsave" data-i="'+J.msgs.indexOf(a)+'">'+O('Save','ບັນທຶກ')+'</button></div>';
- return '<div class="q-b">'+h+'</div><div class="q-f">'+'<button data-a="jfhear" data-t="'+E(n.t)+'">'+CVI.spk+O('Listen again','ຟັງອີກ')+'</button>'+(n.tr.length&&!ch?'<button data-a="jfhint">'+CVI.bulb+O('Help me answer','ຊ່ວຍຂ້ອຍຕອບ')+'</button>':'')+'</div>'}
+ return '<div class="q-b'+(big?'':' bare')+'">'+h+'</div>'+(n.tr.length&&!ch?'<div class="q-f"><button data-a="jfhint">'+CVI.bulb+O('Help me answer','ຊ່ວຍຂ້ອຍຕອບ')+'</button></div>':'')}
 function capUp(){bar();var w=document.querySelector('.jfc.q21');if(!w)return;var c=document.getElementById('q-card'),b=w.querySelector('.q-mic'),n=callNow(),h=cardIn(),u;
  if(c&&c.__h!==h){u=document.getElementById('jf-cap-u');if(n.mode==='you'&&u&&J.rec&&w.dataset.m==='you1'){u.textContent=J.live;u.parentNode.scrollTop=9e4}else c.innerHTML=h;c.__h=h;w.dataset.m=n.mode+(J.rec?1:0)}
  if(b){var s=micSt(),x=s+micTxt();if(b.__s!==x){b.__s=x;b.className='q-mic s-'+s;b.innerHTML=micIn()}}}
@@ -23335,6 +23362,87 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .an7 .an-r.n{backgrou
 :is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin:16px 0 0}
 :is(#app#app#app#app#app#app,body) .q21 .q-b .an-v{margin:10px 0 0;font-size:16px;font-weight:700;line-height:1.4;color:var(--s-ink)}
 @media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin-top:10px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{gap:6px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 button{min-height:44px;padding:8px 14px;font-size:15px}:is(#app#app#app#app#app#app,body) .q21 .q-b:has(.an7) .q-l{margin-top:2px}}
+
+/* a smaller call card */
+:is(#app#app#app#app#app#app,body) .q21 .q-card{max-height:40dvh;border-radius:24px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b{padding:14px 16px}
+:is(#app#app#app#app#app#app,body) .q21 .q-t{font-size:18px;line-height:1.36}
+:is(#app#app#app#app#app#app,body) .q21 .q-t.you{font-size:20px}
+:is(#app#app#app#app#app#app,body) .q21 .q-l{margin-top:4px;font-size:15px;line-height:1.5}
+:is(#app#app#app#app#app#app,body) .q21 .q-x{margin:-2px -4px 12px;padding:10px 12px}
+:is(#app#app#app#app#app#app,body) .q21 .q-x p{font-size:16px}
+:is(#app#app#app#app#app#app,body) .q21 .q-e{margin:-2px -4px 10px;padding:9px 12px;font-size:14.5px;line-height:1.45}
+:is(#app#app#app#app#app#app,body) .q21 .q-e.one{margin:0;padding:0;background:none;font-size:16px;text-align:center}
+:is(#app#app#app#app#app#app,body) .q21 .q-n{margin-top:10px;padding-top:10px}
+:is(#app#app#app#app#app#app,body) .q21 .q-f button{min-height:44px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin:12px 0 0}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{display:flex;flex-wrap:wrap;gap:8px}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 li{min-width:0;max-width:100%}
+:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 :is(button,.an-r){width:auto;min-height:44px;padding:8px 14px;border-radius:14px;font-size:15px}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-card{max-height:47dvh}:is(#app#app#app#app#app#app,body) .q21 .q-b{padding:12px 14px}:is(#app#app#app#app#app#app,body) .q21 .q-t{font-size:17px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7{margin-top:8px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 ul{gap:6px}:is(#app#app#app#app#app#app,body) .q21 .q-b .an7 button{padding:8px 12px}:is(#app#app#app#app#app#app,body) .q21 .q-x span{line-height:1.4;margin-top:2px}}
+
+/* captions in the call: his words and yours stand on the plain background, with no card */
+:is(#app#app#app#app#app#app,body) .q21 .q-card:has(>.bare){background:none;border-radius:0;overflow:visible;max-height:none}
+:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{content:"";position:absolute;z-index:-1;inset:-84px -12px calc(-14px - env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--t) 84px);pointer-events:none}
+:is(#app#app#app#app#app#app,body) .q21 .bare{max-height:42dvh;padding:0 10px 8px;text-align:center}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-t{font-size:20px;line-height:1.38;text-wrap:balance}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-t.you{font-size:22px}
+:is(#app#app#app#app#app#app,body) .q21 .bare small{color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-l{color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap{display:grid;place-items:center;min-height:68px;overflow:visible}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap .q-t{font-size:23px;line-height:1.36}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap .q-t span{opacity:.3}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap .q-t span.on{opacity:1;transition:opacity .16s}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 ul{justify-content:center}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button{background:var(--c-card)!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button:active{background:var(--c-soft)!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-x{margin:0 0 14px;background:var(--c-card);text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-x button{background:var(--c-soft)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-ok{justify-content:center}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-e:not(.one){margin:0 0 12px;background:var(--c-card)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-e.one{color:var(--s-ink);font-size:18px}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-n{margin-top:12px;padding:0;border:0;justify-content:center;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-n span{flex:0 1 auto}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-n button{background:var(--c-card)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-q{color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-i{gap:8px;margin:0}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-i button{min-height:46px;padding:9px 14px;border:0;border-radius:14px;background:var(--c-card);font-size:16px;text-align:center}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f{border:0;justify-content:center}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f button{flex:none;padding:0 16px;color:var(--s-ink)}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .bare{max-height:46dvh;padding:0 4px 4px}:is(#app#app#app#app#app#app,body) .q21 .bare .q-t{font-size:18px}:is(#app#app#app#app#app#app,body) .q21 #q-cap .q-t{font-size:21px}:is(#app#app#app#app#app#app,body) .q21 #q-cap{min-height:60px}:is(#app#app#app#app#app#app,body) .q21 .bare .q-x{margin-bottom:8px;padding:8px 12px}}
+@media(orientation:landscape) and (max-height:520px){:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{content:none}:is(#app#app#app#app#app#app,body) .q21 .bare{max-height:none}}
+@media(prefers-reduced-motion:reduce){:is(#app#app#app#app#app#app,body) .q21 #q-cap .q-t span.on{transition:none}}
+:is(#app#app#app#app#app#app,body) .q21 .q-lw{white-space:nowrap}
+:is(#app#app#app#app#app#app,body) .q21 .q-lw button{display:inline-grid;place-items:center;width:44px;height:44px;margin:-14px -12px -14px -4px;padding:0;border-radius:50%;background:none;vertical-align:middle;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 .q-lw svg{width:21px;height:21px}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{top:-44px;background:linear-gradient(to bottom,transparent,var(--t) 44px)}:is(#app#app#app#app#app#app,body) .q21 .bare .q-x~.q-l{display:none}}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap .cv-dots{display:inline-flex;gap:6px;color:var(--s-ink)}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap .cv-dots i{display:block;width:8px;height:8px;border-radius:50%;background:currentColor}
+/* like a chat: his words plain on the left, the learner's answer in a thin outlined bubble on the right */
+:is(#app#app#app#app#app#app,body) .q21 .bare{padding:0 8px 8px;text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-t{text-wrap:pretty}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap{place-items:center start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-ok{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-n{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-e.one{text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare:has(>.q-t.you){display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+:is(#app#app#app#app#app#app,body) .q21 .bare>.q-t.you,:is(#app#app#app#app#app#app,body) .q21 .bare .an7 :is(button,.an-r),:is(#app#app#app#app#app#app,body) .q21 .bare .q-i button{box-sizing:border-box;width:auto;max-width:100%;min-height:46px;padding:10px 18px;border:1.5px solid color-mix(in srgb,var(--s-ink) 34%,transparent)!important;border-radius:23px;background:color-mix(in srgb,var(--c-card) 38%,transparent)!important;color:var(--s-ink)!important;font-size:17px;line-height:1.36;font-weight:500;letter-spacing:0;text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button:active,:is(#app#app#app#app#app#app,body) .q21 .bare .q-i button:active{background:var(--c-card)!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 .an-r.y{background:#DDF3E4!important;border-color:#2F8F57!important;color:#14532D!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 .an-r.n{background:#FFE0DC!important;border-color:#C4483A!important;color:#8A1C12!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 ul{justify-content:flex-end}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-i{justify-items:end}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f button{padding:0 8px}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an-v{margin:0;text-align:right}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button{min-height:44px;padding:9px 16px;font-size:16px}}
+
+:is(#app#app#app#app#app#app,body) .q21 .q-o{top:var(--oy,300px);transform:translate(-50%,-50%)}
+:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{top:-64px;background:linear-gradient(to bottom,transparent,var(--t) 64px)}
+/* thinking is not a button: three small dots and a word */
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think{background:none;color:var(--s-ink);cursor:default}
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think b{font-size:15px;font-weight:600}
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think .cv-dots i{width:6px;height:6px}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
