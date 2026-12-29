@@ -15472,7 +15472,16 @@ function tipCard(){var t=J.tip;if(!t||J.rec||Date.now()-t.at>12000)return '';
  if(t.ok)return '<div class="tc-tip ok" role="status"><span class="tc-tipic">✓</span><div><b>'+O('Great English!','ພາສາອັງກິດດີຫຼາຍ!')+'</b><small>'+O('That was correct and natural.','ຖືກຕ້ອງ ແລະ ເປັນທຳມະຊາດ.')+'</small></div><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>';
  return '<div class="tc-tip" role="status"><div class="tc-tiphd"><small>✨ '+O('Say it better','ເວົ້າໃຫ້ດີກວ່າ')+'</small><button class="tc-tipx" data-a="jftipx" aria-label="'+O('Close','ປິດ')+'">×</button></div>'
   +(t.you?'<p class="tc-tipyou">'+E(t.you)+'</p>':'')+'<div class="tc-tipbt"><b>'+E(t.t)+'</b><button data-a="jfhear" data-t="'+E(t.t)+'" aria-label="'+O('Listen','ຟັງ')+'">'+I.spk+'</button></div>'+(t.why?'<p class="tc-tipwhy">'+E(t.why)+'</p>':'')+'</div>'}
-function v3fit(){return document.querySelector('.q21')?{h:.82,w:.56,cy:.8,top:1.14,x:!J.swap&&CAMS&&camOn()?.055:0}:{h:.45,w:.45,cy:.875}}
+/* on a call he is shown from the waist up: his waist sits where the words begin, and he moves up a little when there is more to read */
+var FT=null,FTR=0;
+function fitGoal(){var a=document.querySelector('.q21 .jf-stage'),d=document.querySelector('.q21 .q-d');if(!a||!d)return null;var s=a.getBoundingClientRect(),q=d.getBoundingClientRect(),W=s.width,H=s.height;if(!W||!H)return null;
+ if(a.closest('.sw'))return{h:.70,cy:.81,x:0,o:0};
+ var side=q.left>s.left+W/2,x=!J.swap&&CAMS&&camOn()?.055:0,v=side?H:Math.max(80,Math.min(H,q.top-s.top)),k=side?Math.min(W/.56,v/.74):W/(x?.6:.56),y=Math.max(.45,1.13-v/k),h=H/k,b=y-(H-v)/k,o=s.top+(b+h-.87)*k;
+ return{h:h,cy:b+h/2,x:x,o:o}}
+function fitRun(){if(FTR)return;var n=0,g=null,t0=0;(function f(t){var w=document.querySelector('.jfc.q21');if(!w||!V3||!J.call){FTR=0;FT=null;return}FTR=requestAnimationFrame(f);
+ if(n++%5===0)g=fitGoal();if(!g)return;var z=!FT||FT.sw!==!!J.swap?1:1-Math.exp(-Math.min(60,t-t0||16)/170);t0=t;if(z===1)FT={h:g.h,w:.01,cy:g.cy,x:g.x,o:g.o,sw:!!J.swap};else['h','cy','x','o'].forEach(function(p){FT[p]+=(g[p]-FT[p])*z});
+ if(V3.cam.fit!==FT)V3.cam.fit=FT;var c=w.querySelector('.q-o');if(c&&FT.o){var y=Math.round(FT.o)+'px';if(c.__y!==y){c.__y=y;c.style.setProperty('--oy',y)}}})(performance.now())}
+function v3fit(){if(document.querySelector('.q21')){fitRun();if(FT)return FT}return document.querySelector('.q21')?{h:.82,w:.56,cy:.8,top:1.14,x:!J.swap&&CAMS&&camOn()?.055:0}:{h:.45,w:.45,cy:.875}}
 function mount3d(){camMount();var h=document.getElementById('jf-stage');if(!h||!window.JF3D)return;if(V3){if(V3.cv.parentNode!==h)h.appendChild(V3.cv);return}
  V3=JF3D.mount(h,{cam:{fit:v3fit(),f:.6}});if(V3){V3.mood(J.mood||'happy');V3.set(J.st==='speak'?'talk':J.st==='listen'?'listen':J.st==='think'?'think':'idle');if(!J.greeted){J.greeted=1;setTimeout(function(){if(V3&&J.st==='idle')V3.set('wave')},500)}}}
 var MINI=null;
@@ -23427,6 +23436,13 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .an7 .an-r.n{backgrou
 :is(#app#app#app#app#app#app,body) .q21 .bare+.q-f button{padding:0 8px}
 :is(#app#app#app#app#app#app,body) .q21 .bare .an-v{margin:0;text-align:right}
 @media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button{min-height:44px;padding:9px 16px;font-size:16px}}
+
+:is(#app#app#app#app#app#app,body) .q21 .q-o{top:var(--oy,300px);transform:translate(-50%,-50%)}
+:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{top:-64px;background:linear-gradient(to bottom,transparent,var(--t) 64px)}
+/* thinking is not a button: three small dots and a word */
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think{background:none;color:var(--s-ink);cursor:default}
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think b{font-size:15px;font-weight:600}
+:is(#app#app#app#app#app#app,body) .q21 .q-mic.s-think .cv-dots i{width:6px;height:6px}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
