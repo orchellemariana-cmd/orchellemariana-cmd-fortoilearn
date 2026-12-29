@@ -15551,7 +15551,7 @@ function callNow(){var a=null,u=null;for(var i=J.msgs.length-1;i>=0;i--){if(!a&&
  return {a:a,u:u,m:m,tr:tr,t:a?fixLao(a.t):opn()[0],l:fixLao(a?a.lo:opn()[1]),mode:J.qo&&J.mute&&window.QS48&&QS48.has(J.qo)?'sheet':J.st==='speak'&&J.cap&&!J.tapPlay&&!J.callErr?'cap':J.st==='think'||J.rec&&J.live&&!(/^[^A-Za-z]*…$|^Listening…$/.test(J.live)&&chCard(a,a?J.msgs.indexOf(a):-1))?'you':J.hint&&tr.length?'ideas':'her'}}
 /* the card: her words, your words, or ideas for an answer. Never all of them together */
 function cardIn(){var n=callNow();if(n.mode==='sheet')return QS48.call(J.qo);if(n.mode==='cap')return '<div class="q-b bare" id="q-cap"><span class="cv-dots"><i></i><i></i><i></i></span></div>';var t=J.tip,q='<p class="q-q">'+E(n.t)+'</p>',h='';
- if(n.mode==='you')return '<div class="q-b bare">'+'<small>'+O('You','ເຈົ້າ')+'</small><p class="q-t you" id="jf-cap-u">'+E(J.rec?J.live:n.u?n.u.t:'')+'</p>'+(!J.rec&&n.u&&n.u.tp&&n.u.tp.ok!=null?'<p class="an-v">'+(n.u.tp.ok?O('That is right','ຖືກຕ້ອງແລ້ວ'):O('Not right. The answer is: ','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ: ')+E(n.u.tp.a))+'</p>':'')+'</div>';
+ if(n.mode==='you')return '<div class="q-b bare">'+'<p class="q-t you" id="jf-cap-u">'+E(J.rec?J.live:n.u?n.u.t:'')+'</p>'+(!J.rec&&n.u&&n.u.tp&&n.u.tp.ok!=null?'<p class="an-v">'+(n.u.tp.ok?O('That is right','ຖືກຕ້ອງແລ້ວ'):O('Not right. The answer is: ','ຍັງບໍ່ຖືກ. ຄຳຕອບແມ່ນ: ')+E(n.u.tp.a))+'</p>':'')+'</div>';
  if(n.mode==='ideas')return '<div class="q-b bare">'+q+'<div class="q-i">'+n.tr.map(function(x){return '<button data-a="jfctry" data-t="'+E(x)+'">'+E(x)+'</button>'}).join('')+'</div></div><div class="q-f"><button data-a="jfhint">'+O('Close ideas','ປິດຄຳແນະນຳ')+'</button></div>';
  if(J.callErr&&J.callErr===aiErr({code:'rate_limited'}))return '<div class="q-b bare"><p class="q-e one" role="alert">'+E(J.callErr)+'</p></div>';
  if(J.callErr)h+='<p class="q-e" role="alert">'+E(J.callErr)+'</p>';
@@ -23409,6 +23409,24 @@ html[data-theme="dark"] :is(#app#app#app#app#app#app,body) .an7 .an-r.n{backgrou
 @media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .q-d:has(.bare)::before{top:-44px;background:linear-gradient(to bottom,transparent,var(--t) 44px)}:is(#app#app#app#app#app#app,body) .q21 .bare .q-x~.q-l{display:none}}
 :is(#app#app#app#app#app#app,body) .q21 #q-cap .cv-dots{display:inline-flex;gap:6px;color:var(--s-ink)}
 :is(#app#app#app#app#app#app,body) .q21 #q-cap .cv-dots i{display:block;width:8px;height:8px;border-radius:50%;background:currentColor}
+/* like a chat: his words plain on the left, the learner's answer in a thin outlined bubble on the right */
+:is(#app#app#app#app#app#app,body) .q21 .bare{padding:0 8px 8px;text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-t{text-wrap:pretty}
+:is(#app#app#app#app#app#app,body) .q21 #q-cap{place-items:center start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-ok{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-n{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-e.one{text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare:has(>.q-t.you){display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+:is(#app#app#app#app#app#app,body) .q21 .bare>.q-t.you,:is(#app#app#app#app#app#app,body) .q21 .bare .an7 :is(button,.an-r),:is(#app#app#app#app#app#app,body) .q21 .bare .q-i button{box-sizing:border-box;width:auto;max-width:100%;min-height:46px;padding:10px 18px;border:1.5px solid color-mix(in srgb,var(--s-ink) 34%,transparent)!important;border-radius:23px;background:color-mix(in srgb,var(--c-card) 38%,transparent)!important;color:var(--s-ink)!important;font-size:17px;line-height:1.36;font-weight:500;letter-spacing:0;text-align:left}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button:active,:is(#app#app#app#app#app#app,body) .q21 .bare .q-i button:active{background:var(--c-card)!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 .an-r.y{background:#DDF3E4!important;border-color:#2F8F57!important;color:#14532D!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 .an-r.n{background:#FFE0DC!important;border-color:#C4483A!important;color:#8A1C12!important}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an7 ul{justify-content:flex-end}
+:is(#app#app#app#app#app#app,body) .q21 .bare .q-i{justify-items:end}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f{justify-content:flex-start}
+:is(#app#app#app#app#app#app,body) .q21 .bare+.q-f button{padding:0 8px}
+:is(#app#app#app#app#app#app,body) .q21 .bare .an-v{margin:0;text-align:right}
+@media(max-height:700px){:is(#app#app#app#app#app#app,body) .q21 .bare .an7 button{min-height:44px;padding:9px 16px;font-size:16px}}
 
 @media(max-width:1023px){:is(#app#app#app#app#app#app,body) nav.g[aria-label]{transition:translate .24s ease,opacity .2s ease!important}
 body.nav-off #app#app#app#app#app#app nav.g[aria-label]{translate:0 56px;opacity:0!important;pointer-events:none!important}}
